@@ -599,10 +599,10 @@ td .sl-st.b{color:#165dff}
   <aside class="kc-dw" role="dialog" aria-label="安全配置">
     <div class="kc-dwh">安全配置<button class="kc-x" type="button" aria-label="关闭" onClick="{{close}}">×</button></div>
     <div class="kc-dwb">
-      <p class="kc-sub cf-tip">web-prod-01 · 德迅安全卫士。每项防护能力有自己的模式，对全部主机生效，这里只看不改。</p>
+      <p class="kc-sub cf-tip">web-prod-01 · 德迅安全卫士。这台用「默认策略」（标准模式），开关和模式在德迅安全卫士「防护策略」里改，这里只看不改。</p>
       <div class="cq-pol"><div class="cq-ph"><small>防护模式</small><b>{{cq.n}}</b><span class="{{cq.stC}}">{{cq.st}}</span></div>
         <p class="cq-pd">{{cq.d}}</p>
-        <div class="cq-po"><a class="kc-btn sm" href="SecPolicy.dc.html">查看防护模式</a><span class="cq-pn">{{cq.share}}</span></div>
+        <div class="cq-po"><a class="kc-btn sm" href="SecPolicy.dc.html">查看防护策略</a><span class="cq-pn">{{cq.share}}</span></div>
       </div>
       <h4 class="cf-h">客户端</h4>
       <div class="kc-sw-row"><div>{{cliTxt}}<div class="kc-sub">{{cliSub}}</div></div><sc-if value="{{secOnC}}" hint-placeholder-val="{{true}}"><a href="#" class="ss-op" onClick="{{uninstall}}">卸载客户端</a></sc-if><sc-if value="{{secGoneC}}" hint-placeholder-val="{{false}}"><button type="button" class="kc-btn sm pri" onClick="{{reinstall}}">{{reTxt}}</button></sc-if></div>
@@ -1471,7 +1471,7 @@ class Component extends DCLogic {
     const ms = cqCap.map((c) => cmOf(c[1])); const uni = ms.every((m) => m === ms[0]) ? ms[0] : '';
     const cq = { n: TMP ? '重保模式（临时）' : uni ? uni + '模式' : '自定义', st: '已生效', stC: 'kc-tag ok',
       d: TMP ? '这台在临时重保范围内，至 ' + TMP.end + ' 结束，全部能力命中后自动处置。' : uni ? '全部能力都是' + uni + '模式。' : cqCap.filter((c, i) => ms[i] !== '标准').map((c) => c[0] + ' ' + cmOf(c[1])).join('、') + '，其余能力是标准模式。',
-      share: '模式按主机范围设置，在能力页或防护策略里修改',
+      share: '按「默认策略」运行，在防护策略里修改',
       caps: cqCap.map((c) => { const m = cmOf(c[1]); return { n: c[0], d: c[2] + ' · 命中后' + (m === '重保' ? c[3] : '只告警'), t: m + '模式', tc: MT[m], rc: 'kc-sw-row' }; })
         .concat([{ n: '漏洞与基线扫描', d: '漏洞每天 03:00，基线每 7 天', t: '已开启', tc: 'kc-tag ok', rc: 'kc-sw-row' }, { n: 'AI 研判', d: '自动分析告警真假', t: '已开启', tc: 'kc-tag ok', rc: 'kc-sw-row' }]) };
     const igM = st.igK ? (() => { const r = R0.find((x) => x.k === st.igK) || R0[0]; const w = (st.igW || '').trim(); const ok = !!st.igR && (st.igR !== '其他' || !!w);
@@ -1486,7 +1486,7 @@ class Component extends DCLogic {
       accS: [['ok', '✓', '服务器就绪', '运行中 · ' + (st.os || 'CentOS 7.9 64 位').replace(' 64 位', ''), '10:02'], ['ok', '✓', '安装客户端', 'V4.3.2 已上线，按各能力的模式生效', '10:04'], ['ing', '3', '首次检测', '已完成 2/5 项：入侵、漏洞；还剩弱口令、基线、资产', '约 6 分钟']].map(([c, i, n, d, t]) => ({ c, i, n, d, t })),
       accDone: () => this.setState(st.arch ? { sec: 'risk', hd: { login: 'arc', vul: 'arc' }, rr: true, rop: undefined, arch: 0, doneMsg: '首次检测完成：重装前的 ' + st.arch + ' 个风险已按「旧环境归档」关闭；其中弱口令在新系统里仍然存在，已重新提醒' } : { sec: 'risk', hd: {}, doneMsg: '首次检测完成：发现 2 项高危、1 项中危，已发站内信和短信。默认只告警，不会拦截业务' }), secRisk: sec === 'risk', secOk: sec === 'ok', secGone: sec === 'gone',
       modeTxt: blk ? '自动拦截' : '仅告警', riskTxt: sec === 'acc' ? '检测中' : sec === 'risk' ? '高危 2 · 中危 1' : '0', riskCls: sec === 'risk' ? 'r' : 'g',
-      blockTip: blk ? '按能力模式自动处置' : '标准模式的能力只告警，重保模式的能力会自动处置', blockTag: blk ? 'kc-tag ok' : 'kc-tag mut', blockSt: blk ? '已开启' : '未开启', smsTag: sms ? 'kc-tag ok' : 'kc-tag mut', smsSt: sms ? '已开启' : '未开启', blockSw: blk ? 'kc-sw on' : 'kc-sw', blockP: blk ? 'true' : 'false', togBlock: () => this.setState({ blk: !blk }),
+      blockTip: blk ? '按能力模式自动处置' : '标准模式自动处置确定的攻击（反弹 Shell、高危外联等），其余告警；重保处置更多', blockTag: blk ? 'kc-tag ok' : 'kc-tag mut', blockSt: blk ? '已开启' : '未开启', smsTag: sms ? 'kc-tag ok' : 'kc-tag mut', smsSt: sms ? '已开启' : '未开启', blockSw: blk ? 'kc-sw on' : 'kc-sw', blockP: blk ? 'true' : 'false', togBlock: () => this.setState({ blk: !blk }),
       smsSw: sms ? 'kc-sw on' : 'kc-sw', smsP: sms ? 'true' : 'false', togSms: () => this.setState({ sms: !sms }),
       wlTip: wl ? '对这台生效 1 个：192.0.**.20' : '对这台没有生效的白名单 IP', wlBtn: wl ? '管理' : '添加', addWl: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ wl: true }); },
       uninstall: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ dlg: 'un', unR: '', unW: '' }); }, unOpen: dlg === 'un', doUn: () => { if (!unOk) return; this.setState({ dlg: '', sec: 'gone', re: '', unBy: unR === '其他' ? (st.unW || '').trim() : unR }); },
