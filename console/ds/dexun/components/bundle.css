@@ -2259,3 +2259,11 @@ body:has(.kc-top),.kc .kc-body{background:#f2f4f8!important}
 .dt{filter:none!important;opacity:1!important}
 /* ===== /图标 · TDesign ===== */
 
+
+/* ===== 弹窗遮罩 / 抽屉铺满整屏（2026-12-02）=====
+   「.kc-main > *:not(.kc-hd)」给内容加了左右 20/24px 外边距，遮罩、抽屉、提示也是 .kc-main 的直接子元素，
+   被一起缩进，遮罩两侧露出一条没盖住。这里把浮层的左右外边距清零（.kc-main 写两次提高权重，压过 .kc main.kc-main 那几条）。 */
+.kc-main.kc-main > :is(.kc-dmask,.sh-mask,.vf-mask,.dt-mask,.ac-mask,.ig7-mask,.s1-mask,.ce-mask,.ux-mask,.lg-dw-m,.tp-dim,.kc-dw,.sh-dw,.ac-drw,.lg-dw,.pq-md,.s1-md,.sh-toast,.cp-cfm,.b30-ak),
+.kc .kc-main.kc-main > :is(.kc-dmask,.sh-mask,.vf-mask,.dt-mask,.ac-mask,.ig7-mask,.s1-mask,.ce-mask,.ux-mask,.lg-dw-m,.tp-dim,.kc-dw,.sh-dw,.ac-drw,.lg-dw,.pq-md,.s1-md,.sh-toast,.cp-cfm,.b30-ak){margin-left:0!important;margin-right:0!important}
+/* 卡片入场动画留下的 transform 会让里面 position:fixed 的遮罩只铺满这张卡片；弹窗打开时去掉 */
+.kc-main :has(> :is(.kc-dmask,.sh-mask,.vf-mask,.dt-mask,.ig7-mask,.s1-mask,.lg-dw-m)){transform:none!important;filter:none!important}
