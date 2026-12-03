@@ -243,6 +243,23 @@
 .kc.ctr.ctr main.kc-main.kc-main>:is(.kc-dmask,.sh-mask,.vf-mask,.dt-mask,.ac-mask,.ig7-mask,.s1-mask,.ce-mask,.ux-mask,.lg-dw-m,.tp-dim,.kc-dw,.sh-dw,.ac-drw,.lg-dw,.pq-md,.s1-md,.sh-toast,.cp-cfm,.b30-ak){margin-left:0!important;margin-right:0!important}
 .kc.ctr.ctr .kc-side .kc-sh b{font-size:16px;font-weight:600;letter-spacing:.2px}
 .kc.ctr.ctr .kc-side .kc-sh span{font-size:12px;color:var(--kc-text-3,rgba(0,0,0,.5))}
+
+/* bg1203：中心页内容分隔同产品页（CON-11）：灰底上一块块白卡片，卡片之间 16px；
+   不再用外层白底大框（hier-box）包住内容、框里再套描边框。卡片标题放在卡片里（14px / 600）。 */
+.kc.ctr.ctr main.kc-main.kc-main>.hier-box{background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;margin-bottom:20px!important}
+.kc.ctr.ctr main.kc-main.kc-main>.hier-box>.hier-in{background:transparent!important;padding:0!important;box-shadow:none!important;border:0!important}
+.kc.ctr.ctr main.kc-main.kc-main>.hier-box>.hier-in>.kc-card,.kc.ctr.ctr main.kc-main.kc-main>.hier-box .ac-col>.kc-card{border:0!important;box-shadow:0 1px 4px rgba(0,0,0,.05)!important;margin:0 0 16px!important}
+.kc.ctr.ctr main.kc-main.kc-main>.hier-box .ac-col>.kc-card{margin:0!important}
+.kc.ctr.ctr main.kc-main.kc-main>.hier-box>.hier-in>:not(.kc-card):not(:last-child){margin-bottom:16px}
+.kc.ctr.ctr .hier-box.bsy .b8.b8{gap:16px!important}
+.kc.ctr.ctr .hier-box.bsy .b8 .b8-hero,.kc.ctr.ctr .hier-box.bsy .b8 .b8-sec{margin:0 0 16px!important;padding:16px 20px 20px!important;background:var(--bg-1,#fff)!important;border:0!important;border-radius:0!important;box-shadow:0 1px 4px rgba(0,0,0,.05)!important}
+.kc.ctr.ctr .hier-box.bsy .b8 .b8-hero+.b8-sec,.kc.ctr.ctr .hier-box.bsy .b8 .b8-sec+.b8-sec{margin-top:0!important}
+.kc.ctr.ctr .hier-box.bsy .b8 .b8-st{position:static!important;height:auto!important;margin:0 0 12px!important;display:flex;align-items:center;justify-content:space-between}
+.kc.ctr.ctr .hier-box.bsy .b8 .b8-st h2,.kc.ctr.ctr .hier-box.bsy .b8 .b8-hero>.b8-lb{position:static!important;height:auto;font-size:14px!important;line-height:22px;font-weight:600!important;color:rgba(0,0,0,.9)!important}
+.kc.ctr.ctr .hier-box.bsy .b8 .b8-hero>.b8-lb{margin:0 0 8px!important}
+.kc.ctr.ctr main.kc-main.kc-main>.hier-box>.hier-in>.ac-stats{margin-bottom:16px!important}
+.kc.ctr.ctr .ac-st b[style*="14px"]{font-size:14px!important;line-height:22px!important;font-weight:500!important}
+.kc.ctr.ctr .hier-box.bsy .b8 .b8-st h2 small{font-weight:400!important;font-size:12px;color:rgba(0,0,0,.5)!important;margin-left:8px}
 </style>
 </helmet>
 <div class="kc ux-wrap ctr">
