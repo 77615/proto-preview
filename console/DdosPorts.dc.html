@@ -352,7 +352,7 @@ class Component extends DCLogic {
         ['应用加速', '跨地域跨运营商加速', 'AccPanel.dc.html', 1, '加速'], ['WAAP 全站防护', 'Web 与 API 一体防护', 'ScdnOverview.dc.html', 1, 'waap api'], ['Web 应用防火墙', 'WAF', 'ScdnWaf.dc.html', 1, 'waf'], ['SSL 证书', 'HTTPS 加密', 'SslCerts.dc.html', 1, '证书 https ssl']]],
       ['主机安全', [['德迅安全卫士', '安全中心 · 主机安全', 'SecHome.dc.html', 1, '主机 hids 卫士 安全中心 告警 漏洞 基线 入侵']]],
       ['业务安全', [['德迅云眼', '网站安全监测', 'EyeRisk.dc.html', 1, '监测 暗链 篡改'], ['德迅云图', '威胁检测与分析', 'AtlasHome.dc.html', 0, '威胁'], ['态势感知', '安全态势总览', 'SituOverview.dc.html', 1, '态势'], ['德迅蜂巢', '容器安全', 'BeeHome.dc.html', 0, '容器 k8s'], ['德迅零域', '微隔离', 'MicroHome.dc.html', 0, '微隔离'], ['德迅猎鹰', '云蜜罐', 'HoneyHome.dc.html', 0, '蜜罐']]],
-      ['安全运营', [['漏洞扫描 VSS', '网站与主机漏洞', 'VssHome.dc.html', 0, 'vss 漏洞'], ['等保合规', '等保咨询与测评', 'DjbhServices.dc.html', 1, '等保']]],
+      ['安全运营', [['漏洞扫描 VSS', '网站与主机漏洞', 'VssTasks.dc.html', 1, 'vss 漏洞'], ['等保合规', '等保咨询与测评', 'DjbhServices.dc.html', 1, '等保']]],
       ['服务器', [['服务器租用', '高防 / BGP 物理服务器', 'IdcServers.dc.html?type=idc', 1, '服务器租用 服务器 主机 idc 重装 重启 高防服务器 物理服务器'], ['弹性云服务器', '按月计费 · 可升降配', 'IdcServers.dc.html?type=ecs', 1, '弹性云 云服务器 ecs 服务器 主机 快照 磁盘'], ['裸金属服务器', '独享物理机', 'IdcServers.dc.html?type=bm', 1, '裸金属 物理机 独享 服务器 bm']]]];
     const favs = st.pfav || ['DDoS 高防 IP', '服务器租用', '弹性云服务器']; const pq = (st.gpq || '').trim().toLowerCase();
     let openN = 0, allN = 0; const favList = [];

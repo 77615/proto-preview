@@ -423,7 +423,7 @@ class Component extends DCLogic {
         ['应用加速', '跨地域跨运营商加速', 'AccPanel.dc.html', 1, '加速'], ['WAAP 全站防护', 'Web 与 API 一体防护', 'ScdnOverview.dc.html', 1, 'waap api'], ['Web 应用防火墙', 'WAF', 'ScdnWaf.dc.html', 1, 'waf'], ['SSL 证书', 'HTTPS 加密', 'SslCerts.dc.html', 1, '证书 https ssl']]],
       ['主机安全', [['德迅安全卫士', '安全中心 · 主机安全', 'SecHome.dc.html', 1, '主机 hids 卫士 安全中心 告警 漏洞 基线 入侵']]],
       ['业务安全', [['德迅云眼', '网站安全监测', 'EyeRisk.dc.html', 1, '监测 暗链 篡改'], ['德迅云图', '威胁检测与分析', 'AtlasHome.dc.html', 0, '威胁'], ['态势感知', '安全态势总览', 'SituOverview.dc.html', 1, '态势'], ['德迅蜂巢', '容器安全', 'BeeHome.dc.html', 0, '容器 k8s'], ['德迅零域', '微隔离', 'MicroHome.dc.html', 0, '微隔离'], ['德迅猎鹰', '云蜜罐', 'HoneyHome.dc.html', 0, '蜜罐']]],
-      ['安全运营', [['漏洞扫描 VSS', '网站与主机漏洞', 'VssHome.dc.html', 0, 'vss 漏洞'], ['等保合规', '等保咨询与测评', 'DjbhServices.dc.html', 1, '等保']]],
+      ['安全运营', [['漏洞扫描 VSS', '网站与主机漏洞', 'VssTasks.dc.html', 1, 'vss 漏洞'], ['等保合规', '等保咨询与测评', 'DjbhServices.dc.html', 1, '等保']]],
       ['服务器', [['服务器租用', '高防 / BGP 物理服务器', 'IdcServers.dc.html?type=idc', 1, '服务器租用 服务器 主机 idc 重装 重启 高防服务器 物理服务器'], ['弹性云服务器', '按月计费 · 可升降配', 'IdcServers.dc.html?type=ecs', 1, '弹性云 云服务器 ecs 服务器 主机 快照 磁盘'], ['裸金属服务器', '独享物理机', 'IdcServers.dc.html?type=bm', 1, '裸金属 物理机 独享 服务器 bm']]]];
     const favs = st.pfav || ['DDoS 高防 IP', '服务器租用', '弹性云服务器']; const pq = (st.gpq || '').trim().toLowerCase();
     let openN = 0, allN = 0; const favList = [];
@@ -1027,7 +1027,7 @@ class Component extends DCLogic {
       ['game', '游戏盾', '专业版 · 2,000 并发', '云安全', '并发已用 85%，晚高峰可能超过上限，超出部分会被限流。', '接近上限', 'warn', '2027-01-12 到期 · 剩 77 天', '', ['1,700 / 2,000 并发', 85, 'o'],
         [['升级', BUY, 1], ['续费', BUY]], GAME, [['并发上限', '2,000'], ['当前并发', '1,700']], [['并发峰值 1,700', '昨天 21:52'], ['并发超过 80%', '昨天 21:40']]],
       ['ssl', 'SSL 证书', 'DV × 3 张', '云安全', 'www.example.com 的证书 8 天后到期，到期后浏览器会提示网站不安全。', '即将到期', 'warn', '最早 11-04 到期 · 剩 8 天', 'o', null,
-        [['续费', BUY, 1]], 'AcctSubs.dc.html', [['证书', '3 张']], [['到期提醒已发送', '10-27'], ['m.example.com 证书签发', '09-12']]],
+        [['续费', BUY, 1]], 'SslCerts.dc.html', [['证书', '3 张']], [['到期提醒已发送', '10-27'], ['m.example.com 证书签发', '09-12']]],
       ['idc', '服务器租用', '独享型 · 3 台', 'IDC 服务', '3 台服务器运行中，最早一台 24 天后到期。', '即将到期', 'warn', '最早 11-20 到期 · 剩 24 天', 'o', null,
         [['续费', BUY, 1], ['升级配置', BUY]], IDC, [['服务器', '3 台']], [['到期提醒已发送', '10-27'], ['web-prod-01 重启完成', '10-26']]],
       ['idc', '弹性云服务器', '按月 · 1 台', 'IDC 服务', 'ecs-app-01 运行中，可以在详情里管理磁盘和快照。', '运行中', 'ok', '2027-01-15 到期 · 剩 59 天', '', null,
@@ -1039,9 +1039,9 @@ class Component extends DCLogic {
       ['eye', '德迅云眼', '标准版 · 20 资产', '安全运营', '正在监测 12 个资产，还可以再添加 8 个。', '运行中', 'ok', '2027-05-02 到期 · 剩 187 天', '', ['12 / 20 资产', 60, ''],
         [['续费', BUY], ['扩容', BUY]], EYE, [['资产', '12 / 20']], [['完成一次全量监测', '今天 03:00'], ['新增资产 m.example.com', '10-26']]],
       ['vss', '漏洞扫描 VSS', '基础版 · 5 站点', '安全运营', '已添加 2 个站点，还可以再添加 3 个。', '运行中', 'ok', '2027-02-20 到期 · 剩 116 天', '', ['2 / 5 站点', 40, ''],
-        [['续费', BUY], ['升级', BUY]], 'AcctSubs.dc.html', [['站点', '2 / 5']], [['www.example.com 扫描完成', '10-28']]],
+        [['续费', BUY], ['升级', BUY]], 'VssTasks.dc.html', [['站点', '2 / 5']], [['www.example.com 扫描完成', '10-28']]],
       ['dj', '等保咨询', '二级 · 一次性服务', '安全服务', '服务已在 8 月 30 日完成，可以下载服务报告。', '已完成', 'mut', '2026-08-30 完成', '', null,
-        [['服务报告', 'SupDocs.dc.html', 1]], 'SupDocs.dc.html', [], [['服务报告已上传', '08-30'], ['现场测评完成', '08-22']]]
+        [['服务报告', 'SupDocs.dc.html', 1]], 'DjbhServices.dc.html', [], [['服务报告已上传', '08-30'], ['现场测评完成', '08-22']]]
     ];
     const pq = (st.pcQ || '').trim(); const pql = pq.toLowerCase(); const pm = st.pcM || 'data';
     const PS = pm === 'empty' ? [] : P.filter((p) => !pql || [p[1], p[2], p[3], p[4]].join(' ').toLowerCase().includes(pql));
@@ -1099,12 +1099,12 @@ class Component extends DCLogic {
       ['云安全', [{ t: '游戏盾', a: 'GameAccess.dc.html' }, '专业版 · 2,000 并发', { t: '1,700 / 2,000', c: 'o', s: '已用 85%', sc: 'o' }, { t: '2027-01-12', s: '剩 77 天' }, { t: '接近上限', tag: 'warn' }], [['进入控制台', 'GameAccess.dc.html'], ['升级', 'BillConfirm.dc.html']], 'att'],
       ['主机安全', [{ t: '德迅安全卫士', a: 'SecHome.dc.html' }, '免费 3 + 已购 54 台', { t: '57 / 57 台', c: 'o', s: '已用满', sc: 'o' }, { t: '2026-10-25', s: '已到期，保留至 11-08', sc: 'r' }, { t: '已到期 · 保留中', tag: 'err' }], [['进入控制台', 'SecHome.dc.html'], ['续费', 'BillConfirm.dc.html']], 'att exp'],
       ['安全运营', [{ t: '德迅云眼', a: 'EyeRisk.dc.html' }, '标准版 · 20 资产', '12 / 20 资产', { t: '2027-05-02', s: '剩 187 天' }, { t: '运行中', tag: 'ok' }], [['进入控制台', 'EyeRisk.dc.html'], ['续费', 'BillConfirm.dc.html']], ''],
-      ['云安全', [{ t: 'SSL 证书', a: '#' }, 'DV × 3 张', '3 张', { t: '2026-11-04', s: '最早一张剩 8 天', sc: 'o' }, { t: '即将到期', tag: 'warn' }], [['进入控制台'], ['续费', 'BillConfirm.dc.html']], 'att exp'],
-      ['安全运营', [{ t: '漏洞扫描 VSS', a: '#' }, '基础版 · 5 站点', '2 / 5 站点', { t: '2027-02-20', s: '剩 116 天' }, { t: '运行中', tag: 'ok' }], [['进入控制台'], ['续费', 'BillConfirm.dc.html']], ''],
+      ['云安全', [{ t: 'SSL 证书', a: 'SslCerts.dc.html' }, 'DV × 3 张', '3 张', { t: '2026-11-04', s: '最早一张剩 8 天', sc: 'o' }, { t: '即将到期', tag: 'warn' }], [['进入控制台', 'SslCerts.dc.html'], ['续费', 'BillConfirm.dc.html']], 'att exp'],
+      ['安全运营', [{ t: '漏洞扫描 VSS', a: 'VssTasks.dc.html' }, '基础版 · 5 站点', '2 / 5 站点', { t: '2027-02-20', s: '剩 116 天' }, { t: '运行中', tag: 'ok' }], [['进入控制台', 'VssTasks.dc.html'], ['续费', 'BillConfirm.dc.html']], ''],
       ['IDC 服务', [{ t: '弹性云服务器', a: 'IdcServers.dc.html?type=ecs' }, '按月 · 1 台', '1 台', { t: '2027-01-15', s: '剩 59 天' }, { t: '运行中', tag: 'ok' }], [['进入控制台', 'IdcServers.dc.html?type=ecs'], ['续费', 'BillConfirm.dc.html']], ''],
       ['IDC 服务', [{ t: '裸金属服务器', a: 'IdcServers.dc.html?type=bm' }, '独享物理机 · 1 台', '1 台', { t: '2027-03-02', s: '剩 105 天' }, { t: '运行中', tag: 'ok' }], [['进入控制台', 'IdcServers.dc.html?type=bm'], ['续费', 'BillConfirm.dc.html']], ''],
-      ['IDC 服务', [{ t: '服务器租用', a: 'IdcServers.dc.html?type=idc' }, '独享型 · 3 台', '3 台', { t: '2026-11-20', s: '最早一台剩 24 天', sc: 'o' }, { t: '即将到期', tag: 'warn' }], [['进入控制台', 'IdcServers.dc.html'], ['续费', 'BillConfirm.dc.html']], 'exp'],
-      ['安全服务', [{ t: '等保咨询', a: 'SupDocs.dc.html' }, '二级 · 一次性服务', '—', { t: '2026-08-30', s: '服务已完成', sc: 'm' }, { t: '已释放', tag: 'mut' }], [['服务报告', 'SupDocs.dc.html']], 'rel']
+      ['IDC 服务', [{ t: '服务器租用', a: 'IdcServers.dc.html?type=idc' }, '独享型 · 3 台', '3 台', { t: '2026-11-20', s: '最早一台剩 24 天', sc: 'o' }, { t: '即将到期', tag: 'warn' }], [['进入控制台', 'IdcServers.dc.html?type=idc'], ['续费', 'BillConfirm.dc.html']], 'exp'],
+      ['安全服务', [{ t: '等保咨询', a: 'DjbhServices.dc.html' }, '二级 · 一次性服务', '—', { t: '2026-08-30', s: '服务已完成', sc: 'm' }, { t: '已释放', tag: 'mut' }], [['服务报告', 'SupDocs.dc.html']], 'rel']
     ];
     const cat = st.cat || '全部';
     const cats = ['全部', '云安全', '主机安全', '安全运营', 'IDC 服务', '安全服务'].map((n) => ({ n, cls: n === cat ? 'on' : '', go: () => this.setState({ cat: n }) }));
