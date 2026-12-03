@@ -204,7 +204,7 @@ td .sl-st.b{color:#165dff}
     <div class="kc-foldbar"><label for="kcf-IdcServers" class="kc-fold" title="收起菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label></div></aside><label for="kcf-IdcServers" class="kc-unfold" title="展开菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label>
     <main data-pg="IdcServers" class="kc-main">
       <div class="kc-hd">
-        <div class="kc-hdl"><div><h1 class="kc-h1">服务器列表</h1></div></div>
+        <div class="kc-hdl"><div><h1 class="kc-h1">{{h1T}}</h1></div></div>
         <div class="kc-btns"><a class="kc-btn" href="SupComplaints.dc.html">投诉与建议</a></div>
         
       </div>
@@ -259,8 +259,8 @@ class Component extends DCLogic {
       ['主机安全', [['德迅安全卫士', '安全中心 · 主机安全', 'SecHome.dc.html', 1, '主机 hids 卫士 安全中心 告警 漏洞 基线 入侵']]],
       ['业务安全', [['德迅云眼', '网站安全监测', 'EyeRisk.dc.html', 1, '监测 暗链 篡改'], ['德迅云图', '威胁检测与分析', 'AtlasHome.dc.html', 0, '威胁'], ['态势感知', '安全态势总览', 'SituOverview.dc.html', 1, '态势'], ['德迅蜂巢', '容器安全', 'BeeHome.dc.html', 0, '容器 k8s'], ['德迅零域', '微隔离', 'MicroHome.dc.html', 0, '微隔离'], ['德迅猎鹰', '云蜜罐', 'HoneyHome.dc.html', 0, '蜜罐']]],
       ['安全运营', [['漏洞扫描 VSS', '网站与主机漏洞', 'VssHome.dc.html', 0, 'vss 漏洞'], ['等保合规', '等保咨询与测评', 'DjbhServices.dc.html', 1, '等保']]],
-      ['服务器', [['服务器', '租用 / 弹性云 / 裸金属', 'IdcServers.dc.html', 1, '服务器 主机 idc 重装 重启 高防服务器 服务器租用 云服务器 弹性云 ecs 裸金属 物理机']]]];
-    const favs = st.pfav || ['DDoS 高防 IP', '服务器']; const pq = (st.gpq || '').trim().toLowerCase();
+      ['服务器', [['服务器租用', '高防 / BGP 物理服务器', 'IdcServers.dc.html?type=idc', 1, '服务器租用 服务器 主机 idc 重装 重启 高防服务器 物理服务器'], ['弹性云服务器', '按月计费 · 可升降配', 'IdcServers.dc.html?type=ecs', 1, '弹性云 云服务器 ecs 服务器 主机 快照 磁盘'], ['裸金属服务器', '独享物理机', 'IdcServers.dc.html?type=bm', 1, '裸金属 物理机 独享 服务器 bm']]]];
+    const favs = st.pfav || ['DDoS 高防 IP', '服务器租用', '弹性云服务器']; const pq = (st.gpq || '').trim().toLowerCase();
     let openN = 0, allN = 0; const favList = [];
     const cats = P.map(([cn, ps]) => ({ n: cn, items: ps.filter(([n, s, href, op, al]) => { allN++; if (op) openN++; if (favs.indexOf(n) >= 0) favList.push({ n, di: this.__di(n), cat: cn, href }); return !pq || (n + ' ' + s + ' ' + al).toLowerCase().indexOf(pq) >= 0; })
       .map(([n, s, href, op]) => { const on = favs.indexOf(n) >= 0; return { n, di: this.__di(n), s: s || cn, href, st: op ? '已开通' : '未开通', tc: op ? 'kc-tag ok' : 'kc-tag mut', fc: on ? 'on' : '', star: on ? '★' : '☆', fl: on ? '取消收藏' : '收藏',
@@ -272,7 +272,7 @@ class Component extends DCLogic {
       ['访问控制 · IP 黑名单', 'SCDN › 防护策略', 'ScdnAcl.dc.html', 'shield', '封 ip 封禁 黑名单 拉黑'], ['实例列表', 'DDoS 高防 IP', 'DdosInstances.dc.html', 'box', '高防 实例'], ['攻击报表', 'DDoS 高防 IP › 日志与报表', 'DdosReport.dc.html', 'chart', '攻击 报表 流量'],
       ['防护策略', 'DDoS 高防 IP', 'DdosPolicy.dc.html', 'shield', '策略 清洗 cc'], ['应用接入', '游戏盾', 'GameAccess.dc.html', 'link', '游戏 sdk'], ['转发规则', '游戏盾', 'GameRules.dc.html', 'shield', '规则 转发'],
       ['风险中心', '德迅云眼', 'EyeRisk.dc.html', 'shield', '风险 暗链 篡改 漏洞'], ['监测资产', '德迅云眼', 'EyeAssets.dc.html', 'layers', '资产 监测'],
-      ['服务器列表', '服务器租用', 'IdcServers.dc.html', 'box', '服务器 主机 idc'], ['重装系统', '服务器租用 › web-prod-01', 'IdcReinstall.dc.html', 'gear', '重装 系统 镜像 os'], ['重启服务器', '服务器租用 › web-prod-01', 'IdcServerDetail.dc.html', 'gear', '重启 关机'],
+      ['服务器列表', '服务器', 'IdcServers.dc.html', 'box', '服务器 主机 idc'], ['服务器租用', '服务器', 'IdcServers.dc.html?type=idc', 'box', '服务器租用 物理服务器 idc'], ['弹性云服务器', '服务器', 'IdcServers.dc.html?type=ecs', 'box', '弹性云 云服务器 ecs'], ['裸金属服务器', '服务器', 'IdcServers.dc.html?type=bm', 'box', '裸金属 物理机 bm'], ['重装系统', '服务器租用 › web-prod-01', 'IdcReinstall.dc.html', 'gear', '重装 系统 镜像 os'], ['重启服务器', '服务器租用 › web-prod-01', 'IdcServerDetail.dc.html', 'gear', '重启 关机'],
       ['我的订单', '费用', 'BillOrders.dc.html', 'doc', '订单'], ['合并付款', '费用', 'BillPayment.dc.html', 'doc', '付款 转账 对公'], ['申请开票', '费用 › 发票管理', 'BillInvoiceApply.dc.html', 'doc', '发票 开票 专票'],
       ['续费', '我的产品 › 订阅与资源', 'AcctSubs.dc.html', 'box', '续费 到期'], ['提交工单', '支持服务', 'SupTicketNew.dc.html', 'help', '工单 客服 报障'], ['成员管理', '企业', 'OrgMembers.dc.html', 'users', '成员 子用户 权限'],
       ['安全设置', '企业', 'OrgSecurity.dc.html', 'lock', '密码 二次验证 微信 手机'], ['企业认证', '企业', 'OrgVerify.dc.html', 'users', '认证 营业执照'], ['消息', '消息中心', 'Notifications.dc.html', 'bell', '消息 通知 告警']];
@@ -712,7 +712,7 @@ class Component extends DCLogic {
     if (t === '改为拦截') { confirmBox(el, '把 ' + (nm2 || '该域名') + ' 的 CC 规则改为拦截？', '当前规则只记录不拦截，改为拦截后，命中规则的请求会被直接拦下。约 30 秒全网生效，可随时改回。', '改为拦截', false, function () { var al = [].slice.call(D.querySelectorAll('a,button')).find(function (x) { return x !== el && txt(x) === '改为拦截' && live(x); }); if (al) { al.click(); return; } el.textContent = '已拦截'; el.style.color = '#86909c'; toast(el, '已改为拦截，约 30 秒生效'); }); return; }
     if (/^(删除|解绑|拒绝|踢下线|全部踢下线|退出登录|加入黑名单|封禁|移除|取消|删除域名|暂停加速|暂停监测)$/.test(t)) {
       var danger = !/^(取消)$/.test(t); var title = t === '取消' ? '取消这笔订单？' : (t + (nm2 ? '「' + nm2 + '」' : '') + '？');
-      var desc = { '删除': '删除后无法恢复。', '解绑': '解绑后该域名改用默认证书，访问可能出现不安全提示。', '踢下线': '设备会立即断开，可重新连接。', '全部踢下线': '所有在线设备会立即断开。', '退出登录': '', '加入黑名单': '该 IP 之后的请求都会被拦截。', '封禁': '该 IP 之后的请求都会被拦截。', '取消': '取消后订单关闭，已付款项原路退回。', '拒绝': '对方会收到拒绝通知。' }[t] || '';
+      var desc = { '删除': '删除后无法恢复。', '解绑': '解绑后该域名改用默认证书，访问可能出现不安全提示。', '踢下线': '设备会立即断开，可重新连接。', '全部踢下线': '所有在线设备会立即断开。', '退出登录': '', '加入黑名单': '该 IP 之后的请求都会被拦截。', '封禁': '该 IP 之后的请求都会被拦截。', '取消': '取消后订单关闭，已付款项退回账户余额。', '拒绝': '对方会收到拒绝通知。' }[t] || '';
       confirmBox(el, title, desc, t === '取消' ? '取消订单' : t, danger, function () {
         var rw = el.closest('tr'); if (rw && /删除|移除|删除域名/.test(t)) { rw.classList.add('lp-gone'); setTimeout(function () { rw.remove(); }, 200); }
         toast(el, t === '退出登录' ? '已退出' : '已' + t);
@@ -890,11 +890,11 @@ class Component extends DCLogic {
       : pm === 'web-new-04' && !ins && !f4 ? STP([['ok', '✓', '服务器交付', 'web-new-04 · Ubuntu 22.04 · 温州电信 A 机房', '11-01 15:30'], ['err', '!', '自动安装客户端', '已自动重试 3 次（15:31、15:36、15:51），都连不上安装源 agent.dexunyun.com:443。重试会换用备用安装源。', '失败'], ['', '3', '首次检测', '安装成功后自动开始', '—']])
       : STP([['ok', '✓', '服务器就绪', pm + ' · 运行中', ''], SEC[pm][2].indexOf('安装') >= 0 ? ['ing', '2', '安装客户端', '正在安装，约 2 分钟', '进行中'] : ['ok', '✓', '安装客户端', 'V4.3.2 已上线', ''], SEC[pm][0] === '接入中' ? (SEC[pm][2].indexOf('安装') >= 0 ? ['', '3', '首次检测', '安装成功后自动开始', '—'] : ['ing', '3', '首次检测', '漏洞、弱口令、基线等 5 项，约 10 分钟', '进行中']) : ['ok', '✓', '首次检测', SEC[pm][2], '']]);
     const pmFail = pm === 'web-new-04' && !ins && !f4;
-    const s1 = { pmOn: !!pm, pmT: pm + (pmFail ? ' 部署失败' : ' 接入进度'), pmS, pmN: pmFail ? '常见原因是服务器出方向 443 被安全组或防火墙拦了。重试还失败的话，可以复制安装命令手动安装，或提交工单。' : '首次检测完成后会发站内信通知你。发现风险默认只告警，不会拦截业务；需要自动拦截可以在「防护策略」里打开。',
+    const s1 = { pmOn: !!pm, pmT: pm + (pmFail ? ' 部署失败' : ' 接入进度'), pmS, pmN: pmFail ? '常见原因是服务器出方向 443 被安全组或防火墙拦了。重试还失败的话，可以复制安装命令手动安装，或提交工单。' : '首次检测完成后会发站内信通知你。默认使用标准模式：确定的攻击自动处置，其余只告警；要调整在「防护策略」里改。',
       pmDemo: pm === 'web-new-05' && !n5, pmRetry: pmFail, pmX: (e) => { ev(e); this.setState({ pm: '' }); },
       pmDone: () => this.setState({ pm: '', n5: true, msg: 'n5' }),
       pmRe: () => { this.setState({ pm: '', f4: 'ing' }); setTimeout(() => this.setState({ f4: 'chk' }), 1800); setTimeout(() => this.setState({ f4: 'ok', msg: 'f4' }), 4600); },
-      msgOn: !!st.msg, msgT: st.msg === 'rn' ? 'web-old-01 已续费恢复，首次检测完成：未发现风险' : st.msg === 'n5' ? 'web-new-05 首次检测完成：发现 1 项高危' : 'web-new-04 安装成功，首次检测未发现风险', msgD: st.msg === 'rn' ? '停机期间暂停检测、不发告警；恢复后已自动重新检测一次。' : st.msg === 'n5' ? '已发站内信和短信。默认只告警，不会拦截业务，按风险详情里的步骤处理即可。' : '这次换用了备用安装源。之后每天自动检测一次。',
+      msgOn: !!st.msg, msgT: st.msg === 'rn' ? 'web-old-01 已续费恢复，首次检测完成：未发现风险' : st.msg === 'n5' ? 'web-new-05 首次检测完成：发现 1 项高危' : 'web-new-04 安装成功，首次检测未发现风险', msgD: st.msg === 'rn' ? '停机期间暂停检测、不发告警；恢复后已自动重新检测一次。' : st.msg === 'n5' ? '已发站内信和短信。这些风险需要你按风险详情里的步骤处理。' : '这次换用了备用安装源。之后每天自动检测一次。',
       msgH: st.msg === 'n5' ? 'SecRiskDetail.dc.html' : 'IdcServerDetail.dc.html', msgA: st.msg === 'n5' ? '去处理' : '查看服务器', msgX: (e) => { ev(e); this.setState({ msg: '' }); } };
     const tab = st.ft || '全部';
     const all = R.map(([n, id, ip, ln, cfg, room, os, s, tc, cpu, bw, exp, left, k]) => ({ n, id, ip, ln, cfg, room, os, st: s, tc: 'kc-tag ' + tc, cpu, bw, exp, left, ec: k ? 'o' : '', lc: k ? 'kc-sub o' : 'kc-sub', k: k + (s === '运行中' ? ' run' : ' off') + SEC[n][3], sec: SEC[n][0], sc: SEC[n][1], secS: SEC[n][2], pg: (SEC[n][0] === '接入中' && n !== 'web-old-01') || (n === 'web-new-04' && !ins && !f4) || (n === 'web-old-01' && !st.rn), pgT: n === 'web-old-01' ? '演示：续费恢复' : SEC[n][0] === '接入中' ? '查看进度' : '查看原因', pgo: (e) => { ev(e); if (n === 'web-old-01') { if (st.rn) return; this.setState({ rn: 'ing' }); setTimeout(() => this.setState({ rn: 'ok', msg: 'rn' }), 3000); return; } this.setState({ pm: n }); } }));
@@ -933,18 +933,18 @@ class Component extends DCLogic {
         const o = { am: null, ak: 1, akT: MSG[k][0], akD: MSG[k][1] }; if (k === '关机') o.offS = Object.assign({}, offS, { [n]: 1 }); if (k === '开机') o.offS = Object.assign({}, offS, { [n]: 0 }); this.setState(o); },
       akOn: !!st.ak, akT: st.akT || '', akD: st.akD || '', akX: (e) => { ev(e); this.setState({ ak: 0 }); } };
     /* /sv30-more */
-    const __ty = st.ddv0 || '全部';
+    const __ty = st.ddv0 || (() => { try { const t = new URLSearchParams(location.search).get('type'); return { idc: '服务器租用', ecs: '弹性云服务器', bm: '裸金属服务器' }[t] || ''; } catch (x) { return ''; } })() /* p1203b */ || '全部';
     const rows = all.filter((r) => (!kk || r.k.indexOf(kk) >= 0) && (__ty === '全部' || r.ty === __ty));
 
-    const __R = Object.assign({ nav }, s1, AMX, { tabs, rows, total: rows.length,
+    const __R = Object.assign({ nav }, s1, AMX, { h1T: __ty === '全部' ? '服务器列表' : __ty, tabs, rows, total: rows.length,
       insShow: ins !== 'ok', insIdle: !ins, insCls: ins === 'ing' || ins === 'done' ? 'ac-al i' : 'ac-al', insI: ins === 'ing' ? 'i' : ins === 'done' ? '✓' : '!', insB: f4 ? '一键安装 2 台' : '一键安装 3 台',
       insT: ins === 'done' ? (f4 ? '2 台服务器首次检测完成：web-new-03 正常，backup-02 发现 1 项中危' : '3 台服务器首次检测完成：2 台正常，backup-02 发现 1 项中危') : f4 && !ins ? '2 台服务器未受保护：未安装 1 台（web-new-03）· 已卸载 1 台（backup-02）' : ins === 'ing' ? '正在为 3 台服务器安装德迅安全卫士客户端…' : '3 台服务器未受保护：未安装 1 台（web-new-03）· 已卸载 1 台（backup-02）· 部署失败 1 台（web-new-04）',
-      insD: ins === 'done' ? '默认只告警，不会拦截业务；风险已发站内信，处理方法见风险详情。' : ins === 'ing' ? '约 2 分钟，装好后自动开始第一次检测' : '没有客户端就不会检测入侵、漏洞和弱口令，出了问题也不会通知你。安装免费，不影响业务；部署失败的会先换用备用安装源。',
+      insD: ins === 'done' ? '默认使用标准模式：确定的攻击自动处置，其余只告警；风险已发站内信，处理方法见风险详情。' : ins === 'ing' ? '约 2 分钟，装好后自动开始第一次检测' : '没有客户端就不会检测入侵、漏洞和弱口令，出了问题也不会通知你。安装免费，不影响业务；部署失败的会先换用备用安装源。',
       doIns: () => { this.setState({ ins: 'ing' }); setTimeout(() => this.setState({ ins: 'ok' }), 1800); setTimeout(() => this.setState({ ins: 'done' }), 4600); } });
 
     const __s = this.state || {}; const __o = __s.ddo === undefined ? -1 : __s.ddo; const DDX = { ddX: () => this.setState({ ddo: -1 }) };
 
-    [["全部", ["全部", "服务器租用", "弹性云服务器", "裸金属服务器"]], ["10 条/页", ["10 条/页", "20 条/页", "50 条/页", "100 条/页"]]].forEach(([v0, opts], i) => { const v = __s['ddv' + i] || (v0[0] === '@' ? __R[v0.slice(1)] : v0); const on = __o === i; DDX['ddV' + i] = v; DDX['ddO' + i] = on; DDX['ddC' + i] = on ? 'dd-w on' : 'dd-w';
+    [["全部", ["全部", "服务器租用", "弹性云服务器", "裸金属服务器"]], ["10 条/页", ["10 条/页", "20 条/页", "50 条/页", "100 条/页"]]].forEach(([v0, opts], i) => { const v = __s['ddv' + i] || (i === 0 ? __ty : '') || (v0[0] === '@' ? __R[v0.slice(1)] : v0); const on = __o === i; DDX['ddV' + i] = v; DDX['ddO' + i] = on; DDX['ddC' + i] = on ? 'dd-w on' : 'dd-w';
 
       DDX['ddT' + i] = () => this.setState({ ddo: on ? -1 : i }); DDX['ddL' + i] = opts.map((t) => ({ t, cls: t === v ? 'on' : '', go: () => this.setState({ ['ddv' + i]: t, ddo: -1 }) })); });
 

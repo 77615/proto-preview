@@ -329,8 +329,8 @@ class Component extends DCLogic {
       ['主机安全', [['德迅安全卫士', '安全中心 · 主机安全', 'SecHome.dc.html', 1, '主机 hids 卫士 安全中心 告警 漏洞 基线 入侵']]],
       ['业务安全', [['德迅云眼', '网站安全监测', 'EyeRisk.dc.html', 1, '监测 暗链 篡改'], ['德迅云图', '威胁检测与分析', 'AtlasHome.dc.html', 0, '威胁'], ['态势感知', '安全态势总览', 'SituOverview.dc.html', 1, '态势'], ['德迅蜂巢', '容器安全', 'BeeHome.dc.html', 0, '容器 k8s'], ['德迅零域', '微隔离', 'MicroHome.dc.html', 0, '微隔离'], ['德迅猎鹰', '云蜜罐', 'HoneyHome.dc.html', 0, '蜜罐']]],
       ['安全运营', [['漏洞扫描 VSS', '网站与主机漏洞', 'VssHome.dc.html', 0, 'vss 漏洞'], ['等保合规', '等保咨询与测评', 'DjbhServices.dc.html', 1, '等保']]],
-      ['服务器', [['服务器', '租用 / 弹性云 / 裸金属', 'IdcServers.dc.html', 1, '服务器 主机 idc 重装 重启 高防服务器 服务器租用 云服务器 弹性云 ecs 裸金属 物理机']]]];
-    const favs = st.pfav || ['DDoS 高防 IP', '服务器']; const pq = (st.gpq || '').trim().toLowerCase();
+      ['服务器', [['服务器租用', '高防 / BGP 物理服务器', 'IdcServers.dc.html?type=idc', 1, '服务器租用 服务器 主机 idc 重装 重启 高防服务器 物理服务器'], ['弹性云服务器', '按月计费 · 可升降配', 'IdcServers.dc.html?type=ecs', 1, '弹性云 云服务器 ecs 服务器 主机 快照 磁盘'], ['裸金属服务器', '独享物理机', 'IdcServers.dc.html?type=bm', 1, '裸金属 物理机 独享 服务器 bm']]]];
+    const favs = st.pfav || ['DDoS 高防 IP', '服务器租用', '弹性云服务器']; const pq = (st.gpq || '').trim().toLowerCase();
     let openN = 0, allN = 0; const favList = [];
     const cats = P.map(([cn, ps]) => ({ n: cn, items: ps.filter(([n, s, href, op, al]) => { allN++; if (op) openN++; if (favs.indexOf(n) >= 0) favList.push({ n, di: this.__di(n), cat: cn, href }); return !pq || (n + ' ' + s + ' ' + al).toLowerCase().indexOf(pq) >= 0; })
       .map(([n, s, href, op]) => { const on = favs.indexOf(n) >= 0; return { n, di: this.__di(n), s: s || cn, href, st: op ? '已开通' : '未开通', tc: op ? 'kc-tag ok' : 'kc-tag mut', fc: on ? 'on' : '', star: on ? '★' : '☆', fl: on ? '取消收藏' : '收藏',
@@ -342,7 +342,7 @@ class Component extends DCLogic {
       ['访问控制 · IP 黑名单', 'SCDN › 防护策略', 'ScdnAcl.dc.html', 'shield', '封 ip 封禁 黑名单 拉黑'], ['实例列表', 'DDoS 高防 IP', 'DdosInstances.dc.html', 'box', '高防 实例'], ['攻击报表', 'DDoS 高防 IP › 日志与报表', 'DdosReport.dc.html', 'chart', '攻击 报表 流量'],
       ['防护策略', 'DDoS 高防 IP', 'DdosPolicy.dc.html', 'shield', '策略 清洗 cc'], ['应用接入', '游戏盾', 'GameAccess.dc.html', 'link', '游戏 sdk'], ['转发规则', '游戏盾', 'GameRules.dc.html', 'shield', '规则 转发'],
       ['风险中心', '德迅云眼', 'EyeRisk.dc.html', 'shield', '风险 暗链 篡改 漏洞'], ['监测资产', '德迅云眼', 'EyeAssets.dc.html', 'layers', '资产 监测'],
-      ['服务器列表', '服务器租用', 'IdcServers.dc.html', 'box', '服务器 主机 idc'], ['重装系统', '服务器租用 › web-prod-01', 'IdcReinstall.dc.html', 'gear', '重装 系统 镜像 os'], ['重启服务器', '服务器租用 › web-prod-01', 'IdcServerDetail.dc.html', 'gear', '重启 关机'],
+      ['服务器列表', '服务器', 'IdcServers.dc.html', 'box', '服务器 主机 idc'], ['服务器租用', '服务器', 'IdcServers.dc.html?type=idc', 'box', '服务器租用 物理服务器 idc'], ['弹性云服务器', '服务器', 'IdcServers.dc.html?type=ecs', 'box', '弹性云 云服务器 ecs'], ['裸金属服务器', '服务器', 'IdcServers.dc.html?type=bm', 'box', '裸金属 物理机 bm'], ['重装系统', '服务器租用 › web-prod-01', 'IdcReinstall.dc.html', 'gear', '重装 系统 镜像 os'], ['重启服务器', '服务器租用 › web-prod-01', 'IdcServerDetail.dc.html', 'gear', '重启 关机'],
       ['我的订单', '费用', 'BillOrders.dc.html', 'doc', '订单'], ['合并付款', '费用', 'BillPayment.dc.html', 'doc', '付款 转账 对公'], ['申请开票', '费用 › 发票管理', 'BillInvoiceApply.dc.html', 'doc', '发票 开票 专票'],
       ['续费', '我的产品 › 订阅与资源', 'AcctSubs.dc.html', 'box', '续费 到期'], ['提交工单', '支持服务', 'SupTicketNew.dc.html', 'help', '工单 客服 报障'], ['成员管理', '企业', 'OrgMembers.dc.html', 'users', '成员 子用户 权限'],
       ['安全设置', '企业', 'OrgSecurity.dc.html', 'lock', '密码 二次验证 微信 手机'], ['企业认证', '企业', 'OrgVerify.dc.html', 'users', '认证 营业执照'], ['消息', '消息中心', 'Notifications.dc.html', 'bell', '消息 通知 告警']];
@@ -782,7 +782,7 @@ class Component extends DCLogic {
     if (t === '改为拦截') { confirmBox(el, '把 ' + (nm2 || '该域名') + ' 的 CC 规则改为拦截？', '当前规则只记录不拦截，改为拦截后，命中规则的请求会被直接拦下。约 30 秒全网生效，可随时改回。', '改为拦截', false, function () { var al = [].slice.call(D.querySelectorAll('a,button')).find(function (x) { return x !== el && txt(x) === '改为拦截' && live(x); }); if (al) { al.click(); return; } el.textContent = '已拦截'; el.style.color = '#86909c'; toast(el, '已改为拦截，约 30 秒生效'); }); return; }
     if (/^(删除|解绑|拒绝|踢下线|全部踢下线|退出登录|加入黑名单|封禁|移除|取消|删除域名|暂停加速|暂停监测)$/.test(t)) {
       var danger = !/^(取消)$/.test(t); var title = t === '取消' ? '取消这笔订单？' : (t + (nm2 ? '「' + nm2 + '」' : '') + '？');
-      var desc = { '删除': '删除后无法恢复。', '解绑': '解绑后该域名改用默认证书，访问可能出现不安全提示。', '踢下线': '设备会立即断开，可重新连接。', '全部踢下线': '所有在线设备会立即断开。', '退出登录': '', '加入黑名单': '该 IP 之后的请求都会被拦截。', '封禁': '该 IP 之后的请求都会被拦截。', '取消': '取消后订单关闭，已付款项原路退回。', '拒绝': '对方会收到拒绝通知。' }[t] || '';
+      var desc = { '删除': '删除后无法恢复。', '解绑': '解绑后该域名改用默认证书，访问可能出现不安全提示。', '踢下线': '设备会立即断开，可重新连接。', '全部踢下线': '所有在线设备会立即断开。', '退出登录': '', '加入黑名单': '该 IP 之后的请求都会被拦截。', '封禁': '该 IP 之后的请求都会被拦截。', '取消': '取消后订单关闭，已付款项退回账户余额。', '拒绝': '对方会收到拒绝通知。' }[t] || '';
       confirmBox(el, title, desc, t === '取消' ? '取消订单' : t, danger, function () {
         var rw = el.closest('tr'); if (rw && /删除|移除|删除域名/.test(t)) { rw.classList.add('lp-gone'); setTimeout(function () { rw.remove(); }, 200); }
         toast(el, t === '退出登录' ? '已退出' : '已' + t);
