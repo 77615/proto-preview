@@ -144,6 +144,18 @@
 .kc-top .tp-dim{top:50px!important}
 
 /* g15-v1 */
+
+/* ctrhd1203：费用 / 企业 / 支持中心套用产品控制台框架（CON-11）。
+   这些页以前把页头改成了透明、标题直接压在灰底上，侧栏头是返回总览的链接；
+   这里按产品控制台（如服务器 › 攻击日志）恢复：白底页头条 + 16px 标题 + 一行说明，内容左右 20px。
+   选择器写两遍类名，压过 .kc main.kc-main>.kc-hd.kc-hd 那几条（画布里所有页面的样式在同一个文档）。 */
+.kc.ctr.ctr main.kc-main.kc-main>.kc-hd.kc-hd{display:flex!important;align-items:center!important;justify-content:space-between;gap:16px;background:var(--bg-1,#fff)!important;border:0!important;box-shadow:none!important;margin:0 0 20px!important;padding:12px 20px!important;min-height:50px}
+.kc.ctr.ctr main.kc-main.kc-main>.kc-hd.kc-hd .kc-h1{font-size:16px!important;line-height:24px!important;font-weight:600!important;display:block}
+.kc.ctr.ctr main.kc-main.kc-main>.kc-hd.kc-hd .kc-desc{margin:2px 0 0;font-size:12px;line-height:20px;color:var(--kc-text-3,rgba(0,0,0,.5))}
+.kc.ctr.ctr main.kc-main.kc-main>*:not(.kc-hd){margin-left:20px!important;margin-right:20px!important}
+.kc.ctr.ctr main.kc-main.kc-main>:is(.kc-dmask,.sh-mask,.vf-mask,.dt-mask,.ac-mask,.ig7-mask,.s1-mask,.ce-mask,.ux-mask,.lg-dw-m,.tp-dim,.kc-dw,.sh-dw,.ac-drw,.lg-dw,.pq-md,.s1-md,.sh-toast,.cp-cfm,.b30-ak){margin-left:0!important;margin-right:0!important}
+.kc.ctr.ctr .kc-side .kc-sh b{font-size:16px;font-weight:600;letter-spacing:.2px}
+.kc.ctr.ctr .kc-side .kc-sh span{font-size:12px;color:var(--kc-text-3,rgba(0,0,0,.5))}
 </style>
 </helmet>
 <div class="kc ux-wrap ctr">
@@ -219,10 +231,10 @@
     </nav>
     <sc-if value="{{hd.any}}" hint-placeholder-val="{{false}}"><div class="ac-mask" onClick="{{hd.close}}"></div></sc-if>
   </header>
-  <div class="kc-body"><input type="checkbox" id="kcf-OrgInfo" class="kc-fold-ck" aria-label="收起左侧菜单"><aside class="kc-side ctr-side" aria-label="企业中心菜单"><div class="kc-sh"><b>企业中心</b><a class="cnav-back" href="ConsoleHome.dc.html">‹ 返回控制台总览</a></div><nav class="kc-nv" aria-label="企业中心菜单"><a class="kc-it on" href="OrgInfo.dc.html" aria-current="page"><i class="kc-ic i-box"></i><span>企业信息</span></a><a class="kc-it" href="OrgMembers.dc.html"><i class="kc-ic i-users"></i><span>成员</span></a><a class="kc-it" href="OrgRoles.dc.html"><i class="kc-ic i-lock"></i><span>角色权限</span></a><a class="kc-it" href="OrgSecurity.dc.html"><i class="kc-ic i-shield"></i><span>安全设置</span></a></nav><div class="kc-foldbar"><label for="kcf-OrgInfo" class="kc-fold" title="收起菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label></div></aside><label for="kcf-OrgInfo" class="kc-unfold" title="展开菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label>
+  <div class="kc-body"><input type="checkbox" id="kcf-OrgInfo" class="kc-fold-ck" aria-label="收起左侧菜单"><aside class="kc-side ctr-side" aria-label="企业中心菜单"><div class="kc-sh"><b>企业中心</b><span>德迅科技 · 5 名成员</span></div><nav class="kc-nv" aria-label="企业中心菜单"><a class="kc-it on" href="OrgInfo.dc.html" aria-current="page"><i class="kc-ic i-box"></i><span>企业信息</span></a><a class="kc-it" href="OrgMembers.dc.html"><i class="kc-ic i-users"></i><span>成员</span></a><a class="kc-it" href="OrgRoles.dc.html"><i class="kc-ic i-lock"></i><span>角色权限</span></a><a class="kc-it" href="OrgSecurity.dc.html"><i class="kc-ic i-shield"></i><span>安全设置</span></a></nav><div class="kc-foldbar"><label for="kcf-OrgInfo" class="kc-fold" title="收起菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label></div></aside><label for="kcf-OrgInfo" class="kc-unfold" title="展开菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label>
     <main data-pg="OrgInfo" class="kc-main">
       <div class="kc-hd">
-        <div class="kc-hdl"><div><h1 class="kc-h1">企业信息</h1></div></div>
+        <div class="kc-hdl"><div><h1 class="kc-h1">企业信息</h1><p class="kc-desc">企业认证、负责人实名、账号信息和第三方账号绑定。</p></div></div>
         <div class="kc-btns"></div>
       </div>
       <div class="hier-box bsy"><div class="hier-in" style="background-color: var(--bg-1, #ffffff)">

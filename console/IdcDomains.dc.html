@@ -221,12 +221,12 @@ td .sl-st.b{color:#165dff}
   <sc-if value="{{tOn}}" hint-placeholder-val="{{false}}"><div class="{{tCls}}"><i>{{tI}}</i><span><b>{{tT}}</b>{{tD}}</span><a class="s1-x" href="#" onClick="{{tX}}">知道了</a></div></sc-if>
   <section class="kc-card">
     <div class="kc-cb kc-tiles" style="grid-template-columns:repeat(6,minmax(0,1fr))">
-      <div class="kc-tile"><span>今日威胁</span><b>{{thr}}</b><div class="kc-sub">次</div></div>
-      <div class="kc-tile"><span>DDoS 告警</span><b>1</b><div class="kc-sub">次</div></div>
-      <div class="kc-tile"><span>流量包</span><b>86.4 / 500</b><div class="kc-sub">GB 已用</div></div>
-      <div class="kc-tile"><span>可接入域名</span><b>{{used}} / 50</b><div class="kc-sub">个</div></div>
-      <div class="kc-tile"><span>已开启云防护</span><b>{{onN}}</b><div class="kc-sub">个域名</div></div>
-      <div class="kc-tile"><span>已接入未开防护</span><b>{{offN}}</b><div class="kc-sub">个域名</div></div>
+      <div class="kc-tile"><span>今日威胁</span><b>{{thr}} <small>次</small></b></div>
+      <div class="kc-tile"><span>DDoS 告警</span><b>1 <small>次</small></b></div>
+      <div class="kc-tile"><span>流量包</span><b>86.4 <small>/ 500 GB</small></b></div>
+      <div class="kc-tile"><span>可接入域名</span><b>{{used}} <small>/ 50 个</small></b></div>
+      <div class="kc-tile"><span>已开启云防护</span><b>{{onN}} <small>个</small></b></div>
+      <div class="kc-tile"><span>已接入未开防护</span><b>{{offN}} <small>个</small></b></div>
     </div>
     <div class="sv30-ft" style="padding:0 20px 16px"><span>云防护套餐：基础版</span><a href="AcctPurchase.dc.html">升级套餐</a><a href="IdcAttack.dc.html">查看攻击日志</a></div>
   </section>

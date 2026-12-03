@@ -2267,3 +2267,10 @@ body:has(.kc-top),.kc .kc-body{background:#f2f4f8!important}
 .kc .kc-main.kc-main > :is(.kc-dmask,.sh-mask,.vf-mask,.dt-mask,.ac-mask,.ig7-mask,.s1-mask,.ce-mask,.ux-mask,.lg-dw-m,.tp-dim,.kc-dw,.sh-dw,.ac-drw,.lg-dw,.pq-md,.s1-md,.sh-toast,.cp-cfm,.b30-ak){margin-left:0!important;margin-right:0!important}
 /* 卡片入场动画留下的 transform 会让里面 position:fixed 的遮罩只铺满这张卡片；弹窗打开时去掉 */
 .kc-main :has(> :is(.kc-dmask,.sh-mask,.vf-mask,.dt-mask,.ig7-mask,.s1-mask,.lg-dw-m)){transform:none!important;filter:none!important}
+
+/* ===== 数字卡数字样式（2026-12-03，CON-12）=====
+   同一排数字卡：数字同字号同字重（24 / 600），单位和分母一律跟在数字后面，用 <small>（12px 常规灰色）。
+   模板变量渲染成 span.sc-interp，会被「.kc .kc-tile span」（标签样式 12px 灰色）误伤，数字变小（服务器 › 域名接入 12 / 5 / 2 / 1）；这里让它跟随数字。 */
+.kc :is(.kc-tile,.kc-kpi,.ac-st,.sp-kpi,.lp-g4,.dz-k) :is(b,.v) .sc-interp{font:inherit!important;color:inherit!important;letter-spacing:inherit!important}
+.kc :is(.kc-tile,.kc-kpi,.ac-st,.sp-kpi,.lp-g4,.dz-k) :is(b,.v) small,.kc :is(.kc-tile,.kc-kpi) b > i{font-size:12px!important;font-weight:400!important;font-style:normal;color:var(--kc-text-3,rgba(0,0,0,.5))!important;letter-spacing:0;margin-left:2px}
+.kc :is(.kc-tile,.kc-kpi,.ac-st,.sp-kpi,.lp-g4,.dz-k) :is(b,.v) small .sc-interp{font:inherit!important;color:inherit!important}

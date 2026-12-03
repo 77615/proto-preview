@@ -284,6 +284,18 @@
 .b30 .b30-amt{font-size:18px;font-weight:600;color:var(--warning-6,#e37318)}
 .b30 .b30-off .b30-amt{color:var(--kc-text-3,rgba(0,0,0,.5))}
 /* /b30 */
+
+/* ctrhd1203：费用 / 企业 / 支持中心套用产品控制台框架（CON-11）。
+   这些页以前把页头改成了透明、标题直接压在灰底上，侧栏头是返回总览的链接；
+   这里按产品控制台（如服务器 › 攻击日志）恢复：白底页头条 + 16px 标题 + 一行说明，内容左右 20px。
+   选择器写两遍类名，压过 .kc main.kc-main>.kc-hd.kc-hd 那几条（画布里所有页面的样式在同一个文档）。 */
+.kc.ctr.ctr main.kc-main.kc-main>.kc-hd.kc-hd{display:flex!important;align-items:center!important;justify-content:space-between;gap:16px;background:var(--bg-1,#fff)!important;border:0!important;box-shadow:none!important;margin:0 0 20px!important;padding:12px 20px!important;min-height:50px}
+.kc.ctr.ctr main.kc-main.kc-main>.kc-hd.kc-hd .kc-h1{font-size:16px!important;line-height:24px!important;font-weight:600!important;display:block}
+.kc.ctr.ctr main.kc-main.kc-main>.kc-hd.kc-hd .kc-desc{margin:2px 0 0;font-size:12px;line-height:20px;color:var(--kc-text-3,rgba(0,0,0,.5))}
+.kc.ctr.ctr main.kc-main.kc-main>*:not(.kc-hd){margin-left:20px!important;margin-right:20px!important}
+.kc.ctr.ctr main.kc-main.kc-main>:is(.kc-dmask,.sh-mask,.vf-mask,.dt-mask,.ac-mask,.ig7-mask,.s1-mask,.ce-mask,.ux-mask,.lg-dw-m,.tp-dim,.kc-dw,.sh-dw,.ac-drw,.lg-dw,.pq-md,.s1-md,.sh-toast,.cp-cfm,.b30-ak){margin-left:0!important;margin-right:0!important}
+.kc.ctr.ctr .kc-side .kc-sh b{font-size:16px;font-weight:600;letter-spacing:.2px}
+.kc.ctr.ctr .kc-side .kc-sh span{font-size:12px;color:var(--kc-text-3,rgba(0,0,0,.5))}
 </style>
 </helmet>
 <div class="kc ux-wrap ctr">
@@ -359,10 +371,10 @@
     </nav>
     <sc-if value="{{hd.any}}" hint-placeholder-val="{{false}}"><div class="ac-mask" onClick="{{hd.close}}"></div></sc-if>
   </header>
-  <div class="kc-body"><input type="checkbox" id="kcf-BillInvite" class="kc-fold-ck" aria-label="收起左侧菜单"><aside class="kc-side ctr-side" aria-label="费用中心菜单"><div class="kc-sh"><b>费用中心</b><a class="cnav-back" href="ConsoleHome.dc.html">‹ 返回控制台总览</a></div><nav class="kc-nv" aria-label="费用中心菜单"><a class="kc-it" href="BillOverview.dc.html"><i class="kc-ic i-grid"></i><span>概览</span></a><a class="kc-it" href="BillOrders.dc.html"><i class="kc-ic i-doc"></i><span>订单</span></a><a class="kc-it" href="BillPay.dc.html"><i class="kc-ic i-check"></i><span>付款</span></a><a class="kc-it" href="BillBalance.dc.html"><i class="kc-ic i-chart"></i><span>收支明细</span></a><a class="kc-it" href="BillInvoice.dc.html"><i class="kc-ic i-layers"></i><span>发票</span></a><a class="kc-it" href="BillContract.dc.html"><i class="kc-ic i-policy"></i><span>合同</span></a><a class="kc-it" href="BillCoupons.dc.html"><i class="kc-ic i-box"></i><span>代金券</span></a><a class="kc-it" href="BillPoints.dc.html"><i class="kc-ic i-pulse"></i><span>积分</span></a><a class="kc-it on" href="BillInvite.dc.html" aria-current="page"><i class="kc-ic i-users"></i><span>邀请返利</span></a></nav><div class="kc-foldbar"><label for="kcf-BillInvite" class="kc-fold" title="收起菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label></div></aside><label for="kcf-BillInvite" class="kc-unfold" title="展开菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label>
+  <div class="kc-body"><input type="checkbox" id="kcf-BillInvite" class="kc-fold-ck" aria-label="收起左侧菜单"><aside class="kc-side ctr-side" aria-label="费用中心菜单"><div class="kc-sh"><b>费用中心</b><span>德迅科技 · 余额 ¥1,260.00</span></div><nav class="kc-nv" aria-label="费用中心菜单"><a class="kc-it" href="BillOverview.dc.html"><i class="kc-ic i-grid"></i><span>概览</span></a><a class="kc-it" href="BillOrders.dc.html"><i class="kc-ic i-doc"></i><span>订单</span></a><a class="kc-it" href="BillPay.dc.html"><i class="kc-ic i-check"></i><span>付款</span></a><a class="kc-it" href="BillBalance.dc.html"><i class="kc-ic i-chart"></i><span>收支明细</span></a><a class="kc-it" href="BillInvoice.dc.html"><i class="kc-ic i-layers"></i><span>发票</span></a><a class="kc-it" href="BillContract.dc.html"><i class="kc-ic i-policy"></i><span>合同</span></a><a class="kc-it" href="BillCoupons.dc.html"><i class="kc-ic i-box"></i><span>代金券</span></a><a class="kc-it" href="BillPoints.dc.html"><i class="kc-ic i-pulse"></i><span>积分</span></a><a class="kc-it on" href="BillInvite.dc.html" aria-current="page"><i class="kc-ic i-users"></i><span>邀请返利</span></a></nav><div class="kc-foldbar"><label for="kcf-BillInvite" class="kc-fold" title="收起菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label></div></aside><label for="kcf-BillInvite" class="kc-unfold" title="展开菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label>
     <main data-pg="BillInvite" class="kc-main b30">
       <div class="kc-hd">
-        <div class="kc-hdl"><div><h1 class="kc-h1">邀请返利</h1></div></div>
+        <div class="kc-hdl"><div><h1 class="kc-h1">邀请返利</h1><p class="kc-desc">邀请新用户注册并下单，可获得返利奖励。</p></div></div>
         <div class="kc-btns"><a class="kc-btn" href="BillCoupons.dc.html">我的代金券</a></div>
       </div>
       <div class="b30-2">
@@ -370,7 +382,7 @@
           <div class="b30-kv" style="flex:1"><span>邀请码</span><span class="b30-mono">DX8K2Q</span><a href="#" onClick="{{cpC}}">{{cpCT}}</a><span>邀请链接</span><span class="b30-mono">https://www.dexun.com/register?ic=DX8K2Q</span><a href="#" onClick="{{cpL}}">{{cpLT}}</a><span>二维码</span><span class="kc-sub">好友扫码注册即绑定邀请关系</span><a href="#" onClick="{{dl}}">下载</a></div></div></section>
         <section class="kc-card"><div class="kc-ch"><h2>奖励规则</h2></div><div class="kc-cb"><ol class="b30-rule"><li>好友通过你的链接或邀请码注册并完成实名</li><li>好友首单满 ¥1,000，你得 ¥100 代金券</li><li>好友首单 ¥99–999，你得 ¥50 代金券</li><li>代金券 30 天内有效，下单时抵扣</li></ol></div></section>
       </div>
-      <section class="kc-card" style="margin-bottom:16px"><div class="kc-cb kc-tiles" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="kc-tile"><span>已邀请</span><b>3 人</b></div><div class="kc-tile"><span>已下单</span><b>1 人</b></div><div class="kc-tile"><span>累计获得代金券</span><b>¥100</b></div></div></section>
+      <section class="kc-card" style="margin-bottom:16px"><div class="kc-cb kc-tiles" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="kc-tile"><span>已邀请</span><b>3 <small>人</small></b></div><div class="kc-tile"><span>已下单</span><b>1 <small>人</small></b></div><div class="kc-tile"><span>累计获得代金券</span><b>¥100</b></div></div></section>
       <section class="kc-card">
         <div class="kc-tabs" role="tablist"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button class="{{t.cls}}" type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.n}} <span class="kc-cnt">{{t.c}}</span></button></sc-for></div>
         <sc-if value="{{tU}}" hint-placeholder-val="{{true}}"><div class="kc-tw" style="margin:16px 20px 20px"><table class="kc-t"><thead><tr><th>好友</th><th>注册时间</th><th>实名</th><th>首单</th><th>你的奖励</th></tr></thead><tbody><sc-for list="{{users}}" as="r" hint-placeholder-count="3"><tr><td>{{r.u}}</td><td>{{r.t}}</td><td><span class="{{r.rc}}">{{r.r}}</span></td><td>{{r.o}}</td><td>{{r.w}}</td></tr></sc-for></tbody></table></div></sc-if>
