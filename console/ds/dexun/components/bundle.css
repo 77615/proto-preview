@@ -2274,3 +2274,7 @@ body:has(.kc-top),.kc .kc-body{background:#f2f4f8!important}
 .kc :is(.kc-tile,.kc-kpi,.ac-st,.sp-kpi,.lp-g4,.dz-k) :is(b,.v) .sc-interp{font:inherit!important;color:inherit!important;letter-spacing:inherit!important}
 .kc :is(.kc-tile,.kc-kpi,.ac-st,.sp-kpi,.lp-g4,.dz-k) :is(b,.v) small,.kc :is(.kc-tile,.kc-kpi) b > i{font-size:12px!important;font-weight:400!important;font-style:normal;color:var(--kc-text-3,rgba(0,0,0,.5))!important;letter-spacing:0;margin-left:2px}
 .kc :is(.kc-tile,.kc-kpi,.ac-st,.sp-kpi,.lp-g4,.dz-k) :is(b,.v) small .sc-interp{font:inherit!important;color:inherit!important}
+
+/* ===== 页签下划线直角（2026-12-03，CON-11）=====
+   选中页签的下划线 / 顶边一律直角；SCDN 卡片页签（ia-tabs）和主机列表页签以前是 4px 圆角。 */
+.kc :is(.kc-tabs,.kc-dtabs,.ia-tabs)>:is(.on,[aria-selected="true"])::before,.kc :is(.kc-tabs,.kc-dtabs,.ia-tabs)>:is(.on,[aria-selected="true"])::after{border-radius:0!important}
