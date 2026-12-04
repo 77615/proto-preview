@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>费用 · 充值</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/dexun/tokens.css">
+<link rel="stylesheet" href="ds/dexun/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;display=swap" data-r91="">
+<style>
+/* /idc67 */
+
+/* rp1204 充值页（ACC-23） */
+.rp{display:flex;flex-direction:column;gap:16px;padding-bottom:40px}
+.rp-tip{position:relative;padding:12px 16px 12px 40px;background:#e8f3ff;border:1px solid #bedaff;font-size:12px;line-height:22px;color:rgba(0,0,0,.75)}
+.rp-tip::before{content:"i";position:absolute;left:16px;top:15px;width:14px;height:14px;border-radius:50%;background:#1664ff;color:#fff;font:600 10px/14px Georgia,serif;text-align:center}
+.rp-tip b{display:flex;justify-content:space-between;font-weight:500;color:rgba(0,0,0,.9)}
+.rp-tip b button{border:0;background:none;padding:0;font:inherit;font-weight:400;color:#1664ff;cursor:pointer}
+.rp-tip ol{margin:4px 0 0;padding-left:18px}
+.rp-tip a{color:#1664ff;text-decoration:none}
+.rp-box{background:#fff;padding:20px 24px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.rp-box h2{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px;font-size:14px;font-weight:600;color:rgba(0,0,0,.9)}
+.rp-box h2 a{font-size:12px;font-weight:400;color:#1664ff;text-decoration:none}
+.rp-bal{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.kc .rp-bal>b{font-size:28px!important;line-height:36px;font-weight:600;color:rgba(0,0,0,.9);font-variant-numeric:tabular-nums}
+.rp-bal b small{font-size:16px;margin-right:2px}
+.rp-bal>span{font-size:12px;color:rgba(0,0,0,.5)}
+.rp-bal a{margin-left:auto;font-size:12px;color:#1664ff;text-decoration:none}
+.rp-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.rp-ways{grid-template-columns:1fr}}
+.rp-way{position:relative;display:block;width:100%;text-align:left;padding:16px 16px 16px 44px;border:1px solid #e5e6eb;background:#fff;font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.rp-way:hover{border-color:#94bfff}
+.rp-way.on{border-color:#1664ff;background:#f5f9ff}
+.rp-way::before{content:"";position:absolute;left:16px;top:19px;width:14px;height:14px;border:1px solid #c9cdd4;border-radius:50%;background:#fff;box-sizing:border-box}
+.rp-way.on::before{border:4px solid #1664ff}
+.rp-way b{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:rgba(0,0,0,.9)}
+.rp-way b em{font-style:normal;font-size:12px;font-weight:400;padding:0 6px;line-height:20px;background:#e8ffea;color:#00b42a}
+.rp-way b em.w{background:#fff7e8;color:#ff7d00}
+.rp-way p{margin:6px 0 0;font-size:12px;line-height:20px;color:rgba(0,0,0,.55)}
+.rp-pays{display:flex;gap:8px;margin-top:12px}
+.rp-pays i{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid #e5e6eb;background:#fff;font-style:normal;font-size:12px;color:rgba(0,0,0,.75)}
+.rp-pays i.ali::before,.rp-pays i.wx::before,.rp-pays i.up::before,.rp-dlg .kc-rbtn button::before{content:"";flex:none;width:14px;height:14px;background:var(--ic) center/contain no-repeat}
+.rp-pays i.ali,.rp-dlg .kc-rbtn button.ali{--ic:url("data:image/svg+xml,%3Csvg width=%2214%22 height=%2214%22 viewBox=%220 0 14 14%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cpath d=%22M14 9.584V2.692C13.9997 1.97795 13.7159 1.29323 13.2109 0.788408C12.7059 0.283589 12.0211 -4.92299e-08 11.307 0L2.692 0C1.97812 0.000265039 1.29355 0.283971 0.788762 0.788761C0.283971 1.29355 0.000265783 1.97812 7.44116e-07 2.692V11.308C-0.000262248 11.6616 0.0691889 12.0118 0.204381 12.3385C0.339574 12.6652 0.537855 12.9621 0.787883 13.2121C1.03791 13.4621 1.33478 13.6604 1.66151 13.7956C1.98823 13.9308 2.33841 14.0003 2.692 14H11.308C11.9394 13.9997 12.5506 13.7777 13.0349 13.3726C13.5193 12.9676 13.846 12.4054 13.958 11.784C13.244 11.474 10.15 10.138 8.538 9.369C7.311 10.855 6.027 11.747 4.09 11.747C2.154 11.747 0.862001 10.554 1.017 9.095C1.119 8.136 1.777 6.57 4.631 6.838C6.135 6.98 6.824 7.261 8.05 7.666C8.37711 7.06082 8.63892 6.42257 8.831 5.762H3.391V5.222H6.083V4.255H2.8V3.662H6.083V2.264C6.083 2.264 6.113 2.046 6.354 2.046H7.7V3.66H11.2V4.254H7.7V5.221H10.556C10.31 6.24068 9.91934 7.21993 9.396 8.129C10.226 8.429 14 9.584 14 9.584ZM3.876 10.822C1.83 10.822 1.506 9.53 1.615 8.99C1.722 8.453 2.315 7.752 3.453 7.752C4.76 7.752 5.93 8.087 7.336 8.77C6.349 10.057 5.136 10.822 3.876 10.822Z%22 fill=%22%231890FF%22/%3E%3C/svg%3E")}
+.rp-pays i.wx,.rp-dlg .kc-rbtn button.wx{--ic:url("data:image/svg+xml,%3Csvg width=%2214%22 height=%2214%22 viewBox=%220 0 14 14%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cpath d=%22M4.4724 4.39502C4.34387 4.39502 4.22061 4.44608 4.12973 4.53696C4.03885 4.62784 3.98779 4.7511 3.98779 4.87963C3.98779 5.00815 4.03885 5.13141 4.12973 5.22229C4.22061 5.31318 4.34387 5.36423 4.4724 5.36423C4.60092 5.36423 4.72418 5.31318 4.81506 5.2223C4.90594 5.13142 4.957 5.00816 4.957 4.87963C4.957 4.75111 4.90594 4.62785 4.81506 4.53697C4.72418 4.44609 4.60092 4.39502 4.4724 4.39502ZM7.76152 7.38519C7.76152 7.48583 7.8015 7.58235 7.87267 7.65352C7.94383 7.72468 8.04035 7.76466 8.14099 7.76466C8.24163 7.76466 8.33814 7.72468 8.40931 7.65352C8.48047 7.58235 8.52045 7.48583 8.52045 7.38519C8.52045 7.28455 8.48047 7.18804 8.40931 7.11687C8.33814 7.04571 8.24163 7.00573 8.14099 7.00573C8.04035 7.00573 7.94383 7.04571 7.87267 7.11687C7.8015 7.18804 7.76152 7.28455 7.76152 7.38519ZM6.45983 4.87948C6.45949 4.94332 6.47177 5.00659 6.49596 5.06567C6.52015 5.12474 6.55579 5.17845 6.60081 5.22371C6.64583 5.26897 6.69935 5.30489 6.75829 5.32939C6.81724 5.3539 6.88044 5.36652 6.94428 5.36652C7.00812 5.36652 7.07133 5.3539 7.13027 5.32939C7.18922 5.30489 7.24274 5.26897 7.28776 5.22371C7.33278 5.17845 7.36841 5.12474 7.3926 5.06567C7.4168 5.00659 7.42908 4.94332 7.42874 4.87948C7.42874 4.75099 7.3777 4.62777 7.28684 4.53692C7.19599 4.44606 7.07276 4.39502 6.94427 4.39502C6.81579 4.39502 6.69256 4.44606 6.60171 4.53692C6.51085 4.62777 6.45981 4.75099 6.45981 4.87948H6.45983ZM9.66261 7.38519C9.66261 7.48583 9.70259 7.58235 9.77375 7.65352C9.84492 7.72468 9.94144 7.76466 10.0421 7.76466C10.1427 7.76466 10.2392 7.72468 10.3104 7.65352C10.3816 7.58235 10.4215 7.48583 10.4215 7.38519C10.4215 7.28455 10.3816 7.18804 10.3104 7.11687C10.2392 7.04571 10.1427 7.00573 10.0421 7.00573C9.94144 7.00573 9.84492 7.04571 9.77375 7.11687C9.70259 7.18804 9.66261 7.28455 9.66261 7.38519Z%22 fill=%22%2307B906%22/%3E%3Cpath d=%22M12.25 0H1.75C1.28587 0 0.840752 0.184374 0.512563 0.512563C0.184374 0.840752 0 1.28587 0 1.75L0 12.25C0 12.7141 0.184374 13.1592 0.512563 13.4874C0.840752 13.8156 1.28587 14 1.75 14H12.25C12.7141 14 13.1592 13.8156 13.4874 13.4874C13.8156 13.1592 14 12.7141 14 12.25V1.75C14 1.28587 13.8156 0.840752 13.4874 0.512563C13.1592 0.184374 12.7141 0 12.25 0ZM5.65075 8.95212C5.2153 8.95212 4.8653 8.86316 4.42896 8.77713L3.20979 9.38846L3.55862 8.33904C2.68537 7.72859 2.163 6.94225 2.163 5.98413C2.163 4.32484 3.73363 3.01816 5.65075 3.01816C7.36575 3.01816 8.86784 4.06234 9.16971 5.46759C9.05827 5.45463 8.94619 5.44781 8.834 5.44716C7.17704 5.44716 5.86891 6.68354 5.86891 8.2075C5.86891 8.46096 5.90829 8.70537 5.97654 8.93841C5.86862 8.94716 5.76013 8.95212 5.65075 8.95212ZM10.7958 10.1742L11.0577 11.0457L10.1013 10.5216C9.75275 10.6094 9.40246 10.6972 9.05479 10.6972C7.3955 10.6972 6.08825 9.56259 6.08825 8.16579C6.08825 6.77134 7.39521 5.63471 9.05479 5.63471C10.6219 5.63471 12.017 6.77134 12.017 8.16579C12.017 8.95212 11.4958 9.64891 10.7958 10.1742Z%22 fill=%22%2307B906%22/%3E%3C/svg%3E")}
+.rp-pays i.up,.rp-dlg .kc-rbtn button.up{--ic:url("data:image/svg+xml,%3Csvg width=%2218%22 height=%2211%22 viewBox=%220 0 18 11%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cpath d=%22M3.60514 0.314941H8.24394C8.34246 0.314944 8.43968 0.337407 8.52822 0.380622C8.61676 0.423838 8.69428 0.486669 8.7549 0.56434C8.81551 0.642011 8.85761 0.732478 8.87802 0.828865C8.89842 0.925251 8.89658 1.02502 8.87264 1.12059L6.72727 9.70337C6.65717 9.98381 6.49535 10.2328 6.26752 10.4107C6.03969 10.5886 5.75893 10.6853 5.46986 10.6853H0.829772C0.731249 10.6853 0.634024 10.6628 0.545486 10.6196C0.456948 10.5764 0.379426 10.5136 0.318814 10.4359C0.258202 10.3582 0.216094 10.2678 0.195691 10.1714C0.175288 10.075 0.177127 9.97523 0.201068 9.87966L2.34644 1.29689C2.41656 1.01634 2.57848 0.767294 2.80644 0.589366C3.0344 0.411437 3.31531 0.314841 3.60449 0.314941H3.60514Z%22 fill=%22%23E21836%22/%3E%3Cpath d=%22M7.49381 0.314941H12.1326C12.2311 0.314944 12.3284 0.337407 12.4169 0.380622C12.5054 0.423838 12.583 0.486669 12.6436 0.56434C12.7042 0.642011 12.7463 0.732478 12.7667 0.828865C12.7871 0.925251 12.7853 1.02502 12.7613 1.12059L10.6159 9.70337C10.5458 9.98381 10.384 10.2328 10.1562 10.4107C9.92836 10.5886 9.6476 10.6853 9.35854 10.6853H4.71844C4.61992 10.6853 4.5227 10.6628 4.43416 10.6196C4.34562 10.5764 4.2681 10.5136 4.20749 10.4359C4.14687 10.3582 4.10477 10.2678 4.08436 10.1714C4.06396 10.075 4.0658 9.97523 4.08974 9.87966L6.23511 1.29689C6.30524 1.01634 6.46716 0.767294 6.69512 0.589366C6.92308 0.411437 7.20399 0.314841 7.49317 0.314941H7.49381Z%22 fill=%22%2300447C%22/%3E%3Cpath d=%22M12.0309 0.314941H16.6697C16.7682 0.314944 16.8655 0.337407 16.954 0.380622C17.0425 0.423838 17.1201 0.486669 17.1807 0.56434C17.2413 0.642011 17.2834 0.732478 17.3038 0.828865C17.3242 0.925251 17.3224 1.02502 17.2984 1.12059L15.1531 9.70337C15.083 9.98381 14.9211 10.2328 14.6933 10.4107C14.4655 10.5886 14.1847 10.6853 13.8956 10.6853H9.25555C9.15703 10.6853 9.05981 10.6628 8.97127 10.6196C8.88273 10.5764 8.80521 10.5136 8.7446 10.4359C8.68398 10.3582 8.64188 10.2678 8.62147 10.1714C8.60107 10.075 8.60291 9.97523 8.62685 9.87966L10.7722 1.29689C10.8423 1.01634 11.0043 0.767294 11.2322 0.589366C11.4602 0.411437 11.7411 0.314841 12.0303 0.314941H12.0309Z%22 fill=%22%23007B84%22/%3E%3Cpath d=%22M2.98982 2.90723H3.66713C3.46556 3.65325 3.34824 4.12575 3.31648 4.32602C3.26787 4.62482 3.23546 4.945 3.52713 4.97936C3.8188 5.01436 4.07546 4.67278 4.13639 4.37658C4.17722 4.17889 4.28352 3.68954 4.45528 2.90723H5.03213C4.7988 3.8263 4.6588 4.37075 4.61278 4.53926C4.54343 4.79204 4.37945 5.34945 3.57121 5.3851C2.81287 5.4188 2.51602 5.22112 2.60871 4.59889C2.64824 4.3338 2.77528 3.76991 2.98982 2.90723ZM5.08269 4.00908L5.67056 3.91056L5.63815 4.07908C5.75806 3.98056 5.89352 3.92417 6.04454 3.91056C6.27139 3.88982 6.47621 4.00843 6.41722 4.31695L6.20593 5.38899H5.65306C5.71658 5.04417 5.76324 4.81149 5.79176 4.68963C5.83519 4.5075 5.83519 4.4038 5.81445 4.36945C5.7775 4.30852 5.69195 4.30852 5.55778 4.36945L5.36658 5.38963H4.79685L5.08204 4.00908H5.08269ZM9.22306 4.00908L9.81093 3.91056L9.77917 4.07908C9.89843 3.98056 10.0339 3.92417 10.1856 3.91056C10.4124 3.88982 10.6166 4.00843 10.5576 4.31695L10.3463 5.38899H9.79343C9.85695 5.04417 9.90361 4.81149 9.93213 4.68963C9.97556 4.5075 9.97556 4.4038 9.95546 4.36945C9.91852 4.30852 9.83232 4.30852 9.69815 4.36945L9.50759 5.38899H8.93852L9.22371 4.00843L9.22306 4.00908ZM6.6888 4.31889L7.2838 4.21649L7.02843 5.36371L6.42759 5.38899L6.68815 4.31954L6.6888 4.31889ZM7.03556 3.77445C7.22222 3.75371 7.32787 3.7913 7.35315 3.88787C7.39074 4.03241 7.22352 4.12963 7.16389 4.14778C6.85991 4.24371 6.71991 4.14584 6.71408 4.0525C6.70565 3.91186 6.81259 3.81917 7.03556 3.77445ZM8.29491 3.90797C8.54769 3.89241 8.72074 3.9475 8.81408 4.07454C8.95408 4.26445 8.93528 4.54315 8.85296 4.79204C8.77195 5.04158 8.62158 5.38834 7.93519 5.38834C7.24815 5.38834 7.40371 4.80306 7.48213 4.49713C7.57158 4.15102 7.8425 3.95463 8.29491 3.90797ZM8.27287 4.25149C8.15102 4.22362 8.0525 4.34158 7.97537 4.60343C7.92741 4.76806 7.84769 5.08176 8.06028 5.08176C8.29685 5.08176 8.34935 4.71621 8.37593 4.58917C8.41676 4.39213 8.38241 4.27936 8.27287 4.25084V4.25149ZM11.2284 2.90723H12.0652C12.563 2.90723 13.1943 2.90723 12.9421 3.71093C12.7529 4.31371 12.2616 4.56843 11.4695 4.47704L11.2667 5.38899H10.6444L11.2278 2.90723H11.2284ZM11.7424 3.25723L11.557 4.09982C11.9848 4.14649 12.2402 4.00584 12.3244 3.67852C12.397 3.39787 12.2694 3.25723 11.9407 3.25723H11.7424ZM13.6804 4.10436L13.7063 4.03047L14.3026 3.94426L13.9818 5.40389L13.4023 5.41037L13.412 5.3125C13.3446 5.3851 13.2448 5.42528 13.1126 5.43371C12.8469 5.43371 12.6816 5.32741 12.6187 5.11482C12.5306 4.455 12.9156 4.07778 13.2215 3.97213C13.4244 3.90213 13.578 3.94621 13.681 4.10436H13.6804ZM13.4937 4.27547C13.3719 4.24825 13.2733 4.36621 13.1962 4.62806C13.1482 4.79204 13.0685 5.10575 13.2811 5.10575C13.5177 5.10575 13.5702 4.74084 13.5968 4.61315C13.6376 4.41676 13.6032 4.30399 13.4937 4.27547ZM14.5269 4.00324L15.0843 3.9125L15.1309 4.65399L15.4563 4.00389L16.028 3.91315L14.6519 6.34371C14.5554 6.49732 14.4387 6.5738 14.3019 6.5738H13.9409L14.0297 6.26917H14.1697L14.6999 5.38899L14.5269 4.00389V4.00324Z%22 fill=%22white%22/%3E%3C/svg%3E")}
+.rp-pays i.up::before,.rp-dlg .kc-rbtn button.up::before{width:18px}
+.rp-up{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:184px;height:184px;border:1px solid #e5e6eb;background:#f7f8fa}
+.rp-up i{width:72px;height:44px;background:url("data:image/svg+xml,%3Csvg width=%2218%22 height=%2211%22 viewBox=%220 0 18 11%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cpath d=%22M3.60514 0.314941H8.24394C8.34246 0.314944 8.43968 0.337407 8.52822 0.380622C8.61676 0.423838 8.69428 0.486669 8.7549 0.56434C8.81551 0.642011 8.85761 0.732478 8.87802 0.828865C8.89842 0.925251 8.89658 1.02502 8.87264 1.12059L6.72727 9.70337C6.65717 9.98381 6.49535 10.2328 6.26752 10.4107C6.03969 10.5886 5.75893 10.6853 5.46986 10.6853H0.829772C0.731249 10.6853 0.634024 10.6628 0.545486 10.6196C0.456948 10.5764 0.379426 10.5136 0.318814 10.4359C0.258202 10.3582 0.216094 10.2678 0.195691 10.1714C0.175288 10.075 0.177127 9.97523 0.201068 9.87966L2.34644 1.29689C2.41656 1.01634 2.57848 0.767294 2.80644 0.589366C3.0344 0.411437 3.31531 0.314841 3.60449 0.314941H3.60514Z%22 fill=%22%23E21836%22/%3E%3Cpath d=%22M7.49381 0.314941H12.1326C12.2311 0.314944 12.3284 0.337407 12.4169 0.380622C12.5054 0.423838 12.583 0.486669 12.6436 0.56434C12.7042 0.642011 12.7463 0.732478 12.7667 0.828865C12.7871 0.925251 12.7853 1.02502 12.7613 1.12059L10.6159 9.70337C10.5458 9.98381 10.384 10.2328 10.1562 10.4107C9.92836 10.5886 9.6476 10.6853 9.35854 10.6853H4.71844C4.61992 10.6853 4.5227 10.6628 4.43416 10.6196C4.34562 10.5764 4.2681 10.5136 4.20749 10.4359C4.14687 10.3582 4.10477 10.2678 4.08436 10.1714C4.06396 10.075 4.0658 9.97523 4.08974 9.87966L6.23511 1.29689C6.30524 1.01634 6.46716 0.767294 6.69512 0.589366C6.92308 0.411437 7.20399 0.314841 7.49317 0.314941H7.49381Z%22 fill=%22%2300447C%22/%3E%3Cpath d=%22M12.0309 0.314941H16.6697C16.7682 0.314944 16.8655 0.337407 16.954 0.380622C17.0425 0.423838 17.1201 0.486669 17.1807 0.56434C17.2413 0.642011 17.2834 0.732478 17.3038 0.828865C17.3242 0.925251 17.3224 1.02502 17.2984 1.12059L15.1531 9.70337C15.083 9.98381 14.9211 10.2328 14.6933 10.4107C14.4655 10.5886 14.1847 10.6853 13.8956 10.6853H9.25555C9.15703 10.6853 9.05981 10.6628 8.97127 10.6196C8.88273 10.5764 8.80521 10.5136 8.7446 10.4359C8.68398 10.3582 8.64188 10.2678 8.62147 10.1714C8.60107 10.075 8.60291 9.97523 8.62685 9.87966L10.7722 1.29689C10.8423 1.01634 11.0043 0.767294 11.2322 0.589366C11.4602 0.411437 11.7411 0.314841 12.0303 0.314941H12.0309Z%22 fill=%22%23007B84%22/%3E%3Cpath d=%22M2.98982 2.90723H3.66713C3.46556 3.65325 3.34824 4.12575 3.31648 4.32602C3.26787 4.62482 3.23546 4.945 3.52713 4.97936C3.8188 5.01436 4.07546 4.67278 4.13639 4.37658C4.17722 4.17889 4.28352 3.68954 4.45528 2.90723H5.03213C4.7988 3.8263 4.6588 4.37075 4.61278 4.53926C4.54343 4.79204 4.37945 5.34945 3.57121 5.3851C2.81287 5.4188 2.51602 5.22112 2.60871 4.59889C2.64824 4.3338 2.77528 3.76991 2.98982 2.90723ZM5.08269 4.00908L5.67056 3.91056L5.63815 4.07908C5.75806 3.98056 5.89352 3.92417 6.04454 3.91056C6.27139 3.88982 6.47621 4.00843 6.41722 4.31695L6.20593 5.38899H5.65306C5.71658 5.04417 5.76324 4.81149 5.79176 4.68963C5.83519 4.5075 5.83519 4.4038 5.81445 4.36945C5.7775 4.30852 5.69195 4.30852 5.55778 4.36945L5.36658 5.38963H4.79685L5.08204 4.00908H5.08269ZM9.22306 4.00908L9.81093 3.91056L9.77917 4.07908C9.89843 3.98056 10.0339 3.92417 10.1856 3.91056C10.4124 3.88982 10.6166 4.00843 10.5576 4.31695L10.3463 5.38899H9.79343C9.85695 5.04417 9.90361 4.81149 9.93213 4.68963C9.97556 4.5075 9.97556 4.4038 9.95546 4.36945C9.91852 4.30852 9.83232 4.30852 9.69815 4.36945L9.50759 5.38899H8.93852L9.22371 4.00843L9.22306 4.00908ZM6.6888 4.31889L7.2838 4.21649L7.02843 5.36371L6.42759 5.38899L6.68815 4.31954L6.6888 4.31889ZM7.03556 3.77445C7.22222 3.75371 7.32787 3.7913 7.35315 3.88787C7.39074 4.03241 7.22352 4.12963 7.16389 4.14778C6.85991 4.24371 6.71991 4.14584 6.71408 4.0525C6.70565 3.91186 6.81259 3.81917 7.03556 3.77445ZM8.29491 3.90797C8.54769 3.89241 8.72074 3.9475 8.81408 4.07454C8.95408 4.26445 8.93528 4.54315 8.85296 4.79204C8.77195 5.04158 8.62158 5.38834 7.93519 5.38834C7.24815 5.38834 7.40371 4.80306 7.48213 4.49713C7.57158 4.15102 7.8425 3.95463 8.29491 3.90797ZM8.27287 4.25149C8.15102 4.22362 8.0525 4.34158 7.97537 4.60343C7.92741 4.76806 7.84769 5.08176 8.06028 5.08176C8.29685 5.08176 8.34935 4.71621 8.37593 4.58917C8.41676 4.39213 8.38241 4.27936 8.27287 4.25084V4.25149ZM11.2284 2.90723H12.0652C12.563 2.90723 13.1943 2.90723 12.9421 3.71093C12.7529 4.31371 12.2616 4.56843 11.4695 4.47704L11.2667 5.38899H10.6444L11.2278 2.90723H11.2284ZM11.7424 3.25723L11.557 4.09982C11.9848 4.14649 12.2402 4.00584 12.3244 3.67852C12.397 3.39787 12.2694 3.25723 11.9407 3.25723H11.7424ZM13.6804 4.10436L13.7063 4.03047L14.3026 3.94426L13.9818 5.40389L13.4023 5.41037L13.412 5.3125C13.3446 5.3851 13.2448 5.42528 13.1126 5.43371C12.8469 5.43371 12.6816 5.32741 12.6187 5.11482C12.5306 4.455 12.9156 4.07778 13.2215 3.97213C13.4244 3.90213 13.578 3.94621 13.681 4.10436H13.6804ZM13.4937 4.27547C13.3719 4.24825 13.2733 4.36621 13.1962 4.62806C13.1482 4.79204 13.0685 5.10575 13.2811 5.10575C13.5177 5.10575 13.5702 4.74084 13.5968 4.61315C13.6376 4.41676 13.6032 4.30399 13.4937 4.27547ZM14.5269 4.00324L15.0843 3.9125L15.1309 4.65399L15.4563 4.00389L16.028 3.91315L14.6519 6.34371C14.5554 6.49732 14.4387 6.5738 14.3019 6.5738H13.9409L14.0297 6.26917H14.1697L14.6999 5.38899L14.5269 4.00389V4.00324Z%22 fill=%22white%22/%3E%3C/svg%3E") center/contain no-repeat}
+.rp-up span{font-size:12px;color:rgba(0,0,0,.55)}
+.rp-dlg .kc-rbtn button{display:inline-flex;align-items:center;gap:6px}
+.rp-tr{margin-top:16px;padding:16px;background:#f7f8fa}
+.rp-tr .b8-acc{margin:0 0 12px}
+.rp-tr .b8-flow{grid-template-columns:repeat(3,1fr);margin:0}
+.rp-f{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:start;font-size:12px}
+.rp-f>span{line-height:32px;color:rgba(0,0,0,.6)}
+.rp-amt{display:inline-flex;align-items:center;gap:6px;height:32px;width:240px;padding:0 10px;border:1px solid #e5e6eb;background:#fff;box-sizing:border-box}
+.rp-amt:hover{border-color:#94bfff}
+.rp-amt:focus-within{border-color:#1664ff;box-shadow:0 0 0 2px rgba(22,93,255,.1)}
+.rp-amt.err{border-color:#f53f3f}
+.rp-amt em{font-style:normal;color:rgba(0,0,0,.5)}
+.rp-amt input{flex:1;min-width:0;height:100%;border:0;outline:0;padding:0;background:none;font:inherit;font-size:14px;font-variant-numeric:tabular-nums}
+.rp-qk{display:flex;gap:8px;margin-top:8px}
+.rp-qk button{height:24px;padding:0 10px;border:1px solid #e5e6eb;background:#fff;font:inherit;font-size:12px;color:rgba(0,0,0,.75);cursor:pointer}
+.rp-qk button:hover{border-color:#1664ff;color:#1664ff}
+.rp-h{margin:6px 0 0;font-size:12px;color:rgba(0,0,0,.45)}
+.rp-h.err{color:#f53f3f}
+.rp-ft{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:16px;padding:16px 24px;background:#fff;box-shadow:0 -1px 4px rgba(0,0,0,.06);font-size:12px;color:rgba(0,0,0,.6)}
+.rp-ft b{min-width:24px;font-size:20px;font-weight:600;color:#f53f3f;font-variant-numeric:tabular-nums}
+.rp-ft .kc-btn.pri{margin-left:auto;min-width:112px}
+.rp-ok{display:flex;flex-direction:column;align-items:center;gap:8px;padding:48px 24px;background:#fff;text-align:center;font-size:13px;color:rgba(0,0,0,.6)}
+.rp-ok::before{content:"✓";width:48px;height:48px;border-radius:50%;background:#00b42a;color:#fff;font:600 26px/48px sans-serif}
+.rp-ok h2{margin:8px 0 0;font-size:18px;font-weight:600;color:rgba(0,0,0,.9)}
+.rp-ok dl{display:grid;grid-template-columns:auto auto;gap:6px 24px;margin:12px 0;text-align:left}
+.rp-ok dt{color:rgba(0,0,0,.5)}
+.rp-ok dd{margin:0;color:rgba(0,0,0,.9);font-variant-numeric:tabular-nums}
+.rp-ok div{display:flex;gap:8px}
+.rp-mask{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45)}
+.rp-dlg{position:fixed;left:50%;top:50%;z-index:61;width:400px;transform:translate(-50%,-50%);background:#fff;box-shadow:0 8px 32px rgba(0,0,0,.18)}
+.rp-dlg header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;font-size:14px;font-weight:600}
+.rp-dlg header button{border:0;background:none;font-size:20px;line-height:1;color:rgba(0,0,0,.45);cursor:pointer}
+.rp-dlg .kc-rbtn{margin:0 20px}
+.rp-qr{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 20px 8px;text-align:center;font-size:13px;color:rgba(0,0,0,.7)}
+.rp-qr b{font-size:24px;color:#f53f3f;font-variant-numeric:tabular-nums}
+.rp-code{width:168px;height:168px;border:8px solid #fff;outline:1px solid #e5e6eb;background:
+  linear-gradient(90deg,#1d2129 0 22%,transparent 22% 78%,#1d2129 78%) 0 0/100% 22% no-repeat,
+  linear-gradient(90deg,#1d2129 0 22%,transparent 22% 78%,#1d2129 78%) 0 100%/100% 22% no-repeat,
+  repeating-conic-gradient(#1d2129 0 25%,#fff 0 50%) 50% 50%/16px 16px}
+.rp-qr p{margin:0;font-size:12px;color:rgba(0,0,0,.45)}
+.rp-dlg footer{display:flex;justify-content:flex-end;gap:8px;padding:16px 20px;border-top:1px solid #f0f2f5}
+/* /rp1204 */
+/* bill83：账务概览（火山两栏） */
+.b8{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;margin:0;border-top:1px solid #e9ecf1}
+.b8-m{padding:24px 32px 40px 0;min-width:0}
+.b8-r{padding:24px 24px 40px;border-left:1px solid #e9ecf1}
+.b8-sec{margin-top:32px}
+.b8-sec.b8-first{margin-top:0}
+.b8-st{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.b8-st h2{margin:0;font-size:12px;line-height:22px;font-weight:500;color:rgba(0,0,0,.9)}
+.b8-st h2 small{margin-left:8px;font-size:12px;font-weight:400;color:rgba(0,0,0,.5)}
+.b8-st > a{display:inline-flex;align-items:center;gap:2px;font-size:12px;color:#1664ff;text-decoration:none}
+.b8-hero{position:relative;padding:24px 24px 22px;border-radius:0;background:linear-gradient(100deg,#eef4ff 0%,#f5f8ff 60%,#eef4ff 100%);border:1px solid #e0eaff;overflow:hidden}
+.b8-hero::after{content:"";position:absolute;right:-40px;top:-60px;width:260px;height:260px;background:linear-gradient(135deg,rgba(22,100,255,.06),rgba(22,100,255,0) 60%);transform:rotate(30deg)}
+.b8-lb{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(0,0,0,.7)}
+.b8-amt{margin:8px 0 6px;font-size:32px;line-height:40px;font-weight:600;color:rgba(0,0,0,.9);font-family:Roboto,"PingFang SC",sans-serif}
+.b8-amt small{font-size:16px;margin-right:2px;font-weight:500}
+.b8-warn{display:flex;align-items:center;gap:6px;font-size:12px;color:#bd7e00;margin-bottom:18px}
+.b8-warn i{width:6px;height:6px;border-radius:50%;background:#ff7d00}
+.b8-warn a{color:#1664ff;text-decoration:none;margin-left:4px}
+.b8-act{position:relative;z-index:1;display:flex;gap:8px}
+.b8-t{width:100%;border-collapse:collapse;font-size:12px}
+.b8-t th{height:40px;padding:0 16px;background:#f7f8fb;color:rgba(0,0,0,.7);font-weight:500;text-align:left;white-space:nowrap}
+.b8-t td{height:44px;padding:0 16px;border-bottom:1px solid #e9ecf1;color:rgba(0,0,0,.9);white-space:nowrap}
+.b8-t .num{text-align:right;font-variant-numeric:tabular-nums}
+.b8-t td.mut{color:rgba(0,0,0,.5)}
+.b8-t a{color:#1664ff;text-decoration:none;margin-right:12px}
+.b8-seg{display:inline-flex;padding:2px;border-radius:0;background:#f2f4f8}
+.b8-seg button{height:24px;padding:0 10px;border:0;border-radius:0;background:none;font:inherit;font-size:12px;color:rgba(0,0,0,.7);cursor:pointer}
+.b8-seg button.on{background:#fff;color:#1664ff;font-weight:500;box-shadow:0 1px 2px rgba(12,13,14,.08)}
+.b8-ch{display:flex;align-items:flex-end;gap:10px;height:200px;padding:8px 0 0;border-bottom:1px solid #d6dbe3;background:repeating-linear-gradient(to top,transparent 0,transparent 49px,#f2f4f8 49px,#f2f4f8 50px)}
+.b8-col{position:relative;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.b8-bar{width:min(32px,70%);display:flex;flex-direction:column-reverse;border-radius:0 0 0 0;overflow:hidden;cursor:pointer}
+.b8-bar i{display:block;width:100%}
+.b8-col:hover .b8-bar{filter:brightness(1.06)}
+.b8-tip{display:none;position:absolute;bottom:calc(100% - 20px);left:50%;transform:translateX(-50%);z-index:3;padding:6px 10px;border-radius:0;background:#fff;box-shadow:0 4px 12px rgba(12,13,14,.12);font-size:12px;color:rgba(0,0,0,.7);white-space:nowrap}
+.b8-tip b{display:block;font-size:12px;font-weight:500;color:rgba(0,0,0,.9)}
+.b8-col:hover .b8-tip{display:block}
+.b8-xs{display:flex;gap:10px;margin-top:8px}
+.b8-xs span{flex:1;text-align:center;font-size:12px;color:rgba(0,0,0,.5)}
+.b8-lg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:12px;color:rgba(0,0,0,.7)}
+.b8-lg span{display:inline-flex;align-items:center;gap:6px}
+.b8-lg i{width:8px;height:8px;border-radius:0}
+.b8-lg b{font-weight:400;color:rgba(0,0,0,.5);margin-left:2px}
+.b8-todo{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:8px;border-radius:0;background:#f7f8fb}
+.b8-todo a{display:block;padding:10px 12px;border-radius:0;text-decoration:none}
+.b8-todo a:hover{background:#fff}
+.b8-todo strong{display:block;font-size:20px;line-height:28px;font-weight:500;color:rgba(0,0,0,.9)}
+.b8-todo strong small{font-size:12px;font-weight:400;color:rgba(0,0,0,.7);margin-left:2px}
+.b8-todo strong.w{color:#d25f00}
+.b8-todo span{font-size:12px;color:rgba(0,0,0,.7);border-bottom:1px dashed #c7ccd6}
+.b8-inv{padding:16px;border:1px solid #e9ecf1;border-radius:0}
+.b8-inv .lb{font-size:12px;color:rgba(0,0,0,.5)}
+.b8-inv .v{display:flex;align-items:baseline;justify-content:space-between;margin:4px 0 12px}
+.b8-inv .v b{font-size:20px;font-weight:600;color:rgba(0,0,0,.9)}
+.b8-inv .v a{font-size:12px;color:#1664ff;text-decoration:none}
+.b8-pr{display:flex;height:4px;border-radius:2px;overflow:hidden;background:#f2f4f8;margin-bottom:10px}
+.b8-ps{display:flex;justify-content:space-between;font-size:12px;color:rgba(0,0,0,.7)}
+.b8-ps em{font-style:normal;color:#bd2923}
+.b8-set{margin:0;padding:0;list-style:none}
+.b8-set li{display:flex;align-items:center;gap:10px;min-height:44px;font-size:12px;color:rgba(0,0,0,.9)}
+.b8-set li + li{border-top:1px solid #f2f4f8}
+.b8-set li span{flex:1}
+.b8-set li small{display:block;font-size:12px;color:rgba(0,0,0,.5)}
+.b8-set li a{color:#1664ff;text-decoration:none}
+.b8-sw{position:relative;width:28px;height:16px;border:0;border-radius:8px;background:#c7ccd6;cursor:pointer;padding:0}
+.b8-sw::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .15s}
+.b8-sw.on{background:#1664ff}
+.b8-sw.on::after{left:14px}
+.b8-acc{margin:0 0 16px;padding:0;list-style:none;border:1px solid #e9ecf1;border-radius:0}
+.b8-acc li{display:flex;align-items:center;gap:12px;padding:12px 16px;font-size:12px}
+.b8-acc li + li{border-top:1px solid #f2f4f8}
+.b8-acc li span{width:56px;color:rgba(0,0,0,.5)}
+.b8-acc li b{flex:1;font-weight:500;color:rgba(0,0,0,.9)}
+.b8-acc li a{color:#1664ff;text-decoration:none;font-size:12px}
+.b8-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0;padding:0;list-style:none;counter-reset:f}
+.b8-flow li{padding:10px 12px;border-radius:0;background:#f7f8fb;font-size:12px;color:rgba(0,0,0,.5);counter-increment:f}
+.b8-flow li b{display:block;font-size:12px;font-weight:500;color:rgba(0,0,0,.9)}
+.b8-flow li b::before{content:counter(f) " ";color:#1664ff}
+.b8-note{margin:12px 0 0;font-size:12px;color:rgba(0,0,0,.5)}
+.dt-mask{position:absolute;left:0;right:0;top:56px;bottom:0;z-index:11;background:rgba(29,33,41,.18)}
+.kc-tile b,.dz-k .v,.ac-st b,.fl-sum b,.sp-kpi b,.b8-amt,.sx-num b,.ac-ph b.amt,.kc-kpi b,.lp-g4 b,.h8-fl .big,.kc-ring b,.big b,.h8-kpi strong,.kc-card > b,.kc-hb em,.b8-todo b,.b8-inv b,.pf-why b{font-family:Barlow,Inter,"PingFang SC",sans-serif;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.b8-amt{font-size:36px;font-weight:700;letter-spacing:.3px}
+/* 主信息卡：浅蓝渐变 + 斜向高光条 */
+.b8-hero,.h8-acc,.ac-ph{background:radial-gradient(140% 180% at 100% 0%,rgba(186,211,255,.5) 0%,rgba(186,211,255,.32) 22%,rgba(186,211,255,.14) 45%,rgba(186,211,255,.04) 68%,rgba(186,211,255,0) 90%),radial-gradient(120% 160% at 0% 100%,rgba(255,255,255,.6) 0%,rgba(255,255,255,.25) 35%,rgba(255,255,255,0) 75%),linear-gradient(120deg,#f4f8ff 0%,#ecf2ff 50%,#e4edff 100%) !important;border:1px solid #dde8fc !important;border-radius:0 !important;box-shadow:none !important}
+/* 自然渐变：去掉旧的几何装饰 */
+.b8-hero::after,.b8-hero::before,.h8-acc::after,.h8-acc::before,.ac-ph::after,.ac-ph::before,.b8-todo::after,.b8-inv::after,.h8-side .h8-box::after{display:none !important}
+/* 侧栏信息卡：浅灰渐变 + 大圆高光 */
+.b8-todo,.b8-inv,.h8-side .h8-box{background:radial-gradient(140% 160% at 100% 0%,rgba(222,232,250,.85) 0%,rgba(222,232,250,.45) 30%,rgba(222,232,250,.12) 60%,rgba(222,232,250,0) 88%),linear-gradient(160deg,#f8f9fb 0%,#f2f4f8 100%) !important;border:0 !important;border-radius:0 !important}
+/* 带说明的术语：虚线下划线 */
+.b8-todo span,.h8-kpi span{text-decoration:underline dashed #c2c8d1;text-underline-offset:4px}
+/* /duo92 */
+
+/* topbg96：有色卡片背景图（77，2026-10-28 更正：不是整页背景，而是有颜色的卡片） */
+.b8-hero,.h8-acc,.ac-ph,.kc-hero{background:url(img/top-bg.webp) center 30%/cover no-repeat,#e6efff !important;border-color:#d3e2fb !important}
+/* /cfg98 */
+
+/* sw99：开关统一规格 */
+.kc-sw,.b8-sw{box-sizing:border-box !important;position:relative !important;display:inline-block;flex:0 0 36px !important;width:36px !important;height:20px !important;margin:0;padding:0 !important;border:0 !important;border-radius:10px !important;background:#c9cdd4;cursor:pointer;vertical-align:middle;transition:background .2s}
+.kc-sw::after,.b8-sw::after{content:"" !important;position:absolute !important;top:3px !important;left:3px !important;width:14px !important;height:14px !important;border-radius:50% !important;background:#fff !important;box-shadow:0 1px 2px rgba(0,0,0,.15);transition:transform .2s !important}
+.kc-sw.on,.b8-sw.on{background:#1664ff}
+.kc-sw.on::after,.b8-sw.on::after{left:3px !important;transform:translateX(16px)}
+
+/* tcl2-v1 账号侧 · 腾讯式一级页签（无左侧菜单） */
+.kc .kc-body>.kc-main{flex:1 1 100%;min-width:0;margin-left:0!important}
+.kc .kc-main>nav.tcl-tabs{margin:8px 20px 16px!important}
+.tcl-tabs{display:flex;gap:32px;height:48px;align-items:flex-end;border-bottom:1px solid rgba(0,0,0,.06)}
+.tcl-tabs>a{position:relative;display:flex;align-items:center;height:44px;font-size:16px;color:rgba(0,0,0,.7);text-decoration:none;transition:color .15s}
+.tcl-tabs>a:hover{color:rgba(0,0,0,.9)}
+.tcl-tabs>a.on{color:rgba(0,0,0,.9);font-weight:600}
+.tcl-tabs .tcl-r{margin-left:auto;align-self:center;display:flex;gap:8px}
+.kc .kc-main>nav.tcl-tabs+.ia-tabs{padding-left:0!important;padding-right:0!important}
+.tcl-tabs>a.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:rgba(0,0,0,.9)}
+
+/* shell171 2026-11-17 77：四个一级页签共用总览的页头（问候语 + 渐变底 + 24px 边距），切换时不再跳 */
+.kc main.kc-main.kc-main{background:radial-gradient(1100px 300px at 82% -40px,#d6e6ff 0,rgba(214,230,255,.45) 45%,transparent 75%),#f2f4f8!important}
+.kc main.kc-main>.kc-hd.kc-hd{background:transparent!important;border:0!important;padding:28px 24px 0!important;min-height:0}
+.kc main.kc-main>.kc-hd.kc-hd .kc-h1{font-size:22px!important;line-height:32px!important;font-weight:600!important}
+.kc-h1 .kc-ai{width:16px;height:16px;margin-left:6px;vertical-align:0;fill:#1664ff;flex:none}
+.kc main.kc-main>*:not(.kc-hd){margin-left:24px!important;margin-right:24px!important}
+.kc main.kc-main>nav.tcl-tabs.tcl-top{margin:12px 24px 20px!important}
+.kc main.kc-main>nav.tcl-top+.ia-tabs{margin-top:-4px!important}
+
+/* tcl3-v1 分组页头部与首页统一 */
+.kc main.kc-main.kc-main{background:radial-gradient(1100px 300px at 82% -40px,#d6e6ff 0,rgba(214,230,255,.45) 45%,transparent 75%),#f2f4f8!important}
+.kc main.kc-main>.kc-hd.kc-hd{background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important;padding:28px 24px 8px!important;min-height:0}
+.kc main.kc-main>.kc-hd.kc-hd .kc-h1{font-size:22px!important;line-height:32px!important;font-weight:600!important;display:flex;align-items:center;gap:4px}
+.kc-hd .kc-ai{width:16px;height:16px;fill:#1664ff}
+.kc main.kc-main>*:not(.kc-hd){margin-left:24px!important;margin-right:24px!important}
+.kc .kc-main>nav.tcl-tabs{margin:12px 24px 20px!important}
+.kc .kc-main>nav.ia-tabs{display:flex;gap:8px!important;margin-top:0!important;margin-bottom:16px!important;padding:0!important;border:0!important;background:none!important}
+.kc .kc-main>nav.ia-tabs>a{height:32px!important;padding:0 16px!important;margin:0!important;display:inline-flex;align-items:center;border:1px solid #e6e9ef!important;border-radius:16px!important;background:#fff!important;color:rgba(0,0,0,.7)!important;font-size:13px!important;font-weight:400!important;text-decoration:none;box-shadow:none!important}
+.kc .kc-main>nav.ia-tabs>.tcl-r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.kc .kc-main>nav.ia-tabs>.tcl-r>a.kc-btn{height:32px!important;padding:0 16px!important;margin:0!important;display:inline-flex!important;align-items:center;gap:6px;border:1px solid #d6dbe3!important;background:#fff!important;color:rgba(0,0,0,.9)!important;font-size:13px!important;border-radius:0!important}
+.kc .kc-main>nav.ia-tabs>.tcl-r>a.kc-btn:hover{border-color:#1664ff!important;color:#1664ff!important}
+.kc .kc-main>nav.ia-tabs>a::after,.kc .kc-main>nav.ia-tabs>a::before{display:none!important}
+.kc .kc-main>nav.ia-tabs>a:hover{color:#1664ff!important;border-color:#c6d8ff!important}
+.kc .kc-main>nav.ia-tabs>a.on{background:#e5ecff!important;border-color:#e5ecff!important;color:#1664ff!important;font-weight:500!important}
+.kc .kc-main .kc-card,.kc .kc-main .b8-box,.kc .kc-main .ac-st{border:0!important;border-radius:0!important;box-shadow:0 1px 4px rgba(0,0,0,.05)!important}
+
+/* hier-v1 页签分层级：二级胶囊在容器顶部，三级分段筛选 */
+.kc main.kc-main:has(>nav.tcl-top)>nav.ia-tabs.ia-tabs{margin-bottom:0!important;padding:16px 20px!important;background:#fff!important;border-bottom:1px solid #f0f2f5!important;box-shadow:0 1px 4px rgba(0,0,0,.05)!important;position:relative;z-index:1}
+.kc main.kc-main:has(>nav.tcl-top)>nav.ia-tabs+*{margin-top:16px!important}
+.kc main.kc-main:has(>nav.tcl-top)>nav.ia-tabs+section.kc-card{margin-top:0!important;border-top:0!important;box-shadow:0 2px 4px rgba(0,0,0,.05)!important}
+.kc main.kc-main:has(>nav.tcl-top) .kc-card>.kc-tabs.kc-tabs{display:inline-flex!important;gap:0!important;height:auto!important;margin:16px 16px 0!important;padding:2px!important;background:#f2f3f5!important;border:0!important;box-shadow:none!important}
+.kc main.kc-main:has(>nav.tcl-top) .kc-card>.kc-tabs>.kc-tab{display:inline-flex!important;align-items:center;gap:6px;height:28px!important;min-width:0!important;padding:0 14px!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:13px!important;font-weight:400!important;color:rgba(0,0,0,.6)!important}
+.kc main.kc-main:has(>nav.tcl-top) .kc-card>.kc-tabs>.kc-tab::before,.kc main.kc-main:has(>nav.tcl-top) .kc-card>.kc-tabs>.kc-tab::after{display:none!important}
+.kc main.kc-main:has(>nav.tcl-top) .kc-card>.kc-tabs>.kc-tab:hover{color:rgba(0,0,0,.9)!important}
+.kc main.kc-main:has(>nav.tcl-top) .kc-card>.kc-tabs>.kc-tab.on{background:#fff!important;color:rgba(0,0,0,.9)!important;font-weight:500!important;box-shadow:0 1px 2px rgba(0,0,0,.08)!important}
+.kc main.kc-main:has(>nav.tcl-top) .kc-card>.kc-tabs>.kc-tab>.kc-cnt{min-width:0!important;height:auto!important;padding:0!important;background:none!important;font-size:12px!important;font-weight:400!important;color:rgba(0,0,0,.4)!important}
+.kc main.kc-main:has(>nav.tcl-top) .kc-card>.kc-tabs>.kc-tab>.kc-cnt.r{color:#f53f3f!important}
+
+/* hier-v2 胶囊页签和内容同一个容器 */
+.kc main.kc-main>.hier-box{margin:0 24px!important;background:#fff;border:1px solid #e9ecf1;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.kc main.kc-main>.hier-box>nav.ia-tabs.ia-tabs{margin:0!important;padding:16px 20px!important;background:#fff!important;border:0!important;border-bottom:1px solid #f0f2f5!important;box-shadow:none!important;animation:none!important}
+.kc main.kc-main>.hier-box>.hier-in{display:block;padding:16px;background:#f5f6f8}
+.kc main.kc-main>.hier-box>.hier-in>*{margin-left:0!important;margin-right:0!important;margin-top:0!important;margin-bottom:0!important;animation:none!important}
+.kc main.kc-main>.hier-box>.hier-in>*+*{margin-top:16px!important}
+.kc main.kc-main>.hier-box>.hier-in section.kc-card{border:0!important;box-shadow:none!important}
+.kc main.kc-main>.hier-box>.hier-in .kc-card>.kc-tabs.kc-tabs{display:inline-flex!important;gap:0!important;height:auto!important;margin:16px 16px 0!important;padding:2px!important;background:#f2f3f5!important;border:0!important;box-shadow:none!important}
+.kc main.kc-main>.hier-box>.hier-in .kc-card>.kc-tabs>.kc-tab{display:inline-flex!important;align-items:center;gap:6px;height:28px!important;min-width:0!important;padding:0 14px!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:13px!important;font-weight:400!important;color:rgba(0,0,0,.6)!important}
+.kc main.kc-main>.hier-box>.hier-in .kc-card>.kc-tabs>.kc-tab::before,.kc main.kc-main>.hier-box>.hier-in .kc-card>.kc-tabs>.kc-tab::after{display:none!important}
+.kc main.kc-main>.hier-box>.hier-in .kc-card>.kc-tabs>.kc-tab.on{background:#fff!important;color:rgba(0,0,0,.9)!important;font-weight:500!important;box-shadow:0 1px 2px rgba(0,0,0,.08)!important}
+.kc main.kc-main>.hier-box>.hier-in .kc-card>.kc-tabs>.kc-tab>.kc-cnt{min-width:0!important;height:auto!important;padding:0!important;background:none!important;font-size:12px!important;font-weight:400!important;color:rgba(0,0,0,.4)!important}
+.kc main.kc-main>.hier-box>.hier-in .kc-card>.kc-tabs>.kc-tab>.kc-cnt.r{color:#f53f3f!important}
+.kc main.kc-main>.hier-box>.hier-in>.b8{border-top:0!important;padding-top:0!important}
+.kc .kc-main>.hier-box>nav.ia-tabs{display:flex;gap:8px!important}
+.kc .kc-main>.hier-box>nav.ia-tabs>a{height:32px!important;padding:0 16px!important;margin:0!important;display:inline-flex;align-items:center;border:1px solid #e6e9ef!important;border-radius:16px!important;background:#fff!important;color:rgba(0,0,0,.7)!important;font-size:13px!important;font-weight:400!important;text-decoration:none;box-shadow:none!important}
+.kc .kc-main>.hier-box>nav.ia-tabs>a::after,.kc .kc-main>.hier-box>nav.ia-tabs>a::before{display:none!important}
+.kc .kc-main>.hier-box>nav.ia-tabs>a:hover{color:#1664ff!important;border-color:#c6d8ff!important}
+.kc .kc-main>.hier-box>nav.ia-tabs>a.on{background:#e5ecff!important;border-color:#e5ecff!important;color:#1664ff!important;font-weight:500!important}
+.kc .kc-main>.hier-box>nav.ia-tabs>.tcl-r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.kc .kc-main>.hier-box>nav.ia-tabs>.tcl-r>a.kc-btn{height:32px!important;padding:0 16px!important;margin:0!important;display:inline-flex!important;align-items:center;gap:6px;border:1px solid #d6dbe3!important;background:#fff!important;color:rgba(0,0,0,.9)!important;font-size:13px!important;border-radius:0!important}
+.kc .kc-main>.hier-box>nav.ia-tabs>.tcl-r>a.kc-btn:hover{border-color:#1664ff!important;color:#1664ff!important}
+
+/* bsy-v1 费用、企业页签和背景同步「我的产品」 */
+.kc main.kc-main>.hier-box.bsy{border:0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.kc main.kc-main>.hier-box.bsy>nav.ia-tabs.ia-tabs{padding:16px 20px!important;border-bottom:1px solid #e5e6eb!important;gap:8px!important}
+.kc .kc-main>.hier-box.bsy>nav.ia-tabs>.bsy-seg{display:inline-flex;gap:2px;padding:2px;background:#f2f3f5}
+.kc .kc-main>.hier-box.bsy>nav.ia-tabs>.bsy-seg>a{display:inline-flex;align-items:center;height:28px!important;padding:0 14px!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:12px!important;font-weight:400!important;color:rgba(0,0,0,.6)!important;text-decoration:none}
+.kc .kc-main>.hier-box.bsy>nav.ia-tabs>.bsy-seg>a::before,.kc .kc-main>.hier-box.bsy>nav.ia-tabs>.bsy-seg>a::after{display:none!important}
+.kc .kc-main>.hier-box.bsy>nav.ia-tabs>.bsy-seg>a:hover{color:rgba(0,0,0,.9)!important}
+.kc .kc-main>.hier-box.bsy>nav.ia-tabs>.bsy-seg>a.on{background:#fff!important;color:rgba(0,0,0,.9)!important;font-weight:500!important;box-shadow:0 1px 2px rgba(0,0,0,.06)!important}
+.kc main.kc-main>.hier-box.bsy>.hier-in .kc-card>.kc-tabs.kc-tabs.kc-tabs{gap:4px!important;margin:16px 20px 0!important;padding:0!important;background:none!important}
+.kc main.kc-main>.hier-box.bsy>.hier-in .kc-card>.kc-tabs.kc-tabs>.kc-tab.kc-tab{height:28px!important;padding:0 10px!important;border-radius:2px!important;font-size:12px!important;color:rgba(0,0,0,.7)!important;background:transparent!important;box-shadow:none!important}
+.kc main.kc-main>.hier-box.bsy>.hier-in .kc-card>.kc-tabs.kc-tabs>.kc-tab.kc-tab:hover{background:#f7f8fb!important;color:rgba(0,0,0,.9)!important}
+.kc main.kc-main>.hier-box.bsy>.hier-in .kc-card>.kc-tabs.kc-tabs>.kc-tab.kc-tab.on{background:#f2f4f8!important;color:rgba(0,0,0,.9)!important;font-weight:500!important;box-shadow:none!important}
+.kc main.kc-main>.hier-box.bsy>.hier-in .kc-card>.kc-tabs.kc-tabs>.kc-tab>.kc-cnt{color:rgba(0,0,0,.5)!important}
+.kc main.kc-main>.hier-box.bsy>.hier-in .kc-card>.kc-tabs.kc-tabs>.kc-tab>.kc-cnt.r{color:#f64041!important;font-weight:500!important}
+.kc main.kc-main>.hier-box.bsy .kc-card>.lf-bar{padding-left:20px!important;padding-right:20px!important}
+.kc main.kc-main>.hier-box.bsy.bsy-one>.hier-in{padding:0;background:#fff}
+.kc main.kc-main>.hier-box.bsy.bsy-one>.hier-in>section.kc-card{box-shadow:none!important;border:0!important}
+
+/* bmod-v1 费用页按模块分层 */
+.kc .hier-box.bsy>.hier-in:has(>.b8){padding:20px 20px 24px!important;background:#fff!important}
+.kc .hier-box.bsy .b8.b8{gap:20px!important;margin:0!important;border-top:0!important;padding:0!important}
+.kc .hier-box.bsy .b8 .b8-m,.kc .hier-box.bsy .b8 .b8-r{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.kc .hier-box.bsy .b8 .b8-hero,.kc .hier-box.bsy .b8 .b8-sec{position:relative;margin:32px 0 0!important;padding:20px!important;background:#fff!important;border:1px solid #e9ecf1!important;border-radius:4px!important;box-shadow:none!important;overflow:visible!important}
+.kc .hier-box.bsy .b8 .b8-hero+.b8-sec,.kc .hier-box.bsy .b8 .b8-sec+.b8-sec{margin-top:56px!important}
+.kc .hier-box.bsy .b8 .b8-hero{background:linear-gradient(100deg,#f2f6ff 0%,#fff 72%)!important}
+.kc .hier-box.bsy .b8 .b8-hero::after{display:none!important}
+.kc .hier-box.bsy .b8 .b8-st{position:absolute;left:0;right:0;top:-32px;height:22px;margin:0!important}
+.kc .hier-box.bsy .b8 .b8-st h2{font-size:13px!important;line-height:22px;font-weight:500!important;color:rgba(0,0,0,.6)!important}
+.kc .hier-box.bsy .b8 .b8-st h2 small{font-weight:400;color:rgba(0,0,0,.4)!important}
+.kc .hier-box.bsy .b8 .b8-hero>.b8-lb{position:absolute;left:0;top:-32px;height:22px;font-size:13px;font-weight:500;color:rgba(0,0,0,.6)}
+.kc .hier-box.bsy .b8 .b8-hero>.b8-amt{margin-top:0!important}
+.kc .hier-box.bsy .b8 .b8-inv{border:0!important;background:#f7f8fa!important;border-radius:4px!important}
+.kc .hier-box.bsy .b8 .b8-todo{background:#f7f8fa!important;border-radius:4px!important}
+.kc .hier-box.bsy .b8 .b8-todo a:hover{background:#fff!important}
+.kc .hier-box.bsy .b8 .b8-sec>.b8-t{margin:-4px 0 -8px}
+.kc .hier-box.bsy .b8 .b8-t th{background:#f7f8fa!important}
+.kc .hier-box.bsy .b8 .b8-t tr:last-child td{border-bottom:0!important}
+.kc .hier-box.bsy .b8 .b8-set li{min-height:44px}
+
+/* ctr-v1 费用、企业、支持三个中心：左侧菜单 + 右内容（只作用于 .kc.ctr） */
+.kc.ctr .kc-body{flex-wrap:nowrap!important}
+.kc.ctr .kc-body>.kc-main{flex:1 1 0!important;min-width:0}
+.kc.ctr main.kc-main.kc-main{background:#f2f4f8!important}
+.kc.ctr main.kc-main>.kc-hd.kc-hd{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 16px!important}
+.kc.ctr main.kc-main>.kc-hd.kc-hd .kc-h1{font-size:20px!important;line-height:28px!important;font-weight:600!important}
+.kc.ctr main.kc-main>.hier-box{margin-top:0!important}
+.kc.ctr .kc-side .kc-sh b{font-size:14px;font-weight:600;color:rgba(0,0,0,.9)}
+
+/* cnav-v1 三个中心的导航入口 */
+.kc .kc-main>nav.tcl-tabs>.cnav-r{margin-left:auto;align-self:center;display:flex;gap:4px}
+.kc .kc-main>nav.tcl-tabs>.cnav-r>a{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;font-size:13px;font-weight:400;color:rgba(0,0,0,.7);text-decoration:none;border-radius:2px}
+.kc .kc-main>nav.tcl-tabs>.cnav-r>a::after{display:none!important}
+.kc .kc-main>nav.tcl-tabs>.cnav-r>a:hover{background:rgba(255,255,255,.7);color:#1664ff}
+.cnav-r .kc-ic,.cnav-me .kc-ic{display:inline-block;flex:none;width:14px;height:14px;-webkit-mask-size:14px 14px;mask-size:14px 14px;background:currentColor!important;margin:0}
+.ac-pop:has(>.cnav-me){width:340px!important}
+.cnav-me{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 16px;border-bottom:1px solid #eef0f3}
+.cnav-me>a{display:flex;flex-direction:column;gap:4px;padding:10px;background:#f7f8fa;color:rgba(0,0,0,.9);text-decoration:none;border-radius:2px}
+.cnav-me>a:hover{background:#eef4ff;color:#1664ff}
+.cnav-me>a .kc-ic{width:16px;height:16px;-webkit-mask-size:16px 16px;mask-size:16px 16px;color:#1664ff;background:#1664ff!important}
+.cnav-me>a b{font-size:13px;font-weight:500}
+.cnav-me>a small{font-size:11px;color:rgba(0,0,0,.5);white-space:nowrap}
+.kc-side.ctr-side .kc-sh .cnav-back{display:inline-flex;align-items:center;gap:2px;margin-top:4px;font-size:12px;color:rgba(0,0,0,.5);text-decoration:none}
+.kc-side.ctr-side .kc-sh .cnav-back:hover{color:#1664ff}
+
+/* pin-v1 产品与服务弹窗左栏：固定的中心入口 */
+.tp-pp .tp-l>ul.tp-fix{margin:0 0 8px;padding:0 0 8px;border-bottom:1px solid #eef0f3}
+.tp-pp .tp-l>ul.tp-fix>li>a{display:flex;align-items:center;justify-content:space-between;gap:8px;height:36px}
+.tp-pp .tp-l>ul.tp-fix .tp-n{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:rgba(0,0,0,.9)}
+.tp-pp .tp-l>ul.tp-fix .tp-n b{font-weight:500}
+.tp-pp .tp-l>ul.tp-fix .kc-ic{display:inline-block;flex:none;width:16px;height:16px;-webkit-mask-size:16px 16px;mask-size:16px 16px;background:rgba(0,0,0,.6)!important;margin:0}
+.tp-pp .tp-l>ul.tp-fix>li>a:hover .kc-ic,.tp-pp .tp-l>ul.tp-fix>li>a.on .kc-ic{background:#1664ff!important}
+.tp-pp .tp-l>ul.tp-fix>li>a.on .tp-n{color:#1664ff}
+.tp-pp .tp-l>ul.tp-fix small.r{color:#f64041}
+
+/* gap-v1 产品与服务弹窗贴住顶栏 */
+.kc-top .tp-pp{top:100%!important}
+.kc-top .tp-dim{top:50px!important}
+
+/* ctrhd1203：费用 / 企业 / 支持中心套用产品控制台框架（CON-11）。
+   这些页以前把页头改成了透明、标题直接压在灰底上，侧栏头是返回总览的链接；
+   这里按产品控制台（如服务器 › 攻击日志）恢复：白底页头条 + 16px 标题 + 一行说明，内容左右 20px。
+   选择器写两遍类名，压过 .kc main.kc-main>.kc-hd.kc-hd 那几条（画布里所有页面的样式在同一个文档）。 */
+.kc.ctr.ctr main.kc-main.kc-main>.kc-hd.kc-hd{display:flex!important;align-items:center!important;justify-content:space-between;gap:16px;background:var(--bg-1,#fff)!important;border:0!important;box-shadow:none!important;margin:0 0 20px!important;padding:12px 20px!important;min-height:50px}
+.kc.ctr.ctr main.kc-main.kc-main>.kc-hd.kc-hd .kc-h1{font-size:16px!important;line-height:24px!important;font-weight:600!important;display:block}
+.kc.ctr.ctr main.kc-main.kc-main>.kc-hd.kc-hd .kc-desc{margin:2px 0 0;font-size:12px;line-height:20px;color:var(--kc-text-3,rgba(0,0,0,.5))}
+.kc.ctr.ctr main.kc-main.kc-main>*:not(.kc-hd){margin-left:20px!important;margin-right:20px!important}
+.kc.ctr.ctr main.kc-main.kc-main>:is(.kc-dmask,.sh-mask,.vf-mask,.dt-mask,.ac-mask,.ig7-mask,.s1-mask,.ce-mask,.ux-mask,.lg-dw-m,.tp-dim,.kc-dw,.sh-dw,.ac-drw,.lg-dw,.pq-md,.s1-md,.sh-toast,.cp-cfm,.b30-ak){margin-left:0!important;margin-right:0!important}
+.kc.ctr.ctr .kc-side .kc-sh b{font-size:16px;font-weight:600;letter-spacing:.2px}
+.kc.ctr.ctr .kc-side .kc-sh span{font-size:12px;color:var(--kc-text-3,rgba(0,0,0,.5))}
+
+/* bg1203：中心页内容分隔同产品页（CON-11）：灰底上一块块白卡片，卡片之间 16px；
+   不再用外层白底大框（hier-box）包住内容、框里再套描边框。卡片标题放在卡片里（14px / 600）。 */
+.kc.ctr.ctr main.kc-main.kc-main>.hier-box{background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;margin-bottom:20px!important}
+.kc.ctr.ctr main.kc-main.kc-main>.hier-box>.hier-in{background:transparent!important;padding:0!important;box-shadow:none!important;border:0!important}
+.kc.ctr.ctr main.kc-main.kc-main>.hier-box>.hier-in>.kc-card,.kc.ctr.ctr main.kc-main.kc-main>.hier-box .ac-col>.kc-card{border:0!important;box-shadow:0 1px 4px rgba(0,0,0,.05)!important;margin:0 0 16px!important}
+.kc.ctr.ctr main.kc-main.kc-main>.hier-box .ac-col>.kc-card{margin:0!important}
+.kc.ctr.ctr main.kc-main.kc-main>.hier-box>.hier-in>:not(.kc-card):not(:last-child){margin-bottom:16px}
+.kc.ctr.ctr .hier-box.bsy .b8.b8{gap:16px!important}
+.kc.ctr.ctr .hier-box.bsy .b8 .b8-hero,.kc.ctr.ctr .hier-box.bsy .b8 .b8-sec{margin:0 0 16px!important;padding:16px 20px 20px!important;background:var(--bg-1,#fff)!important;border:0!important;border-radius:0!important;box-shadow:0 1px 4px rgba(0,0,0,.05)!important}
+.kc.ctr.ctr .hier-box.bsy .b8 .b8-hero+.b8-sec,.kc.ctr.ctr .hier-box.bsy .b8 .b8-sec+.b8-sec{margin-top:0!important}
+.kc.ctr.ctr .hier-box.bsy .b8 .b8-st{position:static!important;height:auto!important;margin:0 0 12px!important;display:flex;align-items:center;justify-content:space-between}
+.kc.ctr.ctr .hier-box.bsy .b8 .b8-st h2,.kc.ctr.ctr .hier-box.bsy .b8 .b8-hero>.b8-lb{position:static!important;height:auto;font-size:14px!important;line-height:22px;font-weight:600!important;color:rgba(0,0,0,.9)!important}
+.kc.ctr.ctr .hier-box.bsy .b8 .b8-hero>.b8-lb{margin:0 0 8px!important}
+.kc.ctr.ctr main.kc-main.kc-main>.hier-box>.hier-in>.ac-stats{margin-bottom:16px!important}
+.kc.ctr.ctr .ac-st b[style*="14px"]{font-size:14px!important;line-height:22px!important;font-weight:500!important}
+.kc.ctr.ctr .hier-box.bsy .b8 .b8-st h2 small{font-weight:400!important;font-size:12px;color:rgba(0,0,0,.5)!important;margin-left:8px}
+
+/* tab1203：中心页卡片顶部页签同产品页（CON-11）：40px 高、14px 字、选中加粗 + 直角 2px 下划线，页签间距 32px。
+   以前是 28px 小页签、2px 圆角、灰底选中，下划线两端是圆的。 */
+.kc.ctr.ctr main.kc-main.kc-main .kc-card.kc-card>.kc-tabs.kc-tabs.kc-tabs{display:flex!important;gap:32px!important;height:40px!important;margin:0!important;padding:0 20px!important;background:none!important;border:0!important;border-bottom:1px solid #e6e9ef!important;box-shadow:none!important;border-radius:0!important}
+.kc.ctr.ctr main.kc-main.kc-main .kc-card.kc-card>.kc-tabs.kc-tabs.kc-tabs>.kc-tab.kc-tab.kc-tab{display:flex!important;align-items:center;gap:6px;height:40px!important;min-width:0!important;padding:0!important;margin:0 0 -1px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:14px!important;font-weight:400!important;color:rgba(0,0,0,.7)!important}
+.kc.ctr.ctr main.kc-main.kc-main .kc-card.kc-card>.kc-tabs.kc-tabs.kc-tabs>.kc-tab.kc-tab.kc-tab.on{font-weight:600!important;color:rgba(0,0,0,.9)!important;background:transparent!important;box-shadow:inset 0 -2px 0 rgba(0,0,0,.9)!important}
+.kc.ctr.ctr main.kc-main.kc-main .kc-card.kc-card>.kc-tabs.kc-tabs.kc-tabs>.kc-tab.kc-tab.kc-tab:hover{background:transparent!important;color:rgba(0,0,0,.9)!important}
+.kc.ctr.ctr main.kc-main.kc-main .kc-card.kc-card>.kc-tabs.kc-tabs.kc-tabs>.kc-tab>.kc-cnt{min-width:0!important;height:auto!important;margin-left:2px!important;padding:0!important;background:none!important;font-size:12px!important;font-weight:400!important;color:rgba(0,0,0,.5)!important}
+.kc.ctr.ctr main.kc-main.kc-main .kc-card.kc-card>.kc-tabs.kc-tabs.kc-tabs>.kc-tab>.kc-cnt.r{color:#f64041!important}
+</style>
+</helmet>
+<div class="kc ux-wrap ctr">
+  <header class="kc-top">
+    <span class="tp-dw"><button class="{{hd.prodCls}}" type="button" aria-expanded="{{hd.prodEx}}" onClick="{{hd.prod}}" aria-label="产品与服务" title="产品与服务"><span class="tp-hb" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <sc-if value="{{hd.prodOn}}" hint-placeholder-val="{{false}}"><div class="tp-dim" onClick="{{hd.close}}"></div><div class="tp-pp" role="dialog" aria-label="产品与服务">
+      <div class="tp-l">
+        <ul class="tp-fix" aria-label="常用入口"><li><a href="ConsoleHome.dc.html"><span class="tp-n"><i class="kc-ic i-grid"></i><b>控制台总览</b></span></a></li><li><a href="AcctProducts.dc.html"><span class="tp-n"><i class="kc-ic i-box"></i><b>我的产品</b></span></a></li><li><a href="SecHome.dc.html"><span class="tp-n"><i class="kc-ic i-shield"></i><b>安全中心</b></span><small class="r">18 条待处理</small></a></li><li><a class="on" href="BillOverview.dc.html"><span class="tp-n"><i class="kc-ic i-doc"></i><b>费用中心</b></span></a></li><li><a href="OrgInfo.dc.html"><span class="tp-n"><i class="kc-ic i-users"></i><b>企业中心</b></span></a></li><li><a href="SupTickets.dc.html"><span class="tp-n"><i class="kc-ic i-help"></i><b>支持中心</b></span></a></li></ul>
+        <h4>最近访问</h4><ul><sc-for list="{{hd.recent}}" as="r" hint-placeholder-count="3"><li><a href="{{r.href}}"><span class="tp-n"><i class="{{r.di}}"></i>{{r.n}}</span><small>{{r.s}}</small></a></li></sc-for></ul>
+        <h4>我的收藏</h4><ul><sc-for list="{{hd.favList}}" as="r" hint-placeholder-count="2"><li><a href="{{r.href}}"><span class="tp-n"><i class="{{r.di}}"></i>{{r.n}}</span><small>{{r.cat}}</small></a></li></sc-for></ul>
+        <sc-if value="{{hd.noFav}}" hint-placeholder-val="{{false}}"><p>点产品右侧的星标收藏</p></sc-if>
+      </div>
+      <div class="tp-r">
+        <label class="tp-q"><i class="fi-i fi-srch"></i><input type="search" aria-label="搜索产品" placeholder="搜索产品，例如 高防、证书、服务器" value="{{hd.pq}}" onChange="{{hd.onPq}}"><small>共 {{hd.allN}} 个产品</small></label>
+        <div class="tp-cols"><sc-for list="{{hd.cats}}" as="c" hint-placeholder-count="4"><div><h5>{{c.n}}</h5><ul><sc-for list="{{c.items}}" as="p" hint-placeholder-count="5"><li><a href="{{p.href}}" title="{{p.s}}"><i class="{{p.di}}"></i><b>{{p.n}}</b><small>{{p.s}}</small></a><button type="button" class="{{p.fc}}" aria-label="{{p.fl}}" onClick="{{p.fav}}"><svg class="rx rx-star" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.0006 18.26L4.94715 22.2082L6.52248 14.2799L0.587891 8.7918L8.61493 7.84006L12.0006 0.5L15.3862 7.84006L23.4132 8.7918L17.4787 14.2799L19.054 22.2082L12.0006 18.26ZM12.0006 15.968L16.2473 18.3451L15.2988 13.5717L18.8719 10.2674L14.039 9.69434L12.0006 5.27502L9.96214 9.69434L5.12921 10.2674L8.70231 13.5717L7.75383 18.3451L12.0006 15.968Z"></path><path class="rx-sf" fill="currentColor" d="M12.0006 18.26L4.94715 22.2082L6.52248 14.2799L0.587891 8.7918L8.61493 7.84006L12.0006 0.5L15.3862 7.84006L23.4132 8.7918L17.4787 14.2799L19.054 22.2082L12.0006 18.26Z"></path></svg></button></li></sc-for></ul></div></sc-for></div>
+        <sc-if value="{{hd.pNone}}" hint-placeholder-val="{{false}}"><div class="tp-none">没有找到「{{hd.pq}}」相关的产品 · <a href="SupTicketNew.dc.html">提交工单</a>或拨打 0577-26676666</div></sc-if>
+      </div>
+      <div class="tp-ft"><span>未开通的产品点击后进入官网产品页了解和购买</span><a href="AcctPurchase.dc.html">选购产品<svg class="rx rx-go" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></a></div>
+    </div></sc-if></span><a class="kc-logo" href="ConsoleHome.dc.html" title="返回德迅云控制台总览"><span class="kc-mark">德</span><span class="kc-ln"><span class="kc-ln-c">费用中心</span><span class="kc-ln-b" aria-hidden="true">德迅云控制台</span></span></a>
+    <nav data-cb="" class="kc-crumb" aria-label="面包屑"><a class="cb-home" href="ConsoleHome.dc.html">首页</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><a href="BillOverview.dc.html">费用中心</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><a href="BillBalance.dc.html">收支明细</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><b>充值</b></nav>
+    <span class="tp-sw"><button class="kc-search tp-sb" type="button" aria-label="全局搜索" onClick="{{hd.srch}}"><svg class="rx rx-q" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z"></path></svg><span>搜索功能、域名、IP、实例或文档</span><kbd>Ctrl K</kbd></button>
+    <sc-if value="{{hd.srchOn}}" hint-placeholder-val="{{false}}"><div class="tp-dim all" onClick="{{hd.close}}"></div><div class="tp-sp" role="dialog" aria-label="全局搜索">
+      <div class="tp-sh"><i class="fi-i fi-srch"></i><input type="search" aria-label="搜索" placeholder="搜功能、域名、IP、实例或文档，例如 封 IP、发票、203.0.113.12" value="{{hd.q}}" onChange="{{hd.onQ}}"><kbd>Esc</kbd></div>
+      <sc-if value="{{hd.hasQ}}" hint-placeholder-val="{{false}}"><div class="tp-st"><sc-for list="{{hd.stabs}}" as="t" hint-placeholder-count="4"><button type="button" class="{{t.cls}}" onClick="{{t.go}}">{{t.n}}<span>{{t.c}}</span></button></sc-for></div></sc-if>
+      <div class="tp-sbd">
+        <sc-if value="{{hd.noQ}}" hint-placeholder-val="{{true}}">
+          <h6>试试搜</h6><div class="tp-chips"><sc-for list="{{hd.tries}}" as="t" hint-placeholder-count="4"><button type="button" onClick="{{t.go}}">{{t.n}}</button></sc-for></div>
+          <h6>最近访问<a href="#" onClick="{{hd.toProd}}">按产品浏览 ›</a></h6><ul class="tp-rs tp-g"><sc-for list="{{hd.sRecent}}" as="r" hint-placeholder-count="3"><li class="{{r.lc}}"><a href="{{r.href}}"><i><span class="{{r.ic}}"></span></i><span><b>{{r.n}}</b><small>{{r.p}}</small></span><em>{{r.e}}</em></a></li></sc-for></ul>
+          <h6>快捷操作</h6><ul class="tp-rs tp-g"><sc-for list="{{hd.quick}}" as="r" hint-placeholder-count="3"><li><a href="{{r.href}}"><i><span class="{{r.ic}}"></span></i><span><b>{{r.n}}</b><small>{{r.p}}</small></span><em>{{r.e}}</em></a></li></sc-for></ul>
+        </sc-if>
+        <sc-if value="{{hd.isIp}}" hint-placeholder-val="{{false}}"><h6><span>对 IP {{hd.q}} 可以</span></h6><ul class="tp-rs"><sc-for list="{{hd.ipActs}}" as="r" hint-placeholder-count="3"><li><a href="{{r.href}}"><i><span class="{{r.ic}}"></span></i><span><b>{{r.n}}</b><small>{{r.p}}</small></span><em class="go">{{r.e}}</em></a></li></sc-for></ul></sc-if>
+        <sc-for list="{{hd.groups}}" as="g" hint-placeholder-count="0"><h6>{{g.n}}<span>{{g.c}} 条</span></h6><ul class="tp-rs"><sc-for list="{{g.items}}" as="r" hint-placeholder-count="3"><li class="{{r.lc}}"><a href="{{r.href}}"><i><span class="{{r.ic}}"></span></i><span><b>{{r.n}}</b><small>{{r.p}}</small></span><em>{{r.e}}</em></a></li></sc-for></ul></sc-for>
+        <sc-if value="{{hd.sNone}}" hint-placeholder-val="{{false}}"><div class="tp-empty"><b>没有找到「{{hd.q}}」</b><p>换个说法试试，或者让我们帮你找</p><div><a class="kc-btn" href="../Docs.dc.html?product=billing" target="_blank" rel="noopener">搜帮助文档<svg class="dx-ext" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6V8H5V19H16V14H18V20C18 20.5523 17.5523 21 17 21H4C3.44772 21 3 20.5523 3 20V7C3 6.44772 3.44772 6 4 6H10ZM21 3V11H19L18.9999 6.413L11.2071 14.2071L9.79289 12.7929L17.5849 5H13V3H21Z"></path></svg></a><a class="kc-btn" href="SupTicketNew.dc.html">提交工单</a><span class="kc-btn dis">7×24 热线 0577-26676666</span></div></div></sc-if>
+      </div>
+      <div class="tp-sf"><span>Ctrl K 随时打开</span><span>Esc 关闭</span><a href="#" onClick="{{hd.toProd}}">按产品浏览<svg class="rx rx-go" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></a></div>
+    </div></sc-if></span>
+    <nav class="kc-tl ac-tl" aria-label="快捷入口">
+      <a href="SupTickets.dc.html">工单</a><a href="../Docs.dc.html?product=billing" target="_blank" rel="noopener">文档<svg class="dx-ext" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6V8H5V19H16V14H18V20C18 20.5523 17.5523 21 17 21H4C3.44772 21 3 20.5523 3 20V7C3 6.44772 3.44772 6 4 6H10ZM21 3V11H19L18.9999 6.413L11.2071 14.2071L9.79289 12.7929L17.5849 5H13V3H21Z"></path></svg></a>
+      <span class="ac-dw"><button type="button" class="{{hd.feeCls}}" aria-expanded="{{hd.feeEx}}" onClick="{{hd.fee}}">费用</button>
+        <sc-if value="{{hd.feeOn}}" hint-placeholder-val="{{false}}"><div class="ac-pop" role="dialog" aria-label="费用">
+          <div class="ac-ph"><small>待付款（1 笔）</small><b class="amt">¥ 320.00</b><em>对公转账 · 另有 1 笔汇款核验未匹配，补充信息即可</em>
+            <div class="ac-pbtn"><a class="kc-btn" href="BillPay.dc.html">付款管理</a><a class="kc-btn pri" href="BillPayment.dc.html">去付款</a></div></div>
+          <ul class="ac-rows">
+            <li><a href="BillPay.dc.html">付款核验中<em>1 笔 · ¥4,200.00</em><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i></a></li>
+            <li><a href="AcctSubs.dc.html">即将到期<em>5 项 · 30 天内</em><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i></a></li>
+            <li><a href="BillInvoice.dc.html">可开票金额<em>¥1,169.84</em><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i></a></li>
+            <li><a href="BillCoupons.dc.html">代金券<em>1 张可用</em><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i></a></li>
+          </ul>
+          <div class="ac-qk"><a href="BillOrders.dc.html">我的订单</a><a href="BillInvoice.dc.html">发票</a><a href="BillContract.dc.html">合同</a><a href="BillOverview.dc.html">账务概览</a></div>
+          <div class="ac-pf" style="justify-content:center"><a href="BillOverview.dc.html">进入费用中心<svg class="rx rx-go" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></a></div>
+        </div></sc-if></span>
+      <span class="ac-dw"><button type="button" class="{{hd.msgCls}}" aria-expanded="{{hd.msgEx}}" onClick="{{hd.msg}}">消息<sc-if value="{{hd.hasUnread}}" hint-placeholder-val="{{true}}"><i class="ac-bdg">{{hd.unread}}</i></sc-if></button>
+        <sc-if value="{{hd.msgOn}}" hint-placeholder-val="{{false}}"><div class="ac-pop" role="dialog" aria-label="消息">
+          <div class="ac-mh"><b>消息 · {{hd.unread}} 条未读</b><a href="Notifications.dc.html">消息设置</a></div>
+          <div class="ac-mtabs"><sc-for list="{{hd.mtabs}}" as="t" hint-placeholder-count="4"><button type="button" class="{{t.cls}}" onClick="{{t.go}}">{{t.n}}</button></sc-for></div>
+          <ul class="ac-ml"><sc-for list="{{hd.msgs}}" as="m" hint-placeholder-count="5"><li class="{{m.lc}}"><a href="{{m.href}}"><i class="{{m.dot}}"></i><b><span>{{m.c}}</span>{{m.t}}</b><time>{{m.d}}</time><small>{{m.s}}</small></a></li></sc-for></ul>
+          <div class="ac-pf"><button type="button" onClick="{{hd.readAll}}">全部已读</button><a href="Notifications.dc.html">查看全部消息<svg class="rx rx-go" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></a></div>
+        </div></sc-if></span>
+      <span class="ac-dw"><button type="button" class="{{hd.meCls}}" aria-expanded="{{hd.meEx}}" onClick="{{hd.me}}"><span class="kc-user"><b>demo_user</b><small>德迅科技 · 主账号</small></span><span class="kc-av" aria-hidden="true">德</span></button>
+        <sc-if value="{{hd.meOn}}" hint-placeholder-val="{{false}}"><div class="ac-pop" role="dialog" aria-label="账户" style="width:300px">
+          <div class="ac-uh"><span class="kc-av">德</span><div><b>demo_user</b><span class="kc-tag info">主账号</span><small>账号 ID 100014655316 · 德迅科技</small></div></div><div class="cnav-me"><a href="BillOverview.dc.html"><i class="kc-ic i-doc"></i><b>费用中心</b><small>订单 · 付款 · 发票</small></a><a href="OrgInfo.dc.html"><i class="kc-ic i-users"></i><b>企业中心</b><small>认证 · 成员 · 权限</small></a><a href="SupTickets.dc.html"><i class="kc-ic i-help"></i><b>支持中心</b><small>工单 · 消息 · 文档</small></a></div>
+          <ul class="ac-rows">
+            <li><a href="OrgInfo.dc.html">企业信息与认证<em><span class="kc-tag ok">已认证</span></em></a></li>
+            <li><a href="OrgSecurity.dc.html">安全设置<em>账号安全分 81</em><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i></a></li>
+            <li><a href="OrgMembers.dc.html">成员管理<em>5 人</em><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i></a></li>
+            
+          </ul>
+          <ul class="ac-rows" style="border-bottom:0">
+            <li><a href="#">切换账号</a></li>
+            <li><a href="#">退出登录</a></li>
+          </ul>
+        </div></sc-if></span>
+    </nav>
+    <sc-if value="{{hd.any}}" hint-placeholder-val="{{false}}"><div class="ac-mask" onClick="{{hd.close}}"></div></sc-if>
+  </header>
+  <div class="kc-body"><input type="checkbox" id="kcf-BillRecharge" class="kc-fold-ck" aria-label="收起左侧菜单"><aside class="kc-side ctr-side" aria-label="费用中心菜单"><div class="kc-sh"><b>费用中心</b><span>德迅科技 · 余额 ¥1,260.00</span></div><nav class="kc-nv" aria-label="费用中心菜单"><a class="kc-it" href="BillOverview.dc.html"><i class="kc-ic i-grid"></i><span>概览</span></a><a class="kc-it" href="BillOrders.dc.html"><i class="kc-ic i-doc"></i><span>订单</span></a><a class="kc-it" href="BillPay.dc.html"><i class="kc-ic i-check"></i><span>付款</span></a><a class="kc-it on" href="BillBalance.dc.html" aria-current="page"><i class="kc-ic i-chart"></i><span>收支明细</span></a><a class="kc-it" href="BillInvoice.dc.html"><i class="kc-ic i-layers"></i><span>发票</span></a><a class="kc-it" href="BillContract.dc.html"><i class="kc-ic i-policy"></i><span>合同</span></a><a class="kc-it" href="BillCoupons.dc.html"><i class="kc-ic i-box"></i><span>代金券</span></a><a class="kc-it" href="BillPoints.dc.html"><i class="kc-ic i-pulse"></i><span>积分</span></a><a class="kc-it" href="BillInvite.dc.html"><i class="kc-ic i-users"></i><span>邀请返利</span></a></nav><div class="kc-foldbar"><label for="kcf-BillRecharge" class="kc-fold" title="收起菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label></div></aside><label for="kcf-BillRecharge" class="kc-unfold" title="展开菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label>
+    <main data-pg="BillRecharge" class="kc-main">
+      <div class="kc-hd">
+        <div class="kc-hdl"><div><h1 class="kc-h1">充值</h1><p class="kc-desc">给账户余额充值，余额可以支付新购、续费和升级。</p></div></div>
+        <div class="kc-btns"><a class="kc-btn" href="BillBalance.dc.html">收支明细</a></div>
+      </div>
+      <sc-if value="{{rpDone}}" hint-placeholder-val="{{false}}">
+      <div class="rp"><div class="rp-ok"><h2>充值成功</h2><span>款项已计入账户余额，可以用来支付订单</span>
+        <dl><dt>充值金额</dt><dd>{{rpDoneAmt}}</dd><dt>支付方式</dt><dd>{{rpDoneWay}}</dd><dt>当前余额</dt><dd>{{rpBalT}}</dd></dl>
+        <div><a class="kc-btn pri" href="BillBalance.dc.html">查看收支明细</a><button class="kc-btn" type="button" onClick="{{rpAgain}}">继续充值</button><a class="kc-btn" href="BillInvoiceApply.dc.html">申请发票</a></div></div></div>
+      </sc-if>
+      <sc-if value="{{rpForm}}" hint-placeholder-val="{{true}}">
+      <div class="rp">
+        <div class="rp-tip" role="note"><b>充值说明<button type="button" onClick="{{rpTipTog}}">{{rpTipT}}</button></b>
+          <sc-if value="{{rpTipOn}}" hint-placeholder-val="{{true}}"><ol>
+            <li>充值金额最少 1 元，只能是整数。</li>
+            <li>在线支付（支付宝、微信支付、银联）付款成功后实时到账；对公转账需要财务核验，到账后计入余额。</li>
+            <li>充值后需要发票，在「发票」里<a href="BillInvoiceApply.dc.html">申请发票</a>。</li>
+            <li>付款后没有到账，联系在线客服或<a href="SupTicketNew.dc.html">提交工单</a>。</li>
+          </ol></sc-if>
+        </div>
+        <section class="rp-box"><h2>可用余额</h2>
+          <div class="rp-bal"><b><small>¥</small>{{rpBalN}}</b><span>余额来自充值、多汇的款项、退款和旧账户迁入</span><a href="BillBalance.dc.html">查看收支明细</a></div>
+        </section>
+        <section class="rp-box"><h2>充值方式<a href="SupTicketNew.dc.html">充值遇到问题？</a></h2>
+          <div class="rp-ways" role="radiogroup" aria-label="充值方式">
+            <button type="button" role="radio" class="{{rpOnlineCls}}" aria-checked="{{rpOnlineOn}}" onClick="{{rpPickOnline}}"><b>在线支付<em>实时到账</em></b><p>支付宝、微信扫码或银联在线付款，付款成功后余额立即增加。</p><span class="rp-pays"><i class="ali">支付宝</i><i class="wx">微信支付</i><i class="up">银联</i></span></button>
+            <button type="button" role="radio" class="{{rpTrCls}}" aria-checked="{{rpTrOn}}" onClick="{{rpPickTr}}"><b>对公转账<em class="w">1–2 个工作日</em></b><p>从企业对公账户转到下面的收款账户，财务核验后计入余额。</p><span class="rp-pays"><i>企业网银</i></span></button>
+          </div>
+          <sc-if value="{{rpTr}}" hint-placeholder-val="{{false}}">
+          <div class="rp-tr">
+            <ul class="b8-acc"><sc-for list="{{accRows}}" as="a" hint-placeholder-count="3"><li><span>{{a.k}}</span><b>{{a.v}}</b><a href="#" onClick="{{a.cp}}">{{a.ct}}</a></li></sc-for></ul>
+            <ol class="b8-flow"><li><b>对公转账</b>转到上面的账户</li><li><b>财务核验</b>1–2 个工作日</li><li><b>计入余额</b>短信通知</li></ol>
+          </div>
+          </sc-if>
+        </section>
+        <sc-if value="{{rpOnline}}" hint-placeholder-val="{{true}}">
+        <section class="rp-box"><h2>充值金额</h2>
+          <div class="rp-f"><span>充值金额</span><div>
+            <label class="{{rpAmtCls}}"><em>¥</em><input type="text" inputmode="numeric" aria-label="充值金额" placeholder="最少 1 元" value="{{rpAmt}}" onChange="{{rpSet}}"></label>
+            <p class="{{rpHCls}}">{{rpHint}}</p>
+            <div class="rp-qk"><sc-for list="{{rpQuick}}" as="q" hint-placeholder-count="4"><button type="button" onClick="{{q.go}}">{{q.t}}</button></sc-for></div>
+          </div></div>
+        </section>
+        </sc-if>
+      </div>
+      <div class="rp-ft"><span>{{rpFtL}}</span><b>{{rpFtV}}</b><a href="BillBalance.dc.html" style="margin-left:auto;color:#1664ff;text-decoration:none">取消</a><button class="kc-btn pri" type="button" style="margin-left:0" onClick="{{rpGo}}">{{rpGoT}}</button></div>
+      </sc-if>
+    </main>
+  </div>
+  <sc-if value="{{rpQr}}" hint-placeholder-val="{{false}}">
+  <div class="rp-mask" onClick="{{rpQrX}}"></div>
+  <div class="rp-dlg" role="dialog" aria-label="在线支付">
+    <header><span>在线支付</span><button type="button" aria-label="关闭" onClick="{{rpQrX}}">×</button></header>
+    <div class="kc-rbtn" role="radiogroup" aria-label="支付方式"><sc-for list="{{rpPays}}" as="w" hint-placeholder-count="2"><button type="button" role="radio" class="{{w.cls}}" aria-checked="{{w.on}}" onClick="{{w.go}}">{{w.n}}</button></sc-for></div>
+    <div class="rp-qr"><span>应付金额</span><b>{{rpAmtT}}</b><sc-if value="{{rpScan}}" hint-placeholder-val="{{true}}"><div class="rp-code" role="img" aria-label="付款码（示意）"></div><span>打开{{rpPayN}}扫一扫付款</span></sc-if><sc-if value="{{rpUp}}" hint-placeholder-val="{{false}}"><div class="rp-up"><i aria-hidden="true"></i><button class="kc-btn pri" type="button" onClick="{{rpUpGo}}">{{rpUpT}}</button><span>{{rpUpS}}</span></div><span>在银联支付页用银行卡或网银付款</span></sc-if><p>支付完成前不要关闭这个窗口</p></div>
+    <footer><button class="kc-btn" type="button" onClick="{{rpQrX}}">返回修改</button><button class="kc-btn pri" type="button" onClick="{{rpPaid}}">我已完成支付</button></footer>
+  </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  __di(n) { const k = {"服务器": "idc", "应用加速": "scdn", "WAAP 全站防护": "waf", "弹性云服务器": "idc", "裸金属服务器": "idc", "DDoS 高防 IP": "ddos", "游戏盾": "game", "SCDN": "scdn", "Web 应用防火墙": "waf", "SSL 证书": "ssl", "漏洞扫描 VSS": "vss", "漏洞扫描": "vss", "德迅安全卫士": "host", "德迅零域": "zero", "德迅蜂巢": "hive", "德迅猎鹰": "falcon", "德迅云眼": "eye", "德迅云图": "tu", "态势感知": "situ", "等保合规": "djbh", "等保咨询": "djbh", "日志审计": "log", "数据库审计": "db", "应用加固": "harden", "身份核验": "idv", "服务器租用": "idc", "云服务器": "ecs", "弹性云": "elastic", "裸金属": "metal", "机柜托管": "rack", "我的订单": "order", "发票管理": "invoice", "我的工单": "ticket", "成员管理": "member", "SCDN · 域名管理": "scdn", "费用": "order", "用户中心": "member", "付款管理": "order", "申请开票": "invoice"}[n]; return k ? 'dt dt-' + k : ''; }
+
+  /* top70 */
+  componentDidMount() { if (document.querySelectorAll('.kc-top').length !== 1) return; this._tk = (e) => { if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); this.setState({ dd: 'srch', gq: '' }); } else if (e.key === 'Escape' && (this.state || {}).dd) this.setState({ dd: '' }); }; document.addEventListener('keydown', this._tk); }
+  componentWillUnmount() { if (this._tk) document.removeEventListener('keydown', this._tk); }
+  _top() {
+    const st = this.state || {}; const dd = st.dd || ''; const ev = (e) => { if (e && e.preventDefault) e.preventDefault(); };
+    const tog = (v) => (e) => { ev(e); this.setState({ dd: dd === v ? '' : v, gq: '', gpq: '' }); };
+    // 产品切换
+    const P = [['云安全', [['DDoS 高防 IP', '大流量攻击清洗', 'DdosInstances.dc.html', 1, 'ddos 高防'], ['游戏盾', '游戏 TCP/UDP 防护', 'GameAccess.dc.html', 1, 'game'], ['SCDN', '加速 + Web 防护', 'Main.dc.html', 1, 'cdn 加速 域名 证书'],
+        ['应用加速', '跨地域跨运营商加速', 'AccPanel.dc.html', 1, '加速'], ['WAAP 全站防护', 'Web 与 API 一体防护', 'ScdnOverview.dc.html', 1, 'waap api'], ['Web 应用防火墙', 'WAF', 'ScdnWaf.dc.html', 1, 'waf'], ['SSL 证书', 'HTTPS 加密', 'SslCerts.dc.html', 1, '证书 https ssl']]],
+      ['主机安全', [['德迅安全卫士', '安全中心 · 主机安全', 'SecHome.dc.html', 1, '主机 hids 卫士 安全中心 告警 漏洞 基线 入侵']]],
+      ['业务安全', [['德迅云眼', '网站安全监测', 'EyeRisk.dc.html', 1, '监测 暗链 篡改'], ['德迅云图', '威胁检测与分析', 'AtlasHome.dc.html', 0, '威胁'], ['态势感知', '安全态势总览', 'SituOverview.dc.html', 1, '态势'], ['德迅蜂巢', '容器安全', 'BeeHome.dc.html', 0, '容器 k8s'], ['德迅零域', '微隔离', 'MicroHome.dc.html', 0, '微隔离'], ['德迅猎鹰', '云蜜罐', 'HoneyHome.dc.html', 0, '蜜罐']]],
+      ['安全运营', [['漏洞扫描 VSS', '网站与主机漏洞', 'VssTasks.dc.html', 1, 'vss 漏洞'], ['等保合规', '等保咨询与测评', 'DjbhServices.dc.html', 1, '等保']]],
+      ['服务器', [['服务器租用', '高防 / BGP 物理服务器', 'IdcServers.dc.html?type=idc', 1, '服务器租用 服务器 主机 idc 重装 重启 高防服务器 物理服务器'], ['弹性云服务器', '按月计费 · 可升降配', 'IdcServers.dc.html?type=ecs', 1, '弹性云 云服务器 ecs 服务器 主机 快照 磁盘'], ['裸金属服务器', '独享物理机', 'IdcServers.dc.html?type=bm', 1, '裸金属 物理机 独享 服务器 bm']]]];
+    const favs = st.pfav || ['DDoS 高防 IP', '服务器租用', '弹性云服务器']; const pq = (st.gpq || '').trim().toLowerCase();
+    let openN = 0, allN = 0; const favList = [];
+    const cats = P.map(([cn, ps]) => ({ n: cn, items: ps.filter(([n, s, href, op, al]) => { allN++; if (op) openN++; if (favs.indexOf(n) >= 0) favList.push({ n, di: this.__di(n), cat: cn, href }); return !pq || (n + ' ' + s + ' ' + al).toLowerCase().indexOf(pq) >= 0; })
+      .map(([n, s, href, op]) => { const on = favs.indexOf(n) >= 0; return { n, di: this.__di(n), s: s || cn, href, st: op ? '已开通' : '未开通', tc: op ? 'kc-tag ok' : 'kc-tag mut', fc: on ? 'on' : '', star: on ? '★' : '☆', fl: on ? '取消收藏' : '收藏',
+        fav: (e) => { ev(e); this.setState({ pfav: on ? favs.filter((x) => x !== n) : favs.concat([n]) }); } }; }) })).filter((c) => c.items.length);
+    const recent = [['SCDN', '域名管理', 'Main.dc.html'], ['DDoS 高防 IP', '高防-002', 'DdosInstanceDetail.dc.html'], ['服务器', 'web-prod-01', 'IdcServerDetail.dc.html']].map(([n, s, href]) => ({ n, di: this.__di(n), s, href }));
+    // 全局搜索
+    const q = st.gq || ''; const ql = q.trim().toLowerCase(); const stab = st.gstab || '全部';
+    const F = [['域名管理', 'SCDN', 'Main.dc.html', 'link', '域名 cdn 接入'], ['添加域名', 'SCDN › 域名管理', 'Main.dc.html', 'link', '接入 cname'], ['证书管理', 'SCDN', 'ScdnCerts.dc.html', 'lock', '证书 ssl https'],
+      ['访问控制 · IP 黑名单', 'SCDN › 防护策略', 'ScdnAcl.dc.html', 'shield', '封 ip 封禁 黑名单 拉黑'], ['实例列表', 'DDoS 高防 IP', 'DdosInstances.dc.html', 'box', '高防 实例'], ['攻击报表', 'DDoS 高防 IP › 日志与报表', 'DdosReport.dc.html', 'chart', '攻击 报表 流量'],
+      ['防护策略', 'DDoS 高防 IP', 'DdosPolicy.dc.html', 'shield', '策略 清洗 cc'], ['应用接入', '游戏盾', 'GameAccess.dc.html', 'link', '游戏 sdk'], ['转发规则', '游戏盾', 'GameRules.dc.html', 'shield', '规则 转发'],
+      ['风险中心', '德迅云眼', 'EyeRisk.dc.html', 'shield', '风险 暗链 篡改 漏洞'], ['监测资产', '德迅云眼', 'EyeAssets.dc.html', 'layers', '资产 监测'],
+      ['服务器列表', '服务器', 'IdcServers.dc.html', 'box', '服务器 主机 idc'], ['服务器租用', '服务器', 'IdcServers.dc.html?type=idc', 'box', '服务器租用 物理服务器 idc'], ['弹性云服务器', '服务器', 'IdcServers.dc.html?type=ecs', 'box', '弹性云 云服务器 ecs'], ['裸金属服务器', '服务器', 'IdcServers.dc.html?type=bm', 'box', '裸金属 物理机 bm'], ['重装系统', '服务器租用 › web-prod-01', 'IdcReinstall.dc.html', 'gear', '重装 系统 镜像 os'], ['重启服务器', '服务器租用 › web-prod-01', 'IdcServerDetail.dc.html', 'gear', '重启 关机'],
+      ['我的订单', '费用', 'BillOrders.dc.html', 'doc', '订单'], ['合并付款', '费用', 'BillPayment.dc.html', 'doc', '付款 转账 对公'], ['申请开票', '费用 › 发票管理', 'BillInvoiceApply.dc.html', 'doc', '发票 开票 专票'],
+      ['续费', '我的产品 › 订阅与资源', 'AcctSubs.dc.html', 'box', '续费 到期'], ['提交工单', '支持服务', 'SupTicketNew.dc.html', 'help', '工单 客服 报障'], ['成员管理', '企业', 'OrgMembers.dc.html', 'users', '成员 子用户 权限'],
+      ['安全设置', '企业', 'OrgSecurity.dc.html', 'lock', '密码 二次验证 微信 手机'], ['企业认证', '企业', 'OrgVerify.dc.html', 'users', '认证 营业执照'], ['消息', '消息中心', 'Notifications.dc.html', 'bell', '消息 通知 告警']];
+    const R = [['高防-002', 'DDoS 高防 IP · 203.0.113.12 · 攻击中', 'DdosInstanceDetail.dc.html', 'box', '203.0.113.12 ddos-9c0b44'], ['高防-003', 'DDoS 高防 IP · 203.0.113.13', 'DdosInstanceDetail.dc.html', 'box', '203.0.113.13 ddos-1e8d07'],
+      ['web-prod-01', '服务器租用 · 203.0.113.12', 'IdcServerDetail.dc.html', 'box', 'idc-wz-0193 203.0.113'], ['db-01', '服务器租用 · 203.0.113.13', 'IdcServerDetail.dc.html', 'box', 'idc-wz-0194'],
+      ['shop.example.com', 'SCDN 域名 · 证书 8 天后到期', 'ScdnDomainDetail.dc.html', 'link', 'shop'], ['api.example.com', 'SCDN 域名 · 正被 CC 攻击', 'ScdnDomainDetail.dc.html', 'link', 'api'],
+      ['www.example.com', '德迅云眼资产 · 首页暗链', 'EyeAssetDetail.dc.html', 'layers', 'www'], ['DX20261024001', '订单 · 核验未匹配', 'BillPayFix.dc.html', 'doc', '订单'], ['TK-20261019-0003', '工单 · web-prod-01 网络不通', 'SupTickets.dc.html', 'help', '工单']];
+    const DC = [['回源 502 怎么排查', 'SCDN 文档', '../Docs.dc.html?product=scdn&q=%E5%9B%9E%E6%BA%90%20502%20%E6%80%8E%E4%B9%88%E6%8E%92%E6%9F%A5', 'doc', '502 回源'], ['如何修改 CNAME 接入 SCDN', 'SCDN 文档', '../Docs.dc.html?product=scdn&q=%E5%A6%82%E4%BD%95%E4%BF%AE%E6%94%B9%20CNAME%20%E6%8E%A5%E5%85%A5%20SCDN', 'doc', 'cname 接入 域名'], ['重装系统会清空哪些数据', '服务器租用文档', '../Docs.dc.html?product=idc&q=%E9%87%8D%E8%A3%85%E7%B3%BB%E7%BB%9F%E4%BC%9A%E6%B8%85%E7%A9%BA%E5%93%AA%E4%BA%9B%E6%95%B0%E6%8D%AE', 'doc', '重装 数据'],
+      ['如何封禁 IP', '防护策略文档', '../Docs.dc.html?product=ddos&q=%E5%A6%82%E4%BD%95%E5%B0%81%E7%A6%81%20IP', 'doc', '封 ip 黑名单'], ['对公转账多久核验到账', '账务文档', '../Docs.dc.html?product=billing&q=%E5%AF%B9%E5%85%AC%E8%BD%AC%E8%B4%A6%E5%A4%9A%E4%B9%85%E6%A0%B8%E9%AA%8C%E5%88%B0%E8%B4%A6', 'doc', '转账 付款 核验'], ['专票需要哪些资料', '发票文档', '../Docs.dc.html?product=billing&q=%E4%B8%93%E7%A5%A8%E9%9C%80%E8%A6%81%E5%93%AA%E4%BA%9B%E8%B5%84%E6%96%99', 'doc', '发票 专票']];
+    const hit = (x) => !ql || (x[0] + ' ' + x[1] + ' ' + x[4]).toLowerCase().indexOf(ql) >= 0;
+    const mk = (e) => ([n, p, href, ic]) => ({ n, p, href, ic: 'fi-i fi-s' + ic, e, lc: '' });
+    const G0 = [['功能', F.filter(hit).map(mk('功能'))], ['资源', R.filter(hit).map(mk('资源'))], ['文档', DC.filter(hit).map(mk('文档'))]];
+    const isIp = /^\d{1,3}(\.\d{1,3}){1,3}\.?$/.test(q.trim());
+    const total = G0.reduce((a, g) => a + g[1].length, 0);
+    const stabs = ['全部', '功能', '资源', '文档'].map((n) => ({ n, c: n === '全部' ? total : (G0.find((g) => g[0] === n) || ['', []])[1].length, cls: n === stab ? 'on' : '', go: () => this.setState({ gstab: n }) }));
+    const groups = ql ? G0.filter((g) => g[1].length && (stab === '全部' || g[0] === stab)).map(([n, items]) => ({ n, c: items.length, items: stab === '全部' ? items.slice(0, 4) : items })) : [];
+    if (groups[0] && groups[0].items[0]) groups[0].items[0].lc = 'on';
+    const ipActs = isIp ? [['查拦截记录', '在 SCDN 和 DDoS 高防日志里查这个 IP', 'DdosLogs.dc.html', 'chart', '查看'], ['加入黑名单', '在访问控制里封禁这个 IP', '#', 'shield', '封禁'], ['查看所属实例', '如果是你的高防 IP 或服务器 IP', 'DdosInstances.dc.html', 'box', '打开']]
+      .map(([n, p, href, ic, e]) => ({ n, p, href, ic: 'fi-i fi-s' + ic, e })) : [];
+    const tries = ['封 IP', '发票', '203.0.113.12', '重装'].map((n) => ({ n, go: () => this.setState({ gq: n, gstab: '全部' }) }));
+    const sRecent = [['域名管理', 'SCDN', 'Main.dc.html', 'link', '10 分钟前'], ['攻击报表', 'DDoS 高防 IP', 'DdosReport.dc.html', 'chart', '1 小时前'], ['web-prod-01', '服务器租用', 'IdcServerDetail.dc.html', 'box', '昨天']]
+      .map(([n, p, href, ic, e], i) => ({ n, p, href, ic: 'fi-i fi-s' + ic, e, lc: i ? '' : 'on' }));
+    const quick = [['添加域名', 'SCDN', 'Main.dc.html', 'link', ''], ['提交工单', '支持服务', 'SupTicketNew.dc.html', 'help', ''], ['续费到期资源', '5 项 30 天内到期', 'AcctSubs.dc.html', 'box', '']].map(([n, p, href, ic, e]) => ({ n, p, href, ic: 'fi-i fi-s' + ic, e }));
+    return { prodOn: dd === 'prod', prodEx: dd === 'prod' ? 'true' : 'false', prodCls: dd === 'prod' ? 'kc-prod on' : 'kc-prod', prod: tog('prod'),
+      cats, recent, favList, noFav: !favList.length, pq: st.gpq || '', onPq: (e) => this.setState({ gpq: e && e.target ? e.target.value : '' }), openN, allN, pNone: !cats.length,
+      srchOn: dd === 'srch', srch: tog('srch'), q, onQ: (e) => this.setState({ gq: e && e.target ? e.target.value : '', gstab: '全部' }), hasQ: !!ql && !isIp, noQ: !ql, isIp, ipActs, stabs, groups,
+      sNone: !!ql && !isIp && !total, tries, sRecent, quick, toProd: (e) => { ev(e); this.setState({ dd: 'prod', gq: '' }); } };
+  }
+  /* /top70 */
+  /* hdr62 */
+  renderVals() { if (typeof window !== 'undefined' && !window.__dx88) (function () {
+  if (window.__dx88) return; window.__dx88 = 1;
+  var D = document;
+  // ni1204：数字输入框（kc-ni）的交互：− / + 按住连发，↑↓ 一步、PgUp / PgDn 十步、Home / End 到上下限，失焦时夹到上下限并按千分位显示；到上下限的按钮变灰；数值变化时从变化方向滚入
+  (function () { if (window.__ni1204) return; window.__ni1204 = 1; var D = document;
+    var num = function (i, k, d) { var v = parseFloat(i.closest('.kc-ni').getAttribute('data-' + k)); return isNaN(v) ? d : v; };
+    var lim = function (i) { return { lo: num(i, 'min', -Infinity), hi: num(i, 'max', Infinity), st: num(i, 'step', 1) }; };
+    var read = function (t) { t = String(t == null ? '' : t).replace(/[\s,，]/g, ''); if (t === '') return null; if (!/^[-−]?\d*\.?\d+$|^[-−]?\d+\.$/.test(t)) return NaN; return Number(t.replace('−', '-')); };
+    var fmt = function (v, st) { var d = (String(st).split('.')[1] || '').length; return v.toLocaleString('zh-CN', { minimumFractionDigits: d, maximumFractionDigits: Math.max(d, 4) }); };
+    var setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    var put = function (i, v) { var L = lim(i); var s = v === null ? '' : fmt(v, L.st); if (i.value === s) return; setter.call(i, s); i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); sync(i.closest('.kc-ni')); };
+    var roll = function (i, dir) { if (!i.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+      i.animate([{ transform: 'translateY(' + dir * 5 + 'px)', opacity: 0.35, filter: 'blur(1.5px)' }, { transform: 'none', opacity: 1, filter: 'none' }], { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }); };
+    var round = function (v, st) { var d = Math.max(10, (String(st).split('.')[1] || '').length); return Number(v.toFixed(Math.min(d, 15))); };
+    var clamp = function (v, L) { return Math.min(L.hi, Math.max(L.lo, v)); };
+    var inp = function (ni) { return ni && ni.querySelector('input'); };
+    var off = function (ni) { var i = inp(ni); return !i || i.disabled || i.readOnly || ni.classList.contains('kc-ni-dis'); };
+    // 一步：从当前值（或正在输入的值）对齐到步长网格；空值从下限（或 0）开始
+    var nudge = function (ni, dir, by) { if (off(ni)) return false; var i = inp(ni), L = lim(i); by = by || L.st;
+      var cur = read(i.value); var o = isFinite(L.lo) ? L.lo : 0; var nx;
+      if (cur === null || isNaN(cur)) nx = clamp(o, L);
+      else if (by !== L.st) nx = clamp(round(o + Math.round((cur + dir * by - o) / L.st) * L.st, L.st), L);
+      else { var k = (cur - o) / by; nx = clamp(round(o + (dir > 0 ? Math.floor(k + 1e-9) + 1 : Math.ceil(k - 1e-9) - 1) * by, by), L); }
+      if (nx === cur) return false; put(i, nx); roll(i, dir); return true; };
+    var commit = function (ni) { var i = inp(ni); if (!i) return; var L = lim(i); var v = read(i.value);
+      if (v === null) { if (ni.hasAttribute('data-empty')) return; v = i.__ni0 != null ? i.__ni0 : (isFinite(L.lo) ? L.lo : 0); }
+      if (isNaN(v)) v = i.__ni0 != null ? i.__ni0 : (isFinite(L.lo) ? L.lo : 0);
+      v = clamp(round(Math.round(v / L.st) * L.st, L.st), L); put(i, v); sync(ni); };
+    var sync = function (ni) { if (!ni) return; var i = inp(ni); if (!i) return; var L = lim(i); var v = read(i.value);
+      i.setAttribute('role', 'spinbutton'); i.setAttribute('autocomplete', 'off'); i.setAttribute('inputmode', L.lo < 0 ? 'text' : (String(L.st).indexOf('.') >= 0 ? 'decimal' : 'numeric'));
+      if (v !== null && !isNaN(v)) i.setAttribute('aria-valuenow', v); else i.removeAttribute('aria-valuenow');
+      if (isFinite(L.lo)) i.setAttribute('aria-valuemin', L.lo); if (isFinite(L.hi)) i.setAttribute('aria-valuemax', L.hi);
+      [].slice.call(ni.querySelectorAll('.kc-ni-b')).forEach(function (b) { var d = +b.getAttribute('data-d'); var stop = off(ni) || (v !== null && !isNaN(v) && (d > 0 ? v >= L.hi : v <= L.lo));
+        if (stop) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled'); }); };
+    // 按住连发：先停 400ms，然后 120ms 一次并逐渐加快到 40ms；到上下限自动停
+    var hold = null; var stop = function () { if (hold) clearTimeout(hold.t); hold = null; };
+    var press = function (ni, dir) { stop(); if (!nudge(ni, dir)) return; var tick = function (ms) { hold = { t: setTimeout(function () { if (!nudge(ni, dir)) { stop(); return; } tick(ms >= 400 ? 120 : Math.max(40, ms * 0.9)); }, ms) }; }; tick(400); };
+    D.addEventListener('pointerdown', function (e) { var b = e.target.closest && e.target.closest('.kc-ni-b'); var ni = e.target.closest && e.target.closest('.kc-ni');
+      if (!ni) return; if (b) { if (e.button !== 0) return; e.preventDefault(); if (!b.hasAttribute('aria-disabled')) { var i = inp(ni); if (D.activeElement !== i) i.focus(); press(ni, +b.getAttribute('data-d')); } return; }
+      if (e.target.tagName !== 'INPUT') { e.preventDefault(); var j = inp(ni); if (j && !off(ni)) j.focus(); } }, true);
+    ['pointerup', 'pointercancel'].forEach(function (t) { D.addEventListener(t, stop, true); });
+    D.addEventListener('pointerout', function (e) { if (hold && e.target.closest && e.target.closest('.kc-ni-b')) stop(); }, true);
+    D.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('.kc-ni-b')) e.preventDefault(); }, true);
+    // 键盘：按钮不进 Tab 顺序（tabindex=-1），只用输入框一个焦点；Enter / Space 落在按钮上时也能走一步
+    D.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.kc-ni-b'); if (!b) return; e.preventDefault(); e.stopPropagation(); if (e.detail === 0 && !b.hasAttribute('aria-disabled')) nudge(b.closest('.kc-ni'), +b.getAttribute('data-d')); }, true);
+    D.addEventListener('keydown', function (e) { var i = e.target; var ni = i && i.tagName === 'INPUT' && i.closest('.kc-ni'); if (!ni || e.isComposing || i.readOnly) return; var L = lim(i);
+      var big = num(i, 'big', L.st * 10); var k = e.key;
+      if (k === 'ArrowUp' || k === 'ArrowDown') { e.preventDefault(); nudge(ni, k === 'ArrowUp' ? 1 : -1); }
+      else if (k === 'PageUp' || k === 'PageDown') { e.preventDefault(); nudge(ni, k === 'PageUp' ? 1 : -1, big); }
+      else if (k === 'Home' && isFinite(L.lo)) { e.preventDefault(); put(i, L.lo); roll(i, -1); }
+      else if (k === 'End' && isFinite(L.hi)) { e.preventDefault(); put(i, L.hi); roll(i, 1); }
+      else if (k === 'Enter') commit(ni);
+      else if (k === 'Escape' && i.__ni0 != null && read(i.value) !== i.__ni0) { e.preventDefault(); put(i, i.__ni0); } }, true);
+    D.addEventListener('focusin', function (e) { var i = e.target; var ni = i && i.tagName === 'INPUT' && i.closest('.kc-ni'); if (!ni) return; var v = read(i.value); i.__ni0 = v === null || isNaN(v) ? null : v; sync(ni); }, true);
+    D.addEventListener('focusout', function (e) { var i = e.target; var ni = i && i.tagName === 'INPUT' && i.closest('.kc-ni'); if (ni) commit(ni); }, true);
+    D.addEventListener('input', function (e) { var ni = e.target.closest && e.target.closest('.kc-ni'); if (ni) sync(ni); }, true);
+    // 页面渲染或切换后补上限位状态
+    var q = 0; var all = function () { q = 0; [].slice.call(D.querySelectorAll('.kc-ni')).forEach(sync); };
+    try { new MutationObserver(function () { if (!q) q = requestAnimationFrame(all); }).observe(D.body, { childList: true, subtree: true }); } catch (x) {}
+    setTimeout(all, 0); })();
+  // seg109：静态页签按地址 ?tab= 打开对应页签
+  (function () { var go9 = function () { try { if (!/\.dc\.html$/.test(location.pathname)) return; var v = new URLSearchParams(location.search).get('tab'); if (!v) return; var b = D.querySelector('.st-tabs [data-st="' + v + '"]'); if (b) b.click(); } catch (x) {} };
+    var t9 = setInterval(function () { if (D.querySelector('.st-tabs')) { clearInterval(t9); go9(); } }, 50); setTimeout(function () { clearInterval(t9); }, 4000); })();
+  // vt107：页面载入后才允许侧栏子菜单展开动画，切页时已展开的子菜单不再闪
+  (function () { var R = D.documentElement, done = function () { R.classList.add('mo-ready'); };
+    var wait = function () { if (D.querySelector('.kc-main > *')) { setTimeout(done, 700); return true; } };
+    if (!wait()) { var mo = new MutationObserver(function () { if (wait()) mo.disconnect(); }); mo.observe(R, { childList: true, subtree: true }); setTimeout(done, 4000); } })();
+  var page = function () { var m = (location.pathname + location.hash).match(/([A-Za-z0-9]+)\.dc\.html/); var t = D.querySelector('.kc-main .kc-h1'); return m ? m[1] : (t ? t.textContent : ''); };
+  var txt = function (el) { return (el.innerText || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim().replace(/\s+/g, ' '); };
+  var live = function (el) {
+    for (var e = el; e && e !== D.body; e = e.parentElement) {
+      var k = Object.keys(e).find(function (x) { return x.indexOf('__reactProps') === 0; });
+      if (k && e[k] && (e[k].onClick || e[k].onChange || e[k].onMouseDown)) return true;
+      if (e.tagName === 'A' && e.getAttribute('href') && e.getAttribute('href') !== '#') return true;
+      if (e.tagName === 'LABEL') return true;
+    }
+    return false;
+  };
+  var root = function (el) { return (el && el.closest && el.closest('.kc-app,.kc-shell,x-dc')) || D.body; };
+  var go = function (el, href) { var a = D.createElement('a'); a.href = href; if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } a.style.display = 'none'; root(el).appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 0); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var layer = function (el) { var r = root(el); var l = r.querySelector(':scope > .lp-layer'); if (!l) { l = D.createElement('div'); l.className = 'lp-layer'; r.appendChild(l); } return l; };
+  var TI = {"ok": "M4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12ZM12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2ZM17.4571 9.45711L16.0429 8.04289L11 13.0858L8.20711 10.2929L6.79289 11.7071L11 15.9142L17.4571 9.45711Z", "info": "M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM11 7H13V9H11V7ZM11 11H13V17H11V11Z", "warn": "M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM11 15H13V17H11V15ZM11 7H13V13H11V7Z", "err": "M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM12 10.5858L14.8284 7.75736L16.2426 9.17157L13.4142 12L16.2426 14.8284L14.8284 16.2426L12 13.4142L9.17157 16.2426L7.75736 14.8284L10.5858 12L7.75736 9.17157L9.17157 7.75736L12 10.5858Z"};
+  var toast = function (el, msg, kind) {
+    var l = layer(el); var t = D.createElement('div'); var k = TI[kind] ? kind : 'ok'; t.className = 'lp-toast ' + k; t.setAttribute('role', 'status'); t.innerHTML = '<svg class="lp-ti" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + TI[k] + '"></path></svg><span>' + esc(msg) + '</span>';
+    l.appendChild(t); setTimeout(function () { t.classList.add('out'); }, 2200); setTimeout(function () { t.remove(); }, 2500);
+  };
+  var close = function (n) { if (n) { n.classList.add('out'); setTimeout(function () { n.remove(); }, 160); } };
+  var confirmBox = function (el, title, desc, ok, danger, done) {
+    var l = layer(el); var n = D.createElement('div'); n.className = 'lp-mask';
+    n.innerHTML = '<div class="lp-modal" role="dialog" aria-modal="true"><h3>' + esc(title) + '</h3>' + (desc ? '<p>' + esc(desc) + '</p>' : '') +
+      '<div class="lp-act"><button type="button" class="kc-btn" data-x>取消</button><button type="button" class="kc-btn ' + (danger ? 'lp-danger' : 'pri') + '" data-ok>' + esc(ok) + '</button></div></div>';
+    n.addEventListener('click', function (e) { if (e.target === n || e.target.hasAttribute('data-x')) close(n); if (e.target.hasAttribute('data-ok')) { close(n); done && done(); } });
+    l.appendChild(n);
+  };
+  var drawer = function (el, title, body, ok, done) {
+    var l = layer(el); var n = D.createElement('div'); n.className = 'lp-mask lp-dm';
+    n.innerHTML = '<aside class="lp-drw" role="dialog" aria-modal="true"><header><h3>' + esc(title) + '</h3><button type="button" class="lp-x" data-x aria-label="关闭">×</button></header><div class="lp-bd">' + body +
+      '</div><footer><button type="button" class="kc-btn" data-x>取消</button><button type="button" class="kc-btn pri" data-ok>' + esc(ok || '保存') + '</button></footer></aside>';
+    n.addEventListener('click', function (e) {
+      var t = e.target; if (t === n || t.hasAttribute('data-x')) { close(n); return; }
+      if (t.hasAttribute('data-ok')) { close(n); done ? done() : toast(el, '已保存，约 30 秒生效'); return; }
+      if (t.classList.contains('kc-sw')) { t.classList.toggle('on'); return; } if (t.parentElement && t.parentElement.classList.contains('kc-rdo')) { [].slice.call(t.parentElement.children).forEach(function (b) { b.classList.toggle('on', b === t); b.setAttribute('aria-checked', b === t ? 'true' : 'false'); }); return; }
+      if (t.closest('.lp-drop')) { var d = t.closest('.lp-drop'); d.innerHTML = '<b>付款说明.pdf</b> · 186 KB <em>已上传</em>'; d.classList.add('ok'); }
+    });
+    l.appendChild(n);
+  };
+  var menu = function (el, items) {
+    var l = layer(el); var r = el.getBoundingClientRect(); var lr = l.getBoundingClientRect();
+    var n = D.createElement('div'); n.className = 'lp-menu-m';
+    var m = D.createElement('div'); m.className = 'lp-menu'; m.style.top = (r.bottom - lr.top + 4) + 'px'; m.style.left = Math.max(8, r.right - lr.left - 168) + 'px';
+    items.forEach(function (it) { var b = D.createElement('button'); b.type = 'button'; b.textContent = it[0]; if (it[2]) b.className = 'r'; b.onclick = function (e) { e.stopPropagation(); n.remove(); it[1](); }; m.appendChild(b); });
+    n.appendChild(m); n.addEventListener('click', function () { n.remove(); }); l.appendChild(n);
+  };
+  var row = function (el) { return el.closest('tr,li,.ln-row,.kc-row'); };
+  var rowName = function (el) {
+    var r = row(el); if (!r) return '';
+    if (r.tagName === 'TR') { var c0 = [].slice.call(r.children).find(function (x) { return !x.classList.contains('lf-ck') && txt(x); }); if (c0) return (c0.innerText || '').split('\n')[0].trim(); } // ix1204：表格取第一列
+    var a = [].slice.call(r.querySelectorAll('td a, b, strong')).find(function (x) { return txt(x) && x !== el; });
+    if (a) return txt(a).split(' · ')[0];
+    var c = [].slice.call(r.querySelectorAll('td')).find(function (x) { return txt(x); }); return c ? txt(c).split(' ')[0] : '';
+  };
+  var formFor = function (el, label) {
+    var r = el.closest('tr'); var fields = [];
+    if (r) {
+      var tb = r.closest('table'); var hs = tb ? [].slice.call(tb.querySelectorAll('thead th')) : [];
+      [].slice.call(r.children).forEach(function (td, i) { var h = hs[i] ? txt(hs[i]) : ''; if (!h || /操作|^$/.test(h) || td.classList.contains('lf-ck')) return; fields.push([h, txt(td).split(' · ')[0]]); });
+    }
+    if (!fields.length) { var li = row(el); var b = li && li.querySelector('b'); var sp = li && li.querySelector('span'); fields = [['名称', b ? txt(b) : rowName(el) || label], ['当前设置', sp ? txt(sp) : '']]; }
+    return fields.slice(0, 7).map(function (f) { return '<label class="lp-f"><span>' + esc(f[0]) + '</span><input class="kc-in" value="' + esc(f[1]) + '"></label>'; }).join('') + '<label class="lp-f"><span>备注</span><input class="kc-in" placeholder="选填"></label>';
+  };
+  var upload = function (hint) { return '<div class="lp-drop" role="button" tabindex="0">' + esc(hint || '点击或拖拽文件到这里上传') + '</div><p class="lp-hint">支持 CSV / Excel，单次最多 500 条。<a href="#" onclick="return false">下载模板</a></p>'; };
+  var cols = function (el) {
+    var c = el.closest('.kc-card') || D; var hs = [].slice.call(c.querySelectorAll('thead th')).map(txt).filter(function (h) { return h && h !== '操作'; });
+    return '<p class="lp-hint">勾选要在列表里显示的列，拖动可调整顺序。</p>' + hs.map(function (h, i) { return '<label class="lp-ck"><input type="checkbox" ' + (i < 7 ? 'checked' : '') + (i === 0 ? ' disabled' : '') + '> ' + esc(h) + '</label>'; }).join('');
+  };
+  // 列设置：按钮下方的轻气泡，勾选即生效，点外面关闭（77，2026-10-28）
+  var colPop = function (el) {
+    if (!D.getElementById('dx-cp-css')) { var st = D.createElement('style'); st.id = 'dx-cp-css';
+      st.textContent = '.lp-cpm{position:absolute;inset:0;z-index:40}.lp-cp{position:absolute;width:208px;padding:6px 0;background:#fff;border:1px solid #e5e8ef;border-radius:6px;box-shadow:0 6px 16px rgba(29,33,41,.1);animation:lp-cp-in .14s ease-out both}.lp-cp::before{content:"";position:absolute;top:-5px;right:14px;width:8px;height:8px;background:#fff;border-left:1px solid #e5e8ef;border-top:1px solid #e5e8ef;transform:rotate(45deg)}@keyframes lp-cp-in{from{opacity:0;transform:translateY(-4px)}}.lp-cp header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 8px;font-size:12px;color:#86909c}.lp-cp header button{border:0;background:none;padding:0;font:inherit;font-size:12px;color:#1664ff;cursor:pointer}.lp-cp label{display:flex;align-items:center;gap:8px;padding:6px 12px;font-size:13px;color:#1d2129;cursor:pointer}.lp-cp label:hover{background:#f6f8fa}.lp-cp label.dis{color:#a9aeb8;cursor:default}.lp-cp label.dis:hover{background:none}.lp-cp input{width:14px;height:14px;margin:0;accent-color:#1664ff}';
+      D.head.appendChild(st); }
+    var card = el.closest('.kc-card') || D; var tb = card.querySelector('table'); if (!tb) return;
+    var ths = [].slice.call(tb.querySelectorAll('thead th'));
+    var list = ths.map(function (th, i) { return { i: i, n: txt(th) }; }).filter(function (c) { return c.n && c.n !== '操作'; });
+    var first = list.length ? list[0].i : -1;
+    var hidden = function (i) { return ths[i] && ths[i].style.display === 'none'; };
+    var show = function (i, on) { [].slice.call(tb.querySelectorAll('tr')).forEach(function (tr) { var c = tr.children[i]; if (c) c.style.display = on ? '' : 'none'; }); };
+    var l = layer(el); var r = el.getBoundingClientRect(); var lr = l.getBoundingClientRect();
+    var n = D.createElement('div'); n.className = 'lp-cpm';
+    var m = D.createElement('div'); m.className = 'lp-cp'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', '列设置');
+    m.style.top = (r.bottom - lr.top + 8) + 'px'; m.style.left = Math.max(8, r.right - lr.left - 208) + 'px';
+    m.innerHTML = '<header><span>显示列</span><button type="button" data-reset>重置</button></header>' + list.map(function (c) {
+      var dis = c.i === first; return '<label class="' + (dis ? 'dis' : '') + '"><input type="checkbox" data-i="' + c.i + '"' + (hidden(c.i) ? '' : ' checked') + (dis ? ' disabled' : '') + '>' + esc(c.n) + '</label>'; }).join('');
+    m.addEventListener('click', function (e) { e.stopPropagation();
+      if (e.target.hasAttribute('data-reset')) { list.forEach(function (c) { show(c.i, true); }); [].slice.call(m.querySelectorAll('input')).forEach(function (x) { x.checked = true; }); } });
+    m.addEventListener('change', function (e) { var x = e.target; if (x.hasAttribute('data-i')) show(+x.getAttribute('data-i'), x.checked); });
+    n.addEventListener('click', function () { n.remove(); el.classList.remove('on'); });
+    n.appendChild(m); l.appendChild(n); el.classList.add('on');
+  };
+  var sw = function (rows) { return rows.map(function (r) { return '<div class="lp-swr"><div><b>' + esc(r[0]) + '</b><small>' + esc(r[1]) + '</small></div><button type="button" class="kc-sw' + (r[2] ? ' on' : '') + '" role="switch" aria-label="开关"></button></div>'; }).join(''); };
+  var P = '';
+  var pre = function (p) { return P.indexOf(p) === 0; };
+  var ctxPage = function (kind) {
+    if (pre('Ddos')) return { rep: 'DdosReport.dc.html', log: 'DdosLogs.dc.html', ana: 'DdosMonitor.dc.html' }[kind];
+    if (pre('Game')) return { rep: 'GameOverview.dc.html', log: 'GameOnline.dc.html', ana: 'GameOnline.dc.html' }[kind];
+    if (pre('Eye')) return { rep: 'EyeRisk.dc.html', log: 'EyeRisk.dc.html', ana: 'EyeRisk.dc.html' }[kind];
+    return { rep: 'ScdnStats.dc.html', log: 'ScdnBlocks.dc.html', ana: 'ScdnStats.dc.html' }[kind];
+  };
+  var nav = function () { return {
+    '帮助支持': 'SupDocs.dc.html', '系统设置': 'OrgSecurity.dc.html', '查看拦截记录': 'ScdnBlocks.dc.html', '拦截日志': 'ScdnBlocks.dc.html',
+    '续费': 'BillConfirm.dc.html', '续费证书': 'BillConfirm.dc.html', '去续费': 'BillConfirm.dc.html', '升级套餐': 'AcctPurchase.dc.html', '升级防护': 'AcctPurchase.dc.html',
+    '升级业务带宽': 'AcctPurchase.dc.html', '升级': 'AcctPurchase.dc.html', '购买 SSL 证书': 'AcctPurchase.dc.html', '申请免费试用': 'AcctPurchase.dc.html',
+    '接入文档': '../Docs.dc.html?product=billing', '产品文档': '../Docs.dc.html?product=billing', '查看接入文档': '../Docs.dc.html?product=billing', '完整服务内容与使用说明': '../Docs.dc.html?product=billing', '接入指引': '../Docs.dc.html?product=billing',
+    '提交工单': 'SupTicketNew.dc.html', '资产发现': 'EyeAssets.dc.html', '处理记录': 'Notifications.dc.html', '查看全部': 'Notifications.dc.html',
+    '证书管理': 'ScdnCerts.dc.html', '更换': 'ScdnCerts.dc.html', '更换证书': 'ScdnCerts.dc.html', '去「报告管理」查看': 'EyeRisk.dc.html', '访问控制': pre('Ddos') ? 'DdosPolicy.dc.html' : 'ScdnAcl.dc.html', 'CC 防护': pre('Ddos') ? 'DdosPolicy.dc.html' : 'ScdnCC.dc.html'
+  }; };
+  var DETAIL = { SupTickets: 'SupTicketDetail.dc.html', BillInvoice: 'BillInvoiceDetail.dc.html', BillContract: 'BillContractDetail.dc.html', BillOrders: 'BillOrderDetail.dc.html', BillPay: 'BillOrderDetail.dc.html', EyeAssets: 'EyeAssetDetail.dc.html', GameAccess: 'GameInstanceDetail.dc.html', DdosInstances: 'DdosInstanceDetail.dc.html', IdcServers: 'IdcServerDetail.dc.html' };
+  var regNav = function (t) {
+    if (/^DX\d{11}$/.test(t)) return 'BillOrderDetail.dc.html';
+    if (/^DX-\d{8}-\d{3}$/.test(t)) return 'BillContractDetail.dc.html';
+    if (/^高防-\d+/.test(t)) return 'DdosInstanceDetail.dc.html';
+    if (/^(web-prod|backup-|dx-guard|db-)/.test(t)) return 'IdcServerDetail.dc.html';
+    if (/^ssl-/.test(t)) return 'ScdnCerts.dc.html';
+    if (/^HB\d+/.test(t)) return 'BillPayment.dc.html';
+    if (/\.example\.com$/.test(t)) return pre('Eye') ? 'EyeAssetDetail.dc.html' : pre('Ddos') ? 'DdosAccess.dc.html' : 'ScdnDomainDetail.dc.html';
+    return null;
+  };
+  var PROD = [['SCDN', 'Main.dc.html'], ['DDoS', 'DdosInstances.dc.html'], ['高防', 'DdosInstances.dc.html'], ['游戏盾', 'GameAccess.dc.html'], ['云眼', 'EyeRisk.dc.html'], ['服务器', 'IdcServers.dc.html']];
+  var tabClick = function (name) { var b = [].slice.call(D.querySelectorAll('.kc-dtabs button')).find(function (x) { return txt(x).indexOf(name) === 0; }); if (b) { b.click(); var m = D.querySelector('.kc-main'); if (m && m.scrollIntoView) window.scrollTo(0, 0); return true; } return false; };
+  var segToggle = function (el) {
+    var p = el.parentElement; [].slice.call(p.children).forEach(function (c) { c.classList.remove('on'); c.setAttribute && c.getAttribute('aria-selected') !== null && c.setAttribute('aria-selected', 'false'); });
+    el.classList.add('on'); if (el.getAttribute('aria-selected') !== null) el.setAttribute('aria-selected', 'true');
+  };
+  var acctSwitch = function (el) {
+    if (!D.getElementById('dx-acs-css')) { var st = D.createElement('style'); st.id = 'dx-acs-css';
+      st.textContent = '.lp-acs{width:440px;padding:20px 0 8px;background:#fff;border-radius:8px;box-shadow:0 12px 32px rgba(29,33,41,.18)}.lp-acs header{display:flex;align-items:center;justify-content:space-between;padding:0 24px 12px}.lp-acs h3{margin:0;font-size:16px;font-weight:600;color:#0c0d0e}.lp-acs header button{border:0;background:none;font-size:18px;color:#86909c;cursor:pointer}.lp-acs p.s{margin:0 24px 8px;font-size:12px;color:#86909c}.lp-acs ul{list-style:none;margin:0;padding:0 12px}.lp-acs li button{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:0;border-radius:6px;background:none;font:inherit;text-align:left;cursor:pointer}.lp-acs li button:hover{background:#f6f8fa}.lp-acs li.on button{background:#f2f6ff;cursor:default}.lp-acs .av{flex:0 0 36px;width:36px;height:36px;border-radius:6px;display:grid;place-items:center;font-weight:600;color:#fff}.lp-acs .nm{flex:1;min-width:0}.lp-acs .nm b{display:block;font-size:14px;font-weight:500;color:#1d2129;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lp-acs .nm small{display:block;margin-top:2px;font-size:12px;color:#86909c}.lp-acs .nm small em{font-style:normal;color:#42464e;margin-right:8px}.lp-acs .cur{font-size:12px;color:#1664ff}.lp-acs .go{color:#c2c7d0;font-size:16px}.lp-acs footer{margin-top:8px;padding:10px 24px 4px;border-top:1px solid #f2f3f5}.lp-acs footer button{border:0;background:none;padding:6px 0;font:inherit;font-size:13px;color:#42464e;cursor:pointer}.lp-acs footer button:hover{color:#1664ff}';
+      D.head.appendChild(st); }
+    try { D.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); } catch (x) {}
+    var A = [['德', '#1664ff', '德迅科技', '主账号', '100014655316'], ['云', '#14a9a0', '演示网络科技有限公司', '运维', '100020381146'], ['瓯', '#ff7d00', '演示信息技术有限公司', '财务', '100031907752']];
+    var cur = (D.querySelector('.kc-user small') || {}).textContent || '德迅科技 · 主账号';
+    var l = layer(el); var n = D.createElement('div'); n.className = 'lp-mask';
+    n.innerHTML = '<div class="lp-acs" role="dialog" aria-modal="true" aria-label="切换账号"><header><h3>切换账号</h3><button type="button" data-x aria-label="关闭">×</button></header><p class="s">demo_user 可以进入以下企业，切换后菜单和数据按该企业的角色显示</p><ul>' +
+      A.map(function (a, i) { var on = cur.indexOf(a[2]) === 0; return '<li class="' + (on ? 'on' : '') + '"><button type="button" data-i="' + i + '"><span class="av" style="background:' + a[1] + '">' + a[0] + '</span><span class="nm"><b>' + esc(a[2]) + '</b><small><em>' + a[3] + '</em>ID ' + a[4] + '</small></span>' + (on ? '<span class="cur">当前</span>' : '<span class="go">›</span>') + '</button></li>'; }).join('') +
+      '</ul><footer><button type="button" data-out>登录其他账号</button></footer></div>';
+    n.addEventListener('click', function (e) {
+      var tg = e.target; if (tg === n || tg.hasAttribute('data-x')) { close(n); return; }
+      if (tg.closest('[data-out]')) { close(n); confirmBox(el, '退出当前账号并登录其他账号？', '退出后回到登录页。', '退出并登录', false, function () { toast(el, '已退出，正在前往登录页', 'info'); }); return; }
+      var b = tg.closest('button[data-i]'); if (!b || b.closest('li.on')) return;
+      var a = A[+b.getAttribute('data-i')]; close(n);
+      [].slice.call(D.querySelectorAll('.kc-user small, .kc-sh span')).forEach(function (x) { x.textContent = a[2].replace(/(网络|信息)?科技有限公司$/, '') + ' · ' + a[3]; });
+      [].slice.call(D.querySelectorAll('.kc-top .kc-av')).forEach(function (x) { x.textContent = a[0]; });
+      toast(el, '已切换到 ' + a[2] + ' · ' + a[3]);
+    });
+    l.appendChild(n);
+  };
+  // ix110：按钮逐个对上正确交互，不再落到通用抽屉（77，2026-10-28「很多菜单和按钮都没有检查没有正确的交互」）
+  // 1) 表格旁的「添加 / 新建」和行内「编辑 / 修改」：同一张表单，字段来自表头，编辑时带上这一行的值
+  // 2) 轻量设置（提醒、存储、通知、订阅、地区、绑定域名…）：气泡弹层，不开抽屉
+  // 3) 立即执行、暂停、保存等：就地改状态 + 提示；跳转类：去对应页面；上传：系统选文件
+  var popCss = function () {
+    if (D.getElementById('dx-ix-css')) return; var st = D.createElement('style'); st.id = 'dx-ix-css';
+    st.textContent = '.lp-pm{position:absolute;inset:0;z-index:40}.lp-pp{position:absolute;width:300px;background:#fff;border:1px solid #e5e8ef;border-radius:6px;box-shadow:0 6px 16px rgba(29,33,41,.1);animation:lp-cp-in .14s ease-out both;text-align:left}' +
+      '.lp-pp h4{margin:0;padding:12px 16px 4px;font-size:14px;font-weight:500;color:#1d2129}.lp-pp .lp-pb{padding:4px 16px 8px;font-size:13px;color:#42464e;max-height:320px;overflow:auto}.lp-pp .lp-pf{display:flex;justify-content:flex-end;gap:8px;padding:8px 12px 12px}' +
+      '.lp-pp .kc-btn{height:28px;padding:0 12px;font-size:13px}.lp-pp label.ck{display:flex;align-items:center;gap:8px;padding:6px 0;cursor:pointer}.lp-pp label.ck input{width:14px;height:14px;margin:0;accent-color:#1664ff}' +
+      '.lp-pp .lp-swr{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid #f2f3f5}.lp-pp .lp-swr:first-child{border-top:0}.lp-pp .lp-swr div{flex:1}.lp-pp .lp-swr b{display:block;font-weight:400;color:#1d2129}.lp-pp .lp-swr small{color:#86909c;font-size:12px}' +
+      '.lp-pp .seg{display:inline-flex;padding:2px;border-radius:4px;background:#f2f3f5;margin:6px 0}.lp-pp .seg button{height:26px;padding:0 10px;border:0;border-radius:3px;background:none;font:inherit;font-size:13px;color:#42464e;cursor:pointer}.lp-pp .seg button.on{background:#fff;color:#1664ff;box-shadow:0 1px 2px rgba(29,33,41,.08)}' +
+      '.lp-pp .lb{display:block;margin:8px 0 2px;font-size:12px;color:#86909c}.lp-pp .kc-in{width:100%;height:32px;box-sizing:border-box}.lp-pp .row{display:flex;gap:8px;align-items:center}.lp-pp .li{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-top:1px solid #f2f3f5}.lp-pp .li:first-child{border-top:0}.lp-pp .li a{color:#1664ff;text-decoration:none;font-size:12px}' +
+      '.lp-f select.kc-in{height:32px;background:#fff}.lp-f .seg{display:inline-flex;padding:2px;border-radius:4px;background:#f2f3f5}.lp-f .seg button{height:28px;padding:0 12px;border:0;border-radius:3px;background:none;font:inherit;font-size:13px;color:#42464e;cursor:pointer}.lp-f .seg button.on{background:#fff;color:#1664ff;box-shadow:0 1px 2px rgba(29,33,41,.08)}';
+    D.head.appendChild(st);
+  };
+  var pop = function (el, title, body, ok, done) {
+    popCss(); var l = layer(el); var r = el.getBoundingClientRect(); var lr = l.getBoundingClientRect();
+    var n = D.createElement('div'); n.className = 'lp-pm'; var m = D.createElement('div'); m.className = 'lp-pp'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', title);
+    m.style.top = (r.bottom - lr.top + 8) + 'px'; var left = r.left - lr.left; if (left + 300 > lr.width - 8) left = r.right - lr.left - 300; m.style.left = Math.max(8, left) + 'px';
+    m.innerHTML = '<h4>' + esc(title) + '</h4><div class="lp-pb">' + body + '</div>' + (ok === false ? '' : '<div class="lp-pf"><button type="button" class="kc-btn" data-x>取消</button><button type="button" class="kc-btn pri" data-ok>' + esc(ok || '确定') + '</button></div>');
+    m.addEventListener('click', function (e) { e.stopPropagation(); var t = e.target;
+      if (t.hasAttribute('data-x')) { n.remove(); return; }
+      if (t.hasAttribute('data-ok')) { n.remove(); done ? done(m) : toast(el, '已保存'); return; }
+      if (t.classList.contains('kc-sw')) { t.classList.toggle('on'); return; } if (t.parentElement && t.parentElement.classList.contains('kc-rdo')) { [].slice.call(t.parentElement.children).forEach(function (b) { b.classList.toggle('on', b === t); b.setAttribute('aria-checked', b === t ? 'true' : 'false'); }); return; }
+      if (t.parentElement && t.parentElement.classList.contains('seg')) { [].slice.call(t.parentElement.children).forEach(function (b) { b.classList.toggle('on', b === t); }); return; }
+      if (t.hasAttribute('data-go')) { n.remove(); go(el, t.getAttribute('data-go')); }
+    });
+    n.addEventListener('click', function () { n.remove(); }); n.appendChild(m); l.appendChild(n);
+    var f = m.querySelector('input'); if (f && f.type !== 'checkbox') f.focus(); return m;
+  };
+  var segH = function (xs, on) { return '<div class="seg kc-rdo">' + xs.map(function (x, i) { return '<button type="button" class="' + (i === (on || 0) ? 'on' : '') + '">' + esc(x) + '</button>'; }).join('') + '</div>'; };
+  var ckH = function (xs, on) { return xs.map(function (x, i) { return '<label class="ck"><input type="checkbox"' + (on === true || (on && on.indexOf(i) >= 0) ? ' checked' : '') + '>' + esc(x) + '</label>'; }).join(''); };
+  var swH = function (rows) { return rows.map(function (r) { return '<div class="lp-swr"><div><b>' + esc(r[0]) + '</b>' + (r[1] ? '<small>' + esc(r[1]) + '</small>' : '') + '</div><button type="button" class="kc-sw' + (r[2] ? ' on' : '') + '" role="switch" aria-label="' + esc(r[0]) + '"></button></div>'; }).join(''); };
+  var file = function (el, done) { var i = D.createElement('input'); i.type = 'file'; i.style.display = 'none'; i.addEventListener('change', function () { if (i.files && i.files[0]) done(i.files[0]); i.remove(); }); D.body.appendChild(i); i.click(); };
+  var DOCS = '../Docs.dc.html';
+  var prodOf = function () { var p = P || ''; return /^(Scdn|Main)/.test(p) ? 'scdn' : /^Ddos/.test(p) ? 'ddos' : /^Game/.test(p) ? 'game' : /^Eye/.test(p) ? 'eye' : /^Idc/.test(p) ? 'idc' : ''; };
+  // 表格表单：字段 = 表头（去掉 状态 / 操作 / 时间类），枚举列做成下拉
+  var SKIP = /^(状态|操作|.*时间|上次执行|下次执行|命中.*|近 24 小时|可用率|平均响应|最近.*|已应用|今日.*|来源|在线.*|次数|累计.*|应用密钥|ID|)$/; // ix1204 加上统计、时间和只读列
+  var tableOf = function (el) {
+    var box = el.closest('.kc-pc,.kc-card,section') || el.closest('main');
+    var tb = box && box.querySelector('table'); if (!tb && el.closest('main')) tb = el.closest('main').querySelector('table'); return tb;
+  };
+  var tableForm = function (el, tb, row, title) {
+    var ths = [].slice.call(tb.querySelectorAll('thead th')); var trs = [].slice.call(tb.querySelectorAll('tbody tr'));
+    var cell = function (tr, i) { var c = tr && tr.children[i]; if (!c) return ''; var f = c.firstChild; return ((f && f.nodeType === 3 ? f.textContent : c.innerText.split('\n')[0]) || '').trim(); };
+    var f = ths.map(function (th, i) { return { i: i, n: txt(th) }; }).filter(function (c) { return !SKIP.test(c.n) && !ths[c.i].classList.contains('lf-ck'); });
+    var body = f.map(function (c) {
+      var vals = trs.map(function (tr) { return cell(tr, c.i); }).filter(Boolean); var uniq = vals.filter(function (v, k) { return vals.indexOf(v) === k; });
+      var v = row ? cell(row, c.i) : '';
+      var tg9 = function (tr) { var cc = tr && tr.children[c.i]; return cc ? [].slice.call(cc.querySelectorAll('i,.kc-tag')).map(txt).filter(Boolean) : []; }; var al9 = []; trs.forEach(function (tr) { tg9(tr).forEach(function (x) { if (al9.indexOf(x) < 0) al9.push(x); }); }); // ix1204
+      if (al9.length > 1 && trs.some(function (tr) { return tg9(tr).length > 1; })) { var my9 = row ? tg9(row) : [al9[0]]; return '<div class="lp-f"><span>' + esc(c.n) + '</span><span class="lp-cks" style="display:flex;flex-wrap:wrap;gap:6px 20px">' + al9.map(function (x) { return '<label class="lp-ck"><input type="checkbox"' + (my9.indexOf(x) >= 0 ? ' checked' : '') + '> ' + esc(x) + '</label>'; }).join('') + '</span></div>'; }
+      var en = uniq.length > 1 && uniq.length <= 4 && uniq.length < trs.length && uniq.every(function (u) { return u.length <= 8; });
+      if (en) return '<div class="lp-f"><span>' + esc(c.n) + '</span><span class="kc-rdo" role="radiogroup" aria-label="' + esc(c.n) + '">' + uniq.map(function (u, k) { var on = v ? u === v : k === 0; return '<button type="button" role="radio" class="' + (on ? 'on' : '') + '" aria-checked="' + on + '">' + esc(u) + '</button>'; }).join('') + '</span></div>'; // ix1204：单选框，不用原生下拉
+      return '<label class="lp-f"><span>' + esc(c.n) + '</span><input class="kc-in" value="' + esc(v === '—' ? '' : v) + '" placeholder="' + esc(row ? '' : (vals[0] ? '例如 ' + vals[0] : '请输入')) + '"></label>';
+    }).join('');
+    popCss(); drawer(el, title, body, row ? '保存' : '确定', function () { toast(el, row ? '已保存，约 30 秒生效' : '已添加，约 30 秒生效'); });
+  };
+  var addTitle = function (t) { return t.replace(/^[＋+]\s*/, '').replace(/^(添加|新建)([A-Za-z0-9])/, '$1 $2'); };
+  var editTitle = function (tb, el) {
+    var adds = [].slice.call((el.closest('.kc-pc,.kc-card,section') || D).querySelectorAll('button,a')).map(txt).filter(function (x) { return /^[＋+]?\s*(添加|新建)/.test(x); });
+    var a = adds[0] || ''; var obj = a.replace(/^[＋+]?\s*(添加|新建)\s*/, '');
+    if (!obj) { var h0 = tb.querySelector('thead th:not(.lf-ck)'); obj = h0 ? txt(h0).split(/\s*[\/:：]\s*/)[0] : ''; }
+    return '编辑' + (/^[A-Za-z0-9]/.test(obj) ? ' ' : '') + obj;
+  };
+  var POPS = {
+    '到期提醒设置': ['到期提醒', ckH(['提前 30 天', '提前 15 天', '提前 7 天', '到期当天'], [0, 2, 3]) + '<span class="lb">通知方式</span>' + ckH(['站内信', '短信', '邮件'], [0, 1])],
+    '日志存储设置': ['日志存储', '<span class="lb">保留时长</span>' + segH(['30 天', '90 天', '180 天'], 0) + '<p style="margin:6px 0 0;color:rgba(0,0,0,.5);font-size:12px">超过 30 天按存储量计费，价格见计费说明。</p>'],
+    '监测设置': ['监测设置', swH([['漏洞扫描', '每天 02:00', true], ['篡改监测', '每 10 分钟', true], ['可用性', '每分钟', true], ['内容安全', '每 6 小时', false]])],
+    '通知设置': ['通知设置', swH([['高危风险', '立即通知', true], ['中危风险', '每天汇总一次', true], ['低危风险', '每周汇总一次', false]]) + '<span class="lb">通知方式</span>' + ckH(['站内信', '短信', '邮件'], [0, 1, 2])],
+    '订阅日报': ['订阅日报', swH([['每天 09:00 发送前一天报表', '', true]]) + '<span class="lb">接收人</span>' + ckH(['张三 · 管理员', '李四 · 运维', '王五 · 运维'], [0, 1])],
+    '订阅设置': ['订阅月报', swH([['每月 1 日自动生成上月报告', '', true]]) + '<span class="lb">发送给</span>' + ckH(['张三 · 管理员', '李四 · 运维'], [0])],
+    '发现设置': ['发现设置', swH([['子域名', '证书透明日志、DNS 记录', true], ['开放端口', '常见 1,000 个端口', true], ['备案信息', '同主体下的网站', true]])],
+    '告警设置': ['可用性告警', swH([['连续 3 次失败告警', '', true], ['响应超过 3 秒告警', '', false]]) + '<span class="lb">通知方式</span>' + ckH(['站内信', '短信', '邮件'], [0, 1])],
+    '开启超额提醒': ['超额提醒', '<span class="lb">流量包用到</span>' + segH(['70%', '80%', '90%'], 1) + '<span class="lb">提醒方式</span>' + ckH(['站内信', '短信'], [0, 1])],
+    '选择地区': ['封禁地区', ckH(['境外（港澳台除外）', '香港', '澳门', '台湾'], [0])],
+    '应用到…': ['应用到', ckH(['www.example.com', 'shop.example.com', 'api.example.com', '端口 7000', '端口 7001-7004'], [1])],
+    '分组管理': ['分组管理', '<div class="li"><span>电商业务 · 12</span><a href="#">重命名</a></div><div class="li"><span>官网 · 8</span><a href="#">重命名</a></div><div class="li"><span>默认分组 · 16</span><span style="color:#a9aeb8;font-size:12px">默认</span></div><span class="lb">新建分组</span><input class="kc-in" placeholder="分组名称">'],
+    '节点详情': ['拨测节点', '<div class="li"><span>杭州 · 电信</span><span>132 ms</span></div><div class="li"><span>广州 · 电信</span><span style="color:#f53f3f">超时</span></div><div class="li"><span>成都 · 移动</span><span style="color:#f53f3f">超时</span></div><div class="li"><span>北京 · 联通</span><span>186 ms</span></div><div class="li"><span>上海 · 电信</span><span>118 ms</span></div>', false],
+    '回收站': ['回收站', '<div class="li"><span>旧版客户端 v2.1.0 · 10-12 删除</span><a href="#" data-ok>恢复</a></div><p style="margin:6px 0 0;color:rgba(0,0,0,.5);font-size:12px">删除 30 天后自动清除。</p>', false],
+    '管理白名单': ['白名单设备', '<div class="li"><span>7A21-0C3E-55D1 · 测试机</span><a href="#">移除</a></div><div class="li"><span>B904-61FE-2A07 · 主播</span><a href="#">移除</a></div><span class="lb">添加设备</span><input class="kc-in" placeholder="机器特征码">'],
+    '批量绑定': ['批量绑定', '<span class="lb">证书</span><select class="kc-in"><option>*.example.com · 2027-03-01</option><option>shop.example.com · 2026-11-06</option></select><span class="lb">绑定到</span>' + ckH(['www.example.com', 'shop.example.com', 'm.example.com', 'api.example.com'], [0, 2])],
+    '绑定': ['绑定到域名', ckH(['www.example.com', 'shop.example.com', 'm.example.com', 'api.example.com'], [0])],
+    '查看规则': ['规则（412 条）', '<div class="li"><span>SQL 注入 · 98 条</span></div><div class="li"><span>XSS · 76 条</span></div><div class="li"><span>命令注入 · 41 条</span></div><div class="li"><span>文件包含 · 37 条</span></div><div class="li"><span>其他 · 160 条</span></div>', false]
+  };
+  var NAVX = {
+    '查看操作日志': 'DdosInstanceDetail.dc.html', '在防护日志中查看全部': 'DdosLogs.dc.html', '以表格查看': 'DdosLogs.dc.html', '告警联系人': 'DdosAlerts.dc.html',
+    '从其他厂商迁移': 'SupTicketNew.dc.html', '去「访问分析」查看': 'GameAnalytics.dc.html', '掉线率': 'GameAnalytics.dc.html', '网站可用性': 'EyeUptime.dc.html',
+    '去「攻击报表」查看': 'ScdnStats.dc.html', '今日拦截攻击': 'ScdnStats.dc.html', '流量包剩余': 'ScdnPlan.dc.html', '本月弹性费用': 'BillOverview.dc.html',
+    '上传新证书': 'ScdnCertsEdit.dc.html', '编辑配置': 'ScdnDomainDetail.dc.html', '4 个域名': 'DdosAccess.dc.html', '3 个端口': 'DdosPorts.dc.html',
+    '续费到期资源': 'AcctSubs.dc.html?ft=exp', '提交工单': 'SupTicketNew.dc.html', '查看': 'DdosPolicy.dc.html',
+    '用户中心': 'ConsoleHome.dc.html', '费用': 'BillOverview.dc.html', '游戏盾': 'GameAccess.dc.html', '德迅云眼': 'EyeRisk.dc.html', '服务器租用': 'IdcServers.dc.html', '查看全部产品与价格': 'AcctPurchase.dc.html',
+    '监控报表': 'IdcServerDetail.dc.html', '查看拦截记录': 'ScdnBlocks.dc.html', '操作记录': 'IdcServerDetail.dc.html'
+  };
+  var ix = function (el, t) {
+    var key = t.split(' ')[0];
+    if (/\b(rw-add|sp-add|sp-del|dn-add|lf-ib|lu-cp)\b/.test(el.className)) return false;
+    // 行首名字：等同这一行的「编辑」
+    var trn = el.closest('tr');
+    if (trn && el.tagName === 'A' && el.closest('td') === trn.querySelector('td:not(.lf-ck)')) { var ed = [].slice.call(trn.querySelectorAll('a,button')).filter(function (b) { return /^(编辑|修改)$/.test(txt(b)); })[0]; if (ed) { ed.click(); return true; } }
+    // 资产指纹小卡：就地展开清单
+    if (el.classList.contains('kc-tile') || (t === '全部' && P === 'EyeAssetDetail')) {
+      var FP = { '开放端口': ['80 · HTTP', '443 · HTTPS', '22 · SSH', '3306 · MySQL（建议关闭对外）', '8080 · HTTP'], '子域名': ['www', 'shop', 'm', 'api', 'img', 'test（未监测）'], '网站指纹': ['Nginx 1.22', 'Vue 2.6', 'jQuery 3.4', 'Element UI'], '关联主机': ['192.0.2.60', '192.0.2.61'], '已爬取页面': ['/', '/list', '/item/1024', '/cart', '/login'], '外部链接': ['cdn.jsdelivr.net', 'hm.baidu.com', 'res.wx.qq.com'] };
+      var nm9 = t.replace(/\s*\d+$/, ''); var xs9 = FP[nm9] || [].concat.apply([], Object.keys(FP).map(function (k) { return [k + ' · ' + FP[k].length]; }));
+      pop(el, t === '全部' ? '资产指纹' : nm9, xs9.map(function (x) { return '<div class="li"><span>' + esc(x) + '</span></div>'; }).join(''), false); return true;
+    }
+    // 文档：去官网文档中心，带上当前产品
+    if (/^(接入文档|完整文档|接入指引|产品文档|查看接入文档)$/.test(t)) { window.open(DOCS + (prodOf() ? '?product=' + prodOf() : ''), '_blank', 'noopener'); return true; }
+    // 跳转
+    var nv = NAVX[t] || NAVX[key] || NAVX[Object.keys(NAVX).filter(function (k) { return k.length >= 4 && t.indexOf(k) >= 0; })[0]];
+    if (el.closest('.sw-p,.ps-l,.ps-r') || P === 'Switcher') { var nm = t.split(' ')[0]; nv = NAVX[nm] || NAVX[t] || 'AcctPurchase.dc.html'; }
+    if (nv && !(t === '查看' && P !== 'DdosTemplates') && !(t === '告警设置' && P === 'EyeUptime') && !(t === '费用' && P !== 'Switcher') && !(t === '用户中心' && P !== 'Switcher')) { go(el, nv); return true; }
+    // 气泡弹层
+    var pp = POPS[t] || POPS[key];
+    if (pp && !(t === '绑定' && P === 'OrgInfo')) { pop(el, pp[0], pp[1], pp[2], function () { toast(el, t === '回收站' ? '已恢复' : '已保存'); }); return true; }
+    if (t === '绑定' && P === 'OrgInfo') { pop(el, '绑定钉钉', '<p style="margin:4px 0 8px">用钉钉扫码完成绑定，绑定后可在钉钉群接收告警。</p><div style="width:120px;height:120px;margin:0 auto 4px;background:repeating-linear-gradient(45deg,rgba(0,0,0,.9) 0 4px,#fff 4px 8px);opacity:.85;border-radius:0"></div>', '我已扫码', function () { var li = el.closest('li'); var tg = li && li.querySelector('.kc-tag'); if (tg) { tg.className = 'kc-tag ok'; tg.textContent = '已绑定'; } el.textContent = '解绑'; toast(el, '钉钉已绑定'); }); return true; }
+    if (t === '批量解绑') { confirmBox(el, '解绑选中的证书？', '解绑后这些域名改用默认证书，HTTPS 访问可能报错。', '解绑', true, function () { toast(el, '已解绑'); }); return true; }
+    // 就地操作
+    var tr = el.closest('tr');
+    if (/^(立即执行|立即扫描)$/.test(t)) { toast(el, t === '立即扫描' ? '已开始扫描，约 15 分钟完成' : '已开始执行，约 2 分钟完成'); return true; }
+    if (/^(暂停|恢复)$/.test(t) && tr) { var tg2 = tr.querySelector('.kc-tag'); var p2 = t === '暂停'; if (tg2) { tg2.className = 'kc-tag ' + (p2 ? 'mut' : 'ok'); tg2.textContent = p2 ? '已暂停' : '运行中'; } el.textContent = p2 ? '恢复' : '暂停'; toast(el, p2 ? '任务已暂停' : '任务已恢复'); return true; }
+    if (/^(加入监测|查看并加入)$/.test(t)) { if (tr) { tr.style.opacity = '.45'; el.textContent = '已加入'; el.style.pointerEvents = 'none'; } toast(el, '已加入监测，首次扫描约 10 分钟完成'); return true; }
+    if (t === '批量加入监测') { toast(el, '先勾选要加入的资产', 'info'); return true; }
+    if (t === '加入白名单') { if (tr) { el.textContent = '已加入白名单'; el.style.pointerEvents = 'none'; } toast(el, '已加入白名单，这台设备不再参与识别'); return true; }
+    if (t === '保存') { toast(el, '已保存，约 1 分钟生效'); return true; }
+    if (t === '发送测试告警') { toast(el, '测试告警已发给 3 位成员'); return true; }
+    if (t === '复制回源 IP 段') { try { var cp = navigator.clipboard.writeText('203.0.113.0/24, 198.51.100.0/24'); if (cp && cp.catch) cp.catch(function () {}); } catch (x) {} toast(el, '已复制回源 IP 段，请在源站防火墙放行'); return true; }
+    if (/^(导出 PDF|下载 PDF)$/.test(t)) { toast(el, '正在生成 PDF，完成后自动下载', 'info'); return true; }
+    if (t === '申请访问权限') { el.textContent = '已申请'; el.disabled = true; toast(el, '申请已发给企业管理员 张三'); return true; }
+    if (t === '清空') { var sec = el.closest('section,div'); if (sec) { [].slice.call(sec.querySelectorAll('a,li')).forEach(function (a) { if (a !== el) a.remove(); }); } toast(el, '已清空最近搜索'); return true; }
+    if (t === '申请' && P === 'SupDocs') { pop(el, '申请专属服务群', '<span class="lb">联系人</span><input class="kc-in" value="张三"><span class="lb">手机号</span><input class="kc-in" value="177****1234"><p style="margin:8px 0 0;color:rgba(0,0,0,.5);font-size:12px">客户经理会在 1 个工作日内加你微信并拉群。</p>', '提交申请', function () { toast(el, '已提交，客户经理会在 1 个工作日内联系你'); }); return true; }
+    if (t === '拨打') { location.href = 'tel:0577-26676666'; return true; }
+    if (t === '开始对话') { pop(el, '在线客服', '<p style="margin:4px 0 8px">工作日 9:00–21:00，平均 1 分钟内接入。</p><span class="lb">你想咨询</span>' + segH(['使用问题', '购买咨询', '账单发票']) + '<span class="lb">问题描述</span><input class="kc-in" placeholder="一句话说明问题">', '开始对话', function () { toast(el, '已为你接入在线客服'); }); return true; }
+    if (t === '1' && el.closest('.lf-pgr,.kc-pg,.lf-foot')) return true;
+    // 上传
+    if (/^(上传客户端|上传附件|批量导入)$/.test(t) || /最多 5 个|下载模板|点击上传/.test(t)) {
+      if (/下载模板/.test(t) && el.tagName === 'A') { toast(el, '模板已下载'); return true; }
+      file(el, function (f) { toast(el, (t === '批量导入' ? '已读取 ' : '已上传 ') + f.name); }); return true;
+    }
+    // 表格表单：添加 / 新建 与 编辑 / 修改 用同一张表
+    var liveAdd = [].slice.call(((el.closest('.kc-main') || D).querySelectorAll('.kc-hd button, .kc-bar button, .kc-hd a, .kc-bar a'))).some(function (b) { return /^[+＋]?\s*(添加|新建)/.test(txt(b)) && live(b); });
+    if (/^(编辑|修改)$/.test(t) && tr && !liveAdd) { var tb3 = tr.closest('table'); if (tb3) { tableForm(el, tb3, tr, editTitle(tb3, el)); return true; } }
+    if (/^[＋+]?\s*(添加|新建)/.test(t) && !el.closest('.lp-layer')) { var tb4 = tableOf(el); if (tb4) { tableForm(el, tb4, null, addTitle(t)); return true; } }
+    return false;
+  };
+  var act = function (el, e) {
+    if (el.classList.contains('lu-cp')) { try { var cp = navigator.clipboard.writeText(el.getAttribute('data-v')); if (cp && cp.catch) cp.catch(function () {}); } catch (x) {} el.classList.add('ok'); setTimeout(function () { el.classList.remove('ok'); }, 1600); toast(el, '已复制成员登录地址'); return; }
+    var t = txt(el); var pg = el.closest('[data-pg]'); P = pg ? pg.getAttribute('data-pg') : page(); var NAV = nav();
+    if (el.getAttribute('aria-current') === 'page' || el.classList.contains('on') && el.closest('.kc-pg')) return;
+    // 切换账号：同一登录身份下的企业 / 角色列表，选中即切换（77，2026-10-28）
+    if (t === '切换账号') { acctSwitch(el); return; }
+    if (ix(el, t)) return;
+    // seg109：分段按钮、静态页签（非 React）= 组内切换选中，不弹抽屉
+    var grp = el.closest('.pg-seg,.dn-seg,.kc-sg,.st-tabs,[role=group]');
+    if (grp && el.parentElement === grp && !live(el)) {
+      [].slice.call(grp.children).forEach(function (b) { var on = b === el; b.classList.toggle('on', on); if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', on ? 'true' : 'false'); if (b.getAttribute('role') === 'tab') b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      if (grp.classList.contains('st-tabs')) { var k9 = el.getAttribute('data-st'); [].slice.call(grp.parentElement.querySelectorAll(':scope > .st-p')).forEach(function (p) { p.hidden = p.getAttribute('data-st') !== k9; });
+        var kids9 = [].slice.call(D.querySelectorAll('.kc-side .kc-ki')), lab9 = txt(el).replace(/\s*\d[\d,]*$/, ''); if (kids9.some(function (x) { return txt(x) === lab9; })) kids9.forEach(function (x) { x.classList.toggle('on', txt(x) === lab9); });
+        try { if (/\.dc\.html$/.test(location.pathname)) { var u9 = new URL(location.href); if (k9 === grp.children[0].getAttribute('data-st')) u9.searchParams.delete(grp.getAttribute('data-key') || 'tab'); else u9.searchParams.set(grp.getAttribute('data-key') || 'tab', k9); history.replaceState(null, '', u9); } } catch (x) {} }
+      return;
+    }
+    // rows108：可重复的表单行（源服务器等）「+ 添加」在下面加一行，× 删掉这一行，不弹抽屉（77，2026-10-28）
+    var fr = el.closest('.kc-fr');
+    var rowsOf = function (f) { return [].slice.call(f.querySelectorAll('.kc-src')).filter(function (r) { return !r.classList.contains('kc-hint') && r.style.display !== 'none'; }); };
+    var cnt = function (f) { var a = f.querySelector('.rw-add'), c = f.querySelector('.rw-cnt'), n = rowsOf(f).length, mx = +(a && a.getAttribute('data-max') || 5); if (c) c.textContent = '（已添加 ' + n + ' / ' + mx + ' 台）'; if (a) a.classList.toggle('rw-off', n >= mx); };
+    if (fr && el.classList.contains('rw-add')) {
+      var rs = rowsOf(fr), mx = +(el.getAttribute('data-max') || 5);
+      if (rs.length >= mx) { toast(el, '最多添加 ' + mx + ' 台源服务器', 'warn'); return; }
+      var nr = rs[rs.length - 1].cloneNode(true), ins = nr.querySelectorAll('input');
+      ins[0].value = ''; ins[0].placeholder = '例如 192.0.2.62 : 7000'; ins[0].setAttribute('aria-label', '源服务器 ' + (rs.length + 1));
+      if (ins[1]) ins[1].value = '50'; if (ins[2]) ins[2].value = String(rs.length + 1);
+      nr.classList.add('rw-new'); var lr = rs[rs.length - 1]; lr.parentNode.insertBefore(nr, lr.nextSibling); cnt(fr); ins[0].focus(); return;
+    }
+    // 表格 / 条件列表下面的「+ 添加…」（sp-add）同样在下面加一行；「删除」（sp-del）删掉这一行
+    var vis = function (r) { return r.style.display !== 'none'; };
+    var spRows = function (host) {
+      var box = host.previousElementSibling; if (!box) return [];
+      var tb = box.matches('table') ? box : box.querySelector('table');
+      if (tb) return [].slice.call(tb.querySelectorAll('tbody > tr')).filter(vis);
+      return [].slice.call(box.querySelectorAll('.sp-del')).map(function (b) { return b.parentElement; }).filter(vis);
+    };
+    if (el.classList.contains('sp-add')) {
+      var host = el.closest('.sp-rf') || el.closest('p') || el.parentElement, rs2 = spRows(host);
+      var m2 = (host.textContent.match(/最多\s*(\d+)/) || [])[1], max2 = m2 ? +m2 : 20;
+      if (!rs2.length) return;
+      if (rs2.length >= max2) { toast(el, '最多 ' + max2 + ' 条', 'warn'); return; }
+      var last = rs2[rs2.length - 1], nr2 = last.cloneNode(true);
+      [].slice.call(nr2.querySelectorAll('input[type=text],input:not([type])')).forEach(function (i, k) { if (!i.closest('.sp-num')) { i.placeholder = i.value || i.placeholder; i.value = ''; } });
+      [].slice.call(nr2.querySelectorAll('.kc-sw.on')).forEach(function (w) { w.classList.remove('on'); w.setAttribute('aria-checked', 'false'); });
+      nr2.classList.add('rw-new'); last.parentNode.insertBefore(nr2, last.nextSibling);
+      var f2 = nr2.querySelector('input'); if (f2) f2.focus(); return;
+    }
+    if (el.classList.contains('sp-del')) {
+      var r2 = el.closest('tr') || el.parentElement, h2 = r2.closest('table') ? (r2.closest('table').closest('div') || r2.closest('table')).nextElementSibling : r2.parentElement.nextElementSibling;
+      var all = r2.closest('table') ? [].slice.call(r2.closest('tbody').children).filter(vis) : [].slice.call(r2.parentElement.querySelectorAll('.sp-del')).map(function (b) { return b.parentElement; }).filter(vis);
+      if (all.length <= 1) { toast(el, '至少保留 1 条', 'warn'); return; }
+      if (r2.classList.contains('rw-new')) r2.remove(); else r2.style.display = 'none';
+      return;
+    }
+    // 告警设置：添加成员 = 从企业成员里选（轻量菜单），添加 Webhook = 下面加一行填地址
+    if (el.classList.contains('dn-add') && el.closest('.dn-rcp')) {
+      var list = el.closest('.dn-rcp');
+      menu(el, [['赵六 · 运维', function () { addR('赵', '赵六', '运维 · 135****2468'); }], ['钱七 · 财务', function () { addR('钱', '钱七', '财务 · 150****1357'); }]]);
+      var addR = function (a, n, d) { var x = D.createElement('div'); x.className = 'rw-new'; x.innerHTML = '<span class="dn-av">' + a + '</span><div><b>' + n + '</b><small>' + d + '</small></div><span class="dn-ch"><i>站内信</i></span>'; list.insertBefore(x, el); toast(el, '已添加 ' + n + '，默认只发站内信'); };
+      return;
+    }
+    if (el.classList.contains('dn-add') && t.indexOf('Webhook') >= 0) {
+      var w = D.createElement('div'); w.className = 'kc-sw-row rw-new';
+      w.innerHTML = '<div style="flex:1"><input class="kc-in" style="width:100%" type="text" aria-label="Webhook 地址" placeholder="粘贴企业微信、钉钉或飞书群机器人的 Webhook 地址"></div><button class="kc-sw on" type="button" role="switch" aria-checked="true" aria-label="Webhook 开关"></button>';
+      el.parentNode.insertBefore(w, el); w.querySelector('input').focus(); return;
+    }
+    if (fr && el.classList.contains('kc-x') && el.closest('.kc-src')) {
+      var r = el.closest('.kc-src');
+      if (rowsOf(fr).length <= 1) { toast(el, '至少保留 1 台源服务器', 'warn'); return; }
+      if (r.classList.contains('rw-new')) r.remove(); else r.style.display = 'none';
+      cnt(fr); return;
+    }
+    // 分页
+    if (el.closest('.kc-pg') || /^(上一页|下一页|‹|›)$/.test(t)) { toast(el, /上一|‹/.test(t) ? '已经是第一页' : '已经是最后一页', 'info'); return; }
+    // 开关
+    if (el.classList.contains('kc-sw')) { var on = el.classList.toggle('on'); el.setAttribute('aria-checked', on ? 'true' : 'false'); toast(el, on ? '已开启，约 30 秒生效' : '已关闭，约 30 秒生效'); return; }
+    // 标签、分段
+    if (el.classList.contains('kc-tab') || el.getAttribute('role') === 'tab') {
+      segToggle(el); var card = el.closest('.kc-card'); var key = t.replace(/\s*\d+$/, '').replace(/\s*\(\d+\)$/, '');
+      var SW = { '按端口': ['端口', ['203.0.113.10:7000', '1.2 Gbps', '1.6 Gbps', '—', '—', '0%'], ['203.0.113.10:7101', '0.9 Gbps', '1.3 Gbps', '—', '—', '0.01%'], ['203.0.113.10:8443', '0.2 Gbps', '0.4 Gbps', '—', '—', '3.2%'], ['203.0.113.10:9000', '0.1 Gbps', '0.2 Gbps', '—', '—', '0%']] };
+      var tbd = card && card.querySelector('tbody'); var th0 = card && card.querySelector('thead th');
+      if (tbd && !tbd.__lp0) { tbd.__lp0 = tbd.innerHTML; th0.__lp0 = th0.textContent; }
+      if (tbd && SW[key]) { th0.textContent = SW[key][0]; tbd.innerHTML = SW[key].slice(1).map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '<td><a href="#">趋势</a><a href="DdosLogs.dc.html">日志</a></td></tr>'; }).join(''); return; }
+      if (tbd && tbd.__lp0 && /^按/.test(key)) { tbd.innerHTML = tbd.__lp0; th0.textContent = th0.__lp0; return; }
+      var rows = card ? [].slice.call(card.querySelectorAll('tbody tr:not(.lp-empty)')) : []; var shown = 0;
+      rows.forEach(function (tr) { var hit = /^全部/.test(key) || txt(tr).indexOf(key.replace(/^按/, '')) >= 0; tr.style.display = hit ? '' : 'none'; if (hit) shown++; });
+      if (card && rows.length) { var em = card.querySelector('tbody .lp-empty'); if (em) em.remove(); if (!shown) { var tb = card.querySelector('tbody'); var tr = D.createElement('tr'); tr.className = 'lp-empty'; tr.innerHTML = '<td colspan="20">「' + esc(key) + '」下暂时没有数据</td>'; tb.appendChild(tr); } }
+      return;
+    }
+    if (/^(导出|导出报表|刷新|下载)/.test(t) && !el.closest('.kc-sg')) { toast(el, /报表/.test(t) ? '已按当前时间范围生成报表，开始下载' : t === '刷新' ? '已刷新，数据更新于刚刚' : '导出任务已创建，生成后在「消息」里下载'); return; } // ix1204
+    if (el.closest('.kc-sg') || el.parentElement && el.parentElement.querySelector(':scope > .on') && el.tagName === 'BUTTON' && !el.closest('.kc-btns')) {
+      segToggle(el); var cd = el.closest('.kc-card'); var bars = cd ? cd.querySelectorAll('.kc-spark i') : [];
+      [].forEach.call(bars, function (b, i) { b.style.height = (24 + Math.round(60 * Math.abs(Math.sin((i + 1) * (t.length + 1) * 0.7)))) + '%'; });
+      return; // ix1204：选中状态本身就是反馈，不再弹「已切换到…」
+    }
+    // 跳转
+    var href = NAV[t] || regNav(t);
+    if (!href && /^(攻击报表|访问分析|趋势|日志|详情)$/.test(t)) href = ctxPage(t === '日志' ? 'log' : t === '攻击报表' ? 'rep' : 'ana');
+    if (!href && t === '进入控制台') { var rt = txt(row(el) || el.parentElement || el); var hit = PROD.find(function (x) { return rt.indexOf(x[0]) >= 0; }); if (hit) href = hit[1]; else { toast(el, '该产品控制台已在新窗口打开', 'info'); return; } }
+    if (!href && el.tagName === 'A' && el.closest('tbody td') && DETAIL[P] && el.closest('td') === el.closest('tr').querySelector('td:not(.lf-ck)')) href = DETAIL[P];
+    if (href) { e.preventDefault(); go(el, href); return; }
+    // 详情页：修改 → 对应标签
+    if (/^(修改|在「访问统计」页签查看这个域名的数据)$/.test(t) && D.querySelector('.kc-dtabs')) {
+      var b = row(el) && row(el).querySelector('b'); var nm = b ? txt(b) : '访问统计'; if (nm === '缓存') nm = '缓存配置'; if (nm === '访问控制') nm = '防护策略';
+      if (tabClick(nm)) return;
+    }
+    var nm2 = rowName(el);
+    // 确认类
+    if (t === '改为拦截') { confirmBox(el, '把 ' + (nm2 || '该域名') + ' 的 CC 规则改为拦截？', '当前规则只记录不拦截，改为拦截后，命中规则的请求会被直接拦下。约 30 秒全网生效，可随时改回。', '改为拦截', false, function () { var al = [].slice.call(D.querySelectorAll('a,button')).find(function (x) { return x !== el && txt(x) === '改为拦截' && live(x); }); if (al) { al.click(); return; } el.textContent = '已拦截'; el.style.color = '#86909c'; toast(el, '已改为拦截，约 30 秒生效'); }); return; }
+    if (/^(删除|解绑|拒绝|踢下线|全部踢下线|退出登录|加入黑名单|封禁|移除|取消|删除域名|暂停加速|暂停监测)$/.test(t)) {
+      var danger = !/^(取消)$/.test(t); var title = t === '取消' ? '取消这笔订单？' : (t + (nm2 ? '「' + nm2 + '」' : '') + '？');
+      var desc = { '删除': '删除后无法恢复。', '解绑': '解绑后该域名改用默认证书，访问可能出现不安全提示。', '踢下线': '设备会立即断开，可重新连接。', '全部踢下线': '所有在线设备会立即断开。', '退出登录': '', '加入黑名单': '该 IP 之后的请求都会被拦截。', '封禁': '该 IP 之后的请求都会被拦截。', '取消': '取消后订单关闭，已付款项退回账户余额。', '拒绝': '对方会收到拒绝通知。' }[t] || '';
+      confirmBox(el, title, desc, t === '取消' ? '取消订单' : t, danger, function () {
+        var rw = el.closest('tr'); if (rw && /删除|移除|删除域名/.test(t)) { rw.classList.add('lp-gone'); setTimeout(function () { rw.remove(); }, 200); }
+        toast(el, t === '退出登录' ? '已退出' : '已' + t);
+      }); return;
+    }
+    if (/^(确认接收)$/.test(t)) { confirmBox(el, '接收这批产品？', '接收后产品归属本企业，续费和工单由本企业处理。', '确认接收', false, function () { toast(el, '已接收'); }); return; }
+    if (/^清除缓存$/.test(t)) { confirmBox(el, '清除' + (nm2 && /\./.test(nm2) ? ' ' + nm2 + ' 的' : '') + '缓存？', '清除后首批请求会回源，源站压力会短暂上升。', '清除缓存', false, function () { toast(el, '已提交，约 5 分钟全网生效'); }); return; }
+    // 提示类
+    var TO = { '刷新': '已刷新，数据更新于刚刚', '导出': '导出任务已创建，生成后在「消息」里下载', '导出报表': '报表生成中，完成后在「消息」里下载', '生成报告': '报告生成中，约 1 分钟后可在「报告」里查看',
+      '复制': '已复制', '复制全部': '已复制全部汇款信息', '下载': '已开始下载', '下载电子合同': '已开始下载', '下载模板': '已开始下载', '下载付款说明模板': '已开始下载', '预览': '已在新窗口打开预览',
+      '立即监测': '已开始监测，约 3 分钟出结果', '重新检测': '已开始检测', '忽略': '已忽略，可在「已忽略」里恢复', '已修复': '已标记为已修复，下次监测时复核', '误报': '已标记为误报，规则会自动调优',
+      '加白': '已加入白名单，约 30 秒生效', '远程控制台': '远程控制台已在新窗口打开', '重试': '已重试', '刷新开通状态': '已刷新，产品已开通', '重新封装': '已开始重新封装，约 10 分钟完成',
+      '全部已读': '已全部标为已读', '搜索': '已搜索', '订阅异常通知': '已订阅，异常时短信和站内信通知', '恢复默认': '已恢复默认设置', '银行回单.jpg': '已在新窗口打开回单', '0577-26676666': '客服热线 0577-26676666（7×24 小时）' };
+    if (TO[t]) { if (t === '忽略' || t === '已修复' || t === '误报' || t === '加白') { var rr = el.closest('tr'); if (rr) rr.classList.add('lp-done'); } toast(el, TO[t]); return; }
+    if (t === '上移') { var rw2 = row(el); if (rw2 && rw2.previousElementSibling) { rw2.parentElement.insertBefore(rw2, rw2.previousElementSibling); toast(el, '已上移，优先级 +1'); } else toast(el, '已经是第一条', 'info'); return; }
+    if (/^(显示真实 IP|自动更新)$/.test(t)) { var tg = el.classList.toggle('on'); toast(el, (tg ? '已开启' : '已关闭') + t.replace('显示', '')); return; }
+    // 菜单
+    if (t === '更多') {
+      var items = pre('Main') || pre('Scdn') ? [['访问统计', function () { go(el, 'ScdnStats.dc.html'); }], ['拦截记录', function () { go(el, 'ScdnBlocks.dc.html'); }], ['复制配置到其他域名', function () { drawer(el, '复制配置', '<label class="lp-f"><span>来源域名</span><input class="kc-in" value="' + esc(nm2) + '" disabled></label><label class="lp-f"><span>复制到</span><input class="kc-in" placeholder="选择域名，可多选"></label>' + sw([['源站与回源', '', true], ['缓存规则', '', true], ['防护策略', '', true], ['HTTPS 证书', '证书需单独绑定', false]]), '复制'); }], ['暂停加速', function () { confirmBox(el, '暂停 ' + nm2 + ' 的加速和防护？', '暂停后流量直接回源，不再有防护。', '暂停', true, function () { toast(el, '已暂停'); }); }], ['删除域名', function () { confirmBox(el, '删除 ' + nm2 + '？', '删除前请先把 DNS 解析改回源站，否则网站会无法访问。', '删除', true, function () { var x = el.closest('tr'); if (x) x.remove(); toast(el, '已删除'); }); }, 1]]
+        : [['查看详情', function () { drawer(el, nm2 || '详情', formFor(el, '详情'), '关闭', function () {}); }], ['操作记录', function () { go(el, 'Notifications.dc.html'); }], ['删除', function () { confirmBox(el, '删除「' + (nm2 || '该项') + '」？', '删除后无法恢复。', '删除', true, function () { var x = el.closest('tr'); if (x) x.remove(); toast(el, '已删除'); }); }, 1]];
+      menu(el, items); return;
+    }
+    // 抽屉类
+    if (/批量导入|上传/.test(t)) { drawer(el, t, upload(t.indexOf('附件') >= 0 ? '截图、日志或报错信息，最多 5 个，单个 20 MB 以内' : t.indexOf('证书') >= 0 ? '上传证书文件（.pem / .crt）和私钥（.key）' : '点击或拖拽文件到这里上传'), '确定', function () { toast(el, t.indexOf('导入') >= 0 ? '已导入 12 条' : '已上传'); }); return; }
+    if (t === '列设置') { colPop(el); return; }
+    if (/^(监测设置|通知设置|到期提醒设置|日志存储设置|告警联系人)/.test(t)) {
+      var B = { '监测设置': sw([['漏洞扫描', '每天 02:00', true], ['网页篡改', '每 10 分钟', true], ['暗链 / 挂马', '每小时', true], ['可用性', '每 1 分钟，3 个地区', true], ['敏感内容', '每天', false]]),
+        '通知设置': sw([['严重 / 高危风险', '短信 + 站内信', true], ['中危风险', '站内信', true], ['低危风险', '每周汇总', false]]),
+        '到期提醒设置': sw([['到期前 30 天', '站内信', true], ['到期前 7 天', '短信 + 站内信', true], ['到期当天', '短信 + 电话', true]]),
+        '日志存储设置': '<label class="lp-f"><span>保存时长</span><span class="kc-ni" data-min="30" data-max="365" data-step="1" style="width:160px"><input class="kc-in" aria-label="保存时长" value="180"><span class="kc-ni-u">天</span><span class="kc-ni-st"><button type="button" class="kc-ni-b" data-d="-1" tabindex="-1" aria-label="减少"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4"></path></svg></button><button type="button" class="kc-ni-b" data-d="1" tabindex="-1" aria-label="增加"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M20 12H4"></path></svg></button></span></span></label>' + sw([['推送到日志服务', '实时推送攻击日志', false]]),
+        '告警联系人': sw([['张三 · 177****1234', '短信 + 站内信', true], ['李四 · 139****5678', '站内信', true], ['王五 · 186****9012', '短信', true]]) + '<p class="lp-hint"><a href="OrgMembers.dc.html">在成员管理里添加联系人</a></p>' };
+      drawer(el, t.replace(/\s*\d+$/, ''), B[t.replace(/\s*\d+$/, '')] || sw([['开启', '', true]])); return;
+    }
+    if (/^(分组管理)$/.test(t)) { drawer(el, '分组管理', ['商城', '官网', '移动站', '未分组'].map(function (g) { return '<label class="lp-f"><span>分组</span><input class="kc-in" value="' + g + '"></label>'; }).join('') + '<p class="lp-hint"><a href="#" onclick="return false">+ 新建分组</a></p>'); return; }
+    if (/^(绑定|批量绑定|批量解绑|应用到…)$/.test(t)) { drawer(el, t === '应用到…' ? '应用到域名' : t, '<p class="lp-hint">选择要' + (t.indexOf('解绑') >= 0 ? '解绑' : '应用') + '的域名</p>' + ['shop.example.com', 'pay.example.com', 'www.example.com', 'm.example.com', 'api.example.com'].map(function (d, i) { return '<label class="lp-ck"><input type="checkbox" ' + (i < 2 ? 'checked' : '') + '> ' + d + '</label>'; }).join(''), '确定', function () { toast(el, '已' + (t.indexOf('解绑') >= 0 ? '解绑' : '应用') + '，约 30 秒生效'); }); return; }
+    if (t === '编辑' && el.classList.contains('dn-lk')) { var rw9 = el.closest('.kc-sw-row'); var sub9 = rw9 && rw9.querySelector('.kc-sub'); var nm9 = rw9 && rw9.querySelector('div > div'); pop(el, '编辑 Webhook', '<span class="lb">名称</span><input class="kc-in" value="' + esc(nm9 ? txt(nm9) : '') + '"><span class="lb">Webhook 地址</span><input class="kc-in" value="' + esc(sub9 ? txt(sub9) : '') + '">', '保存', function (m) { var v = m.querySelectorAll('input'); if (nm9 && v[0].value) nm9.textContent = v[0].value; if (sub9 && v[1].value) sub9.textContent = v[1].value; toast(el, '已保存，下一条告警起生效'); }); return; }
+    if (t === '编辑' && el.closest('dd')) { var dd9 = el.closest('dd'); var dt9 = dd9.previousElementSibling; var v9 = (dd9.firstChild && dd9.firstChild.nodeType === 3 ? dd9.firstChild.textContent : '').trim(); pop(el, '编辑' + (dt9 ? txt(dt9) : ''), '<input class="kc-in" value="' + esc(v9) + '" maxlength="50">', '保存', function (m) { var v = m.querySelector('input').value.trim(); if (dd9.firstChild && dd9.firstChild.nodeType === 3) dd9.firstChild.textContent = (v || '—') + ' '; toast(el, '已保存'); }); return; }
+    // edit108：列表行的「编辑」复用本页的新建表单（同一个抽屉，标题改成「编辑…」，带上这一行的值），不再弹通用抽屉（77，2026-10-28）
+    if (/^(编辑|修改)$/.test(t) && el.closest('tr')) {
+      var mainEl = el.closest('.kc-main') || root(el);
+      var mk = [].slice.call(mainEl.querySelectorAll('.kc-hd button, .kc-hd a, .kc-bar button, .kc-bar a')).filter(function (b) { return /^[+＋]?\s*(添加|新建)/.test(txt(b)) && live(b); })[0];
+      if (mk) {
+        var tr = el.closest('tr'), cells = [].slice.call(tr.children).map(function (c) { return c.innerText.trim(); });
+        mk.click();
+        setTimeout(function () {
+          var dw = root(el).querySelector('.kc-dw'); if (!dw) return;
+          var h = dw.querySelector('.kc-dwh'); if (h && h.firstChild && h.firstChild.nodeType === 3) h.firstChild.textContent = h.firstChild.textContent.replace(/^(添加|新建)/, '编辑');
+          dw.setAttribute('aria-label', (dw.getAttribute('aria-label') || '').replace(/^(添加|新建)/, '编辑'));
+          var ok = dw.querySelector('.kc-dwf .pri'); if (ok) ok.textContent = '保存';
+          var vp = (cells[0] || '').split(/\s*:\s*/), ipIn = dw.querySelector('input[aria-label="虚拟 IP"]'), ptIn = dw.querySelector('input[aria-label="客户端端口"]');
+          if (ipIn && vp.length > 1) { ipIn.value = vp[0]; if (ptIn) ptIn.value = vp[1]; }
+          var src = dw.querySelectorAll('.kc-src:not(.kc-hint)');
+          if (src.length && cells[1]) {
+            var lines = cells[1].split('\n'), a1 = lines[0].trim(), m = (lines[1] || '').match(/(\d+\.\d+\.\d+\.\d+)/);
+            src[0].querySelector('input').value = a1;
+            if (src[1]) { if (m) src[1].querySelector('input').value = m[1] + ' : ' + (a1.split(':')[1] || '').trim(); else src[1].style.display = 'none'; }
+            var f3 = src[0].closest('.kc-fr'); var c3 = f3 && f3.querySelector('.rw-cnt'); if (c3) c3.textContent = '（已添加 ' + (m ? 2 : 1) + ' / 5 台）';
+          }
+          var lbB = dw.querySelector('.kc-dd[data-dd] b'); if (lbB && /模式$/.test(cells[2] || '')) lbB.textContent = cells[2];
+          var rsw = tr.querySelector('[role=switch]'), dsw = dw.querySelector('.kc-sw'); if (rsw && dsw) { var on3 = rsw.getAttribute('aria-checked') === 'true'; dsw.classList.toggle('on', on3); dsw.setAttribute('aria-checked', on3 ? 'true' : 'false'); }
+          var ct = cells[3]; if (ct) [].slice.call(dw.querySelectorAll('.kc-sg button')).forEach(function (b) { if (b.textContent === 'PC 客户端' || b.textContent === '移动端') b.classList.toggle('on', b.textContent === ct); });
+        }, 60);
+        return;
+      }
+    }
+    if (/^(编辑|修改|新建模板|添加域名|编辑配置|＋ 添加入口|\+ 添加源站|添加源站|查看规则|301 重定向)$/.test(t) || /^(新建|添加|新增)/.test(t)) {
+      var title2 = (t === '修改' || t === '编辑' || t === '编辑配置') && nm2 ? '修改「' + nm2 + '」' : t.replace(/^[＋+]\s*/, '');
+      drawer(el, title2, /^(新建|添加|新增|＋|\+)/.test(t) ? '<label class="lp-f"><span>名称</span><input class="kc-in" placeholder="请输入"></label><label class="lp-f"><span>内容</span><input class="kc-in" placeholder="请输入"></label><label class="lp-f"><span>备注</span><input class="kc-in" placeholder="选填"></label>' : formFor(el, t), /^(新建|添加|新增|＋|\+)/.test(t) ? '创建' : '保存'); return;
+    }
+    // ix1204：不再用「名称 / 当前设置 / 备注」通用抽屉兜底，逐个给真实动作（77，2026-12-04）
+    if (t === '发送' && P === 'SecReportView') { pop(el, '发送报告', '<span class="lb">接收人</span>' + ckH(['张三 · 管理员', '李四 · 运维', '王五 · 安全'], [0]) + '<span class="lb">附言</span><input class="kc-in" placeholder="选填">', '发送', function (m) { var n = m.querySelectorAll('input[type=checkbox]:checked').length; toast(el, n ? '报告已发送给 ' + n + ' 人，站内信和邮件同时送达' : '没有选接收人，未发送', n ? 'ok' : 'warn'); }); return; }
+    if (t === '下载开发包') { toast(el, '已开始下载 SDK 开发包（含 Android / iOS / Windows 接入文档）'); return; }
+    if (t === '复制密钥') { try { var cpk = navigator.clipboard.writeText('gk_' + Math.random().toString(36).slice(2, 14)); if (cpk && cpk.catch) cpk.catch(function () {}); } catch (x) {} toast(el, '已复制「' + (nm2 || '应用') + '」的密钥'); return; }
+    if (t === '重置' && el.closest('tr')) { confirmBox(el, '重置「' + (nm2 || '应用') + '」的密钥？', '旧密钥立即失效，已接入的客户端要换成新密钥才能连上。', '重置密钥', true, function () { toast(el, '密钥已重置，请更新客户端配置'); }); return; }
+    if (t === '获取验证码' || /秒后重发$/.test(t)) { if (el.disabled || /秒后重发$/.test(t)) return; var ph = ((el.parentElement && el.parentElement.querySelector('input')) || {}).placeholder || ''; var mb = (ph.match(/1\d{2}\*{4}\d{4}/) || ['177****1234'])[0]; el.disabled = true; var s9 = 60; el.textContent = s9 + ' 秒后重发'; var tm9 = setInterval(function () { s9--; if (s9 <= 0 || !el.isConnected) { clearInterval(tm9); el.disabled = false; el.textContent = '重新获取'; return; } el.textContent = s9 + ' 秒后重发'; }, 1000); toast(el, '验证码已发送到 ' + mb + '，5 分钟内有效'); return; }
+    if (el.classList.contains('kc-dd') && /^接收人/.test(t)) { var lb9 = el.querySelector('b'); menu(el, ['王*（主账号）', '李四 · 运维', '赵六 · 运维'].map(function (n) { return [n, function () { if (lb9) lb9.textContent = n; }]; })); return; }
+    if (t === '健康检查' && el.closest('tr')) { var ni9 = function (lb, v, lo, hi, u) { return '<label class="lp-f"><span>' + lb + '</span><span class="kc-ni" data-min="' + lo + '" data-max="' + hi + '" style="width:160px"><input class="kc-in" aria-label="' + lb + '" value="' + v + '"><span class="kc-ni-u">' + u + '</span><span class="kc-ni-st"><button type="button" class="kc-ni-b" data-d="-1" tabindex="-1" aria-label="减少"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"></path></svg></button><button type="button" class="kc-ni-b" data-d="1" tabindex="-1" aria-label="增加"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 6v12M6 12h12"></path></svg></button></span></span></label>'; };
+      var pt9 = el.closest('tr').children[1]; drawer(el, '健康检查 · ' + (pt9 ? txt(pt9) + ' 端口' : '转发规则'), '<p class="lp-hint">高防节点定时探测源站，连续失败就把这台源站摘掉，恢复后自动加回。</p><div class="lp-f"><span>检查方式</span><span class="kc-rdo" role="radiogroup" aria-label="检查方式"><button type="button" role="radio" class="on" aria-checked="true">TCP 连接</button><button type="button" role="radio" aria-checked="false">HTTP 请求</button></span></div>' + ni9('检查间隔', 5, 2, 60, '秒') + ni9('连续失败', 3, 1, 10, '次后摘除') + ni9('连续成功', 2, 1, 10, '次后加回'), '保存', function () { toast(el, '已保存，约 30 秒生效'); }); return; }
+    toast(el, '「' + (t.length > 16 ? t.slice(0, 16) + '…' : t) + '」在原型里还没有设计', 'info');
+  };
+  // fl108：筛选框「添加筛选条件」= 先选属性，再选值或输入关键字，加成一个条件标签；标签上的 × 删除这个条件（77，2026-10-28）
+  var FV = { '风险等级': ['高危', '中危', '低危'], '风险': ['高危', '中危', '低危', '无风险'], '客户端': ['Windows', 'iOS', 'Android'], '地区': ['浙江', '广东', '四川', '河南', '境外'],
+    '线路': ['BGP', '电信', '联通', '移动'], '到期': ['7 天内', '30 天内', '已过期'], '分组': ['电商业务', '官网', '默认分组'], '监测项': ['漏洞', '可用性', '篡改', '内容安全'],
+    '封装状态': ['已封装', '封装中', '封装失败'], '防护策略': ['大促模式', '默认防护', '官网默认'] };
+  var flAdd = function (tok, k, v) {
+    [].slice.call(tok.querySelectorAll('.lf-chip')).forEach(function (c) { if (c.style.display !== 'none' && c.textContent.indexOf(k + '：') === 0) { if (c.classList.contains('fl-new')) c.remove(); else c.style.display = 'none'; } });
+    var c = D.createElement('span'); c.className = 'lf-chip fl-new'; c.innerHTML = esc(k + '：' + v) + '<i role="button" aria-label="删除条件">' + '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 10.5858L16.9497 5.63604L18.364 7.05025L13.4142 12L18.364 16.9497L16.9497 18.364L12 13.4142L7.05025 18.364L5.63604 16.9497L10.5858 12L5.63604 7.05025L7.05025 5.63604L12 10.5858Z"></path></svg></i>';
+    tok.insertBefore(c, tok.querySelector('.lf-ph'));
+  };
+  var flReset = function (pop) { if (pop.__orig != null) { pop.innerHTML = pop.__orig; pop.__orig = null; } };
+  D.addEventListener('click', function (e) {
+    var x = e.target.closest && e.target.closest('.lf-chip i');
+    if (x) { e.preventDefault(); e.stopPropagation(); var c = x.closest('.lf-chip'); if (c.classList.contains('fl-new')) c.remove(); else c.style.display = 'none'; return; }
+    var b = e.target.closest && e.target.closest('.lf-pop button'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var pop = b.closest('.lf-pop'), tok = b.closest('.lf-tok');
+    if (b.classList.contains('fl-back')) { flReset(pop); return; }
+    if (b.hasAttribute('data-fv')) { flAdd(tok, pop.getAttribute('data-fk'), b.getAttribute('data-fv')); flReset(pop); if (D.activeElement) D.activeElement.blur(); return; }
+    var k = txt(b), vs = FV[k]; if (pop.__orig == null) pop.__orig = pop.innerHTML; pop.setAttribute('data-fk', k);
+    var kb = pop.querySelector('.lf-kb'); var foot = kb ? kb.outerHTML : '';
+    pop.innerHTML = '<div class="lf-pt fl-hd"><button type="button" class="fl-back" aria-label="返回">‹</button>' + esc(k) + '</div>' +
+      (vs ? vs.map(function (v) { return '<button type="button" data-fv="' + esc(v) + '">' + esc(v) + '</button>'; }).join('')
+          : '<div class="fl-inw"><input class="kc-in fl-in" type="text" aria-label="' + esc(k) + '" placeholder="输入' + esc(k) + '，回车添加"></div>') + foot;
+    tok.focus();
+    var inp = pop.querySelector('.fl-in'); if (inp) { inp.focus(); inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && inp.value.trim()) { flAdd(tok, k, inp.value.trim()); flReset(pop); inp.blur(); } if (ev.key === 'Escape') { flReset(pop); inp.blur(); } }); }
+    else { var f = pop.querySelector('[data-fv]'); if (f) f.focus(); }
+  }, true);
+  D.addEventListener('focusout', function (e) { var tok = e.target.closest && e.target.closest('.lf-tok'); if (!tok) return; setTimeout(function () { if (!tok.contains(D.activeElement)) { var pop = tok.querySelector('.lf-pop'); if (pop) flReset(pop); } }, 0); });
+  D.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('a,button,[role=tab],[role=button],[role=switch]');
+    if (!el || !el.isConnected || el.closest('.lp-layer') || el.disabled || /\bdis\b/.test(el.className) || live(el)) return;
+    if (el.tagName === 'A' && el.getAttribute('href') && el.getAttribute('href') !== '#') return;
+    e.preventDefault(); act(el, e);
+  }, false);
+})(); const o = this._rv(); o.hd = Object.assign(this._hdr(), this._top()); return o; }
+  _hdr() {
+    const st = this.state || {}; const dd = st.dd || ''; const set = (v) => (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ dd: dd === v ? '' : v }); };
+    const M = [
+      ['安全', '高防-002 正在遭受 UDP Flood 攻击', '峰值 86 Gbps，已超过保底 80 Gbps', '10:12', 'DdosInstances.dc.html', 1],
+      ['产品', '德迅云眼发现 3 个高危风险', '其中 www.example.com 首页被植入暗链', '09:40', 'EyeRisk.dc.html', 1],
+      ['费用', '付款核验未匹配', '订单 DX20261024001 需补充汇款信息', '昨天', 'BillPayFix.dc.html', 1],
+      ['费用', '发票申请审核通过', '¥1,280.00 电子发票已发送至邮箱', '10-25', 'BillInvoice.dc.html', 0],
+      ['账号', '检测到异地登录', '浙江 杭州 · Chrome / macOS', '10-24', 'OrgSecurity.dc.html', 0],
+      ['产品', 'SCDN 证书 8 天后到期', 'shop.example.com', '10-23', 'ScdnDomainDetail.dc.html', 0]
+    ];
+    const read = !!st.allRead; const mt = st.mt || '全部';
+    const msgs = M.filter((m) => mt === '全部' || m[0] === mt).map(([c, t, s, d, href, u]) => ({ c, t, s, d, href, dot: u && !read ? 'u' : '', lc: u && !read ? '' : 'read' }));
+    const unread = read ? 0 : M.filter((m) => m[5]).length;
+    const mtabs = ['全部', '安全', '费用', '产品'].map((n) => ({ n, cls: n === mt ? 'on' : '', go: () => this.setState({ mt: n }) }));
+    const B = (v) => 'ac-tb' + (v === 'me' ? ' me' : '') + (dd === v ? ' on' : '');
+    return { feeOn: dd === 'fee', msgOn: dd === 'msg', meOn: dd === 'me', any: !!dd, feeEx: dd === 'fee' ? 'true' : 'false', msgEx: dd === 'msg' ? 'true' : 'false', meEx: dd === 'me' ? 'true' : 'false',
+      feeCls: B('fee'), msgCls: B('msg'), meCls: B('me'), fee: set('fee'), msg: set('msg'), me: set('me'), close: () => this.setState({ dd: '' }),
+      msgs, mtabs, unread, hasUnread: unread > 0, readAll: () => this.setState({ allRead: true }) };
+  }
+  /* /hdr62 */
+  _rv() {
+    const cur = '费用';
+    const pages = { '总览': 'ConsoleHome.dc.html', '我的产品': 'AcctProducts.dc.html', '费用': 'BillOverview.dc.html', '企业': 'OrgInfo.dc.html' };
+    const st = this.state || {};
+    const noop = () => {};
+    const L = (t, ic, ext) => ({ t, ic: 'kc-ic i-' + ic, ext: ext || '', href: pages[t] || '#', cls: t === cur ? 'kc-it on' : 'kc-it', chev: '', open: false, ex: '', kids: [], tog: noop });
+    const K = (k) => { const t = Array.isArray(k) ? k[0] : k; return { t, ext: Array.isArray(k) ? k[1] : '', href: pages[t] || '#', cls: t === cur ? 'kc-ki on' : 'kc-ki' }; };
+    const P = (t, ic, ks) => { const kids = ks.map(K); const has = kids.some((k) => k.t === cur); const key = 'nv_' + t; const open = st[key] === undefined ? has : st[key];
+      return { t, ic: 'kc-ic i-' + ic, ext: '', href: '#', cls: has ? 'kc-it cur' : 'kc-it', chev: open ? 'kc-chev up' : 'kc-chev', open, ex: open ? 'true' : 'false', kids, tog: () => this.setState({ [key]: !open }) }; };
+    const nav = [
+      { label: '', items: [L("总览", 'grid'), L("我的产品", 'box'), L("费用", 'doc'), L("企业", 'users')] }
+    ];
+    const ev = (e) => { if (e && e.preventDefault) e.preventDefault(); };
+    const C = (x) => { if (x === null || x === undefined) x = ''; if (typeof x !== 'object') x = { t: String(x) };
+      return { t: x.t === undefined ? '' : String(x.t), a: !!x.a, href: x.a || '#', p: !x.a, cls: x.tag ? 'kc-tag ' + x.tag : (x.c || ''), bar: x.bar !== undefined, w: 'width:' + Math.min(100, x.bar || 0) + '%', bc: x.bc || '', hasSub: !!x.s, s: x.s || '', sc: 'kc-sub ' + (x.sc || ''), td: x.td || '' }; };
+    const O = (o) => ({ t: o[0], href: o[1] || '#', cls: o[2] || '' });
+    // nav101
+    const __qs = (() => { try { return /\.dc\.html$/.test(location.pathname) ? new URLSearchParams(location.search) : null; } catch (x) { return null; } })();
+    const TABS = (defs, rows, key, dflt) => { const __uq = __qs && __qs.get(key); const __ud = __uq ? defs.find((d) => d[1] === __uq || d[0] === __uq) : null; const cur = st[key] || (__ud && __ud[0]) || dflt || defs[0][0];
+      const tabs = defs.map(([n, k]) => { const c = rows.filter((r) => !k || (' ' + r.k + ' ').indexOf(' ' + k + ' ') >= 0).length; return { n, c, on: n === cur, cls: n === cur ? 'kc-tab on' : 'kc-tab', cc: k === 'att' && c ? 'kc-cnt r' : 'kc-cnt', pick: () => { this.setState({ [key]: n }); try { if (__qs) { const u = new URL(location.href); if (k) u.searchParams.set(key, k); else u.searchParams.delete(key); history.replaceState(null, '', u); } } catch (x) {} } }; });
+      const kk = (defs.find((d) => d[0] === cur) || defs[0])[1];
+      return { tabs, rows: rows.filter((r) => !kk || (' ' + r.k + ' ').indexOf(' ' + kk + ' ') >= 0) }; };
+    const ROW = (cells, ops, k, extra) => Object.assign({ c: cells.map(C), ops: (ops || []).map(O), k: k || '', rc: '' }, extra || {});
+    const PV = [[1999, 0, 799, 0, 240, 0], [1999, 0, 799, 420, 240, 0], [1999, 0, 799, 0, 240, 68], [1999, 0, 0, 0, 240, 0], [5998, 0, 799, 0, 240, 0], [1999, 0, 799, 4200, 240, 0], [1999, 0, 799, 0, 240, 1782], [5998, 0, 1599, 1200, 240, 563], [1999, 0, 799, 0, 240, 202], [5998, 0, 4800, 1200, 240, 362], [0, 8300, 0, 0, 0, 204], [1280, 0, 0, 25, 0, 0]], MS = ["11月", "12月", "1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月"], PC = [["DDoS 高防 IP", "#1664ff"], ["SCDN", "#14c9c9"], ["游戏盾", "#722ed1"], ["德迅安全卫士", "#ff7d00"], ["服务器租用", "#f7ba1e"], ["其他", "#a9aeb8"]];
+    const rng = st.rng || 6, V = PV.slice(12 - rng), MM = MS.slice(12 - rng);
+    const tots = V.map((r) => r.reduce((a, b) => a + b, 0)), mx = 15000;
+    const fk = (n) => '¥' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const bars = V.map((r, i) => ({ m: MM[i], t: fk(tots[i]), h: 'height:' + (tots[i] / mx * 100).toFixed(1) + '%', segs: r.map((v, j) => ({ s: 'height:' + (tots[i] ? v / tots[i] * 100 : 0).toFixed(2) + '%;background:' + PC[j][1] })).filter((g, j) => r[j] > 0) }));
+    const sum = PC.map((p, j) => V.reduce((a, r) => a + r[j], 0)), all = sum.reduce((a, b) => a + b, 0);
+    const legend = PC.map((p, j) => ({ n: p[0], c: 'background:' + p[1], v: (sum[j] / all * 100).toFixed(1) + '%' }));
+    const cp = st.cp || '';
+    const AR = [['户名', '浙江德迅网络安全技术有限公司'], ['开户行', '中国工商银行温州龙湾支行'], ['账号', '1109 0212 0910 0601']];
+    const accRows = AR.map(([k, v]) => ({ k, v, ct: cp === k || cp === 'all' ? '已复制' : '复制', cp: (e) => { ev(e); this.setState({ cp: k }); } }));
+    // rp1204：充值页（ACC-23）
+    const way = st.way || 'on', pay = st.pay || 'ali', amt = st.amt == null ? '' : st.amt, touched = !!st.tch;
+    const valid = /^[1-9]\d{0,7}$/.test(amt), bal = 1260 + (st.add || 0);
+    const yn = (n) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const bad = touched && !valid;
+    return Object.assign({ nav }, {
+      accRows, rpBalN: yn(bal), rpBalT: '¥' + yn(bal),
+      rpDone: !!st.done, rpForm: !st.done, rpDoneAmt: st.done ? '¥' + yn(st.done) : '', rpDoneWay: st.dw === 'wx' ? '微信支付' : st.dw === 'up' ? '银联' : '支付宝',
+      rpAgain: () => this.setState({ done: 0, amt: '', tch: false }),
+      rpTipOn: st.tip !== false, rpTipT: st.tip !== false ? '收起' : '展开', rpTipTog: () => this.setState({ tip: st.tip === false }),
+      rpOnline: way === 'on', rpTr: way === 'tr',
+      rpOnlineCls: way === 'on' ? 'rp-way on' : 'rp-way', rpOnlineOn: way === 'on' ? 'true' : 'false', rpPickOnline: () => this.setState({ way: 'on' }),
+      rpTrCls: way === 'tr' ? 'rp-way on' : 'rp-way', rpTrOn: way === 'tr' ? 'true' : 'false', rpPickTr: () => this.setState({ way: 'tr' }),
+      rpAmt: amt, rpSet: (e) => this.setState({ amt: String(e.target.value || '').replace(/[^\d]/g, '').slice(0, 8), tch: true }),
+      rpAmtCls: 'rp-amt' + (bad ? ' err' : ''), rpHCls: 'rp-h' + (bad ? ' err' : ''),
+      rpHint: bad ? '请输入整数金额，最少 1 元' : '最少 1 元，只能是整数',
+      rpQuick: [100, 500, 1000, 5000].map((n) => ({ t: n.toLocaleString('en-US') + ' 元', go: () => this.setState({ amt: String(n), tch: true }) })),
+      rpFtL: way === 'tr' ? '对公转账到账后计入余额' : valid ? '应付金额' : '输入充值金额后确认', rpFtV: way === 'tr' || !valid ? '' : '¥' + yn(+amt),
+      rpGoT: way === 'tr' ? (cp === 'all' ? '已复制收款信息' : '复制收款信息') : '确认充值',
+      rpGo: () => { if (way === 'tr') { this.setState({ cp: 'all' }); return; } if (!valid) { this.setState({ tch: true }); return; } this.setState({ qr: true }); },
+      rpQr: !!st.qr, rpQrX: () => this.setState({ qr: false }),
+      rpPays: [['ali', '支付宝'], ['wx', '微信支付'], ['up', '银联']].map(([k, n]) => ({ n, on: pay === k ? 'true' : 'false', cls: k + (pay === k ? ' on' : ''), go: () => this.setState({ pay: k, upo: false }) })),
+      rpScan: pay !== 'up', rpUp: pay === 'up', rpUpGo: () => this.setState({ upo: true }), rpUpT: st.upo ? '重新打开银联支付页' : '前往银联支付', rpUpS: st.upo ? '已在新窗口打开' : '在新窗口打开',
+      rpPayN: pay === 'wx' ? '微信' : '支付宝', rpAmtT: valid ? '¥' + yn(+amt) : '',
+      rpPaid: () => this.setState({ qr: false, done: +amt, dw: pay, add: (st.add || 0) + (+amt) }),
+    });
+  }
+}
+</script>
+</body>
+</html>

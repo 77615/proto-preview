@@ -413,7 +413,7 @@
     <header><b>编辑请求头规则</b><button type="button" aria-label="关闭" onClick="{{dw_hdr_x}}">×</button></header>
     <div class="bd">
       <section class="sp-sec"><header><h4>匹配</h4></header>
-      <div class="dt-f"><span>匹配方式</span><div><div class="dt-seg"><button type="button" class="on">路径</button><button type="button">路径正则</button></div></div><p class="kc-hint">同时命中时路径正则优先</p></div>
+      <div class="dt-f"><span>匹配方式</span><div><div class="dt-seg kc-rdo"><button type="button" class="on">路径</button><button type="button">路径正则</button></div></div><p class="kc-hint">同时命中时路径正则优先</p></div>
       <div class="dt-f"><span class="req">路径</span><div><input class="kc-in" type="text" aria-label="/api/" placeholder="" value="/api/" style="width:100%"></div></div>
       <div class="dt-f"><span>状态</span><div><span class="sp-swl"><button type="button" class="kc-sw on" role="switch" aria-checked="true" aria-label="开关"></button></span></div></div>
       </section>
@@ -514,6 +514,63 @@ class Component extends DCLogic {
   renderVals() { if (typeof window !== 'undefined' && !window.__dx88) (function () {
   if (window.__dx88) return; window.__dx88 = 1;
   var D = document;
+  // ni1204：数字输入框（kc-ni）的交互：− / + 按住连发，↑↓ 一步、PgUp / PgDn 十步、Home / End 到上下限，失焦时夹到上下限并按千分位显示；到上下限的按钮变灰；数值变化时从变化方向滚入
+  (function () { if (window.__ni1204) return; window.__ni1204 = 1; var D = document;
+    var num = function (i, k, d) { var v = parseFloat(i.closest('.kc-ni').getAttribute('data-' + k)); return isNaN(v) ? d : v; };
+    var lim = function (i) { return { lo: num(i, 'min', -Infinity), hi: num(i, 'max', Infinity), st: num(i, 'step', 1) }; };
+    var read = function (t) { t = String(t == null ? '' : t).replace(/[\s,，]/g, ''); if (t === '') return null; if (!/^[-−]?\d*\.?\d+$|^[-−]?\d+\.$/.test(t)) return NaN; return Number(t.replace('−', '-')); };
+    var fmt = function (v, st) { var d = (String(st).split('.')[1] || '').length; return v.toLocaleString('zh-CN', { minimumFractionDigits: d, maximumFractionDigits: Math.max(d, 4) }); };
+    var setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    var put = function (i, v) { var L = lim(i); var s = v === null ? '' : fmt(v, L.st); if (i.value === s) return; setter.call(i, s); i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); sync(i.closest('.kc-ni')); };
+    var roll = function (i, dir) { if (!i.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+      i.animate([{ transform: 'translateY(' + dir * 5 + 'px)', opacity: 0.35, filter: 'blur(1.5px)' }, { transform: 'none', opacity: 1, filter: 'none' }], { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }); };
+    var round = function (v, st) { var d = Math.max(10, (String(st).split('.')[1] || '').length); return Number(v.toFixed(Math.min(d, 15))); };
+    var clamp = function (v, L) { return Math.min(L.hi, Math.max(L.lo, v)); };
+    var inp = function (ni) { return ni && ni.querySelector('input'); };
+    var off = function (ni) { var i = inp(ni); return !i || i.disabled || i.readOnly || ni.classList.contains('kc-ni-dis'); };
+    // 一步：从当前值（或正在输入的值）对齐到步长网格；空值从下限（或 0）开始
+    var nudge = function (ni, dir, by) { if (off(ni)) return false; var i = inp(ni), L = lim(i); by = by || L.st;
+      var cur = read(i.value); var o = isFinite(L.lo) ? L.lo : 0; var nx;
+      if (cur === null || isNaN(cur)) nx = clamp(o, L);
+      else if (by !== L.st) nx = clamp(round(o + Math.round((cur + dir * by - o) / L.st) * L.st, L.st), L);
+      else { var k = (cur - o) / by; nx = clamp(round(o + (dir > 0 ? Math.floor(k + 1e-9) + 1 : Math.ceil(k - 1e-9) - 1) * by, by), L); }
+      if (nx === cur) return false; put(i, nx); roll(i, dir); return true; };
+    var commit = function (ni) { var i = inp(ni); if (!i) return; var L = lim(i); var v = read(i.value);
+      if (v === null) { if (ni.hasAttribute('data-empty')) return; v = i.__ni0 != null ? i.__ni0 : (isFinite(L.lo) ? L.lo : 0); }
+      if (isNaN(v)) v = i.__ni0 != null ? i.__ni0 : (isFinite(L.lo) ? L.lo : 0);
+      v = clamp(round(Math.round(v / L.st) * L.st, L.st), L); put(i, v); sync(ni); };
+    var sync = function (ni) { if (!ni) return; var i = inp(ni); if (!i) return; var L = lim(i); var v = read(i.value);
+      i.setAttribute('role', 'spinbutton'); i.setAttribute('autocomplete', 'off'); i.setAttribute('inputmode', L.lo < 0 ? 'text' : (String(L.st).indexOf('.') >= 0 ? 'decimal' : 'numeric'));
+      if (v !== null && !isNaN(v)) i.setAttribute('aria-valuenow', v); else i.removeAttribute('aria-valuenow');
+      if (isFinite(L.lo)) i.setAttribute('aria-valuemin', L.lo); if (isFinite(L.hi)) i.setAttribute('aria-valuemax', L.hi);
+      [].slice.call(ni.querySelectorAll('.kc-ni-b')).forEach(function (b) { var d = +b.getAttribute('data-d'); var stop = off(ni) || (v !== null && !isNaN(v) && (d > 0 ? v >= L.hi : v <= L.lo));
+        if (stop) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled'); }); };
+    // 按住连发：先停 400ms，然后 120ms 一次并逐渐加快到 40ms；到上下限自动停
+    var hold = null; var stop = function () { if (hold) clearTimeout(hold.t); hold = null; };
+    var press = function (ni, dir) { stop(); if (!nudge(ni, dir)) return; var tick = function (ms) { hold = { t: setTimeout(function () { if (!nudge(ni, dir)) { stop(); return; } tick(ms >= 400 ? 120 : Math.max(40, ms * 0.9)); }, ms) }; }; tick(400); };
+    D.addEventListener('pointerdown', function (e) { var b = e.target.closest && e.target.closest('.kc-ni-b'); var ni = e.target.closest && e.target.closest('.kc-ni');
+      if (!ni) return; if (b) { if (e.button !== 0) return; e.preventDefault(); if (!b.hasAttribute('aria-disabled')) { var i = inp(ni); if (D.activeElement !== i) i.focus(); press(ni, +b.getAttribute('data-d')); } return; }
+      if (e.target.tagName !== 'INPUT') { e.preventDefault(); var j = inp(ni); if (j && !off(ni)) j.focus(); } }, true);
+    ['pointerup', 'pointercancel'].forEach(function (t) { D.addEventListener(t, stop, true); });
+    D.addEventListener('pointerout', function (e) { if (hold && e.target.closest && e.target.closest('.kc-ni-b')) stop(); }, true);
+    D.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('.kc-ni-b')) e.preventDefault(); }, true);
+    // 键盘：按钮不进 Tab 顺序（tabindex=-1），只用输入框一个焦点；Enter / Space 落在按钮上时也能走一步
+    D.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.kc-ni-b'); if (!b) return; e.preventDefault(); e.stopPropagation(); if (e.detail === 0 && !b.hasAttribute('aria-disabled')) nudge(b.closest('.kc-ni'), +b.getAttribute('data-d')); }, true);
+    D.addEventListener('keydown', function (e) { var i = e.target; var ni = i && i.tagName === 'INPUT' && i.closest('.kc-ni'); if (!ni || e.isComposing || i.readOnly) return; var L = lim(i);
+      var big = num(i, 'big', L.st * 10); var k = e.key;
+      if (k === 'ArrowUp' || k === 'ArrowDown') { e.preventDefault(); nudge(ni, k === 'ArrowUp' ? 1 : -1); }
+      else if (k === 'PageUp' || k === 'PageDown') { e.preventDefault(); nudge(ni, k === 'PageUp' ? 1 : -1, big); }
+      else if (k === 'Home' && isFinite(L.lo)) { e.preventDefault(); put(i, L.lo); roll(i, -1); }
+      else if (k === 'End' && isFinite(L.hi)) { e.preventDefault(); put(i, L.hi); roll(i, 1); }
+      else if (k === 'Enter') commit(ni);
+      else if (k === 'Escape' && i.__ni0 != null && read(i.value) !== i.__ni0) { e.preventDefault(); put(i, i.__ni0); } }, true);
+    D.addEventListener('focusin', function (e) { var i = e.target; var ni = i && i.tagName === 'INPUT' && i.closest('.kc-ni'); if (!ni) return; var v = read(i.value); i.__ni0 = v === null || isNaN(v) ? null : v; sync(ni); }, true);
+    D.addEventListener('focusout', function (e) { var i = e.target; var ni = i && i.tagName === 'INPUT' && i.closest('.kc-ni'); if (ni) commit(ni); }, true);
+    D.addEventListener('input', function (e) { var ni = e.target.closest && e.target.closest('.kc-ni'); if (ni) sync(ni); }, true);
+    // 页面渲染或切换后补上限位状态
+    var q = 0; var all = function () { q = 0; [].slice.call(D.querySelectorAll('.kc-ni')).forEach(sync); };
+    try { new MutationObserver(function () { if (!q) q = requestAnimationFrame(all); }).observe(D.body, { childList: true, subtree: true }); } catch (x) {}
+    setTimeout(all, 0); })();
   // seg109：静态页签按地址 ?tab= 打开对应页签
   (function () { var go9 = function () { try { if (!/\.dc\.html$/.test(location.pathname)) return; var v = new URLSearchParams(location.search).get('tab'); if (!v) return; var b = D.querySelector('.st-tabs [data-st="' + v + '"]'); if (b) b.click(); } catch (x) {} };
     var t9 = setInterval(function () { if (D.querySelector('.st-tabs')) { clearInterval(t9); go9(); } }, 50); setTimeout(function () { clearInterval(t9); }, 4000); })();
@@ -556,7 +613,7 @@ class Component extends DCLogic {
     n.addEventListener('click', function (e) {
       var t = e.target; if (t === n || t.hasAttribute('data-x')) { close(n); return; }
       if (t.hasAttribute('data-ok')) { close(n); done ? done() : toast(el, '已保存，约 30 秒生效'); return; }
-      if (t.classList.contains('kc-sw')) { t.classList.toggle('on'); return; }
+      if (t.classList.contains('kc-sw')) { t.classList.toggle('on'); return; } if (t.parentElement && t.parentElement.classList.contains('kc-rdo')) { [].slice.call(t.parentElement.children).forEach(function (b) { b.classList.toggle('on', b === t); b.setAttribute('aria-checked', b === t ? 'true' : 'false'); }); return; }
       if (t.closest('.lp-drop')) { var d = t.closest('.lp-drop'); d.innerHTML = '<b>付款说明.pdf</b> · 186 KB <em>已上传</em>'; d.classList.add('ok'); }
     });
     l.appendChild(n);
@@ -571,8 +628,9 @@ class Component extends DCLogic {
   var row = function (el) { return el.closest('tr,li,.ln-row,.kc-row'); };
   var rowName = function (el) {
     var r = row(el); if (!r) return '';
+    if (r.tagName === 'TR') { var c0 = [].slice.call(r.children).find(function (x) { return !x.classList.contains('lf-ck') && txt(x); }); if (c0) return (c0.innerText || '').split('\n')[0].trim(); } // ix1204：表格取第一列
     var a = [].slice.call(r.querySelectorAll('td a, b, strong')).find(function (x) { return txt(x) && x !== el; });
-    if (a) return txt(a).split(' ')[0];
+    if (a) return txt(a).split(' · ')[0];
     var c = [].slice.call(r.querySelectorAll('td')).find(function (x) { return txt(x); }); return c ? txt(c).split(' ')[0] : '';
   };
   var formFor = function (el, label) {
@@ -691,21 +749,21 @@ class Component extends DCLogic {
     m.addEventListener('click', function (e) { e.stopPropagation(); var t = e.target;
       if (t.hasAttribute('data-x')) { n.remove(); return; }
       if (t.hasAttribute('data-ok')) { n.remove(); done ? done(m) : toast(el, '已保存'); return; }
-      if (t.classList.contains('kc-sw')) { t.classList.toggle('on'); return; }
+      if (t.classList.contains('kc-sw')) { t.classList.toggle('on'); return; } if (t.parentElement && t.parentElement.classList.contains('kc-rdo')) { [].slice.call(t.parentElement.children).forEach(function (b) { b.classList.toggle('on', b === t); b.setAttribute('aria-checked', b === t ? 'true' : 'false'); }); return; }
       if (t.parentElement && t.parentElement.classList.contains('seg')) { [].slice.call(t.parentElement.children).forEach(function (b) { b.classList.toggle('on', b === t); }); return; }
       if (t.hasAttribute('data-go')) { n.remove(); go(el, t.getAttribute('data-go')); }
     });
     n.addEventListener('click', function () { n.remove(); }); n.appendChild(m); l.appendChild(n);
     var f = m.querySelector('input'); if (f && f.type !== 'checkbox') f.focus(); return m;
   };
-  var segH = function (xs, on) { return '<div class="seg">' + xs.map(function (x, i) { return '<button type="button" class="' + (i === (on || 0) ? 'on' : '') + '">' + esc(x) + '</button>'; }).join('') + '</div>'; };
+  var segH = function (xs, on) { return '<div class="seg kc-rdo">' + xs.map(function (x, i) { return '<button type="button" class="' + (i === (on || 0) ? 'on' : '') + '">' + esc(x) + '</button>'; }).join('') + '</div>'; };
   var ckH = function (xs, on) { return xs.map(function (x, i) { return '<label class="ck"><input type="checkbox"' + (on === true || (on && on.indexOf(i) >= 0) ? ' checked' : '') + '>' + esc(x) + '</label>'; }).join(''); };
   var swH = function (rows) { return rows.map(function (r) { return '<div class="lp-swr"><div><b>' + esc(r[0]) + '</b>' + (r[1] ? '<small>' + esc(r[1]) + '</small>' : '') + '</div><button type="button" class="kc-sw' + (r[2] ? ' on' : '') + '" role="switch" aria-label="' + esc(r[0]) + '"></button></div>'; }).join(''); };
   var file = function (el, done) { var i = D.createElement('input'); i.type = 'file'; i.style.display = 'none'; i.addEventListener('change', function () { if (i.files && i.files[0]) done(i.files[0]); i.remove(); }); D.body.appendChild(i); i.click(); };
   var DOCS = '../Docs.dc.html';
   var prodOf = function () { var p = P || ''; return /^(Scdn|Main)/.test(p) ? 'scdn' : /^Ddos/.test(p) ? 'ddos' : /^Game/.test(p) ? 'game' : /^Eye/.test(p) ? 'eye' : /^Idc/.test(p) ? 'idc' : ''; };
   // 表格表单：字段 = 表头（去掉 状态 / 操作 / 时间类），枚举列做成下拉
-  var SKIP = /^(状态|操作|更新时间|添加时间|创建时间|生成时间|发现时间|上次执行|下次执行|命中.*|近 24 小时|可用率|平均响应|最近一次异常|)$/;
+  var SKIP = /^(状态|操作|.*时间|上次执行|下次执行|命中.*|近 24 小时|可用率|平均响应|最近.*|已应用|今日.*|来源|在线.*|次数|累计.*|应用密钥|ID|)$/; // ix1204 加上统计、时间和只读列
   var tableOf = function (el) {
     var box = el.closest('.kc-pc,.kc-card,section') || el.closest('main');
     var tb = box && box.querySelector('table'); if (!tb && el.closest('main')) tb = el.closest('main').querySelector('table'); return tb;
@@ -717,8 +775,10 @@ class Component extends DCLogic {
     var body = f.map(function (c) {
       var vals = trs.map(function (tr) { return cell(tr, c.i); }).filter(Boolean); var uniq = vals.filter(function (v, k) { return vals.indexOf(v) === k; });
       var v = row ? cell(row, c.i) : '';
+      var tg9 = function (tr) { var cc = tr && tr.children[c.i]; return cc ? [].slice.call(cc.querySelectorAll('i,.kc-tag')).map(txt).filter(Boolean) : []; }; var al9 = []; trs.forEach(function (tr) { tg9(tr).forEach(function (x) { if (al9.indexOf(x) < 0) al9.push(x); }); }); // ix1204
+      if (al9.length > 1 && trs.some(function (tr) { return tg9(tr).length > 1; })) { var my9 = row ? tg9(row) : [al9[0]]; return '<div class="lp-f"><span>' + esc(c.n) + '</span><span class="lp-cks" style="display:flex;flex-wrap:wrap;gap:6px 20px">' + al9.map(function (x) { return '<label class="lp-ck"><input type="checkbox"' + (my9.indexOf(x) >= 0 ? ' checked' : '') + '> ' + esc(x) + '</label>'; }).join('') + '</span></div>'; }
       var en = uniq.length > 1 && uniq.length <= 4 && uniq.length < trs.length && uniq.every(function (u) { return u.length <= 8; });
-      if (en) return '<label class="lp-f"><span>' + esc(c.n) + '</span><select class="kc-in">' + uniq.map(function (u) { return '<option' + (u === v ? ' selected' : '') + '>' + esc(u) + '</option>'; }).join('') + '</select></label>';
+      if (en) return '<div class="lp-f"><span>' + esc(c.n) + '</span><span class="kc-rdo" role="radiogroup" aria-label="' + esc(c.n) + '">' + uniq.map(function (u, k) { var on = v ? u === v : k === 0; return '<button type="button" role="radio" class="' + (on ? 'on' : '') + '" aria-checked="' + on + '">' + esc(u) + '</button>'; }).join('') + '</span></div>'; // ix1204：单选框，不用原生下拉
       return '<label class="lp-f"><span>' + esc(c.n) + '</span><input class="kc-in" value="' + esc(v === '—' ? '' : v) + '" placeholder="' + esc(row ? '' : (vals[0] ? '例如 ' + vals[0] : '请输入')) + '"></label>';
     }).join('');
     popCss(); drawer(el, title, body, row ? '保存' : '确定', function () { toast(el, row ? '已保存，约 30 秒生效' : '已添加，约 30 秒生效'); });
@@ -868,7 +928,7 @@ class Component extends DCLogic {
         '<span class="lb">服务器响应头</span><input class="kc-in" style="width:100%" value="Server: dxscdn">' + swH([['HTTP 跳 HTTPS（301）', '所有 HTTP 请求跳到 HTTPS']]), '保存', function () { toast(el, '源站与回源已保存，约 1 分钟生效'); });
       return true;
     }
-    if (P === 'ScdnWaf' && /规则编写规范/.test(t)) {
+    if (/^ScdnWaf/.test(P) && /规则编写规范/.test(t)) {
       drawer(el, '自定义规则编写规范', '<p class="sx-note" style="margin:0 0 12px">用 ModSecurity SecRule 语法，一条规则一行或用 \\ 换行。规则 ID 只能用 100000–199999，保存时会自动校验语法。</p>' +
         kv([['格式', '<code>SecRule 变量 "操作符 参数" "id:规则ID,phase:阶段,动作,msg:说明"</code>'], ['常用变量', '<code>REQUEST_URI</code> · <code>ARGS</code> · <code>REQUEST_HEADERS:User-Agent</code> · <code>REMOTE_ADDR</code> · <code>REQUEST_BODY</code>'],
           ['常用操作符', '<code>@rx</code> 正则 · <code>@contains</code> 包含 · <code>@ipMatch</code> IP 段 · <code>@streq</code> 等于'], ['动作', '<code>deny</code> 拦截 · <code>pass</code> 放行 · <code>log</code> 只记录'], ['阶段', '1 请求头 · 2 请求体（检查 POST 内容用 2）']]) +
@@ -984,7 +1044,7 @@ class Component extends DCLogic {
       confirmBox(el, '释放全部封禁 IP？', '当前封禁中的 36 个 IP（含自动封禁）会全部放行；攻击还在继续的话会被再次封禁。', '全部释放', true, function () { toast(el, '已释放 36 个 IP'); });
       return true;
     }
-    if (P === 'ScdnPlan' && t === '过户给其他账号') {
+    if (/^(ScdnPlan|ScdnInstanceDetail)$/.test(P) && t === '过户给其他账号') {
       drawer(el, '过户给其他账号', kv([['实例', 'SCDN-001 · 企业版'], ['域名', '6 个，随实例一起转移'], ['防护模板', '用到的模板复制一份给对方，你的原模板保留'], ['到期', '2027-03-01']]) +
         '<span class="lb">接收方账号</span><input class="kc-in" style="width:100%" placeholder="德迅云账号 ID 或注册手机号">' +
         '<span class="lb">验证码</span><input class="kc-in" style="width:160px" placeholder="发到 177****1234"> <a href="#">获取验证码</a>' +
@@ -1078,7 +1138,7 @@ class Component extends DCLogic {
     if (t === '开始对话') { pop(el, '在线客服', '<p style="margin:4px 0 8px">工作日 9:00–21:00，平均 1 分钟内接入。</p><span class="lb">你想咨询</span>' + segH(['使用问题', '购买咨询', '账单发票']) + '<span class="lb">问题描述</span><input class="kc-in" placeholder="一句话说明问题">', '开始对话', function () { toast(el, '已为你接入在线客服'); }); return true; }
     if (t === '1' && el.closest('.lf-pgr,.kc-pg,.lf-foot')) return true;
     // 上传
-    if (/^(上传客户端|上传附件|批量导入)$/.test(t) || /最多 5 个|下载模板/.test(t)) {
+    if (/^(上传客户端|上传附件|批量导入)$/.test(t) || /最多 5 个|下载模板|点击上传/.test(t)) {
       if (/下载模板/.test(t) && el.tagName === 'A') { toast(el, '模板已下载'); return true; }
       file(el, function (f) { toast(el, (t === '批量导入' ? '已读取 ' : '已上传 ') + f.name); }); return true;
     }
@@ -1177,10 +1237,11 @@ class Component extends DCLogic {
       if (card && rows.length) { var em = card.querySelector('tbody .lp-empty'); if (em) em.remove(); if (!shown) { var tb = card.querySelector('tbody'); var tr = D.createElement('tr'); tr.className = 'lp-empty'; tr.innerHTML = '<td colspan="20">「' + esc(key) + '」下暂时没有数据</td>'; tb.appendChild(tr); } }
       return;
     }
+    if (/^(导出|导出报表|刷新|下载)/.test(t) && !el.closest('.kc-sg')) { toast(el, /报表/.test(t) ? '已按当前时间范围生成报表，开始下载' : t === '刷新' ? '已刷新，数据更新于刚刚' : '导出任务已创建，生成后在「消息」里下载'); return; } // ix1204
     if (el.closest('.kc-sg') || el.parentElement && el.parentElement.querySelector(':scope > .on') && el.tagName === 'BUTTON' && !el.closest('.kc-btns')) {
       segToggle(el); var cd = el.closest('.kc-card'); var bars = cd ? cd.querySelectorAll('.kc-spark i') : [];
       [].forEach.call(bars, function (b, i) { b.style.height = (24 + Math.round(60 * Math.abs(Math.sin((i + 1) * (t.length + 1) * 0.7)))) + '%'; });
-      if (!bars.length) toast(el, '已切换到「' + t + '」', 'info'); return;
+      return; // ix1204：选中状态本身就是反馈，不再弹「已切换到…」
     }
     // 跳转
     var href = NAV[t] || regNav(t);
@@ -1228,12 +1289,14 @@ class Component extends DCLogic {
       var B = { '监测设置': sw([['漏洞扫描', '每天 02:00', true], ['网页篡改', '每 10 分钟', true], ['暗链 / 挂马', '每小时', true], ['可用性', '每 1 分钟，3 个地区', true], ['敏感内容', '每天', false]]),
         '通知设置': sw([['严重 / 高危风险', '短信 + 站内信', true], ['中危风险', '站内信', true], ['低危风险', '每周汇总', false]]),
         '到期提醒设置': sw([['到期前 30 天', '站内信', true], ['到期前 7 天', '短信 + 站内信', true], ['到期当天', '短信 + 电话', true]]),
-        '日志存储设置': '<label class="lp-f"><span>保存时长</span><input class="kc-in" value="180 天"></label>' + sw([['推送到日志服务', '实时推送攻击日志', false]]),
+        '日志存储设置': '<label class="lp-f"><span>保存时长</span><span class="kc-ni" data-min="30" data-max="365" data-step="1" style="width:160px"><input class="kc-in" aria-label="保存时长" value="180"><span class="kc-ni-u">天</span><span class="kc-ni-st"><button type="button" class="kc-ni-b" data-d="-1" tabindex="-1" aria-label="减少"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4"></path></svg></button><button type="button" class="kc-ni-b" data-d="1" tabindex="-1" aria-label="增加"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M20 12H4"></path></svg></button></span></span></label>' + sw([['推送到日志服务', '实时推送攻击日志', false]]),
         '告警联系人': sw([['张三 · 177****1234', '短信 + 站内信', true], ['李四 · 139****5678', '站内信', true], ['王五 · 186****9012', '短信', true]]) + '<p class="lp-hint"><a href="OrgMembers.dc.html">在成员管理里添加联系人</a></p>' };
       drawer(el, t.replace(/\s*\d+$/, ''), B[t.replace(/\s*\d+$/, '')] || sw([['开启', '', true]])); return;
     }
     if (/^(分组管理)$/.test(t)) { drawer(el, '分组管理', ['商城', '官网', '移动站', '未分组'].map(function (g) { return '<label class="lp-f"><span>分组</span><input class="kc-in" value="' + g + '"></label>'; }).join('') + '<p class="lp-hint"><a href="#" onclick="return false">+ 新建分组</a></p>'); return; }
     if (/^(绑定|批量绑定|批量解绑|应用到…)$/.test(t)) { drawer(el, t === '应用到…' ? '应用到域名' : t, '<p class="lp-hint">选择要' + (t.indexOf('解绑') >= 0 ? '解绑' : '应用') + '的域名</p>' + ['shop.example.com', 'pay.example.com', 'www.example.com', 'm.example.com', 'api.example.com'].map(function (d, i) { return '<label class="lp-ck"><input type="checkbox" ' + (i < 2 ? 'checked' : '') + '> ' + d + '</label>'; }).join(''), '确定', function () { toast(el, '已' + (t.indexOf('解绑') >= 0 ? '解绑' : '应用') + '，约 30 秒生效'); }); return; }
+    if (t === '编辑' && el.classList.contains('dn-lk')) { var rw9 = el.closest('.kc-sw-row'); var sub9 = rw9 && rw9.querySelector('.kc-sub'); var nm9 = rw9 && rw9.querySelector('div > div'); pop(el, '编辑 Webhook', '<span class="lb">名称</span><input class="kc-in" value="' + esc(nm9 ? txt(nm9) : '') + '"><span class="lb">Webhook 地址</span><input class="kc-in" value="' + esc(sub9 ? txt(sub9) : '') + '">', '保存', function (m) { var v = m.querySelectorAll('input'); if (nm9 && v[0].value) nm9.textContent = v[0].value; if (sub9 && v[1].value) sub9.textContent = v[1].value; toast(el, '已保存，下一条告警起生效'); }); return; }
+    if (t === '编辑' && el.closest('dd')) { var dd9 = el.closest('dd'); var dt9 = dd9.previousElementSibling; var v9 = (dd9.firstChild && dd9.firstChild.nodeType === 3 ? dd9.firstChild.textContent : '').trim(); pop(el, '编辑' + (dt9 ? txt(dt9) : ''), '<input class="kc-in" value="' + esc(v9) + '" maxlength="50">', '保存', function (m) { var v = m.querySelector('input').value.trim(); if (dd9.firstChild && dd9.firstChild.nodeType === 3) dd9.firstChild.textContent = (v || '—') + ' '; toast(el, '已保存'); }); return; }
     // edit108：列表行的「编辑」复用本页的新建表单（同一个抽屉，标题改成「编辑…」，带上这一行的值），不再弹通用抽屉（77，2026-10-28）
     if (/^(编辑|修改)$/.test(t) && el.closest('tr')) {
       var mainEl = el.closest('.kc-main') || root(el);
@@ -1266,9 +1329,16 @@ class Component extends DCLogic {
       var title2 = (t === '修改' || t === '编辑' || t === '编辑配置') && nm2 ? '修改「' + nm2 + '」' : t.replace(/^[＋+]\s*/, '');
       drawer(el, title2, /^(新建|添加|新增|＋|\+)/.test(t) ? '<label class="lp-f"><span>名称</span><input class="kc-in" placeholder="请输入"></label><label class="lp-f"><span>内容</span><input class="kc-in" placeholder="请输入"></label><label class="lp-f"><span>备注</span><input class="kc-in" placeholder="选填"></label>' : formFor(el, t), /^(新建|添加|新增|＋|\+)/.test(t) ? '创建' : '保存'); return;
     }
-    // 名字、条目：打开详情抽屉
-    if (el.tagName === 'A' || el.closest('td,li')) { drawer(el, t.length > 24 ? t.slice(0, 24) + '…' : t, formFor(el, t), '关闭', function () {}); return; }
-    drawer(el, t, '<p class="lp-hint">' + esc(t) + '</p>' + formFor(el, t));
+    // ix1204：不再用「名称 / 当前设置 / 备注」通用抽屉兜底，逐个给真实动作（77，2026-12-04）
+    if (t === '发送' && P === 'SecReportView') { pop(el, '发送报告', '<span class="lb">接收人</span>' + ckH(['张三 · 管理员', '李四 · 运维', '王五 · 安全'], [0]) + '<span class="lb">附言</span><input class="kc-in" placeholder="选填">', '发送', function (m) { var n = m.querySelectorAll('input[type=checkbox]:checked').length; toast(el, n ? '报告已发送给 ' + n + ' 人，站内信和邮件同时送达' : '没有选接收人，未发送', n ? 'ok' : 'warn'); }); return; }
+    if (t === '下载开发包') { toast(el, '已开始下载 SDK 开发包（含 Android / iOS / Windows 接入文档）'); return; }
+    if (t === '复制密钥') { try { var cpk = navigator.clipboard.writeText('gk_' + Math.random().toString(36).slice(2, 14)); if (cpk && cpk.catch) cpk.catch(function () {}); } catch (x) {} toast(el, '已复制「' + (nm2 || '应用') + '」的密钥'); return; }
+    if (t === '重置' && el.closest('tr')) { confirmBox(el, '重置「' + (nm2 || '应用') + '」的密钥？', '旧密钥立即失效，已接入的客户端要换成新密钥才能连上。', '重置密钥', true, function () { toast(el, '密钥已重置，请更新客户端配置'); }); return; }
+    if (t === '获取验证码' || /秒后重发$/.test(t)) { if (el.disabled || /秒后重发$/.test(t)) return; var ph = ((el.parentElement && el.parentElement.querySelector('input')) || {}).placeholder || ''; var mb = (ph.match(/1\d{2}\*{4}\d{4}/) || ['177****1234'])[0]; el.disabled = true; var s9 = 60; el.textContent = s9 + ' 秒后重发'; var tm9 = setInterval(function () { s9--; if (s9 <= 0 || !el.isConnected) { clearInterval(tm9); el.disabled = false; el.textContent = '重新获取'; return; } el.textContent = s9 + ' 秒后重发'; }, 1000); toast(el, '验证码已发送到 ' + mb + '，5 分钟内有效'); return; }
+    if (el.classList.contains('kc-dd') && /^接收人/.test(t)) { var lb9 = el.querySelector('b'); menu(el, ['王*（主账号）', '李四 · 运维', '赵六 · 运维'].map(function (n) { return [n, function () { if (lb9) lb9.textContent = n; }]; })); return; }
+    if (t === '健康检查' && el.closest('tr')) { var ni9 = function (lb, v, lo, hi, u) { return '<label class="lp-f"><span>' + lb + '</span><span class="kc-ni" data-min="' + lo + '" data-max="' + hi + '" style="width:160px"><input class="kc-in" aria-label="' + lb + '" value="' + v + '"><span class="kc-ni-u">' + u + '</span><span class="kc-ni-st"><button type="button" class="kc-ni-b" data-d="-1" tabindex="-1" aria-label="减少"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"></path></svg></button><button type="button" class="kc-ni-b" data-d="1" tabindex="-1" aria-label="增加"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 6v12M6 12h12"></path></svg></button></span></span></label>'; };
+      var pt9 = el.closest('tr').children[1]; drawer(el, '健康检查 · ' + (pt9 ? txt(pt9) + ' 端口' : '转发规则'), '<p class="lp-hint">高防节点定时探测源站，连续失败就把这台源站摘掉，恢复后自动加回。</p><div class="lp-f"><span>检查方式</span><span class="kc-rdo" role="radiogroup" aria-label="检查方式"><button type="button" role="radio" class="on" aria-checked="true">TCP 连接</button><button type="button" role="radio" aria-checked="false">HTTP 请求</button></span></div>' + ni9('检查间隔', 5, 2, 60, '秒') + ni9('连续失败', 3, 1, 10, '次后摘除') + ni9('连续成功', 2, 1, 10, '次后加回'), '保存', function () { toast(el, '已保存，约 30 秒生效'); }); return; }
+    toast(el, '「' + (t.length > 16 ? t.slice(0, 16) + '…' : t) + '」在原型里还没有设计', 'info');
   };
   // fl108：筛选框「添加筛选条件」= 先选属性，再选值或输入关键字，加成一个条件标签；标签上的 × 删除这个条件（77，2026-10-28）
   var FV = { '风险等级': ['高危', '中危', '低危'], '风险': ['高危', '中危', '低危', '无风险'], '客户端': ['Windows', 'iOS', 'Android'], '地区': ['浙江', '广东', '四川', '河南', '境外'],
