@@ -12,6 +12,24 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;display=swap" data-r91="">
 <style>
+/* ===== st1207b 设置页层级（2026-12-07）===== */
+.st-set .kc-ch h2{font-size:16px;line-height:24px;font-weight:600;color:rgba(0,0,0,.9)}
+.st-set .kc-ch .kc-btn{margin-left:auto}
+.st-set .kc-hd .kc-btns{align-items:center}
+.st-set .kc-hd .kc-btns > .kc-sub{font-size:12px;color:rgba(0,0,0,.5);margin-right:4px}
+.st-set .st-dnd{display:flex;align-items:center;gap:16px;margin-top:16px;padding:12px 16px;background:#f7f8fa}
+.st-set .st-dnd > div{flex:1;min-width:0}
+.st-set .st-dnd b{display:block;font-size:12px;font-weight:500;color:rgba(0,0,0,.9)}
+.st-set .st-dnd .kc-sub,.st-set .st-rows .kc-sub{font-size:12px;line-height:20px;color:rgba(0,0,0,.5)}
+.st-set .st-dnd a{font-size:12px;color:#1664ff;text-decoration:none;white-space:nowrap}
+.st-set .st-rows{padding:0 20px 12px}
+.st-set .kc-ch .sl-op{margin-right:0}
+.st-set .st-pn{padding-top:0}
+.st-set .st-rows .kc-sw-row{border-top:1px solid #f2f4f8}
+.st-set .st-rows .kc-sw-row:first-child{border-top:0}
+.st-set .st-rows .kc-sw-row b{display:block;font-size:12px;font-weight:500;color:rgba(0,0,0,.9)}
+.st-set .st-rows .dn-lk{font-size:12px;color:#1664ff;text-decoration:none}
+.st-set .kc-card + .kc-card{margin-top:16px}
 /* sechome：德迅安全卫士总览 */
 .sh .sh-g{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
 .sh .sh-m,.sh .sh-r{display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -702,13 +720,11 @@
       </sc-for>
       </nav>
     <div class="kc-foldbar"><label for="kcf-SecNotify" class="kc-fold" title="收起菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label></div></aside><label for="kcf-SecNotify" class="kc-unfold" title="展开菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label>
-    <main data-pg="SecNotify" class="kc-main sh sl st">
-      <div class="kc-hd"><div class="kc-hdl"><div><h1 class="kc-h1">通知设置</h1><p class="kc-desc">告警按级别通知到接收人。接收人来自用户中心「企业管理」的成员，这里不单独维护联系人。</p></div></div></div>
-      <section class="kc-card"><div class="kc-ch"><h2>接收人</h2><a class="sl-op" href="BillConfirm.dc.html">在用户中心添加成员</a></div><div class="st-pn"><div class="st-pp"><sc-for list="{{st.ppl}}" as="p" hint-placeholder-count="4"><button type="button" class="{{p.c}}" aria-pressed="{{p.on}}" onClick="{{p.pick}}"><i>{{p.i}}</i>{{p.n}}<span class="sl-sub" style="margin:0">{{p.d}}</span></button></sc-for></div><p class="sl-n" style="margin:12px 0 0">另外，每台服务器的风险还会通知它的<b>资产负责人</b>（在「企业 › 成员」里按服务器指定）；子账号只收到自己负责的服务器的通知，主账号始终能收到全部。</p></div></section>
+    <main data-pg="SecNotify" class="kc-main sh sl st st-set">
+      <div class="kc-hd"><div class="kc-hdl"><div><h1 class="kc-h1">通知设置</h1><p class="kc-desc">告警按级别通知到接收人。接收人来自用户中心「企业管理」的成员，这里不单独维护联系人。</p></div></div><div class="kc-btns"><span class="kc-sub">{{st.chg}}</span><button type="button" class="kc-btn" onClick="{{st.reset}}">还原</button><button type="button" class="{{st.svC}}" onClick="{{st.save}}">保存</button></div></div>
       <section class="kc-card"><div class="kc-ch"><h2>通知规则</h2><span class="sl-n">站内信始终开启</span></div><div class="kc-tw"><table class="kc-t"><thead><tr><th>通知内容</th><th>站内信</th><th>短信</th><th>邮件</th><th>企业微信</th></tr></thead><tbody>
         <sc-for list="{{st.rules}}" as="r" hint-placeholder-count="6"><tr><td><div class="sl-a">{{r.n}}</div><div class="sl-sub">{{r.d}}</div></td><sc-for list="{{r.ch}}" as="c" hint-placeholder-count="4"><td><button type="button" class="{{c.c}}" role="switch" aria-checked="{{c.a}}" aria-label="{{c.l}}" onClick="{{c.tog}}"></button></td></sc-for></tr></sc-for></tbody></table></div></section>
-      <section class="kc-card"><div class="kc-ch"><h2>免打扰与合并</h2><a class="sl-op" href="Notifications.dc.html">去用户中心「提醒设置」</a></div><p class="sl-n" style="margin:0">夜间免打扰和同类告警合并是全平台统一规则，在用户中心「消息 › 提醒设置」里查看。这里只设置每个级别的告警发不发、走哪些渠道。</p>
-        <div class="st-ft"><span>{{st.chg}}</span><button type="button" class="kc-btn" onClick="{{st.reset}}">还原</button><button type="button" class="{{st.svC}}" onClick="{{st.save}}">保存</button></div></section>
+      <section class="kc-card"><div class="kc-ch"><h2>接收人</h2><a class="sl-op" href="OrgMembers.dc.html">邀请新成员</a></div><div class="st-pn"><div class="st-pp"><sc-for list="{{st.ppl}}" as="p" hint-placeholder-count="4"><button type="button" class="{{p.c}}" aria-pressed="{{p.on}}" onClick="{{p.pick}}"><i>{{p.i}}</i>{{p.n}}<span class="sl-sub" style="margin:0">{{p.d}}</span></button></sc-for></div><p class="sl-n" style="margin:12px 0 0">另外，每台服务器的风险还会通知它的<b>资产负责人</b>（在「企业 › 成员」里按服务器指定）；子账号只收到自己负责的服务器的通知，主账号始终能收到全部。</p><div class="st-dnd"><div><b>免打扰 · 已开启</b><div class="kc-sub">22:00–08:00 只发站内信和邮件；紧急告警和正在遭受攻击照常发短信和电话。同一主机的同类告警 30 分钟只发 1 次。全平台统一设置。</div></div><a href="Notifications.dc.html?tab=set">去提醒设置</a></div></div></section>
       <sc-if value="{{st.tsOn}}" hint-placeholder-val="{{false}}"><div class="sh-toast sh-fx" role="status"><i class="{{st.toast.c}}"></i>{{st.toast.t}}</div></sc-if>
     </main>
   </div>
@@ -1130,7 +1146,7 @@ class Component extends DCLogic {
     // 表格表单：添加 / 新建 与 编辑 / 修改 用同一张表
     var liveAdd = [].slice.call(((el.closest('.kc-main') || D).querySelectorAll('.kc-hd button, .kc-bar button, .kc-hd a, .kc-bar a'))).some(function (b) { return /^[+＋]?\s*(添加|新建)/.test(txt(b)) && live(b); });
     if (/^(编辑|修改)$/.test(t) && tr && !liveAdd) { var tb3 = tr.closest('table'); if (tb3) { tableForm(el, tb3, tr, editTitle(tb3, el)); return true; } }
-    if (/^[＋+]?\s*(添加|新建)/.test(t) && !el.closest('.lp-layer')) { var tb4 = tableOf(el); if (tb4) { tableForm(el, tb4, null, addTitle(t)); return true; } }
+    if (/^[＋+]?\s*(添加|新建)/.test(t) && !el.closest('.lp-layer') && !(el.closest('.st-set') && /Webhook/.test(t))) { var tb4 = tableOf(el); if (tb4) { tableForm(el, tb4, null, addTitle(t)); return true; } }
     return false;
   };
   var act = function (el, e) {
@@ -1194,10 +1210,10 @@ class Component extends DCLogic {
       var addR = function (a, n, d) { var x = D.createElement('div'); x.className = 'rw-new'; x.innerHTML = '<span class="dn-av">' + a + '</span><div><b>' + n + '</b><small>' + d + '</small></div><span class="dn-ch"><i>站内信</i></span>'; list.insertBefore(x, el); toast(el, '已添加 ' + n + '，默认只发站内信'); };
       return;
     }
-    if (el.classList.contains('dn-add') && t.indexOf('Webhook') >= 0) {
+    if ((el.classList.contains('dn-add') || el.closest('.st-set')) && /^[+＋]?\s*添加 Webhook$/.test(t)) { // st1207b
       var w = D.createElement('div'); w.className = 'kc-sw-row rw-new';
       w.innerHTML = '<div style="flex:1"><input class="kc-in" style="width:100%" type="text" aria-label="Webhook 地址" placeholder="粘贴企业微信、钉钉或飞书群机器人的 Webhook 地址"></div><button class="kc-sw on" type="button" role="switch" aria-checked="true" aria-label="Webhook 开关"></button>';
-      el.parentNode.insertBefore(w, el); w.querySelector('input').focus(); return;
+      if (el.closest('.kc-ch')) { var cd9 = el.closest('.kc-card'); (cd9.querySelector('.st-wh') || cd9).appendChild(w); } else el.parentNode.insertBefore(w, el); w.querySelector('input').focus(); return;
     }
     if (fr && el.classList.contains('kc-x') && el.closest('.kc-src')) {
       var r = el.closest('.kc-src');

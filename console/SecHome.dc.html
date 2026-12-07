@@ -2099,7 +2099,7 @@ class Component extends DCLogic {
         const ms = K.map((k) => PMX.uniform(k)); const u = ms.every((m) => m && m === ms[0]) ? ms[0] : '';
         sx.pm = { n: T && !(T.sc && T.sc.m !== '全部主机') ? '重保（临时）' : u ? u + '模式' : '自定义', t: T ? '重保进行中，至 ' + T.end + ' 自动恢复' : u ? '全部能力都是' + u + '模式' : '各能力模式不同，点击查看' }; }
       const GT = { '入侵检测': ['', ''], '病毒查杀': ['', ''], '网络防护': ['', ''], '风险检测': ['已扫描 68 台 · 最近 11-02 04:00', 'sh-swgt'], '自动处置': ['由能力模式决定，重保时开启', 'sh-swgt'], '客户端': ['全局设置，不随策略变化', 'sh-swgt'] };
-      const TIP = { '自动处置': '默认策略只告警、不拦截，避免误伤业务。需要自动处置的主机，请在「防护策略」中改用重保模式。' };
+      const TIP = { '自动处置': '自动处置由防护模式决定：轻量只告警，标准自动处置确定的攻击，重保处置更多。要调整，请在「防护策略」里换模式。' };
       const LOCK = { k12: 1, k13: 1, k14: 1 };
       const base = {}; SW.forEach((r) => { base[r[0]] = !!r[5]; });
       const sv = st.swS || base; const dr = st.swD || sv; const md = st.swMd || {}; const rg = st.swRg || {}; const pr = st.swPr || {};

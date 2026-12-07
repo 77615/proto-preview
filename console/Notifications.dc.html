@@ -12,6 +12,24 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;display=swap" data-r91="">
 <style>
+/* ===== st1207b 设置页层级（2026-12-07）===== */
+.st-set .kc-ch h2{font-size:16px;line-height:24px;font-weight:600;color:rgba(0,0,0,.9)}
+.st-set .kc-ch .kc-btn{margin-left:auto}
+.st-set .kc-hd .kc-btns{align-items:center}
+.st-set .kc-hd .kc-btns > .kc-sub{font-size:12px;color:rgba(0,0,0,.5);margin-right:4px}
+.st-set .st-dnd{display:flex;align-items:center;gap:16px;margin-top:16px;padding:12px 16px;background:#f7f8fa}
+.st-set .st-dnd > div{flex:1;min-width:0}
+.st-set .st-dnd b{display:block;font-size:12px;font-weight:500;color:rgba(0,0,0,.9)}
+.st-set .st-dnd .kc-sub,.st-set .st-rows .kc-sub{font-size:12px;line-height:20px;color:rgba(0,0,0,.5)}
+.st-set .st-dnd a{font-size:12px;color:#1664ff;text-decoration:none;white-space:nowrap}
+.st-set .st-rows{padding:0 20px 12px}
+.st-set .kc-ch .sl-op{margin-right:0}
+.st-set .st-pn{padding-top:0}
+.st-set .st-rows .kc-sw-row{border-top:1px solid #f2f4f8}
+.st-set .st-rows .kc-sw-row:first-child{border-top:0}
+.st-set .st-rows .kc-sw-row b{display:block;font-size:12px;font-weight:500;color:rgba(0,0,0,.9)}
+.st-set .st-rows .dn-lk{font-size:12px;color:#1664ff;text-decoration:none}
+.st-set .kc-card + .kc-card{margin-top:16px}
 
 
 /* tcl2-v1 账号侧 · 腾讯式一级页签（无左侧菜单） */
@@ -203,7 +221,7 @@
     <sc-if value="{{hd.any}}" hint-placeholder-val="{{false}}"><div class="ac-mask" onClick="{{hd.close}}"></div></sc-if>
   </header>
   <div class="kc-body"><input type="checkbox" id="kcf-Notifications" class="kc-fold-ck" aria-label="收起左侧菜单"><aside class="kc-side ctr-side" aria-label="支持中心菜单"><div class="kc-sh"><b>支持中心</b><span>德迅科技 · 4 个未关闭工单</span></div><nav class="kc-nv" aria-label="支持中心菜单"><a class="kc-it" href="SupTickets.dc.html"><i class="kc-ic i-doc"></i><span>我的工单</span></a><a class="kc-it" href="SupComplaints.dc.html"><i class="kc-ic i-help"></i><span>投诉与建议</span></a><a class="kc-it" href="SupTicketNew.dc.html"><i class="kc-ic i-help"></i><span>提交工单</span></a><a class="kc-it on" href="Notifications.dc.html" aria-current="page"><i class="kc-ic i-bell"></i><span>消息</span></a><a class="kc-it" href="SupDocs.dc.html"><i class="kc-ic i-link"></i><span>文档</span></a></nav><div class="kc-foldbar"><label for="kcf-Notifications" class="kc-fold" title="收起菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label></div></aside><label for="kcf-Notifications" class="kc-unfold" title="展开菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label>
-    <main data-pg="Notifications" class="kc-main">
+    <main data-pg="Notifications" class="kc-main st-set">
       <div class="kc-hd">
         <div class="kc-hdl"><div><h1 class="kc-h1">消息</h1><p class="kc-desc">系统、产品、费用和安全消息；接收方式在「提醒设置」里改。</p></div></div>
         <div class="kc-btns"></div>
@@ -221,6 +239,10 @@
         <div class="ac-pf"><span class="kc-sub">安全事件和付款核验结果的站内信、短信不可关闭</span></div>
         </sc-if>
       </section>
+      <sc-if value="{{isSet}}" hint-placeholder-val="{{false}}">
+      <section class="kc-card"><div class="kc-ch"><h2>免打扰与合并</h2></div><div class="st-rows"><div class="kc-sw-row"><div><b>夜间免打扰</b><div class="kc-sub">22:00–08:00 只发站内信和邮件；紧急告警和正在遭受攻击照常发短信和电话</div></div><button class="kc-sw on" type="button" role="switch" aria-checked="true" aria-label="夜间免打扰"></button></div><div class="kc-sw-row"><div><b>同类告警合并</b><div class="kc-sub">同一资源的同类通知 30 分钟只发 1 次</div></div><button class="kc-sw on" type="button" role="switch" aria-checked="true" aria-label="同类告警合并"></button></div></div></section>
+      <section class="kc-card"><div class="kc-ch"><h2>Webhook</h2><button class="kc-btn" type="button">添加 Webhook</button></div><div class="st-rows st-wh"><div class="kc-sw-row"><div><b>企业微信群「运维值班」</b><div class="kc-sub">https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=****</div></div><span class="kc-sub">DDoS 高防 IP 在用</span><a href="#" class="dn-lk">编辑</a><button class="kc-sw on" type="button" role="switch" aria-checked="true" aria-label="企业微信群「运维值班」"></button></div></div></section>
+      </sc-if>
     </main>
   </div>
 </div>
@@ -641,7 +663,7 @@ class Component extends DCLogic {
     // 表格表单：添加 / 新建 与 编辑 / 修改 用同一张表
     var liveAdd = [].slice.call(((el.closest('.kc-main') || D).querySelectorAll('.kc-hd button, .kc-bar button, .kc-hd a, .kc-bar a'))).some(function (b) { return /^[+＋]?\s*(添加|新建)/.test(txt(b)) && live(b); });
     if (/^(编辑|修改)$/.test(t) && tr && !liveAdd) { var tb3 = tr.closest('table'); if (tb3) { tableForm(el, tb3, tr, editTitle(tb3, el)); return true; } }
-    if (/^[＋+]?\s*(添加|新建)/.test(t) && !el.closest('.lp-layer')) { var tb4 = tableOf(el); if (tb4) { tableForm(el, tb4, null, addTitle(t)); return true; } }
+    if (/^[＋+]?\s*(添加|新建)/.test(t) && !el.closest('.lp-layer') && !(el.closest('.st-set') && /Webhook/.test(t))) { var tb4 = tableOf(el); if (tb4) { tableForm(el, tb4, null, addTitle(t)); return true; } }
     return false;
   };
   var act = function (el, e) {
@@ -705,10 +727,10 @@ class Component extends DCLogic {
       var addR = function (a, n, d) { var x = D.createElement('div'); x.className = 'rw-new'; x.innerHTML = '<span class="dn-av">' + a + '</span><div><b>' + n + '</b><small>' + d + '</small></div><span class="dn-ch"><i>站内信</i></span>'; list.insertBefore(x, el); toast(el, '已添加 ' + n + '，默认只发站内信'); };
       return;
     }
-    if (el.classList.contains('dn-add') && t.indexOf('Webhook') >= 0) {
+    if ((el.classList.contains('dn-add') || el.closest('.st-set')) && /^[+＋]?\s*添加 Webhook$/.test(t)) { // st1207b
       var w = D.createElement('div'); w.className = 'kc-sw-row rw-new';
       w.innerHTML = '<div style="flex:1"><input class="kc-in" style="width:100%" type="text" aria-label="Webhook 地址" placeholder="粘贴企业微信、钉钉或飞书群机器人的 Webhook 地址"></div><button class="kc-sw on" type="button" role="switch" aria-checked="true" aria-label="Webhook 开关"></button>';
-      el.parentNode.insertBefore(w, el); w.querySelector('input').focus(); return;
+      if (el.closest('.kc-ch')) { var cd9 = el.closest('.kc-card'); (cd9.querySelector('.st-wh') || cd9).appendChild(w); } else el.parentNode.insertBefore(w, el); w.querySelector('input').focus(); return;
     }
     if (fr && el.classList.contains('kc-x') && el.closest('.kc-src')) {
       var r = el.closest('.kc-src');
@@ -915,8 +937,8 @@ class Component extends DCLogic {
       return { tabs, rows: rows.filter((r) => !kk || (' ' + r.k + ' ').indexOf(' ' + kk + ' ') >= 0) }; };
     const ROW = (cells, ops, k, extra) => Object.assign({ c: cells.map(C), ops: (ops || []).map(O), k: k || '', rc: '' }, extra || {});
 
-    const tab = st.ft || '消息';
-    const tabs = [['消息', 3], ['接收设置', '']].map(([n, c]) => ({ n, c, on: n === tab, cls: n === tab ? 'kc-tab on' : 'kc-tab', cc: 'kc-cnt', pick: () => this.setState({ ft: n }) }));
+    const tab = st.ft || (__qs && __qs.get('tab') === 'set' ? '提醒设置' : '消息'); // st1207b
+    const tabs = [['消息', 3], ['提醒设置', '']].map(([n, c]) => ({ n, c, on: n === tab, cls: n === tab ? 'kc-tab on' : 'kc-tab', cc: 'kc-cnt', pick: () => this.setState({ ft: n }) }));
     const all = !!st.all; const cat = st.cat || '全部';
     const M = [['安全', 'err', '高防-002 正在遭受 UDP Flood 攻击', '峰值 86 Gbps，已超过保底 80 Gbps', '10:12', 'DdosInstances.dc.html', '处理', 1],
       ['安全', 'err', '德迅云眼发现 3 个高危风险', 'www.example.com 首页被植入暗链', '09:40', 'EyeRisk.dc.html', '处理', 1],
@@ -930,7 +952,7 @@ class Component extends DCLogic {
     const MX = [['安全事件', '1111'], ['费用与付款', '1110'], ['到期与续费', '1101'], ['产品动态与公告', '1000'], ['账号与登录', '1100']];
     const mx = MX.map(([n, d], i) => ({ n, v: d.split('').map((x, j) => { const k = i + '-' + j; const v = on[k] === undefined ? x === '1' : on[k]; return { cls: v ? 'ac-cbx on' : 'ac-cbx', l: n, go: () => this.setState({ on: Object.assign({}, on, { [k]: !v }) }) }; }) }));
 
-    return Object.assign({ nav }, { tabs, isList: tab === '消息', isSet: tab === '接收设置', cats, msgs, readAll: () => this.setState({ all: true }), mx });
+    return Object.assign({ nav }, { tabs, isList: tab === '消息', isSet: tab === '提醒设置', cats, msgs, readAll: () => this.setState({ all: true }), mx });
   }
 }
 </script>
