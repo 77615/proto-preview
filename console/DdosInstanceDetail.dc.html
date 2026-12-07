@@ -12,6 +12,61 @@
 <helmet>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;display=swap" data-r91="">
 <style>
+/* ===== pc1207e 防护能力列表（2026-12-07）===== */
+.pc4-box{background:#fff;border:1px solid #e9ecf1;padding:24px 28px 28px}
+.pc4-h{display:flex;align-items:center;gap:16px;margin:0 0 20px}
+.pc4-h h2{margin:0;font-size:16px;line-height:24px;font-weight:600;color:rgba(0,0,0,.9)}
+.pc4-h h2 small{margin-left:8px;font-size:12px;font-weight:400;color:rgba(0,0,0,.5)}
+.pc4-h .pc4-tpl{margin-left:auto;font-size:12px;color:rgba(0,0,0,.5)}
+.pc4-h .pc4-tpl b{margin-left:6px;font-weight:500;color:rgba(0,0,0,.9)}
+.pc4-box .ac-al{margin:0 0 20px}
+.pc4-th,.pc4-r{display:grid;grid-template-columns:200px minmax(0,1fr) 96px 96px;column-gap:24px;align-items:center}
+.pc4-th{height:40px;padding:0 16px;background:#f7f8fb;font-size:12px;font-weight:500;color:rgba(0,0,0,.7)}
+.pc4-r{padding:14px 16px;border-bottom:1px solid #e9ecf1}
+.pc4-r:target{background:#fff7e8}
+.pc4-r header{display:flex;align-items:center;gap:10px}
+.pc4-r header .dt{width:32px;height:32px;flex:0 0 32px;background-color:#e3ecff;background-size:18px}
+.pc4-r.off header .dt{background-color:#f2f3f5;filter:grayscale(1);opacity:.6}
+.pc4-r h3{margin:0;font-size:14px;line-height:22px;font-weight:500;color:rgba(0,0,0,.9)}
+.pc4-r .pc4-v{display:block;font-size:14px;line-height:22px;font-weight:400;color:rgba(0,0,0,.9)}
+.pc4-r.off .pc4-v{color:rgba(0,0,0,.5)}
+.pc4-r p{margin:2px 0 0;font-size:12px;line-height:20px;color:rgba(0,0,0,.5)}
+.pc4-r p em{font-style:normal;color:#bd5b00}
+.pc4-r .kc-sw{margin:0}
+.pc4-r > a{font-size:12px;color:#1664ff;text-decoration:none}
+.pc4-r > a:hover{color:#4080ff}
+/* ===== pc1207b 防护能力按首页主次（2026-12-07）===== */
+.pc2-box{background:#fff;border:1px solid #e9ecf1;padding:24px 28px 28px}
+.pc2-box .pc2-h{margin:0 0 20px}
+.pc2-box .pc2-h h2 small{margin-left:8px;font-size:12px;font-weight:400;color:rgba(0,0,0,.5)}
+.pc2-box .pc2-tpl a{color:rgba(0,0,0,.5)}
+.pc2-box .pc2-tpl a:hover{color:#1664ff}
+.pc2-res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+.pc2-it{display:grid;grid-template-columns:48px minmax(0,1fr) auto;column-gap:16px;align-items:center;min-height:48px}
+.pc2-it > .dt{width:48px;height:48px;flex-basis:48px;background-color:#e3ecff;background-size:22px}
+.pc2-it:nth-child(even) > .dt{background-color:#d3f4ef}
+.pc2-it.off > .dt{background-color:#f2f3f5;filter:grayscale(1);opacity:.6}
+.pc2-it a{display:inline-flex;align-items:center;gap:2px;font-size:14px;line-height:22px;font-weight:500;color:rgba(0,0,0,.9);text-decoration:none}
+.pc2-it a svg{color:rgba(0,0,0,.3)}
+.pc2-it a:hover,.pc2-it a:hover svg{color:#1664ff}
+.pc2-it p{margin:2px 0 0;font-size:12px;line-height:20px;color:rgba(0,0,0,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc2-it p em{font-style:normal;color:#bd5b00}
+.pc2-it .kc-sw{margin:0}
+/* ===== pc1207 防护配置层级（2026-12-07）===== */
+.pc2 .pc-band > div{flex:1}
+.pc2 .pc-band b{font-size:20px;line-height:30px}
+.pc2-h{display:flex;align-items:center;gap:12px;margin:8px 0 -4px}
+.pc2-h h2{margin:0;font-size:16px;line-height:24px;font-weight:600;color:rgba(0,0,0,.9)}
+.pc2-tpl{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(0,0,0,.5)}
+.pc2-tpl b{font-size:14px;font-weight:500;color:rgba(0,0,0,.9)}
+.pc2-tpl a{display:inline-flex;align-items:center;gap:2px;margin-left:8px;color:#1664ff;text-decoration:none}
+.pc2 .pc-c header{padding:16px 20px 0}
+.pc2 .pc-c header .pc2-go{margin-left:auto;display:inline-flex;align-items:center;gap:2px;font-size:12px;color:#1664ff;text-decoration:none}
+.pc2 .pc-c header .pc2-go + .kc-sw{margin-left:16px}
+.pc2 .pc-kv{padding:16px 20px 20px}
+.pc2 .pc-kv b{font-size:14px;line-height:22px;font-weight:500}
+.pc2 .pc-w{margin:16px 20px 20px;padding:10px 12px}
+.pc2 .pc-c.off .pc-kv{display:none}
 /* top70：产品切换与全局搜索 */
 .kc-top{position:relative;z-index:50}
 .tp-dw{display:inline-flex}
@@ -293,7 +348,7 @@
         <div class="kc-cb kc-tiles" style="grid-template-columns:repeat(6,minmax(0,1fr))"><a class="kc-tile" href="DdosAccess.dc.html"><span>已接入域名 <svg class="rx" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></span><b>20</b></a><a class="kc-tile" href="DdosAccess.dc.html"><span>已接入端口 <svg class="rx" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></span><b>22</b></a><a class="kc-tile" href="DdosPolicy.dc.html"><span>黑名单 IP <svg class="rx" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></span><b>35</b></a><a class="kc-tile" href="DdosPolicy.dc.html"><span>白名单 IP <svg class="rx" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></span><b>8</b></a><a class="kc-tile" href="DdosPolicy.dc.html"><span>访问控制规则 <svg class="rx" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></span><b>6</b></a><a class="kc-tile" href="#"><span>告警联系人 <svg class="rx" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></span><b>3</b></a></div>
       </section>
     </sc-if>
-      <sc-if value="{{lpT1}}" hint-placeholder-val="{{false}}"><div class="pc"><section class="pc-band"><div><span>防护套餐</span><b>标准防护</b></div><div><span>保底防护</span><b>100<small>Gbps</small></b></div><div><span>弹性防护</span><b>300<small>Gbps</small></b></div><div><span>近 7 天清洗</span><b>7<small>次</small></b></div><div class="pc-tpl"><span>策略模板</span><b>游戏业务</b><a href="DdosTemplates.dc.html">更换模板<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></a></div></section><div class="pc-g"><article class="pc-c"><header><i class="dt dt-ddos"></i><h3>DDoS 防护</h3><span class="kc-tag ok">已开启</span><button type="button" class="kc-sw on" role="switch" aria-label="DDoS 防护开关"></button></header><div class="pc-kv"><div><span>清洗模式</span><b>自动</b></div><div><span>弹性防护</span><b>已开启</b></div><div><span>最大攻击</span><b>86 Gbps</b></div></div><footer><a href="DdosPolicy.dc.html">去配置<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></a></footer></article><article class="pc-c"><header><i class="dt dt-waf"></i><h3>CC 防护</h3><span class="kc-tag ok">已开启</span><button type="button" class="kc-sw on" role="switch" aria-label="CC 防护开关"></button></header><div class="pc-kv"><div><span>防护等级</span><b>标准</b></div><div><span>触发阈值</span><b>1,000 次 / 分钟</b></div><div><span>近 7 天拦截</span><b>3,120 次</b></div></div><footer><a href="DdosCC.dc.html">去配置<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></a></footer></article><article class="pc-c"><header><i class="dt dt-zero"></i><h3>访问控制</h3><span class="kc-tag ok">已开启</span><button type="button" class="kc-sw on" role="switch" aria-label="访问控制开关"></button></header><div class="pc-kv"><div><span>黑名单</span><b>35 条</b></div><div><span>白名单</span><b>8 条</b></div><div><span>自定义规则</span><b>6 条</b></div></div><footer><a href="DdosAcl.dc.html">去配置<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></a></footer></article><article class="pc-c off"><header><i class="dt dt-situ"></i><h3>地域封禁</h3><span class="kc-tag mut">未开启</span><button type="button" class="kc-sw" role="switch" aria-label="地域封禁开关"></button></header><div class="pc-kv"><div><span>封禁地区</span><b>—</b></div><div><span>生效端口</span><b>—</b></div><div><span>命中</span><b>—</b></div></div><p class="pc-w">近 7 天 62% 攻击流量来自境外</p><footer><a class="kc-btn pri sm" href="DdosAcl.dc.html">去开启</a></footer></article></div></div></sc-if>
+      <sc-if value="{{lpT1}}" hint-placeholder-val="{{false}}"><div class="pc pc2"><section class="pc-band"><div><span>防护套餐</span><b>标准防护</b></div><div><span>保底防护</span><b>100<small>Gbps</small></b></div><div><span>弹性防护</span><b>300<small>Gbps</small></b></div><div><span>近 7 天清洗</span><b>7<small>次</small></b></div></section><section class="pc4-box"><div class="pc4-h"><h2>防护能力<small>4 项 · 3 项已开启</small></h2><span class="pc4-tpl">策略模板<b>游戏业务</b></span><a class="kc-btn" href="DdosTemplates.dc.html">更换模板</a></div><div class="ac-al pc4-al"><i>!</i><span>地域封禁没有开启，近 7 天 62% 的攻击流量来自境外。</span><a class="kc-btn sm" href="#di-geo">去处理</a></div><div class="pc4-th"><span>防护能力</span><span>当前设置</span><span>开关</span><span>操作</span></div><div class="pc4-r"><header><i class="dt dt-ddos"></i><h3>DDoS 防护</h3></header><div><span class="pc4-v" data-on="自动清洗">自动清洗</span><p>弹性防护已开启 · 最大攻击 86 Gbps</p></div><button type="button" class="kc-sw on" role="switch" aria-checked="true" aria-label="DDoS 防护开关"></button><a href="DdosPolicy.dc.html">配置</a></div><div class="pc4-r"><header><i class="dt dt-waf"></i><h3>CC 防护</h3></header><div><span class="pc4-v" data-on="标准 · 阈值 1,000 次 / 分钟">标准 · 阈值 1,000 次 / 分钟</span><p>近 7 天拦截 3,120 次</p></div><button type="button" class="kc-sw on" role="switch" aria-checked="true" aria-label="CC 防护开关"></button><a href="DdosCC.dc.html">配置</a></div><div class="pc4-r"><header><i class="dt dt-zero"></i><h3>访问控制</h3></header><div><span class="pc4-v" data-on="黑名单 35 条 · 白名单 8 条">黑名单 35 条 · 白名单 8 条</span><p>自定义规则 6 条</p></div><button type="button" class="kc-sw on" role="switch" aria-checked="true" aria-label="访问控制开关"></button><a href="DdosAcl.dc.html">配置</a></div><div class="pc4-r off" id="di-geo"><header><i class="dt dt-situ"></i><h3>地域封禁</h3></header><div><span class="pc4-v" data-on="已开启">未开启</span><p><em>近 7 天 62% 攻击流量来自境外</em></p></div><button type="button" class="kc-sw" role="switch" aria-checked="false" aria-label="地域封禁开关"></button><a href="DdosAcl.dc.html">配置</a></div></section></div></sc-if>
       <sc-if value="{{lpT2}}" hint-placeholder-val="{{false}}"><section class="kc-card" style="margin-bottom:16px"><div class="kc-ch"><h2>接入列表</h2><span class="kc-sub">20 个域名 · 22 个端口</span></div><div class="kc-tw"><table class="kc-t"><thead><tr><th>接入对象</th><th>类型</th><th>源站</th><th>协议</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td>shop.example.com</td><td>域名</td><td>192.0.2.35</td><td>HTTPS</td><td><span class="kc-tag ok" style="width:auto">正常</span></td><td><a href="#">修改</a></td></tr><tr><td>pay.example.com</td><td>域名</td><td>192.0.2.40</td><td>HTTPS</td><td><span class="kc-tag ok" style="width:auto">正常</span></td><td><a href="#">修改</a></td></tr><tr><td>203.0.113.10:7000</td><td>端口</td><td>192.0.2.88:7000</td><td>TCP</td><td><span class="kc-tag ok" style="width:auto">正常</span></td><td><a href="#">修改</a></td></tr><tr><td>203.0.113.10:8443</td><td>端口</td><td>192.0.2.89:8443</td><td>TCP</td><td><span class="kc-tag err" style="width:auto">回源失败</span></td><td><a href="#">修改</a></td></tr></tbody></table></div><div class="lp-more" style="padding-bottom:14px"><a href="DdosAccess.dc.html">查看全部 42 个接入 ›</a></div></section></sc-if>
       <sc-if value="{{lpT3}}" hint-placeholder-val="{{false}}"><section class="kc-card" style="margin-bottom:16px"><div class="kc-ch"><h2>近 7 天攻击事件</h2></div><div class="kc-tw"><table class="kc-t"><thead><tr><th>开始时间</th><th>攻击类型</th><th>峰值</th><th>持续</th><th>结果</th></tr></thead><tbody><tr><td>10-27 21:14</td><td>UDP Flood</td><td>86 Gbps</td><td>18 分钟</td><td><span class="kc-tag ok" style="width:auto">已清洗</span></td></tr><tr><td>10-26 03:02</td><td>SYN Flood</td><td>42 Gbps</td><td>6 分钟</td><td><span class="kc-tag ok" style="width:auto">已清洗</span></td></tr><tr><td>10-25 14:40</td><td>CC 攻击</td><td>3.2 万 QPS</td><td>25 分钟</td><td><span class="kc-tag ok" style="width:auto">已拦截</span></td></tr><tr><td>10-23 22:51</td><td>ACK Flood</td><td>12 Gbps</td><td>3 分钟</td><td><span class="kc-tag ok" style="width:auto">已清洗</span></td></tr></tbody></table></div><div class="lp-more" style="padding-bottom:14px"><a href="DdosReport.dc.html">完整攻击报表 ›</a></div></section></sc-if>
       <sc-if value="{{lpT4}}" hint-placeholder-val="{{false}}"><div class="lp-g4"><div class="kc-card"><span>业务带宽 · 当前</span><b>3.6 Gbps</b><i>入 2.9 · 出 0.7</i></div><div class="kc-card"><span>今日峰值</span><b>4.8 Gbps</b><i>已用 96%</i></div><div class="kc-card"><span>并发连接</span><b>182,406</b><i>新建 2,310 /秒</i></div><div class="kc-card"><span>请求数 · 今日</span><b>936 万</b><i>QPS 峰值 1,820</i></div></div><section class="kc-card" style="margin-bottom:16px"><div class="kc-ch"><h2>业务带宽 · 今日</h2><a href="DdosMonitor.dc.html" style="margin-left:auto">完整流量监控 ›</a></div><div class="kc-cb"><div class="kc-spark"><i style="height:12%"></i><i style="height:10%"></i><i style="height:9%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:9%"></i><i style="height:14%"></i><i style="height:22%"></i><i style="height:30%"></i><i style="height:36%"></i><i style="height:40%"></i><i style="height:42%"></i><i style="height:46%"></i><i style="height:52%"></i><i style="height:60%"></i><i style="height:66%"></i><i style="height:74%"></i><i style="height:92%" class="hi"></i><i style="height:86%"></i><i style="height:70%"></i><i style="height:58%"></i><i style="height:40%"></i><i style="height:28%"></i><i style="height:18%"></i></div><div class="kc-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div></div></section></sc-if>
@@ -798,7 +853,7 @@ class Component extends DCLogic {
     // 分页
     if (el.closest('.kc-pg') || /^(上一页|下一页|‹|›)$/.test(t)) { toast(el, /上一|‹/.test(t) ? '已经是第一页' : '已经是最后一页', 'info'); return; }
     // 开关
-    if (el.classList.contains('kc-sw')) { var on = el.classList.toggle('on'); el.setAttribute('aria-checked', on ? 'true' : 'false'); toast(el, on ? '已开启，约 30 秒生效' : '已关闭，约 30 秒生效'); return; }
+    if (el.classList.contains('kc-sw')) { var on = el.classList.toggle('on'); el.setAttribute('aria-checked', on ? 'true' : 'false'); var gr4 = el.closest('.pc4-r'); if (gr4) { gr4.classList.toggle('off', !on); var pv4 = gr4.querySelector('.pc4-v[data-on]'); if (pv4) pv4.textContent = on ? pv4.getAttribute('data-on') : '未开启'; var al4 = D.querySelector('.pc4-al'); if (al4 && gr4.id === 'di-geo' && on) al4.remove(); } toast(el, on ? '已开启，约 30 秒生效' : '已关闭，约 30 秒生效'); return; }
     // 标签、分段
     if (el.classList.contains('kc-tab') || el.getAttribute('role') === 'tab') {
       segToggle(el); var card = el.closest('.kc-card'); var key = t.replace(/\s*\d+$/, '').replace(/\s*\(\d+\)$/, '');
