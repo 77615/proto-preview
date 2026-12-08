@@ -236,7 +236,7 @@
         <div class="kc-tw"><table class="kc-t nt-mx"><thead><tr><th>消息类型</th><th>站内信</th><th>短信</th><th>邮件</th><th>微信</th></tr></thead><tbody>
           <sc-for list="{{mx}}" as="r" hint-placeholder-count="5"><tr><td>{{r.n}}</td><sc-for list="{{r.v}}" as="v" hint-placeholder-count="4"><td><button type="button" class="{{v.cls}}" aria-label="{{v.l}}" onClick="{{v.go}}"></button></td></sc-for></tr></sc-for>
         </tbody></table></div>
-        <div class="ac-pf"><span class="kc-sub">安全事件和付款核验结果的站内信、短信不可关闭</span></div>
+        <div class="ac-pf"><span class="kc-sub">安全事件和付款核验结果的站内信、短信不可关闭；产品告警按各产品告警规则的方式发送，不在这里设置</span></div>
         </sc-if>
       </section>
       <sc-if value="{{isSet}}" hint-placeholder-val="{{false}}">
