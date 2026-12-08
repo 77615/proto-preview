@@ -1045,7 +1045,7 @@ class Component extends DCLogic {
     itTabs[0].c = 4; itTabs[1].c = 1;
     const fr = st.ddv0 || '全部'; const fa = st.ddv1 || '全部';
     const z = (n, c) => (n ? c : 'z');
-    const mk = (r) => ({ n: r[0], sz: r[1], src: r[2], ar: r[3], v1: r[4], v2: r[5], v3: r[6], c1: z(r[4], 'c'), c2: z(r[5], 'h'), c3: z(r[6], 'm'), mw: r[7], mc: r[7] === '—' ? '' : 'kc-tag err', cp: r[8], cc: r[8] === '通过' ? 'kc-tag ok' : 'kc-tag warn', t: r[9],
+    const mk = (r) => ({ n: r[0], sz: r[1], src: r[2], ar: r[3], v1: r[4], v2: r[5], v3: r[6], c1: z(r[4], 'c'), c2: z(r[5], 'h'), c3: z(r[6], 'm'), mw: r[7], mc: r[7] === '—' ? '' : 'kc-tx err', cp: r[8], cc: r[8] === '通过' ? 'kc-tag ok' : 'kc-tag warn', t: r[9],
       vn: r[4] + r[5] + r[6], vs: [['CVE-2024-6387', '严重', 'openssh-server 8.9p1', '9.8p1'], ['CVE-2023-44487', '高危', 'nghttp2 1.43.0', '1.57.0'], ['CVE-2023-38545', '高危', 'curl 7.81.0', '8.4.0']].slice(0, r[4] ? 3 : 2).map((v) => ({ id: v[0], lv: v[1], lc: v[1] === '严重' ? 'kc-tag err' : 'kc-tag warn', pk: v[2], fx: v[3] })) });
     const rows = IM.filter((r) => (it === '仓库镜像' ? r[2].indexOf('Harbor') === 0 : r[2].indexOf('节点') === 0) && (fa === '全部' || r[3] === fa)
       && (fr === '全部' || (fr === '有严重漏洞' && r[4] > 0) || (fr === '有木马 / Webshell' && r[7] !== '—') || (fr === '合规未通过' && r[8] !== '通过')))

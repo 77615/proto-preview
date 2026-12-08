@@ -225,7 +225,7 @@ td .sl-st.b{color:#165dff}
       <span class="{{ddC0}}"><button data-dd="0" class="kc-dd" type="button" aria-haspopup="listbox" onClick="{{ddT0}}"><span>时间</span><b>{{ddV0}}</b></button><sc-if value="{{ddO0}}" hint-placeholder-val="{{false}}"><span class="dd-m" onClick="{{ddX}}"></span><span class="dd-p" role="listbox"><sc-for list="{{ddL0}}" as="o" hint-placeholder-count="4"><button type="button" role="option" class="{{o.cls}}" onClick="{{o.go}}">{{o.t}}</button></sc-for></span></sc-if></span></div>
     <sc-if value="{{isD}}" hint-placeholder-val="{{true}}"><div class="kc-tw"><table class="kc-t op-fix">
       <thead><tr><th>服务器</th><th>攻击总次数</th><th>最大峰值</th><th>最近一次攻击</th><th>当前状态</th><th>操作</th></tr></thead>
-      <tbody><sc-for list="{{dd}}" as="r" hint-placeholder-count="3"><tr><td>{{r.n}}<div class="kc-sub sv30-mono">{{r.ip}}</div></td><td>{{r.c}}</td><td>{{r.pk}}</td><td>{{r.last}}</td><td><span class="{{r.tc}}">{{r.st}}</span></td><td><a href="#" onClick="{{r.open}}">DDoS 防御日志</a></td></tr></sc-for></tbody>
+      <tbody><sc-for list="{{dd}}" as="r" hint-placeholder-count="3"><tr><td>{{r.n}}<div class="kc-sub sv30-mono">{{r.ip}}</div></td><td>{{r.c}}</td><td>{{r.pk}}</td><td>{{r.last}}</td><td><span class="{{r.tc}}">{{r.st}}</span><span class="kc-tx">{{r.stx}}</span></td><td><a href="#" onClick="{{r.open}}">DDoS 防御日志</a></td></tr></sc-for></tbody>
     </table></div></sc-if>
     <sc-if value="{{isA}}" hint-placeholder-val="{{false}}"><div class="kc-tw"><table class="kc-t">
       <thead><tr><th>告警时间</th><th>服务器</th><th>触发项</th><th>峰值</th><th>阈值</th><th>处理</th></tr></thead>
@@ -940,8 +940,8 @@ class Component extends DCLogic {
     const ROW = (cells, ops, k, extra) => Object.assign({ c: cells.map(C), ops: (ops || []).map(O), k: k || '', rc: '' }, extra || {});
 
     const tab = st.tab || 'd'; const say = (t, d) => this.setState({ tOn: 1, tT: t, tD: d || '' });
-    const D = [['web-prod-01', '203.0.113.12', 7, '86 Gbps', '今天 09:12', '已清洗', 'ok'], ['bm-db-01', '203.0.113.40', 2, '420 Gbps', '11-17 22:05', '黑洞中 · 约 40 分钟后解封', 'err'], ['ecs-app-01', '192.0.**.61', 1, '12 Gbps', '11-26 03:40', '已清洗', 'ok']];
-    const dd = D.map(([n, ip, c, pk, last, s, k]) => ({ n, ip, c: c + ' 次', pk, last, st: s, tc: 'kc-tag ' + k, open: (e) => { ev(e); this.setState({ dw: n }); } }));
+    const D = [['web-prod-01', '203.0.113.12', 7, '86 Gbps', '今天 09:12', '已清洗', 'ok'], ['bm-db-01', '203.0.113.40', 2, '420 Gbps', '11-17 22:05', '黑洞中', 'err', '约 40 分钟后解封'], ['ecs-app-01', '192.0.**.61', 1, '12 Gbps', '11-26 03:40', '已清洗', 'ok']];
+    const dd = D.map(([n, ip, c, pk, last, s, k, sx]) => ({ n, ip, c: c + ' 次', pk, last, st: s, stx: sx || '', tc: 'kc-tag ' + k, open: (e) => { ev(e); this.setState({ dw: n }); } }));
     const AL = [['今天 09:12', 'web-prod-01', '203.0.113.12', '新建连接', '2,310 个/秒', '200 个/秒', '已自动防御'], ['今天 09:10', 'web-prod-01', '203.0.113.12', '并发数', '8,402', '500', '已自动防御'], ['11-28 14:20', 'web-new-04', '203.0.113.22', 'SYN 包数', '640 个/秒', '120 个/秒', '已验证防御']];
     const al = AL.map(([t, n, ip, k, pk, th, s]) => ({ t, n, ip, k, pk, th, st: s, tc: 'kc-tag info' }));
     const CC = [['198.19.**.4', '荷兰', 'web-prod-01', '今天 09:12:41', 1820, 2310, 8402, '拉黑 30 分钟', 'warn'], ['203.0.**.18', '越南', 'web-prod-01', '今天 09:12:39', 960, 1204, 3011, '拉黑 30 分钟', 'warn'], ['198.51.**.90', '俄罗斯', 'web-prod-01', '今天 09:11:58', 402, 512, 990, '拉黑 30 分钟', 'warn'], ['198.18.**.20', '办公室出口', 'web-prod-01', '今天 09:11:50', 12, 30, 41, '白名单放行', 'ok'], ['192.0.**.7', '浙江 · 移动', 'web-new-04', '11-28 14:20:05', 640, 88, 120, '人机验证', 'info']];

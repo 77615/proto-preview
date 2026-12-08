@@ -329,7 +329,7 @@
       </div>
       <div class="{{vdCls}}"><i>{{vdIc}}</i><div><b>{{vdT}}</b><span>18 个域名全部在防护中 · 2 分钟前检查</span></div><span class="dz-sp"></span><a class="kc-btn sm" href="#">订阅异常通知</a></div>
       <section class="kc-card" style="margin-bottom:16px">
-        <div class="kc-ch"><h2>需要你决定 <span class="kc-tag {{pendCls}}" style="margin-left:6px">{{pendN}}</span><span class="dz-q">按影响排序，每条给出依据和推荐操作</span></h2><a href="#">处理记录</a></div>
+        <div class="kc-ch"><h2>需要你决定 <span class="{{pendCls}}" style="margin-left:6px">{{pendN}}</span><span class="dz-q">按影响排序，每条给出依据和推荐操作</span></h2><a href="#">处理记录</a></div>
         <ul class="dz-dec">
           <sc-for list="{{decs}}" as="d" hint-placeholder-count="3">
             <li class="{{d.cls}}"><i class="{{d.lv}}"></i>
@@ -895,7 +895,7 @@ class Component extends DCLogic {
       var fail = /失败/.test(txt(tr));
       drawer(el, '刷新详情', kv([['提交时间', esc(cell(tr, 0))], ['类型', esc(cell(tr, 1))], ['操作人', esc(cell(tr, 4))], ['状态', esc(cell(tr, 3))]]) +
         '<table class="kc-t"><thead><tr><th>URL / 目录</th><th>结果</th></tr></thead><tbody>' +
-        (fail ? '<tr><td><code>https://www.example.com/</code></td><td><span class="kc-tag err">失败：源站返回 502</span></td></tr>' : '<tr><td><code>https://shop.example.com/static/app.js</code></td><td><span class="kc-tag ok">已生效 · 4 分 12 秒</span></td></tr><tr><td><code>https://shop.example.com/item/8812</code></td><td><span class="kc-tag ok">已生效 · 4 分 30 秒</span></td></tr>') +
+        (fail ? '<tr><td><code>https://www.example.com/</code></td><td><span class="kc-tag err">失败</span><span class="kc-tx err">源站返回 502</span></td></tr>' : '<tr><td><code>https://shop.example.com/static/app.js</code></td><td><span class="kc-tag ok">已生效</span><span class="kc-tx">用时 4 分 12 秒</span></td></tr><tr><td><code>https://shop.example.com/item/8812</code></td><td><span class="kc-tag ok">已生效</span><span class="kc-tx">用时 4 分 30 秒</span></td></tr>') +
         '</tbody></table>', fail ? '重试失败项' : '关闭', function () { if (fail) toast(el, '已重新提交 1 条'); });
       return true;
     }
@@ -1346,7 +1346,7 @@ class Component extends DCLogic {
     const vd = pend === 0 ? { cls: 'dz-vd ok', ic: '✓', t: VD_OK } : { cls: 'dz-vd ' + VD_LV, ic: '!', t: VD_T.replace('{n}', pend) };
     const bans = st.bans || {};
     const ips = [["203.0.113.45", "境外 · 美国", "1,820", "CC 攻击 /api/login"], ["198.51.100.7", "浙江 · 电信", "1,240", "SQL 注入"], ["192.0.2.200", "境外 · 荷兰", "960", "Bot 爬虫"], ["203.0.113.9", "广东 · 联通", "610", "CC 攻击"]].map(([ip, loc, n, what]) => ({ ip, loc, n, what, open: !bans[ip], banned: !!bans[ip], ban: () => this.setState({ bans: Object.assign({}, bans, { [ip]: true }) }), unban: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ bans: Object.assign({}, bans, { [ip]: false }) }); } }));
-    return { nav, decs, pendN: pend, pendCls: pend ? 'kc-tag warn' : 'kc-tag ok', allClear: pend === 0 && decs.length === 0, hasIgn: ignN > 0, ignN, showIgn: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ ign: {} }); }, vdCls: vd.cls, vdIc: vd.ic, vdT: vd.t, ips };
+    return { nav, decs, pendN: pend, pendCls: pend ? 'kc-cnt r' : 'kc-cnt', allClear: pend === 0 && decs.length === 0, hasIgn: ignN > 0, ignN, showIgn: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ ign: {} }); }, vdCls: vd.cls, vdIc: vd.ic, vdT: vd.t, ips };
   }
 }
 </script>

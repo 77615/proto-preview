@@ -1425,19 +1425,19 @@ class Component extends DCLogic {
     const ev = (f) => (e) => { if (e && e.preventDefault) e.preventDefault(); if (e && e.stopPropagation) e.stopPropagation(); f(); };
     const toast = (t, k) => { S({ shT: { t, c: 'sh-ti ' + (k || 'ok') } }); clearTimeout(this.__shTo); this.__shTo = setTimeout(() => this.setState({ shT: null }), 2400); };
     const navT = (n) => ev(() => toast('跳转到「' + n + '」页', 'info'));
-    const H = (rows) => rows.map(([a, b, c, cc, o, go]) => ({ a, b, c, cc: cc || '', o: o || '', go: go ? ev(go) : undefined }));
+    const H = (rows) => rows.map(([a, b, c, cc, o, go]) => ({ a, b, c: Array.isArray(c) ? c[0] : c, x: Array.isArray(c) ? c[1] : '', cc: cc || '', o: o || '', go: go ? ev(go) : undefined }));
     const openDw = (k) => S({ shDw: k, shMd: '', shDc: 0 });
     const openMd = (k) => S({ shMd: k, shDw: '', shCp: 0 });
     const pd = st.pd || {}; const plug = st.plug || {};
     const done = (i, msg) => () => { S({ pd: Object.assign({}, this.state.pd || {}, { [i]: 1 }), shMd: '' }); toast(msg); };
     const HOST = {
       '正常': ['共 57 台，以下为最近检测的 5 台。', [['web-prod-02', '10.0.1.12', '持续检测中', 'kc-tag ok'], ['web-prod-03', '10.0.1.13', '持续检测中', 'kc-tag ok'], ['api-01', '10.0.2.21', '持续检测中', 'kc-tag ok'], ['cache-01', '10.0.3.31', '持续检测中', 'kc-tag ok'], ['db-01', '10.0.4.41', '持续检测中', 'kc-tag ok']]],
-      '有风险': ['', [['web-prod-01', '10.0.1.11', '高危 3', 'kc-tag err', '查看风险', () => toast('跳转到「web-prod-01」主机详情', 'info')], ['app-03', '10.0.2.23', '高危端口开放', 'kc-tag warn', '查看风险', () => toast('跳转到「app-03」主机详情', 'info')]]],
+      '有风险': ['', [['web-prod-01', '10.0.1.11', ['高危', '3 项'], 'kc-tag err', '查看风险', () => toast('跳转到「web-prod-01」主机详情', 'info')], ['app-03', '10.0.2.23', '高危端口开放', 'kc-tag warn', '查看风险', () => toast('跳转到「app-03」主机详情', 'info')]]],
       '未受保护': ['共 6 台，按原因处理：能装的直接装，离线先排查，待绑定的到授权管理绑定。', [['web-new-03', '203.0.113.21', '未安装', 'kc-tag warn', '一键安装', () => openMd('install')], ['backup-02', '203.0.**.40', '已卸载', 'kc-tag warn', '重新安装', () => openMd('install')], ['web-new-04', '203.0.113.22', '部署失败', 'kc-tag warn', '重试安装', () => openMd('install')], ['cache-03', '10.0.3.33', '离线', 'kc-tag mut', '排查', () => toast('已发起连通性检测，约 1 分钟出结果', 'info')], ['app-06', '10.0.2.26', '检测过期', 'kc-tag warn', '立即检测', () => toast('已下发检测任务', 'info')], ['app-07', '10.0.2.27', '待绑定', 'kc-tag warn', '绑定授权', () => toast('跳转到「授权管理」：有可用授权后勾选 app-07 绑定', 'info')]]],
       '接入中': ['新接入主机首次检测约需 10 分钟。', [['db-new-01', '10.0.4.61', '首次检测中', 'kc-tag info'], ['db-new-02', '10.0.4.62', '首次检测中', 'kc-tag info']]],
-      '已停机': ['停机期间不检测，开机后自动恢复。', [['test-07', '10.0.9.17', '已停机 3 天', 'kc-tag mut']]],
-      '离线': ['', [['test-07', '10.0.9.17', '已停机 3 天', 'kc-tag mut']]],
-      'Agent 异常': ['', [['backup-02', '10.0.5.52', '客户端已卸载', 'kc-tag warn', '重新安装', () => openMd('install')], ['cache-02', '10.0.3.32', '心跳超时 12 分钟', 'kc-tag warn', '排查', () => toast('跳转到「cache-02」主机详情', 'info')], ['app-05', '10.0.2.25', '客户端版本过旧 V4.1', 'kc-tag warn', '升级', () => toast('已下发升级任务')]]],
+      '已停机': ['停机期间不检测，开机后自动恢复。', [['test-07', '10.0.9.17', ['已停机', '3 天'], 'kc-tag mut']]],
+      '离线': ['', [['test-07', '10.0.9.17', ['已停机', '3 天'], 'kc-tag mut']]],
+      'Agent 异常': ['', [['backup-02', '10.0.5.52', '客户端已卸载', 'kc-tag warn', '重新安装', () => openMd('install')], ['cache-02', '10.0.3.32', ['心跳超时', '12 分钟'], 'kc-tag warn', '排查', () => toast('跳转到「cache-02」主机详情', 'info')], ['app-05', '10.0.2.25', ['版本过旧', 'V4.1'], 'kc-tag warn', '升级', () => toast('已下发升级任务')]]],
       '策略未生效': ['新接入主机首次下发策略约需 5 分钟。', [['db-new-01', '10.0.4.61', '策略下发中', 'kc-tag info'], ['db-new-02', '10.0.4.62', '策略下发中', 'kc-tag info']]],
       '未覆盖': ['', [['backup-02', '10.0.5.52', '客户端已卸载', 'kc-tag warn', '重新安装', () => openMd('install')], ['test-07', '10.0.9.17', '已停机', 'kc-tag mut'], ['db-new-01', '10.0.4.61', '接入中', 'kc-tag info'], ['db-new-02', '10.0.4.62', '接入中', 'kc-tag info']]]
     };

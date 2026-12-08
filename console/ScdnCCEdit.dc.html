@@ -963,7 +963,7 @@ class Component extends DCLogic {
       var fail = /失败/.test(txt(tr));
       drawer(el, '刷新详情', kv([['提交时间', esc(cell(tr, 0))], ['类型', esc(cell(tr, 1))], ['操作人', esc(cell(tr, 4))], ['状态', esc(cell(tr, 3))]]) +
         '<table class="kc-t"><thead><tr><th>URL / 目录</th><th>结果</th></tr></thead><tbody>' +
-        (fail ? '<tr><td><code>https://www.example.com/</code></td><td><span class="kc-tag err">失败：源站返回 502</span></td></tr>' : '<tr><td><code>https://shop.example.com/static/app.js</code></td><td><span class="kc-tag ok">已生效 · 4 分 12 秒</span></td></tr><tr><td><code>https://shop.example.com/item/8812</code></td><td><span class="kc-tag ok">已生效 · 4 分 30 秒</span></td></tr>') +
+        (fail ? '<tr><td><code>https://www.example.com/</code></td><td><span class="kc-tag err">失败</span><span class="kc-tx err">源站返回 502</span></td></tr>' : '<tr><td><code>https://shop.example.com/static/app.js</code></td><td><span class="kc-tag ok">已生效</span><span class="kc-tx">用时 4 分 12 秒</span></td></tr><tr><td><code>https://shop.example.com/item/8812</code></td><td><span class="kc-tag ok">已生效</span><span class="kc-tx">用时 4 分 30 秒</span></td></tr>') +
         '</tbody></table>', fail ? '重试失败项' : '关闭', function () { if (fail) toast(el, '已重新提交 1 条'); });
       return true;
     }

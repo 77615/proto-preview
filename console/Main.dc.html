@@ -834,7 +834,7 @@ class Component extends DCLogic {
       var fail = /失败/.test(txt(tr));
       drawer(el, '刷新详情', kv([['提交时间', esc(cell(tr, 0))], ['类型', esc(cell(tr, 1))], ['操作人', esc(cell(tr, 4))], ['状态', esc(cell(tr, 3))]]) +
         '<table class="kc-t"><thead><tr><th>URL / 目录</th><th>结果</th></tr></thead><tbody>' +
-        (fail ? '<tr><td><code>https://www.example.com/</code></td><td><span class="kc-tag err">失败：源站返回 502</span></td></tr>' : '<tr><td><code>https://shop.example.com/static/app.js</code></td><td><span class="kc-tag ok">已生效 · 4 分 12 秒</span></td></tr><tr><td><code>https://shop.example.com/item/8812</code></td><td><span class="kc-tag ok">已生效 · 4 分 30 秒</span></td></tr>') +
+        (fail ? '<tr><td><code>https://www.example.com/</code></td><td><span class="kc-tag err">失败</span><span class="kc-tx err">源站返回 502</span></td></tr>' : '<tr><td><code>https://shop.example.com/static/app.js</code></td><td><span class="kc-tag ok">已生效</span><span class="kc-tx">用时 4 分 12 秒</span></td></tr><tr><td><code>https://shop.example.com/item/8812</code></td><td><span class="kc-tag ok">已生效</span><span class="kc-tx">用时 4 分 30 秒</span></td></tr>') +
         '</tbody></table>', fail ? '重试失败项' : '关闭', function () { if (fail) toast(el, '已重新提交 1 条'); });
       return true;
     }
@@ -1271,7 +1271,7 @@ class Component extends DCLogic {
     const ok = 'kc-tag ok', warn = 'kc-tag warn', err = 'kc-tag err', mut = 'kc-tag mut', info = 'kc-tag info';
     const R = [
       ['api.example.com', '业务接口', '192.0.2.21', '已接入', '已开启', 'API 试运行 等 7 个', '42,180', 'e', 'CC 攻击中 · 规则只记录不拦截', '改为拦截', '#', 'cc'],
-      ['shop.example.com', '商城', '192.0.2.35', '已接入', '证书 12 天后到期', '电商大促模板 等 7 个', '3,904', 'w', '证书 12 天后到期', '续费证书', '#', 'cert'],
+      ['shop.example.com', '商城', '192.0.2.35', '已接入', '即将到期', '电商大促模板 等 7 个', '3,904', 'w', '证书 12 天后到期', '续费证书', '#', 'cert'],
       ['m.example.com', '移动站', '198.51.100.8', '已接入', '已开启', '官网基础防护 等 7 个', '612', 'w', '回源失败率 8%（其它域名 < 0.5%）', '检查源站', 'ScdnDomainDetail.dc.html', ''],
       ['new.example.com', '活动页', '192.0.2.60', 'CNAME 未生效', '未配置', '默认模板 × 7', '—', 'w', '添加 2 天了还没改 DNS 解析', '接入指引', '#', 'wait'],
       ['www.example.com', '官网', '192.0.2.10', '已接入', '已开启', '官网基础防护 等 7 个', '2,316', '', '', '', '', ''],

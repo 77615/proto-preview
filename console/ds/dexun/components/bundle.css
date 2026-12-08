@@ -2352,6 +2352,14 @@ td .kc-ni{width:100%;min-width:96px}
 @media (prefers-reduced-motion:reduce){.kc-ni,.kc-ni-b,.kc-ni-b svg{transition:none}}
 /* /ni1204 */
 
+/* CON-15 标签外的数据（2026-12-08）：状态标签只写状态，数量 / 时间 / 百分比写在 .kc-tx 里 */
+.kc-tx{font-size:12px;font-weight:400;color:var(--kc-text-3,rgba(0,0,0,.5))}
+.kc-tag + .kc-tx{margin-left:8px}
+.kc-tx:empty{display:none}
+.kc-tx.ok{color:var(--kc-success-text,#00754e)}
+.kc-tx.warn{color:var(--kc-warning-text,#d25f00)}
+.kc-tx.err{color:var(--kc-danger-text,#cb2634)}
+/* /CON-15 */
 /* ===== ddos1207 侧栏二级菜单对齐 + 页头里的对象选择器（2026-12-07）=====
    二级菜单文字和一级菜单文字对齐（图标 12 + 18 + 间距 12 = 42px），选中底色铺满整行；
    页头标题右边的对象选择器（实例 / 服务器）统一用 .mo-tt + .mo-sel，和 服务器 › 监控报表 一样。 */

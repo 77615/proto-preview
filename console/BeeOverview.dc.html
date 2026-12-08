@@ -1036,7 +1036,7 @@ class Component extends DCLogic {
     const nav = [{ label: '工作区', items: [L("安全概览", 'chart'), L("镜像扫描", 'layers')] }];
     const ev = (e) => { if (e && e.preventDefault) e.preventDefault(); };
     const rows = [['prod-k8s', 'v1.28.4', 'Kubernetes', 28, 356, '28 / 28 在线', 4, '84%', '2026-09-12'], ['test-ocp', 'v4.14', 'OpenShift', 8, 56, '7 / 8 在线', 1, '93%', '2026-10-20']]
-      .map((r) => ({ n: r[0], v: r[1], t: r[2], nd: r[3], c: r[4], a: r[5], ac: r[5].indexOf('28 / 28') === 0 ? 'kc-tag ok' : 'kc-tag warn', al: r[6], bl: r[7], d: r[8] }));
+      .map((r) => ({ n: r[0], v: r[1], t: r[2], nd: r[3], c: r[4], a: r[5], ac: r[5].indexOf('28 / 28') === 0 ? '' : 'kc-tx warn', al: r[6], bl: r[7], d: r[8] }));
     const ktV = st.kt || "Kubernetes"; const kt = ["Kubernetes", "OpenShift", "Rancher", "Docker 主机"].map((t) => ({ t, on: t === ktV ? 'true' : 'false', cls: t === ktV ? 'on' : '', go: () => this.setState({ kt: t }) }));
     const __R = { nav, rows, total: rows.length, kts: kt, dwOn: !!st.dw, dwNew: () => this.setState({ dw: 1 }), dwX: (e) => { ev(e); this.setState({ dw: 0 }); }, dwOk: () => this.setState({ dw: 0 }) };
     const __o = st.ddo === undefined ? -1 : st.ddo; const DDX = { ddX: () => this.setState({ ddo: -1 }) };

@@ -336,7 +336,7 @@
           <tbody><sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><tr>
             <td><sc-if value="{{r.lk}}" hint-placeholder-val="{{true}}"><a href="{{r.href}}">{{r.n}}</a></sc-if><sc-if value="{{r.nlk}}" hint-placeholder-val="{{false}}">{{r.n}}</sc-if><div class="kc-sub">{{r.tg}}</div></td>
             <td>{{r.ty}}</td>
-            <td><span class="{{r.tc}}">{{r.st}}</span><sc-if value="{{r.bar}}" hint-placeholder-val="{{false}}"><span class="vs-pg"><i style="{{r.pw}}"></i></span></sc-if><sc-if value="{{r.hasWhy}}" hint-placeholder-val="{{false}}"><div class="kc-sub">{{r.why}}</div></sc-if></td>
+            <td><span class="{{r.tc}}">{{r.st}}</span><sc-if value="{{r.bar}}" hint-placeholder-val="{{false}}"><span class="vs-pg"><i style="{{r.pw}}"></i></span><span class="kc-tx">{{r.pt}}</span></sc-if><sc-if value="{{r.hasWhy}}" hint-placeholder-val="{{false}}"><div class="kc-sub">{{r.why}}</div></sc-if></td>
             <td class="vs-rk"><sc-if value="{{r.hasRk}}" hint-placeholder-val="{{true}}"><em class="h">高 {{r.h}}</em><em class="m">中 {{r.m}}</em><em>低 {{r.l}}</em></sc-if><sc-if value="{{r.noRk}}" hint-placeholder-val="{{false}}">—</sc-if></td>
             <td><sc-if value="{{r.hasLv}}" hint-placeholder-val="{{true}}"><span class="{{r.lc}}">{{r.lv}}</span></sc-if><sc-if value="{{r.noLv}}" hint-placeholder-val="{{false}}">—</sc-if></td>
             <td>{{r.tm}}</td>
@@ -1107,7 +1107,7 @@ class Component extends DCLogic {
       if (r.s === 'fail') return [o('重新扫描', ask('重新扫描', r)), o('删除', ask('删除', r))];
       return [o('删除', ask('删除', r))]; };
     const rows = all.filter((r) => (!fk || r.ty === fk) && (!kw || (r.n + r.tg).indexOf(kw) >= 0)).map((r) => { const sn = SN[r.s]; const bar = r.s === 'run' || r.s === 'pause'; const hasRk = r.s === 'done';
-      return { n: r.n, tg: r.tg, ty: TYN[r.ty], st: bar ? sn[0] + ' ' + r.p + '%' : sn[0], tc: sn[1], bar, pw: 'width:' + (r.p || 0) + '%', hasWhy: !!r.why, why: r.why || '',
+      return { n: r.n, tg: r.tg, ty: TYN[r.ty], st: sn[0], pt: (r.p || 0) + '%', tc: sn[1], bar, pw: 'width:' + (r.p || 0) + '%', hasWhy: !!r.why, why: r.why || '',
         hasRk, noRk: !hasRk, h: hasRk ? r.rk[0] : 0, m: hasRk ? r.rk[1] : 0, l: hasRk ? r.rk[2] : 0, hasLv: hasRk, noLv: !hasRk, lv: r.lv || '', lc: LC[r.lv] || 'kc-tag mut',
         tm: r.tm, lk: r.s === 'done', nlk: r.s !== 'done', href: 'VssResult.dc.html?t=' + r.id, ops: OPS(r), repIng: r.s === 'done' && !r.rep }; });
 

@@ -329,7 +329,7 @@
       </div>
       <div class="{{vdCls}}"><i>{{vdIc}}</i><div><b>{{vdT}}</b><span>游戏盾-001 运行中，在线 3,412 台设备 · 1 分钟前检查</span></div><span class="dz-sp"></span><a class="kc-btn sm" href="GameAccess.dc.html">接入进度 3 / 4</a></div>
       <section class="kc-card" style="margin-bottom:16px">
-        <div class="kc-ch"><h2>需要你决定 <span class="kc-tag {{pendCls}}" style="margin-left:6px">{{pendN}}</span><span class="dz-q">按影响排序，每条给出依据和推荐操作</span></h2><a href="#">处理记录</a></div>
+        <div class="kc-ch"><h2>需要你决定 <span class="{{pendCls}}" style="margin-left:6px">{{pendN}}</span><span class="dz-q">按影响排序，每条给出依据和推荐操作</span></h2><a href="#">处理记录</a></div>
         <ul class="dz-dec">
           <sc-for list="{{decs}}" as="d" hint-placeholder-count="3">
             <li class="{{d.cls}}"><i class="{{d.lv}}"></i>
@@ -1066,7 +1066,7 @@ class Component extends DCLogic {
       ign: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ ign: Object.assign({}, ign, { [d.k]: true }) }); } }); });
     const pend = decs.filter((d) => d.open).length; const ignN = DECS.filter((d) => ign[d.k]).length;
     const vd = pend === 0 ? { cls: 'dz-vd ok', ic: '✓', t: VD_OK } : { cls: 'dz-vd ' + VD_LV, ic: '!', t: VD_T.replace('{n}', pend) };
-    return { nav, decs, pendN: pend, pendCls: pend ? 'kc-tag warn' : 'kc-tag ok', allClear: pend === 0 && decs.length === 0, hasIgn: ignN > 0, ignN, showIgn: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ ign: {} }); }, vdCls: vd.cls, vdIc: vd.ic, vdT: vd.t };
+    return { nav, decs, pendN: pend, pendCls: pend ? 'kc-cnt r' : 'kc-cnt', allClear: pend === 0 && decs.length === 0, hasIgn: ignN > 0, ignN, showIgn: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ ign: {} }); }, vdCls: vd.cls, vdIc: vd.ic, vdT: vd.t };
   }
 }
 </script>

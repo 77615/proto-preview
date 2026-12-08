@@ -308,7 +308,7 @@
                       <td>{{r.p}}</td>
                       <td>{{r.src}}<div class="kc-sub">{{r.lb}}</div></td>
                       <td><span class="kc-code">{{r.cn}}</span></td>
-                      <td><span class="{{r.sc}}">{{r.st}}</span></td>
+                      <td><span class="{{r.sc}}">{{r.st}}</span><span class="kc-tx warn">{{r.stx}}</span></td>
                       <td><a href="#">编辑</a><a href="DdosPolicy.dc.html" style="margin-left: 12px;">防护设置</a><a href="#" style="margin-left: 12px;">删除</a></td>
                     </tr>
                   </sc-for>
@@ -1020,7 +1020,7 @@ class Component extends DCLogic {
     const doms = [
       { d: 'www.example.com', p: 'HTTP / HTTPS', src: '192.0.2.10', lb: '单源站', cn: 'a1x9.dxgf.cn', st: '防护中', sc: ok },
       { d: 'm.example.com', p: 'HTTPS', src: '192.0.2.10, 192.0.2.11', lb: '轮询', cn: 'a1x9.dxgf.cn', st: '防护中', sc: ok },
-      { d: 'pay.example.com', p: 'HTTPS', src: '192.0.2.30', lb: '单源站', cn: 'a1x9.dxgf.cn', st: '证书 9 天后到期', sc: warn },
+      { d: 'pay.example.com', p: 'HTTPS', src: '192.0.2.30', lb: '单源站', cn: 'a1x9.dxgf.cn', st: '证书即将到期', sc: warn, stx: '剩 9 天' },
       { d: 'api.example.com', p: 'HTTP / HTTPS', src: '192.0.2.21', lb: '单源站', cn: 'a1x9.dxgf.cn', st: '防护中', sc: ok },
       { d: 'img.example.com', p: 'HTTP', src: '192.0.2.40', lb: '单源站', cn: 'a1x9.dxgf.cn', st: '防护中', sc: ok },
       { d: 'bbs.example.com', p: 'HTTP / HTTPS', src: '192.0.2.55', lb: '单源站', cn: 'a1x9.dxgf.cn', st: 'CNAME 未生效', sc: err }
