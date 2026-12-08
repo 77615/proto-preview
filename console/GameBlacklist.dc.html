@@ -621,7 +621,7 @@ class Component extends DCLogic {
   };
   var NAVX = {
     '查看操作日志': 'DdosInstanceDetail.dc.html', '在防护日志中查看全部': 'DdosLogs.dc.html', '以表格查看': 'DdosLogs.dc.html', '告警联系人': 'DdosAlerts.dc.html',
-    '从其他厂商迁移': 'SupTicketNew.dc.html', '去「访问分析」查看': 'GameAnalytics.dc.html', '掉线率': 'GameAnalytics.dc.html', '网站可用性': 'EyeUptime.dc.html',
+    '从其他厂商迁移': 'SupTicketNew.dc.html', '去「统计日志」查看': 'GameAnalytics.dc.html', '掉线率': 'GameAnalytics.dc.html', '网站可用性': 'EyeUptime.dc.html',
     '去「攻击报表」查看': 'ScdnStats.dc.html', '今日拦截攻击': 'ScdnStats.dc.html', '流量包剩余': 'ScdnPlan.dc.html', '本月弹性费用': 'BillOverview.dc.html',
     '上传新证书': 'ScdnCertsEdit.dc.html', '编辑配置': 'ScdnDomainDetail.dc.html', '4 个域名': 'DdosAccess.dc.html', '3 个端口': 'DdosPorts.dc.html',
     '续费到期资源': 'AcctSubs.dc.html', '提交工单': 'SupTicketNew.dc.html', '查看': 'DdosPolicy.dc.html',
@@ -928,8 +928,8 @@ class Component extends DCLogic {
   /* /hdr62 */
   _rv() {
     const isO = false, isB = true;
-    const cur = isO ? '在线设备' : '黑白名单';
-    const pages = { '真人识别': 'GameHuman.dc.html', '访问分析': 'GameAnalytics.dc.html', '连接日志': 'GameLogs.dc.html', '客户端日志': 'GameClientLogs.dc.html', '实例与套餐': 'GameInstances.dc.html', '应用接入': 'GameAccess.dc.html', '转发规则': 'GameRules.dc.html', '在线设备': 'GameOnline.dc.html', '黑白名单': 'GameBlacklist.dc.html' };
+    const cur = isO ? '在线日志' : '黑白名单';
+    const pages = { '真人识别': 'GameHuman.dc.html', '统计日志': 'GameAnalytics.dc.html', '连接日志': 'GameLogs.dc.html', '行为日志': 'GameClientLogs.dc.html', '操作日志': 'GameOpLogs.dc.html', '实例与套餐': 'GameInstances.dc.html', '应用接入': 'GameAccess.dc.html', '转发规则': 'GameRules.dc.html', '在线日志': 'GameOnline.dc.html', '黑白名单': 'GameBlacklist.dc.html' };
     const st = this.state || {};
     const noop = () => {};
     const L = (t, ic, ext) => ({ t, ic: 'kc-ic i-' + ic, ext: ext || '', href: pages[t] || '#', cls: t === cur ? 'kc-it on' : 'kc-it', chev: '', open: false, ex: '', kids: [], tog: noop });
@@ -938,7 +938,7 @@ class Component extends DCLogic {
       return { t, ic: 'kc-ic i-' + ic, ext: '', href: '#', cls: has ? 'kc-it cur' : 'kc-it', chev: open ? 'kc-chev up' : 'kc-chev', open, ex: open ? 'true' : 'false', kids, tog: () => this.setState({ [key]: !open }) }; };
     const nav = [
       { label: '工作区', items: [L("应用接入", 'link'), L("实例与套餐", 'box')] },
-      { label: '能力区', items: [L("转发规则", 'shield'), P("在线与风控", 'users', ["在线设备", "真人识别", "黑白名单"]), P("日志与分析", 'chart', ["访问分析", "连接日志", "客户端日志"])] }
+      { label: '能力区', items: [L("转发规则", 'shield'), P("在线与风控", 'users', ["在线日志", "真人识别", "黑白名单"]), P("日志与分析", 'chart', ["统计日志", "连接日志", "行为日志", "操作日志"])] }
     ];
     const r = 'kc-lv3 r', o = 'kc-lv3 o';
     const devs = [
@@ -949,10 +949,10 @@ class Component extends DCLogic {
       { id: 'E2A0-7F44-C1D8', ct: 'Android', ip: '192.0.2.150', rg: '四川 · 移动', net: '移动数据', lv: '中危', lc: o, hp: '38%', cn: 3, lt: '72 ms', tm: '2 小时 15 分' }
     ];
     const bl = [
-      { t: '机器特征码', v: 'F81C-22A9-0B7E', s: '在线设备 · 手动加入', d: '2026-10-23 10:12' },
+      { t: '机器特征码', v: 'F81C-22A9-0B7E', s: '在线日志 · 手动加入', d: '2026-10-23 10:12' },
       { t: 'IP', v: '198.51.100.0/24', s: '手动添加', d: '2026-10-22 18:40' },
       { t: 'MAC', v: '00:1A:2B:3C:4D:5E', s: '手动添加', d: '2026-10-21 09:05' },
-      { t: 'IP', v: '203.0.113.9', s: '在线设备 · 手动加入', d: '2026-10-20 22:31' }
+      { t: 'IP', v: '203.0.113.9', s: '在线日志 · 手动加入', d: '2026-10-20 22:31' }
     ];
 
     const lbS = this.state || {}; let lbU = false; try { lbU = /\.dc\.html$/.test(location.pathname) && new URLSearchParams(location.search).get('tab') === 'w'; } catch (x) {} const lbW = lbS.lt ? lbS.lt === 'w' : lbU;

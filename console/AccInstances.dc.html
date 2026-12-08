@@ -661,7 +661,7 @@ class Component extends DCLogic {
   };
   var NAVX = {
     '查看操作日志': 'DdosInstanceDetail.dc.html', '在防护日志中查看全部': 'DdosLogs.dc.html', '以表格查看': 'DdosLogs.dc.html', '告警联系人': 'DdosAlerts.dc.html',
-    '从其他厂商迁移': 'SupTicketNew.dc.html', '去「访问分析」查看': 'GameAnalytics.dc.html', '掉线率': 'GameAnalytics.dc.html', '网站可用性': 'EyeUptime.dc.html',
+    '从其他厂商迁移': 'SupTicketNew.dc.html', '去「统计日志」查看': 'GameAnalytics.dc.html', '掉线率': 'GameAnalytics.dc.html', '网站可用性': 'EyeUptime.dc.html',
     '去「攻击报表」查看': 'ScdnStats.dc.html', '今日拦截攻击': 'ScdnStats.dc.html', '流量包剩余': 'ScdnPlan.dc.html', '本月弹性费用': 'BillOverview.dc.html',
     '上传新证书': 'ScdnCertsEdit.dc.html', '编辑配置': 'ScdnDomainDetail.dc.html', '4 个域名': 'DdosAccess.dc.html', '3 个端口': 'DdosPorts.dc.html',
     '续费到期资源': 'AcctSubs.dc.html', '提交工单': 'SupTicketNew.dc.html', '查看': 'DdosPolicy.dc.html',
@@ -968,7 +968,7 @@ class Component extends DCLogic {
   /* /hdr62 */
   _rv() {
     const cur = "实例与套餐";
-    const pages = {"控制面板": "AccPanel.dc.html", "实例与套餐": "AccInstances.dc.html", "转发规则": "AccRules.dc.html", "应用接入": "AccAccess.dc.html", "在线设备": "AccOnline.dc.html", "黑白名单": "AccBlacklist.dc.html", "连接日志": "AccLogs.dc.html", "客户端日志": "AccClientLogs.dc.html"};
+    const pages = {"控制面板": "AccPanel.dc.html", "实例与套餐": "AccInstances.dc.html", "转发规则": "AccRules.dc.html", "应用接入": "AccAccess.dc.html", "在线日志": "AccOnline.dc.html", "黑白名单": "AccBlacklist.dc.html", "连接日志": "AccLogs.dc.html", "行为日志": "AccClientLogs.dc.html", "统计日志": "AccAnalytics.dc.html", "操作日志": "AccOpLogs.dc.html"};
     const st = this.state || {};
     const noop = () => {};
     const L = (t, ic, ext) => ({ t, ic: 'kc-ic i-' + ic, ext: ext || '', href: pages[t] || '#', cls: t === cur ? 'kc-it on' : 'kc-it', chev: '', open: false, ex: '', kids: [], tog: noop });
@@ -977,7 +977,7 @@ class Component extends DCLogic {
       return { t, ic: 'kc-ic i-' + ic, ext: '', href: '#', cls: has ? 'kc-it cur' : 'kc-it', chev: open ? 'kc-chev up' : 'kc-chev', open, ex: open ? 'true' : 'false', kids, tog: () => this.setState({ [key]: !open }) }; };
     const nav = [
       { label: '工作区', items: [L("控制面板", 'chart'), L("实例与套餐", 'box')] },
-      { label: '能力区', items: [L("应用接入", 'link'), L("转发规则", 'shield'), P("在线与风控", 'users', ["在线设备", "黑白名单"]), P("日志", 'nlog', ["连接日志", "客户端日志"])] }
+      { label: '能力区', items: [L("应用接入", 'link'), L("转发规则", 'shield'), P("在线与风控", 'users', ["在线日志", "黑白名单"]), P("日志与分析", 'chart', ["统计日志", "连接日志", "行为日志", "操作日志"])] }
     ];
     const ev = (e) => { if (e && e.preventDefault) e.preventDefault(); };
     const A = {

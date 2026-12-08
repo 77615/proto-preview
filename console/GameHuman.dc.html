@@ -338,7 +338,7 @@
       <div class="kc-dwh"><span>识别策略</span><button class="kc-x" type="button" aria-label="关闭" onClick="{{closeDw}}">×</button></div>
       <div class="kc-dwb">
         <div class="kc-fr"><label>应用</label><span class="{{ddC2}}"><button data-dd="2" class="kc-dd" type="button" aria-haspopup="listbox" onClick="{{ddT2}}"><b>{{ddV2}}</b></button><sc-if value="{{ddO2}}" hint-placeholder-val="{{false}}"><span class="dd-m" onClick="{{ddX}}"></span><span class="dd-p" role="listbox"><sc-for list="{{ddL2}}" as="o" hint-placeholder-count="3"><button type="button" role="option" class="{{o.cls}}" onClick="{{o.go}}">{{o.t}}</button></sc-for></span></sc-if></span><div class="kc-hint">每个应用单独设置，互不影响。</div></div>
-        <div class="gh-sw"><div><b>真人识别</b><span>关闭后不再计算真人概率，在线设备里的真人概率显示为「—」。</span></div><button class="{{pf.swOn}}" type="button" role="switch" aria-checked="{{pf.on}}" aria-label="真人识别" onClick="{{pf.togOn}}"></button></div>
+        <div class="gh-sw"><div><b>真人识别</b><span>关闭后不再计算真人概率，在线日志里的真人概率显示为「—」。</span></div><button class="{{pf.swOn}}" type="button" role="switch" aria-checked="{{pf.on}}" aria-label="真人识别" onClick="{{pf.togOn}}"></button></div>
         <div class="{{pf.bodyCls}}">
           <div class="kc-fr" style="margin-top:16px"><label>判定阈值</label><div class="kc-sg kc-rdo" role="radiogroup" aria-label="判定阈值"><sc-for list="{{pf.thrs}}" as="t" hint-placeholder-count="4"><button class="{{t.cls}}" type="button" role="radio" aria-checked="{{t.on}}" onClick="{{t.go}}">{{t.t}}</button></sc-for></div><div class="gh-imp">按近 7 天数据估算：会处理 <b>{{pf.n}}</b> 台设备，其中可能误判 <b>{{pf.fp}}</b> 台。</div></div>
           <div class="kc-fr"><label>低于阈值时</label><div class="kc-sg kc-rdo" role="radiogroup" aria-label="低于阈值时"><sc-for list="{{pf.acts}}" as="a" hint-placeholder-count="3"><button class="{{a.cls}}" type="button" role="radio" aria-checked="{{a.on}}" onClick="{{a.go}}">{{a.t}}</button></sc-for></div><div class="kc-hint">{{pf.actHint}}</div></div>
@@ -716,7 +716,7 @@ class Component extends DCLogic {
   };
   var NAVX = {
     '查看操作日志': 'DdosInstanceDetail.dc.html', '在防护日志中查看全部': 'DdosLogs.dc.html', '以表格查看': 'DdosLogs.dc.html', '告警联系人': 'DdosAlerts.dc.html',
-    '从其他厂商迁移': 'SupTicketNew.dc.html', '去「访问分析」查看': 'GameAnalytics.dc.html', '掉线率': 'GameAnalytics.dc.html', '网站可用性': 'EyeUptime.dc.html',
+    '从其他厂商迁移': 'SupTicketNew.dc.html', '去「统计日志」查看': 'GameAnalytics.dc.html', '掉线率': 'GameAnalytics.dc.html', '网站可用性': 'EyeUptime.dc.html',
     '去「攻击报表」查看': 'ScdnStats.dc.html', '今日拦截攻击': 'ScdnStats.dc.html', '流量包剩余': 'ScdnPlan.dc.html', '本月弹性费用': 'BillOverview.dc.html',
     '上传新证书': 'ScdnCertsEdit.dc.html', '编辑配置': 'ScdnDomainDetail.dc.html', '4 个域名': 'DdosAccess.dc.html', '3 个端口': 'DdosPorts.dc.html',
     '续费到期资源': 'AcctSubs.dc.html?ft=exp', '提交工单': 'SupTicketNew.dc.html', '查看': 'DdosPolicy.dc.html',
@@ -1024,7 +1024,7 @@ class Component extends DCLogic {
   _rv() {
     const isO = this.state.tab === 'o', isB = !isO;
     const cur = '真人识别';
-    const pages = { '真人识别': 'GameHuman.dc.html', '访问分析': 'GameAnalytics.dc.html', '连接日志': 'GameLogs.dc.html', '客户端日志': 'GameClientLogs.dc.html', '实例与套餐': 'GameInstances.dc.html', '应用接入': 'GameAccess.dc.html', '转发规则': 'GameRules.dc.html', '在线设备': 'GameOnline.dc.html', '黑白名单': 'GameBlacklist.dc.html' };
+    const pages = { '真人识别': 'GameHuman.dc.html', '统计日志': 'GameAnalytics.dc.html', '连接日志': 'GameLogs.dc.html', '行为日志': 'GameClientLogs.dc.html', '操作日志': 'GameOpLogs.dc.html', '实例与套餐': 'GameInstances.dc.html', '应用接入': 'GameAccess.dc.html', '转发规则': 'GameRules.dc.html', '在线日志': 'GameOnline.dc.html', '黑白名单': 'GameBlacklist.dc.html' };
     const st = this.state || {};
     const noop = () => {};
     const L = (t, ic, ext) => ({ t, ic: 'kc-ic i-' + ic, ext: ext || '', href: pages[t] || '#', cls: t === cur ? 'kc-it on' : 'kc-it', chev: '', open: false, ex: '', kids: [], tog: noop });
@@ -1033,7 +1033,7 @@ class Component extends DCLogic {
       return { t, ic: 'kc-ic i-' + ic, ext: '', href: '#', cls: has ? 'kc-it cur' : 'kc-it', chev: open ? 'kc-chev up' : 'kc-chev', open, ex: open ? 'true' : 'false', kids, tog: () => this.setState({ [key]: !open }) }; };
     const nav = [
       { label: '工作区', items: [L("应用接入", 'link'), L("实例与套餐", 'box')] },
-      { label: '能力区', items: [L("转发规则", 'shield'), P("在线与风控", 'users', ["在线设备", "真人识别", "黑白名单"]), P("日志与分析", 'chart', ["访问分析", "连接日志", "客户端日志"])] }
+      { label: '能力区', items: [L("转发规则", 'shield'), P("在线与风控", 'users', ["在线日志", "真人识别", "黑白名单"]), P("日志与分析", 'chart', ["统计日志", "连接日志", "行为日志", "操作日志"])] }
     ];
     const r = 'kc-lv3 r', o = 'kc-lv3 o';
     const devs = [
@@ -1044,10 +1044,10 @@ class Component extends DCLogic {
       { id: 'E2A0-7F44-C1D8', ct: 'Android', ip: '192.0.2.150', rg: '四川 · 移动', net: '移动数据', lv: '中危', lc: o, hp: '38%', cn: 3, lt: '72 ms', tm: '2 小时 15 分' }
     ];
     const bl = [
-      { t: '机器特征码', v: 'F81C-22A9-0B7E', s: '在线设备 · 手动加入', d: '2026-10-23 10:12' },
+      { t: '机器特征码', v: 'F81C-22A9-0B7E', s: '在线日志 · 手动加入', d: '2026-10-23 10:12' },
       { t: 'IP', v: '198.51.100.0/24', s: '手动添加', d: '2026-10-22 18:40' },
       { t: 'MAC', v: '00:1A:2B:3C:4D:5E', s: '手动添加', d: '2026-10-21 09:05' },
-      { t: 'IP', v: '203.0.113.9', s: '在线设备 · 手动加入', d: '2026-10-20 22:31' }
+      { t: 'IP', v: '203.0.113.9', s: '在线日志 · 手动加入', d: '2026-10-20 22:31' }
     ];
 
     const ghS = this.state || {};
@@ -1107,7 +1107,7 @@ class Component extends DCLogic {
     const EV = [['SDK 初始化', '—', '86 ms'], ['获取节点列表', '广州-电信-03', '42 ms'], ['建立连接', '广州-电信-03', '31 ms'], ['心跳超时', '广州-电信-03', '3,000 ms'], ['切换节点', '深圳-电信-01', '58 ms'], ['建立连接', '深圳-电信-01', '27 ms']];
     const kl = EV.map((x, i) => ({ t: TM[TM.length - 1 - i] || TM[0], e: x[0], nd: x[1], ms: x[2], rc: x[0] === '心跳超时' ? 'kc-tag warn' : 'kc-tag ok', r: x[0] === '心跳超时' ? '超时' : '成功' }));
     const dl = dlD ? Object.assign({}, dlD, { open: true, isC: dlV === 0, isK: dlV === 1, cl, kl, n: dlV === 0 ? cl.length : kl.length, all: dlV === 0 ? 'GameLogs.dc.html' : 'GameClientLogs.dc.html',
-      vs: ['连接日志', '客户端日志'].map((t, i) => ({ t, on: i === dlV ? 'true' : 'false', cls: i === dlV ? 'on' : '', go: () => this.setState({ lgv: i }) })),
+      vs: ['连接日志', '行为日志'].map((t, i) => ({ t, on: i === dlV ? 'true' : 'false', cls: i === dlV ? 'on' : '', go: () => this.setState({ lgv: i }) })),
       rgs: ['近 1 小时', '今天', '近 7 天'].map((t, i) => ({ t, on: i === dlR ? 'true' : 'false', cls: i === dlR ? 'on' : '', go: () => this.setState({ lgr: i }) })),
       close: () => this.setState({ lgd: null }) }) : { open: false, close: () => this.setState({ lgd: null }) };
     rows.forEach((r) => { r.log = dlOpen(r); });
