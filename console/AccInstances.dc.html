@@ -968,7 +968,7 @@ class Component extends DCLogic {
   /* /hdr62 */
   _rv() {
     const cur = "实例与套餐";
-    const pages = {"控制面板": "AccPanel.dc.html", "实例与套餐": "AccInstances.dc.html", "转发规则": "GameRules.dc.html", "应用接入": "GameAccess.dc.html", "在线设备": "GameOnline.dc.html", "黑白名单": "GameBlacklist.dc.html", "连接日志": "GameLogs.dc.html", "客户端日志": "GameClientLogs.dc.html"};
+    const pages = {"控制面板": "AccPanel.dc.html", "实例与套餐": "AccInstances.dc.html", "转发规则": "AccRules.dc.html", "应用接入": "AccAccess.dc.html", "在线设备": "AccOnline.dc.html", "黑白名单": "AccBlacklist.dc.html", "连接日志": "AccLogs.dc.html", "客户端日志": "AccClientLogs.dc.html"};
     const st = this.state || {};
     const noop = () => {};
     const L = (t, ic, ext) => ({ t, ic: 'kc-ic i-' + ic, ext: ext || '', href: pages[t] || '#', cls: t === cur ? 'kc-it on' : 'kc-it', chev: '', open: false, ex: '', kids: [], tog: noop });
@@ -1003,9 +1003,9 @@ class Component extends DCLogic {
 
     const stop = st.stop || {};
     const R = [
-      ['应用加速-001', 'ys-71a2c0', '基础型', '运行中', '包年包月', '312 / 1,000', '100 Mbps', '18.6 Mbps', '2026-06-01', '2027-06-01', '¥ 3,600 / 年', '官网 App'],
-      ['应用加速-002', 'ys-3b90e4', '个人型', '即将到期', '包月', '42 / 200', '20 Mbps', '2.1 Mbps', '2026-11-05', '2026-12-05', '¥ 99 / 月', '—'],
-      ['应用加速-003', 'ys-0c55d1', '七天试用 · 基础型', '已停止', '试用', '0 / 1,000', '100 Mbps', '0', '2026-11-20', '2026-11-27', '—', '测试']
+      ['应用加速-001', 'ys-71a2c0', '基础型', '运行中', '包月', '312 / 400', '40 Mbps', '18.6 Mbps', '2026-06-01', '2027-06-01', '¥ 699 / 月', '官网 App'],
+      ['应用加速-002', 'ys-3b90e4', '个人型', '即将到期', '包月', '42 / 100', '10 Mbps', '2.1 Mbps', '2026-11-05', '2026-12-05', '¥ 199 / 月', '—'],
+      ['应用加速-003', 'ys-0c55d1', '七天试用 · 基础型', '已停止', '试用', '0 / 400', '40 Mbps', '0', '2026-11-20', '2026-11-27', '—', '测试']
     ];
     const SC = { '运行中': 'kc-tag ok', '即将到期': 'kc-tag warn', '已停止': 'kc-tag mut' };
     const fs = st.ddv0 || '全部';

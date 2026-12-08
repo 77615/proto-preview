@@ -2351,3 +2351,12 @@ td .kc-ni{width:100%;min-width:96px}
 @media (pointer:coarse){.kc-ni{height:40px}.kc-ni-b{width:32px;height:32px}}
 @media (prefers-reduced-motion:reduce){.kc-ni,.kc-ni-b,.kc-ni-b svg{transition:none}}
 /* /ni1204 */
+
+/* ===== ddos1207 侧栏二级菜单对齐 + 页头里的对象选择器（2026-12-07）=====
+   二级菜单文字和一级菜单文字对齐（图标 12 + 18 + 间距 12 = 42px），选中底色铺满整行；
+   页头标题右边的对象选择器（实例 / 服务器）统一用 .mo-tt + .mo-sel，和 服务器 › 监控报表 一样。 */
+.kc .kc-side .kc-sub2{padding-left:0!important;margin-left:0!important;border-left:0!important}
+.kc .kc-side .kc-sub2 > .kc-ki,.kc .kc-side .kc-sub2 .kc-ki{padding-left:42px!important;padding-right:12px!important;margin-left:0!important}
+.mo-tt{display:flex;align-items:center;gap:16px;margin:0 0 4px}
+.mo-tt .kc-h1{margin:0!important}
+.mo-sel{display:inline-flex;position:relative}
