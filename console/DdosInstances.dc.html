@@ -210,7 +210,7 @@
 .kc-top .tp-pp{top:100%!important}
 .kc-top .tp-dim{top:50px!important}
 </style>
-</helmet>
+<style data-up66="">/* up66 升级抽屉（同 SCDN 实例详情的表单抽屉） */.dt-mask{position:absolute;left:0;right:0;top:56px;bottom:0;z-index:11;background:rgba(29,33,41,.18);animation:mo-fade-in .18s ease-out both}.dt-f{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 12px;align-items:center;margin-bottom:14px}.dt-f > span{font-size:12px;color:rgba(0,0,0,.7)}.dt-f > span.req::before{content:"*";color:#f53f3f;margin-right:3px}.ac-drw .bd .dt-f:last-child{margin-bottom:0}.sp-sum{color:rgba(0,0,0,.7);font-size:12px}.sp-sec{padding:18px 24px 6px;border-bottom:1px solid #f2f4f8}.sp-sec:last-child{border-bottom:0}.sp-sec > header,.ac-drw .sp-sec > header{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;padding:0;border:0;flex-wrap:wrap;background:none}.sp-sec > header h4{flex:0 0 auto;margin:0;font-size:12px;font-weight:500;color:rgba(0,0,0,.9)}.sp-sec > header p{margin:0;font-size:12px;color:rgba(0,0,0,.5);flex:1;min-width:200px}.sp-sec .dt-f{grid-template-columns:120px minmax(0,1fr);align-items:start}.sp-sec .dt-f > span{line-height:32px}.sp-sec .dt-f > div{min-height:32px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.sp-sec .dt-f .kc-hint{grid-column:2;margin:-6px 0 0;font-size:12px;color:rgba(0,0,0,.5)}</style><style data-emil1209="">/* emil1209 */.lf-st7 td:nth-child(2){white-space:normal;min-width:200px;max-width:300px}.lf-st7 .ln-iss{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:18px}.lf-st7 .ln-iss::before{display:inline-block;margin-right:4px;vertical-align:1px}.op-slot{display:inline-block;min-width:64px;margin-right:12px}.op-slot:empty{margin-right:12px}</style></helmet>
 <div class="kc">
   <header class="kc-top">
     <span class="tp-dw"><button class="{{hd.prodCls}}" type="button" aria-expanded="{{hd.prodEx}}" onClick="{{hd.prod}}" aria-label="产品与服务" title="产品与服务"><span class="tp-hb" aria-hidden="true"><i></i><i></i><i></i></span></button>
@@ -286,7 +286,7 @@
   </header>
   <div class="kc-body">
     <input type="checkbox" id="kcf-DdosInstances" class="kc-fold-ck" aria-label="收起左侧菜单"><aside class="kc-side" aria-label="DDoS 高防 IP 菜单">
-      <div class="kc-sh"><b>DDoS 高防 IP</b><span>德迅科技 · 全部实例</span></div>
+      <div class="kc-sh"><b>DDoS 高防 IP</b><div class="kc-is" data-rt><button type="button" class="kc-dd" aria-haspopup="listbox" aria-expanded="false" aria-label="切换DDoS 高防 IP实例"><b>全部实例</b><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"></path></svg></button><div class="kc-is-p dd-p" role="listbox" aria-label="DDoS 高防 IP实例"><button type="button" role="option" class="on" aria-selected="true">全部实例</button><button type="button" role="option" class="" aria-selected="false">高防-001</button><button type="button" role="option" class="" aria-selected="false">高防-002</button><button type="button" role="option" class="" aria-selected="false">高防-003</button></div></div></div>
       <nav class="kc-nv" aria-label="产品菜单">
       <sc-for list="{{nav}}" as="g" hint-placeholder-count="2">
         <div class="kc-gl"><svg class="rx" width="8" height="8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"></path></svg>{{g.label}}</div>
@@ -302,17 +302,14 @@
     <main data-pg="DdosInstances" class="kc-main">      <div class="kc-hd">
         <div class="kc-hdl"><span class="kc-ico" aria-hidden="true"><svg class="rx" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 11H19V5H5V11ZM21 4V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V4C3 3.44772 3.44772 3 4 3H20C20.5523 3 21 3.44772 21 4ZM19 13H5V19H19V13ZM7 15H10V17H7V15ZM7 7H10V9H7V7Z"></path></svg></span><div>
           <div class="kc-eb">DDoS 高防 IP</div>
-          <h1 class="kc-h1">实例列表</h1>
-          <p class="kc-desc">DDoS 高防的首页就是实例列表：攻击、到期这类要处理的事挂在对应实例的行上。攻击趋势和明细在「日志与报表」。</p></div>
+          <h1 class="kc-h1">实例列表</h1></div>
         </div>
         <div class="kc-btns"><a class="kc-btn" href="SupComplaints.dc.html">投诉与建议</a></div>
       </div>
       <sc-if value="{{showAlert}}" hint-placeholder-val="{{true}}">
-        <div class="ln-alert"><i>!</i><span>高防-002 正在被 UDP Flood 攻击，峰值 86 Gbps，已超过保底 80 Gbps<em>已自动清洗，业务正常；超出部分按弹性防护计费，每月 1 日出上月账单。账单逾期未付，弹性防护会关闭、回到保底防护，不会停机</em></span><a class="kc-btn pri sm" href="#" onClick="{{up}}">升级保底</a><a href="DdosReport.dc.html">查看攻击详情</a><a class="x" href="#" aria-label="关闭" onClick="{{hide}}">×</a></div>
+        <div class="ln-alert"><i>!</i><span>高防-002 正在被 UDP Flood 攻击，峰值 86 Gbps，已超过保底 80 Gbps<em>已自动清洗，业务正常；超出保底的部分按弹性防护计费</em></span><a class="kc-btn sm" href="#" onClick="{{upOpen}}">升级保底</a><a href="DdosReport.dc.html">查看攻击详情</a><a class="x" href="#" aria-label="关闭" onClick="{{hide}}">×</a></div>
       </sc-if>
-      <sc-if value="{{upd}}" hint-placeholder-val="{{false}}">
-        <div class="ln-alert ok"><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.9997 15.1709L19.1921 5.97852L20.6063 7.39273L9.9997 17.9993L3.63574 11.6354L5.04996 10.2212L9.9997 15.1709Z"></path></svg></i><span>已提交升级：高防-002 保底 80 → 150 Gbps，支付后约 1 分钟生效<em>可在「费用 › 订单」里查看</em></span><a href="#" onClick="{{undoUp}}">取消</a></div>
-      </sc-if>
+      
       <section class="kc-card">
         <div class="kc-tabs" role="tablist">
           <sc-for list="{{ftabs}}" as="t" hint-placeholder-count="4"><button class="{{t.cls}}" type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.n}} <span class="{{t.cc}}">{{t.c}}</span></button></sc-for>
@@ -331,7 +328,7 @@
                   <td>{{r.used}}<div class="kc-use"><i style="{{r.bar}}"></i></div></td>
                   <td><span class="{{r.sc}}">{{r.st}}</span></td>
                   <td>{{r.exp}}<div class="kc-sub">{{r.left}}</div></td>
-                  <td><sc-if value="{{r.hasFix}}" hint-placeholder-val="{{true}}"><a class="ln-fix" href="#" style="margin-right: 12px;" onClick="{{r.doFix}}">{{r.fix}}</a></sc-if><a href="DdosAccess.dc.html">管理</a><a href="#" style="margin-left: 12px;">更多</a></td>
+                  <td><span class="op-slot"><sc-if value="{{r.hasUp}}" hint-placeholder-val="{{false}}"><a class="ln-fix" href="#" onClick="{{upOpen}}">升级保底</a></sc-if><sc-if value="{{r.hasFix}}" hint-placeholder-val="{{true}}"><a class="ln-fix" href="#" onClick="{{r.doFix}}">{{r.fix}}</a></sc-if></span><a href="DdosAccess.dc.html">管理</a><a href="#" style="margin-left: 12px;">更多</a></td>
                 </tr>
               </sc-for>
             </tbody>
@@ -351,7 +348,7 @@
         </div>
       </section>
     </main>
-  </div>
+  </div> <sc-if value="{{upOn}}" hint-placeholder-val="{{false}}"><div class="dt-mask" onClick="{{upX}}"></div><div class="ac-drw" role="dialog" aria-label="升级防护" style="width:560px"><header><b>升级防护 · 高防-002</b><button type="button" aria-label="关闭" onClick="{{upX}}">×</button></header><div class="bd"><section class="sp-sec"><header><h4>当前</h4></header><div class="dt-f"><span>保底防护</span><div>80 Gbps · 弹性至 300 Gbps</div></div><div class="dt-f"><span>到期时间</span><div>2027-06-02（升级后不变）</div></div></section><section class="sp-sec"><header><h4>升级到</h4></header><div class="dt-f"><span class="req">保底防护</span><div><div class="dt-seg kc-rdo"><button type="button" class="on">100 Gbps</button><button type="button" class="">200 Gbps</button><button type="button" class="">300 Gbps</button></div></div><p class="kc-hint">可选规格和价格以线上实际为准</p></div><div class="dt-f"><span>代金券</span><div>无可用代金券</div></div></section><section class="sp-sec"><header><h4>费用</h4><p>提交后生成订单，付款后生效</p></header><div class="dt-f"><span>应付</span><div><span class="sp-sum">按剩余天数折算差价</span></div></div></section></div><footer style="justify-content:flex-end"><button class="kc-btn" type="button" onClick="{{upX}}">取消</button><button class="kc-btn pri" type="button" onClick="{{upX}}">提交订单</button></footer></div></sc-if> 
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
@@ -414,7 +411,7 @@ class Component extends DCLogic {
   }
   /* /top70 */
   /* hdr62 */
-  renderVals() { if (typeof window !== 'undefined' && !window.__dx88) (function () {
+  renderVals() { /* kcis1208 */ if (typeof window !== 'undefined' && !window.__kcis) { window.__kcis = 1; (function (D) { var close = function (k) { [].forEach.call(D.querySelectorAll('.kc-is.on'), function (w) { if (w === k) return; w.classList.remove('on'); var b = w.querySelector('.kc-dd'); if (b) b.setAttribute('aria-expanded', 'false'); }); }; D.addEventListener('click', function (e) { var w = e.target.closest && e.target.closest('.kc-is[data-rt]'); close(w); if (!w) return; e.preventDefault(); e.stopPropagation(); var b = w.querySelector('.kc-dd'), o = e.target.closest('.kc-is-p button'); if (o) { [].forEach.call(w.querySelectorAll('.kc-is-p button'), function (x) { var on = x === o; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); }); b.querySelector('b').textContent = o.textContent; w.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); b.focus(); return; } if (e.target.closest('.kc-dd')) { var on = w.classList.toggle('on'); b.setAttribute('aria-expanded', on ? 'true' : 'false'); } }, true); D.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(null); }); })(document); } if (typeof window !== 'undefined' && !window.__dx88) (function () {
   if (window.__dx88) return; window.__dx88 = 1;
   var D = document;
   // ni1204：数字输入框（kc-ni）的交互：− / + 按住连发，↑↓ 一步、PgUp / PgDn 十步、Home / End 到上下限，失焦时夹到上下限并按千分位显示；到上下限的按钮变灰；数值变化时从变化方向滚入
@@ -623,7 +620,7 @@ class Component extends DCLogic {
       if (tg.closest('[data-out]')) { close(n); confirmBox(el, '退出当前账号并登录其他账号？', '退出后回到登录页。', '退出并登录', false, function () { toast(el, '已退出，正在前往登录页', 'info'); }); return; }
       var b = tg.closest('button[data-i]'); if (!b || b.closest('li.on')) return;
       var a = A[+b.getAttribute('data-i')]; close(n);
-      [].slice.call(D.querySelectorAll('.kc-user small, .kc-sh span')).forEach(function (x) { x.textContent = a[2].replace(/(网络|信息)?科技有限公司$/, '') + ' · ' + a[3]; });
+      [].slice.call(D.querySelectorAll('.kc-user small, .kc-sh > span')).forEach(function (x) { x.textContent = a[2].replace(/(网络|信息)?科技有限公司$/, '') + ' · ' + a[3]; });
       [].slice.call(D.querySelectorAll('.kc-top .kc-av')).forEach(function (x) { x.textContent = a[0]; });
       toast(el, '已切换到 ' + a[2] + ' · ' + a[3]);
     });
@@ -1044,13 +1041,13 @@ class Component extends DCLogic {
       { n: '高防-001', id: 'ddos-7f3a21', ip: '203.0.113.10', line: 'BGP 多线', spec: '保底 100 Gbps', spec2: '弹性至 300 Gbps', used: '域名 6/20 · 端口 4/50', bar: 'width: 30%', st: '运行中', sc: 'kc-tag ok', exp: '2027-03-18', left: '剩 145 天', k: '', lv: '', iss: '', fix: '' }
     ];
     const all = R.map((r) => { const solved = r.k === 'atk' && upd; return Object.assign({}, r, { rc: r.k === 'atk' && !solved ? 'kc-row-hot' : '',
-      hasIss: !!r.iss && !solved, ic: 'ln-iss ' + r.lv, hasFix: !!r.fix && !solved, k: solved ? '' : r.k,
-      doFix: (e) => { ev(e); if (r.k === 'atk') this.setState({ upd: true }); } }); });
+      hasIss: !!r.iss && !solved, ic: 'ln-iss ' + r.lv, hasFix: !!r.fix && !solved && r.k !== 'atk', hasUp: r.k === 'atk', k: solved ? '' : r.k,
+      doFix: (e) => { ev(e); } }); });
     const F = [['全部', () => true], ['需处理', (r) => !!r.k], ['攻击中', (r) => r.st.indexOf('清洗') === 0], ['即将到期', (r) => r.k === 'exp'], ['已到期', (r) => r.k === 'hold'], ['未接入业务', (r) => r.k === 'idle']];
     const ft = st.ft || '全部';
     const ftabs = F.map(([n, fn]) => { const c = all.filter(fn).length; return { n, c, cc: n === '需处理' && c ? 'kc-cnt r' : 'kc-cnt', on: n === ft, cls: n === ft ? 'kc-tab on' : 'kc-tab', pick: () => this.setState({ ft: n }) }; });
     const rows = all.filter((F.find(([n]) => n === ft) || F[0])[1]);
-    const __R = { nav, rows, ftabs, total: rows.length, showAlert: !upd && !st.hide, upd,
+    const __R = { upOn: !!(this.state || {}).upOn, upOpen: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ upOn: true }); }, upX: () => this.setState({ upOn: false }), nav, rows, ftabs, total: rows.length, showAlert: !upd && !st.hide, upd,
       up: (e) => { ev(e); this.setState({ upd: true }); }, undoUp: (e) => { ev(e); this.setState({ upd: false }); },
       hide: (e) => { ev(e); this.setState({ hide: true }); } };
     const __s = this.state || {}; const __o = __s.ddo === undefined ? -1 : __s.ddo; const DDX = { ddX: () => this.setState({ ddo: -1 }) };

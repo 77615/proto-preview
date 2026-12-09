@@ -406,7 +406,38 @@ td .sl-st.b{color:#165dff}
 .ig7-bn>i{flex:none;font-style:normal;font-weight:600;color:#1664ff}.ig7-bn.e>i{color:#f53f3f}.ig7-bn.ok>i{color:#00b42a}
 .ig7-bn>span{flex:1}.ig7-bn a{color:#1664ff;cursor:pointer;margin-left:8px;white-space:nowrap}
 </style>
-</helmet>
+<style>
+/* cv31 弹性云 / 裸金属 */
+.cv-opt{display:flex;flex-wrap:wrap;gap:8px}
+.cv-opt button{min-width:96px;height:auto;min-height:40px;padding:6px 12px;border:1px solid var(--border-1,#e6e9ef);background:#fff;font:inherit;font-size:13px;line-height:1.5;cursor:pointer;text-align:center}
+.cv-opt button small{display:block;font-size:12px;color:var(--text-3,rgba(0,0,0,.4))}
+.cv-opt button.on{border-color:var(--kc-primary,#1664ff);color:var(--kc-primary,#1664ff)}
+.cv-opt button.on small{color:var(--kc-primary,#1664ff)}
+.cv-kv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px 12px;align-items:center;font-size:13px}
+.cv-kv>span:nth-child(odd){color:var(--text-2,rgba(0,0,0,.6))}
+.cv-num{display:inline-flex;align-items:center}
+.cv-num button{width:32px;height:32px;border:1px solid var(--border-1,#e6e9ef);background:#fff;font:inherit;cursor:pointer}
+.cv-num input{width:72px;height:32px;border:1px solid var(--border-1,#e6e9ef);border-left:0;border-right:0;text-align:center;font:inherit;box-sizing:border-box}
+.cv-price{font-size:20px;font-weight:600;color:var(--warning-6,#e37318);font-variant-numeric:tabular-nums}
+.cv-note{font-size:12px;color:var(--text-3,rgba(0,0,0,.4));line-height:1.7;margin:12px 0 0}
+.s1-md .cv-opt button{min-width:72px}
+.cv-ak{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:90;min-width:420px;box-shadow:0 6px 16px rgba(29,33,41,.12)}
+.cv-bar{display:flex;align-items:center;gap:12px;padding:16px 20px 12px}
+.cv-bar .sp{flex:1}
+.cv-h{display:flex;align-items:center;gap:12px;margin:8px 20px 0;padding-top:20px;border-top:1px solid var(--border-1,#f0f2f5);font-size:14px;font-weight:600}
+.cv-h .kc-sub{font-weight:400}
+.cv-ops a{margin-right:16px;white-space:nowrap}
+.cv-ops a.dis{color:var(--text-4,rgba(0,0,0,.26));pointer-events:none}
+.cv-ops a.r{color:var(--danger-6,#d54941)}
+.cv-pw .dd-p{left:auto;right:0;min-width:160px}
+.cv-pw .dd-p button small{display:block;font-size:12px;color:var(--text-3,rgba(0,0,0,.4))}
+.cv-tw{padding:0 20px 20px}
+.cv-q{display:flex;align-items:center;gap:8px;font-size:13px}
+.kc-kvg .cv-v{font-style:normal}
+.kc-kvg .cv-v span{display:inline;width:auto;color:inherit}
+.kc-kvg .cv-v a{margin-left:12px}
+.cv-q b{font-variant-numeric:tabular-nums}
+</style></helmet>
 <div class="kc ux-wrap">
   <header class="kc-top">
     <span class="tp-dw"><button class="{{hd.prodCls}}" type="button" aria-expanded="{{hd.prodEx}}" onClick="{{hd.prod}}" aria-label="产品与服务" title="产品与服务"><span class="tp-hb" aria-hidden="true"><i></i><i></i><i></i></span></button>
@@ -424,7 +455,7 @@ td .sl-st.b{color:#165dff}
       </div>
       <div class="tp-ft"><span>未开通的产品点击后进入官网产品页了解和购买</span><a href="AcctPurchase.dc.html">选购产品<svg class="rx rx-go" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></a></div>
     </div></sc-if></span><a class="kc-logo" href="ConsoleHome.dc.html" title="返回德迅云控制台总览"><span class="kc-mark">德</span><span class="kc-ln"><span class="kc-ln-c">服务器</span><span class="kc-ln-b" aria-hidden="true">德迅云控制台</span></span></a>
-    <nav data-cb="" class="kc-crumb" aria-label="面包屑"><a class="cb-home" href="ConsoleHome.dc.html">首页</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><a href="IdcServers.dc.html">服务器</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><a href="IdcServers.dc.html">服务器</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><b>web-prod-01</b></nav>
+    <nav data-cb="" class="kc-crumb" aria-label="面包屑"><a class="cb-home" href="ConsoleHome.dc.html">首页</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><a href="IdcServers.dc.html">服务器</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><a href="IdcServers.dc.html">服务器列表</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><b>{{hdN}}</b></nav>
     <span class="tp-sw"><button class="kc-search tp-sb" type="button" aria-label="全局搜索" onClick="{{hd.srch}}"><svg class="rx rx-q" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z"></path></svg><span>搜索功能、域名、IP、实例或文档</span><kbd>Ctrl K</kbd></button>
     <sc-if value="{{hd.srchOn}}" hint-placeholder-val="{{false}}"><div class="tp-dim all" onClick="{{hd.close}}"></div><div class="tp-sp" role="dialog" aria-label="全局搜索">
       <div class="tp-sh"><i class="fi-i fi-srch"></i><input type="search" aria-label="搜索" placeholder="搜功能、域名、IP、实例或文档，例如 封 IP、发票、203.0.113.12" value="{{hd.q}}" onChange="{{hd.onQ}}"><kbd>Esc</kbd></div>
@@ -498,10 +529,10 @@ td .sl-st.b{color:#165dff}
     <main data-pg="IdcServerDetail" class="kc-main">
       <div class="kc-hd">
         <div class="kc-hdl"><span class="kc-ico" aria-hidden="true"><svg class="rx" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.00488 2.99979H21.0049C21.5572 2.99979 22.0049 3.4475 22.0049 3.99979V19.9998C22.0049 20.5521 21.5572 20.9998 21.0049 20.9998H3.00488C2.4526 20.9998 2.00488 20.5521 2.00488 19.9998V3.99979C2.00488 3.4475 2.4526 2.99979 3.00488 2.99979ZM20.0049 10.9998H4.00488V18.9998H20.0049V10.9998ZM20.0049 8.99979V4.99979H4.00488V8.99979H20.0049ZM14.0049 14.9998H18.0049V16.9998H14.0049V14.9998Z"></path></svg></span><div>
-          <h1 class="kc-h1">web-prod-01 <span class="{{stCls}}">{{stTxt}}</span></h1>
-          <p class="kc-desc">idc-wz-0193 · 203.0.113.12 · 温州电信 A 机房 · E5-2680×2 / 64G · 电信 100M 独享</p></div>
+          <h1 class="kc-h1">{{hdN}} <span class="{{stCls}}">{{stTxt}}</span></h1>
+          <p class="kc-desc">{{hdD}}</p></div>
         </div>
-        <div class="kc-btns"><a class="kc-btn" href="IdcServers.dc.html">返回列表</a><button class="kc-btn" type="button">远程控制台</button><button class="kc-btn" type="button" onClick="{{openCfg}}">安全配置</button>
+        <div class="kc-btns"><a class="kc-btn" href="IdcServers.dc.html">返回列表</a><button class="kc-btn" type="button">远程控制台</button><button class="kc-btn" type="button" onClick="{{openCfg}}">安全配置</button><sc-if value="{{cvOn}}" hint-placeholder-val="{{false}}"><span class="{{pwC}}"><button class="kc-btn" type="button" aria-haspopup="menu" onClick="{{pwT}}">电源<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-left:4px;vertical-align:-1px"><path d="M12 15.0006L7.75732 10.758L9.17154 9.34375L12 12.1722L14.8284 9.34375L16.2426 10.758L12 15.0006Z"></path></svg></button><sc-if value="{{pwO}}" hint-placeholder-val="{{false}}"><span class="dd-m" onClick="{{pwX}}"></span><span class="dd-p" role="menu"><sc-for list="{{pwL}}" as="m" hint-placeholder-count="4"><button type="button" role="menuitem" onClick="{{m.go}}">{{m.t}}<small>{{m.s}}</small></button></sc-for></span></sc-if></span></sc-if>
           <sc-if value="{{idle}}" hint-placeholder-val="{{true}}"><button class="kc-btn" type="button" onClick="{{openRb}}">重启</button><button class="kc-btn" type="button" onClick="{{openRi}}">重装系统</button></sc-if>
           <sc-if value="{{busy}}" hint-placeholder-val="{{false}}"><button class="kc-btn" type="button" disabled="">重启</button><button class="kc-btn" type="button" disabled="">重装系统</button></sc-if>
           <a class="kc-btn pri" href="BillConfirm.dc.html">续费</a></div>
@@ -512,19 +543,20 @@ td .sl-st.b{color:#165dff}
       <section class="kc-card" style="margin-bottom:16px" aria-label="状态">
         <div class="kc-cb kc-tiles ss-tiles" style="grid-template-columns:repeat(5,minmax(0,1fr))">
           <a class="kc-tile" href="#" onClick="{{goLog}}"><span>运行状态</span><b>{{runB}}</b><div class="kc-sub">{{runS}}</div></a>
-          <a class="kc-tile" href="BillConfirm.dc.html"><span>到期时间</span><b>24 <small>天后</small></b><div class="kc-sub">2026-11-20 · 月付 ¥399</div></a>
+          <a class="kc-tile" href="BillConfirm.dc.html"><span>到期时间</span><b>{{expB}}</b><div class="kc-sub">{{expS}}</div></a>
           <a class="kc-tile" href="#" onClick="{{goSec}}"><span>安全状态</span><b class="{{secStCls}}">{{secStTxt}}</b><div class="kc-sub">{{secStSub}}</div></a>
           <a class="kc-tile" href="#" onClick="{{goRep}}"><span>今日防护</span><b>3 <small>次攻击</small></b><div class="kc-sub">已全部拦截</div></a>
-          <a class="kc-tile" href="#" onClick="{{goRep}}"><span>资源使用</span><b>CPU 23%</b><div class="kc-sub">出带宽 41 / 100 Mbps</div></a>
+          <a class="kc-tile" href="#" onClick="{{goRep}}"><span>资源使用</span><b>{{resB}}</b><div class="kc-sub">{{resS}}</div></a>
         </div>
       </section>
 
       <section class="kc-card">
         <div class="kc-tabs" role="tablist"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button class="{{t.cls}}" type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.n}}<span class="{{t.cc}}">{{t.c}}</span></button></sc-for></div>
         <sc-if value="{{tInfo}}" hint-placeholder-val="{{true}}">
-        <div class="kc-cb kc-kvg"><div><span>服务器 ID</span>idc-wz-0193</div><div><span>CPU</span>E5-2680 v4 × 2（28 核）</div><div><span>内存</span>64 GB DDR4</div><div><span>硬盘</span>2 × 960 GB SSD · RAID 1</div>
+        <sc-if value="{{cvOn}}" hint-placeholder-val="{{false}}"><div class="kc-cb kc-kvg"><sc-for list="{{cvKv}}" as="k" hint-placeholder-count="12"><div><span>{{k.k}}</span><em class="cv-v">{{k.v}}<sc-if value="{{k.a}}" hint-placeholder-val="{{false}}"><a href="{{k.h}}" onClick="{{k.go}}">{{k.a}}</a></sc-if></em></div></sc-for></div></sc-if>
+        <sc-if value="{{idcOn}}" hint-placeholder-val="{{true}}"><div class="kc-cb kc-kvg"><div><span>服务器 ID</span>idc-wz-0193</div><div><span>CPU</span>E5-2680 v4 × 2（28 核）</div><div><span>内存</span>64 GB DDR4</div><div><span>硬盘</span>2 × 960 GB SSD · RAID 1</div>
           <div><span>操作系统</span>{{osName}}</div><div><span>公网 IP</span>203.0.113.12</div><div><span>线路</span>电信 · 100M 独享</div><div><span>默认防护</span>20 Gbps DDoS 防护</div>
-          <div><span>机房</span>温州电信 A 机房 · A12</div><div><span>计费方式</span>月付 ¥399/月</div><div><span>开通时间</span>2026-02-20</div><div><span>资产负责人</span>王五（运维工程师）· 风险通知同时发给 TA 和主账号</div><div><span>到期时间</span>2026-11-20</div></div>
+          <div><span>机房</span>温州电信 A 机房 · A12</div><div><span>计费方式</span>月付 ¥399/月</div><div><span>开通时间</span>2026-02-20</div><div><span>资产负责人</span>王五（运维工程师）· 风险通知同时发给 TA 和主账号</div><div><span>到期时间</span>2026-11-20</div></div></sc-if>
         </sc-if>
         <sc-if value="{{tSec}}" hint-placeholder-val="{{false}}">
         <div class="kc-cb" id="sec">
@@ -586,6 +618,27 @@ td .sl-st.b{color:#165dff}
           </div>
         </div>
         </sc-if>
+        <sc-if value="{{tDisk}}" hint-placeholder-val="{{false}}">
+        <div class="cv-bar"><span class="kc-sub">已挂载 {{dkN}} 块 · 每台最多 8 块数据盘</span><span class="sp"></span><button class="kc-btn pri" type="button" onClick="{{dkNew}}">新增磁盘</button></div>
+        <div class="kc-tw cv-tw"><table class="kc-t op-fix"><thead><tr><th>磁盘</th><th>类型</th><th>容量</th><th>挂载点</th><th>状态</th><th>创建时间</th><th>操作</th></tr></thead><tbody>
+          <sc-for list="{{dks}}" as="d" hint-placeholder-count="2"><tr><td>{{d.n}}<div class="kc-sub">{{d.id}}</div></td><td>{{d.t}}</td><td>{{d.c}}</td><td>{{d.m}}</td><td><span class="{{d.tc}}">{{d.st}}</span></td><td>{{d.ct}}</td>
+            <td class="cv-ops"><sc-for list="{{d.ops}}" as="o" hint-placeholder-count="3"><a href="#" class="{{o.c}}" title="{{o.tip}}" onClick="{{o.go}}">{{o.t}}</a></sc-for></td></tr></sc-for>
+        </tbody></table></div>
+        </sc-if>
+        <sc-if value="{{tSnap}}" hint-placeholder-val="{{false}}">
+        <div class="cv-bar"><span class="cv-q">快照配额 <b>{{snN}} / 2</b><span class="kc-sub">{{snTip}}</span></span><span class="sp"></span><button class="{{snNewC}}" type="button" title="{{snNewTip}}" onClick="{{snNew}}">创建快照</button></div>
+        <div class="kc-tw cv-tw"><table class="kc-t op-fix"><thead><tr><th>快照</th><th>源磁盘</th><th>容量</th><th>创建方式</th><th>创建时间</th><th>状态</th><th>操作</th></tr></thead><tbody>
+          <sc-for list="{{sns}}" as="d" hint-placeholder-count="1"><tr><td>{{d.n}}<div class="kc-sub">{{d.id}}</div></td><td>{{d.dk}}</td><td>{{d.c}}</td><td>{{d.how}}</td><td>{{d.ct}}</td><td><span class="{{d.tc}}">{{d.st}}</span></td>
+            <td class="cv-ops"><sc-for list="{{d.ops}}" as="o" hint-placeholder-count="2"><a href="#" class="{{o.c}}" onClick="{{o.go}}">{{o.t}}</a></sc-for></td></tr></sc-for>
+          <sc-if value="{{snEmpty}}" hint-placeholder-val="{{false}}"><tr><td colspan="7" class="kc-sub" style="text-align:center;padding:32px 0">还没有快照。重装系统、升级软件前建议先创建一个。</td></tr></sc-if>
+        </tbody></table></div>
+        <div class="cv-h">定时快照<span class="kc-sub">按计划自动创建，占用快照配额；配额满时自动删掉最早的定时快照</span><span class="sp" style="flex:1"></span><button class="kc-btn sm" type="button" onClick="{{scNew}}">新增定时任务</button></div>
+        <div class="kc-tw cv-tw" style="padding-top:12px"><table class="kc-t op-fix"><thead><tr><th>磁盘</th><th>频率</th><th>开始创建时间</th><th>下次执行</th><th>状态</th><th>操作</th></tr></thead><tbody>
+          <sc-for list="{{scs}}" as="d" hint-placeholder-count="1"><tr><td>{{d.dk}}</td><td>{{d.f}}</td><td>{{d.t}}</td><td>{{d.nx}}</td><td><span class="{{d.tc}}">{{d.st}}</span></td>
+            <td class="cv-ops"><sc-for list="{{d.ops}}" as="o" hint-placeholder-count="3"><a href="#" class="{{o.c}}" onClick="{{o.go}}">{{o.t}}</a></sc-for></td></tr></sc-for>
+          <sc-if value="{{scEmpty}}" hint-placeholder-val="{{false}}"><tr><td colspan="6" class="kc-sub" style="text-align:center;padding:24px 0">没有定时任务</td></tr></sc-if>
+        </tbody></table></div>
+        </sc-if>
         <sc-if value="{{tLog}}" hint-placeholder-val="{{false}}">
         <div class="kc-tw"><table class="kc-t"><thead><tr><th>时间</th><th>操作</th><th>内容</th><th>操作人</th><th>结果</th></tr></thead><tbody>
           <sc-for list="{{logs}}" as="l" hint-placeholder-count="4"><tr class="{{l.rc}}"><td>{{l.t}}</td><td>{{l.op}}</td><td>{{l.d}}</td><td>{{l.u}}</td><td><span class="{{l.tc}}">{{l.r}}</span></td></tr></sc-for>
@@ -593,13 +646,35 @@ td .sl-st.b{color:#165dff}
         </sc-if>
       </section>
     </main>
+  <sc-if value="{{cvdOn}}" hint-placeholder-val="{{false}}">
+  <div class="vf-mask"><div class="vf-dlg" role="dialog" aria-label="{{cvdT}}" style="width:560px">
+    <header><b>{{cvdT}}</b><button type="button" aria-label="关闭" onClick="{{cvdX}}">×</button></header>
+    <div class="bd">
+      <sc-if value="{{cvdTxt}}" hint-placeholder-val="{{false}}"><p style="margin:0;line-height:1.8;font-size:13px">{{cvdTxt}}</p></sc-if>
+      <sc-if value="{{cvdNew}}" hint-placeholder-val="{{false}}"><div class="cv-kv"><span>磁盘类型</span><div class="cv-opt"><sc-for list="{{nkT}}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.cls}}" onClick="{{o.go}}">{{o.t}}<small>{{o.s}}</small></button></sc-for></div>
+        <span>容量</span><div><div class="cv-num"><button type="button" aria-label="减少" onClick="{{nkDec}}">−</button><input aria-label="容量" value="{{nkC}}" onInput="{{nkIn}}"><button type="button" aria-label="增加" onClick="{{nkInc}}">+</button></div><span class="kc-sub" style="margin-left:8px">GB · 20–4000，步长 10</span></div>
+        <span>挂载到</span><span>{{hdN}}（创建后自动挂载为 {{nkDev}}，需在系统内格式化）</span>
+        <span>应付金额</span><span class="cv-price">{{nkP}}</span></div><p class="cv-note">按剩余 {{left}} 天计费，到期与服务器一起续费。</p></sc-if>
+      <sc-if value="{{cvdExp}}" hint-placeholder-val="{{false}}"><div class="cv-kv"><span>磁盘</span><span>{{exN}}</span><span>当前容量</span><span>{{exC}} GB</span>
+        <span>扩容到</span><div><div class="cv-num"><button type="button" aria-label="减少" onClick="{{exDec}}">−</button><input aria-label="扩容到" value="{{exV}}" onInput="{{exIn}}"><button type="button" aria-label="增加" onClick="{{exInc}}">+</button></div><span class="kc-sub" style="margin-left:8px">GB，只能扩不能缩</span></div>
+        <span>补差价</span><span class="cv-price">{{exP}}</span></div><p class="cv-note">扩容不用重启。完成后需在系统里扩展分区和文件系统，参考帮助文档「云盘扩容后扩展分区」。</p></sc-if>
+      <sc-if value="{{cvdSnap}}" hint-placeholder-val="{{false}}"><div class="cv-kv"><span>磁盘</span><div class="cv-opt"><sc-for list="{{csD}}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.cls}}" onClick="{{o.go}}">{{o.t}}<small>{{o.s}}</small></button></sc-for></div>
+        <span>快照名称</span><input class="kc-in" aria-label="快照名称" value="{{csN}}" onInput="{{csIn}}" placeholder="例如 升级前备份"></div><p class="cv-note">快照不收费，每台最多 2 个。创建约 1–5 分钟，期间服务器正常运行。</p></sc-if>
+      <sc-if value="{{cvdSc}}" hint-placeholder-val="{{false}}"><div class="cv-kv"><span>磁盘</span><div class="cv-opt"><sc-for list="{{csD}}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.cls}}" onClick="{{o.go}}">{{o.t}}<small>{{o.s}}</small></button></sc-for></div>
+        <span>频率</span><div class="cv-opt"><sc-for list="{{scF}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" onClick="{{o.go}}">{{o.t}}</button></sc-for></div>
+        <span>开始创建时间</span><div class="cv-opt"><sc-for list="{{scT}}" as="o" hint-placeholder-count="4"><button type="button" class="{{o.cls}}" onClick="{{o.go}}">{{o.t}}</button></sc-for></div></div><p class="cv-note">建议放在业务低峰。定时快照占用快照配额（每台 2 个），配额满时删掉最早的一个定时快照再创建，手动快照不会被删。</p></sc-if>
+    </div>
+    <footer><button class="kc-btn" type="button" onClick="{{cvdX}}">取消</button><button class="{{cvdOkC}}" type="button" onClick="{{cvdOk}}">{{cvdOkT}}</button></footer>
+  </div></div>
+  </sc-if>
+  <sc-if value="{{cvAk}}" hint-placeholder-val="{{false}}"><div class="ac-al i cv-ak"><i>✓</i><span><b>{{cvAkT}}</b>{{cvAkD}}</span><a class="s1-x" href="#" onClick="{{cvAkX}}">知道了</a></div></sc-if>
   </div>
   <sc-if value="{{cfgOpen}}" hint-placeholder-val="{{false}}">
   <div class="kc-dmask" onClick="{{close}}"></div>
   <aside class="kc-dw" role="dialog" aria-label="安全配置">
     <div class="kc-dwh">安全配置<button class="kc-x" type="button" aria-label="关闭" onClick="{{close}}">×</button></div>
     <div class="kc-dwb">
-      <p class="kc-sub cf-tip">web-prod-01 · 德迅安全卫士。这台用「默认策略」（标准模式），开关和模式在德迅安全卫士「防护策略」里改，这里只看不改。</p>
+      <p class="kc-sub cf-tip">{{hdN}} · 德迅安全卫士。这台用「默认策略」（标准模式），开关和模式在德迅安全卫士「防护策略」里改，这里只看不改。</p>
       <div class="cq-pol"><div class="cq-ph"><small>防护模式</small><b>{{cq.n}}</b><span class="{{cq.stC}}">{{cq.st}}</span></div>
         <p class="cq-pd">{{cq.d}}</p>
         <div class="cq-po"><a class="kc-btn sm" href="SecPolicy.dc.html">查看防护策略</a><span class="cq-pn">{{cq.share}}</span></div>
@@ -626,7 +701,7 @@ td .sl-st.b{color:#165dff}
         <div class="ig7-f"><button type="button" class="kc-btn" onClick="{{ig.igX}}">取消</button><button type="button" class="{{ig.igOkC}}" onClick="{{ig.igOk}}">确定忽略</button></div></div></div></sc-if>
   <sc-if value="{{unOpen}}" hint-placeholder-val="{{false}}">
   <div class="vf-mask"><div class="vf-dlg" role="dialog" aria-label="卸载客户端">
-    <header><b>卸载 web-prod-01 的德迅安全卫士？</b><button type="button" aria-label="关闭" onClick="{{close}}">×</button></header>
+    <header><b>卸载 {{hdN}} 的德迅安全卫士？</b><button type="button" aria-label="关闭" onClick="{{close}}">×</button></header>
     <div class="bd"><div class="sv-warn"><b>卸载后这台服务器将不受保护。</b>不再检测入侵、漏洞和基线，发生风险也不会收到短信。</div>
       <ul class="s4-ul"><li>这台服务器的防护随服务器赠送，不占授权台数；卸载后停止检测，不会空出其他名额</li><li>之后重装系统、续费都不会自动装回，需要手动重新安装</li><li>当前未处理的 {{unRisk}} 个风险保留，数量不变</li><li>主账号和卫士管理员会收到站内信</li></ul>
       <div class="s4-rs"><b>卸载原因<em>*</em></b><div class="ig7-rad" role="radiogroup" aria-label="卸载原因"><sc-for list="{{unOps}}" as="o" hint-placeholder-count="5"><button type="button" class="{{o.c}}" role="radio" aria-checked="{{o.a}}" onClick="{{o.t}}"><i></i>{{o.n}}</button></sc-for></div>
@@ -637,7 +712,7 @@ td .sl-st.b{color:#165dff}
   </sc-if>
   <sc-if value="{{rbOpen}}" hint-placeholder-val="{{false}}">
   <div class="vf-mask"><div class="vf-dlg" role="dialog" aria-label="重启服务器">
-    <header><b>重启 web-prod-01</b><button type="button" aria-label="关闭" onClick="{{close}}">×</button></header>
+    <header><b>重启 {{hdN}}</b><button type="button" aria-label="关闭" onClick="{{close}}">×</button></header>
     <div class="bd"><div class="fl-radio"><sc-for list="{{rbm}}" as="m" hint-placeholder-count="2"><button type="button" class="{{m.cls}}" onClick="{{m.go}}"><i></i>{{m.n}}<small>{{m.s}}</small></button></sc-for></div>
       <p class="kc-sub">重启期间网站和业务会中断约 2 分钟</p></div>
     <footer><button class="kc-btn" type="button" onClick="{{close}}">取消</button><button class="kc-btn pri" type="button" onClick="{{doRb}}">确定重启</button></footer>
@@ -645,7 +720,7 @@ td .sl-st.b{color:#165dff}
   </sc-if>
   <sc-if value="{{riOpen}}" hint-placeholder-val="{{false}}">
   <div class="vf-mask" style="padding-top:120px"><div class="vf-dlg sv-dlg" role="dialog" aria-label="重装系统">
-    <header><b>重装系统 · web-prod-01</b><button type="button" aria-label="关闭" onClick="{{close}}">×</button></header>
+    <header><b>重装系统 · {{hdN}}</b><button type="button" aria-label="关闭" onClick="{{close}}">×</button></header>
     <div class="bd">
       <div class="sv-warn"><b>系统盘数据会被全部清空且无法恢复。</b>重装约需 10 分钟，期间业务中断。</div>
       <div class="s4-sec"><b>德迅安全卫士</b>{{riSecTip}}</div>
@@ -931,7 +1006,7 @@ class Component extends DCLogic {
       if (tg.closest('[data-out]')) { close(n); confirmBox(el, '退出当前账号并登录其他账号？', '退出后回到登录页。', '退出并登录', false, function () { toast(el, '已退出，正在前往登录页', 'info'); }); return; }
       var b = tg.closest('button[data-i]'); if (!b || b.closest('li.on')) return;
       var a = A[+b.getAttribute('data-i')]; close(n);
-      [].slice.call(D.querySelectorAll('.kc-user small, .kc-sh span')).forEach(function (x) { x.textContent = a[2].replace(/(网络|信息)?科技有限公司$/, '') + ' · ' + a[3]; });
+      [].slice.call(D.querySelectorAll('.kc-user small, .kc-sh > span')).forEach(function (x) { x.textContent = a[2].replace(/(网络|信息)?科技有限公司$/, '') + ' · ' + a[3]; });
       [].slice.call(D.querySelectorAll('.kc-top .kc-av')).forEach(function (x) { x.textContent = a[0]; });
       toast(el, '已切换到 ' + a[2] + ' · ' + a[3]);
     });
@@ -1307,7 +1382,104 @@ class Component extends DCLogic {
     if (el.tagName === 'A' && el.getAttribute('href') && el.getAttribute('href') !== '#') return;
     e.preventDefault(); act(el, e);
   }, false);
-})(); const o = this._rv(); o.hd = Object.assign(this._hdr(), this._top()); return o; }
+})(); const o = this._rv(); Object.assign(o, this._cv(o)); o.hd = Object.assign(this._hdr(), this._top()); return o; }
+  /* cv31 弹性云 / 裸金属 */
+  _cv(o) {
+    const st = this.state || {}; const ev = (e) => { if (e && e.preventDefault) e.preventDefault(); };
+    const id = (() => { try { return new URLSearchParams(location.search).get('id') || ''; } catch (x) { return ''; } })();
+    const D = {
+      'ecs-hz-1032': { n: 'ecs-app-01', ty: '弹性云服务器', d: 'ecs-hz-1032 · 192.0.**.61 · 杭州 BGP 可用区 B · 4 核 / 8 GB · BGP 10 Mbps', spec: '4 核 / 8 GB', ip: '192.0.**.61（公）· 10.0.3.15（私）', res: ['CPU 17%', '出带宽 4 / 10 Mbps'], bw: 'BGP · 10 Mbps', zone: '杭州 BGP 可用区 B', ddos: '20 Gbps 基础防护', m: 299, open: '2026-10-15', exp: '2027-01-15', left: 45, os: 'CentOS 7.9 64 位', user: 'root', port: '22',
+        dk: [['系统盘', 'disk-sys-1032', 'SSD 云盘', 80, '/dev/vda · /', '2026-10-15 10:02', 1], ['data-01', 'disk-8a21c0', 'SSD 云盘', 200, '/dev/vdb · /data', '2026-10-15 10:02', 0]],
+        sn: [['升级 nginx 前', 'snap-77c1e2', '系统盘', 80, '手动', '2026-11-02 21:14']], sc: [['系统盘', '每天', '02:00', '2026-12-02 02:00', 1]] },
+      'bm-wz-0012': { n: 'bm-db-01', ty: '裸金属服务器', d: 'bm-wz-0012 · 203.0.113.40 · 温州电信 A 机房 · 至强 6330×2 / 256 GB · 电信 100M 独享', spec: '至强 6330×2（56 核）/ 256 GB', ip: '203.0.113.40（公）', res: ['CPU 36%', '出带宽 28 / 100 Mbps'], bw: '电信 · 100M 独享', zone: '温州电信 A 机房 · B07', ddos: '50 Gbps', m: 1899, open: '2026-03-08', exp: '2027-03-08', left: 97, os: 'Rocky Linux 9 64 位', user: 'root', port: '22',
+        dk: [['系统盘', 'disk-sys-0012', 'NVMe 本地盘', 480, '/dev/nvme0n1 · /', '2026-03-08 14:20', 1], ['data-01', 'disk-bm12-a', 'NVMe 本地盘 · RAID 1', 3840, '/dev/md0 · /data', '2026-03-08 14:20', 0]],
+        sn: [], sc: [] } };
+    const c = D[id];
+    if (!c) return { cvOn: false, idcOn: true, hdN: 'web-prod-01', hdD: 'idc-wz-0193 · 203.0.113.12 · 温州电信 A 机房 · E5-2680×2 / 64G · 电信 100M 独享', expB: '24 天后', expS: '2026-11-20 · 月付 ¥399', resB: 'CPU 23%', resS: '出带宽 41 / 100 Mbps', tDisk: false, tSnap: false, cvdOn: false, cvAk: false };
+    const f = (n) => '¥' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const tab = st.tab || (o.tSec ? '安全' : '基本信息');
+    const base = {}; (o.tabs || []).forEach((t) => { base[t.n] = t; });
+    const tabs = ['基本信息', '磁盘', '快照', '安全', '监控与报表', '操作记录'].map((n) => Object.assign({ n, c: '', cc: 'kc-cnt' }, base[n] || {}, { on: n === tab, cls: n === tab ? 'kc-tab on' : 'kc-tab', pick: () => this.setState({ tab: n }) }));
+    // 电源
+    const pw = st.pwr || ''; const pwOpen = !!st.pwrO;
+    const PW = { '关机': ['关机 ' + c.n + '？', '正常关机，等待系统关闭进程，约 1 分钟。关机后计费不暂停。', '关机', 'off'],
+      '开机': ['开机 ' + c.n + '？', '约 1 分钟后可以远程连接。', '开机', ''],
+      '硬重启': ['硬重启 ' + c.n + '？', '相当于按机箱重启键，不等系统关闭进程，未保存的数据可能丢失。普通重启无响应时再用。', '硬重启', 'hrb'],
+      '断电关机': ['断电关机 ' + c.n + '？', '直接断电，不等系统关闭进程，可能损坏未写完的文件。正常关机无响应时再用。', '断电关机', 'off'],
+      '暂停': ['暂停 ' + c.n + '？', '冻结 CPU 和内存状态，业务暂停但不丢数据，恢复后从暂停处继续。暂停期间计费不停。', '暂停', 'pause'],
+      '恢复': ['恢复 ' + c.n + '？', '从暂停处继续运行。', '恢复', ''] };
+    const pwItems = (pw === 'off' ? [['开机', '']] : pw === 'pause' ? [['恢复', '从暂停处继续']] : [['关机', '正常关机'], ['硬重启', '系统无响应时用'], ['断电关机', '关机无响应时用'], ['暂停', '冻结内存状态']]);
+    const pwL = pwItems.map(([t, sub]) => ({ t, s: sub, go: () => this.setState({ pwrO: false, cvd: { k: 'pw', a: t } }) }));
+    // 快照
+    const snDel = st.snDel || {}; const snAdd = st.snAdd || [];
+    const snaps = c.sn.concat(snAdd).filter((x) => !snDel[x[1]]);
+    const snFull = () => snaps.length >= 2;
+    const sns = snaps.map(([n, sid, dk, cap, how, ct, ing]) => ({ n, id: sid, dk, c: cap + ' GB', how, ct, st: ing ? '创建中' : '可用', tc: ing ? 'kc-tag info' : 'kc-tag ok',
+      ops: [{ t: '回滚', c: ing ? 'dis' : '', go: (e) => { ev(e); this.setState({ cvd: { k: 'pw', a: '回滚', n, dk } }); } }, { t: '删除', c: 'r' + (ing ? ' dis' : ''), go: (e) => { ev(e); this.setState({ cvd: { k: 'pw', a: '删除快照', id: sid, n } }); } }] }));
+    // 磁盘
+    const extra = st.dkAdd || []; const det = st.dkDet || {}; const grow = st.dkGrow || {};
+    const disks = c.dk.concat(extra).map(([n, did, t, cap, m, ct, sys]) => { const cc = grow[did] || cap; const off = !!det[did];
+      return { n, id: did, t, cap: cc, c: cc >= 1000 ? (cc / 1000).toFixed(2).replace(/\.?0+$/, '') + ' TB' : cc + ' GB', m: off ? '—' : m, sys, st: off ? '未挂载' : '已挂载', tc: off ? 'kc-tag mut' : 'kc-tag ok', ct,
+        ops: (/本地盘/.test(t) ? [] : [{ t: '扩容', c: '', tip: '', go: (e) => { ev(e); this.setState({ cvd: { k: 'exp', id: did, n, cap: cc }, exV: cc + 100 }); } }])
+          .concat([{ t: '创建快照', c: snFull() ? 'dis' : '', tip: snFull() ? '快照已满 2 个，先删除一个' : '', go: (e) => { ev(e); this.setState({ cvd: { k: 'snap' }, csD: did, csN: '' }); } }])
+          .concat(sys || /本地盘/.test(t) ? [] : [off ? { t: '挂载', c: '', tip: '', go: (e) => { ev(e); this.setState({ dkDet: Object.assign({}, det, { [did]: 0 }), ak: [n + ' 已挂载', '挂载点恢复为原来的位置。'] }); } } : { t: '卸载', c: 'r', tip: '', go: (e) => { ev(e); this.setState({ cvd: { k: 'pw', a: '卸载', id: did, n } }); } }]) }; });
+    const scDel = st.scDel || {}; const scOff = st.scOff || {}; const scAdd = st.scAdd || [];
+    const scs = c.sc.concat(scAdd).map((x, i) => ({ x, i })).filter(({ i }) => !scDel[i]).map(({ x: [dk, fq, t, nx], i }) => { const off = !!scOff[i];
+      return { dk, f: fq, t, nx: off ? '—' : nx, st: off ? '已停用' : '启用', tc: off ? 'kc-tag mut' : 'kc-tag ok',
+        ops: [{ t: off ? '启用' : '停用', c: '', go: (e) => { ev(e); this.setState({ scOff: Object.assign({}, scOff, { [i]: !off }) }); } }, { t: '删除', c: 'r', go: (e) => { ev(e); this.setState({ scDel: Object.assign({}, scDel, { [i]: 1 }) }); } }] }; });
+    // 弹窗
+    const d = st.cvd || null; const k = d && d.k;
+    const dkOpts = disks.filter((x) => x.st === '已挂载').map((x) => ({ t: x.n, s: x.c, cls: (st.csD || disks[0].id) === x.id ? 'on' : '', go: () => this.setState({ csD: x.id }) }));
+    const nkt = st.nkT || 0; const NK = [['SSD 云盘', 1], ['高效云盘', 0.5]]; const nkc = st.nkC || 100;
+    const nkP = Math.round(nkc * NK[nkt][1] * c.left / 30);
+    const exV = st.exV || 0; const exP = d && k === 'exp' ? Math.max(0, Math.round((exV - d.cap) * 1 * c.left / 30)) : 0;
+    const scf = st.scF || 0, sct = st.scT || 0; const FQ = ['每天', '每周一', '每月 1 日']; const TT = ['00:00', '02:00', '03:00', '04:00'];
+    let T = '', txt = '', okT = '确定', okC = 'kc-btn pri';
+    if (k === 'pw') { const a = d.a;
+      if (PW[a]) { T = PW[a][0]; txt = PW[a][1]; okT = PW[a][2]; okC = /硬重启|断电/.test(a) ? 'kc-btn lp-danger' : 'kc-btn pri'; }
+      if (a === '卸载') { T = '卸载 ' + d.n + '？'; txt = '卸载前请先在系统里 umount，避免写坏数据。卸载后磁盘保留、继续计费，可以再挂载回来。'; okT = '卸载'; okC = 'kc-btn lp-danger'; }
+      if (a === '回滚') { T = '用「' + d.n + '」回滚' + d.dk + '？'; txt = (pw === 'off' ? '' : '回滚前会先关机。') + d.dk + '会恢复到快照时的状态，快照之后写入的数据全部丢失，无法撤销。建议先给当前状态再建一个快照。'; okT = pw === 'off' ? '确定回滚' : '关机并回滚'; okC = 'kc-btn lp-danger'; }
+      if (a === '删除快照') { T = '删除快照「' + d.n + '」？'; txt = '删除后无法恢复，释放 1 个快照配额。'; okT = '删除'; okC = 'kc-btn lp-danger'; } }
+    if (k === 'new') { T = '新增磁盘'; okT = '去支付'; }
+    if (k === 'exp') { T = '扩容 ' + d.n; okT = '去支付'; if (exV <= d.cap) okC = 'kc-btn pri dis'; }
+    if (k === 'snap') { T = '创建快照'; if (!(st.csN || '').trim()) okC = 'kc-btn pri dis'; }
+    if (k === 'sc') { T = '新增定时快照'; const dn = (disks.find((x) => x.id === (st.csD || disks[0].id)) || disks[0]).n; if (scs.some((x) => x.dk === dn)) { okC = 'kc-btn pri dis'; txt = dn + ' 已有定时任务，一块磁盘只能设一个。要改频率或时间，先删掉原来的任务。'; } }
+    const close = (e) => { ev(e); this.setState({ cvd: null }); };
+    const ok = () => { if (/dis/.test(okC)) return;
+      if (k === 'new' || k === 'exp') { this.setState({ cvd: null }); location.href = 'BillPayment.dc.html'; return; }
+      if (k === 'snap') { const dk = disks.find((x) => x.id === (st.csD || disks[0].id)) || disks[0]; const sid = 'snap-' + (Date.now() % 1000000).toString(16);
+        this.setState({ cvd: null, snAdd: snAdd.concat([[st.csN.trim(), sid, dk.n, dk.cap, '手动', '2026-12-01 15:42', 1]]), ak: ['正在创建快照「' + st.csN.trim() + '」', '约 1–5 分钟，期间服务器正常运行。'], tab: '快照' });
+        setTimeout(() => { const cur = (this.state || {}).snAdd || []; this.setState({ snAdd: cur.map((x) => x[1] === sid ? x.slice(0, 6) : x) }); }, 2600); return; }
+      if (k === 'sc') { const dk = disks.find((x) => x.id === (st.csD || disks[0].id)) || disks[0]; this.setState({ cvd: null, scAdd: scAdd.concat([[dk.n, FQ[scf], TT[sct], (scf === 0 ? '2026-12-02 ' : scf === 1 ? '2026-12-07 ' : '2027-01-01 ') + TT[sct]]]), ak: ['已新增定时快照', dk.n + ' · ' + FQ[scf] + ' ' + TT[sct]] }); return; }
+      const a = d.a;
+      if (a === '卸载') { this.setState({ cvd: null, dkDet: Object.assign({}, det, { [d.id]: 1 }), ak: [d.n + ' 已卸载', '磁盘保留并继续计费，可随时挂载回来。'] }); return; }
+      if (a === '删除快照') { this.setState({ cvd: null, snDel: Object.assign({}, snDel, { [d.id]: 1 }), ak: ['已删除快照「' + d.n + '」', ''] }); return; }
+      if (a === '回滚') { this.setState({ cvd: null, pwr: 'busy', pwB: '回滚中', ak: ['正在用「' + d.n + '」回滚' + d.dk, '约 3 分钟，完成后自动开机。'] }); setTimeout(() => this.setState({ pwr: '' }), 3000); return; }
+      const nx = PW[a][3];
+      if (nx === 'hrb') { this.setState({ cvd: null, pwr: 'busy', pwB: '重启中', ak: [c.n + ' 正在硬重启', '约 1–2 分钟后恢复。'] }); setTimeout(() => this.setState({ pwr: '' }), 2500); return; }
+      this.setState({ cvd: null, pwr: nx, ak: [c.n + ' ' + (a === '恢复' ? '已恢复运行' : a === '开机' ? '正在开机' : a === '暂停' ? '已暂停' : '已关机'), '已记入操作记录。'] }); };
+    const stTxt = pw === 'off' ? '已关机' : pw === 'pause' ? '已暂停' : pw === 'busy' ? (st.pwB || '处理中') : o.stTxt;
+    const stCls = pw === 'off' ? 'kc-tag mut' : pw === 'pause' ? 'kc-tag warn' : pw === 'busy' ? 'kc-tag info' : o.stCls;
+    const kv = [['实例 ID', id], ['类型', c.ty], ['规格', c.spec], ['操作系统', c.os, '重装系统', '#ri'], ['IP 地址', c.ip], ['带宽', c.bw], ['可用区', c.zone], ['DDoS 防护', c.ddos],
+      ['登录用户', c.user + ' · 端口 ' + c.port, '重置密码', '#'], ['安全组', 'sg-web（入方向 5 条规则）', '查看', 'IdcSecGroup.dc.html'], ['磁盘', disks.length + ' 块 · 快照 ' + snaps.length + ' / 2', '管理', '#d'], ['计费', '月付 ' + f(c.m).replace('.00', '') + '/月'], ['开通时间', c.open], ['到期时间', c.exp]]
+      .map(([kk, v, a, h]) => ({ k: kk, v, a: a || '', h: h || '#', go: h === '#ri' ? (e) => { ev(e); if (o.openRi) o.openRi(); } : h === '#d' ? (e) => { ev(e); this.setState({ tab: '磁盘' }); } : h === '#' ? (e) => { ev(e); this.setState({ ak: ['已发送重置密码验证码', '验证码 5 分钟内有效。演示里直接到这一步为止。'] }); } : null }));
+    return { cvOn: true, idcOn: false, hdN: c.n, hdD: c.d, expB: c.left + ' 天后', expS: c.exp + ' · 月付 ' + f(c.m).replace('.00', ''), resB: c.res[0], resS: c.res[1], tabs, tInfo: tab === '基本信息', tSec: tab === '安全', tRep: tab === '监控与报表', tLog: tab === '操作记录', tDisk: tab === '磁盘', tSnap: tab === '快照',
+      stTxt, stCls, cvKv: kv,
+      runB: pw === 'off' ? '已关机' : pw === 'pause' ? '已暂停' : pw === 'busy' ? (st.pwB || '处理中') : o.runB, runS: pw === 'off' ? '关机后计费不暂停' : pw === 'pause' ? '内存状态已冻结，恢复后继续' : pw === 'busy' ? '约 1–3 分钟' : o.runS.replace('37 天', c.id === 'bm' ? '268 天' : '47 天'),
+      idle: o.idle && !pw, busy: o.busy || !!pw, left: c.left,
+      pwC: pwOpen ? 'dd-w on cv-pw' : 'dd-w cv-pw', pwO: pwOpen, pwT: () => this.setState({ pwrO: !pwOpen }), pwX: () => this.setState({ pwrO: false }), pwL,
+      dkN: disks.filter((x) => x.st === '已挂载').length, dks: disks, dkNew: () => this.setState({ cvd: { k: 'new' }, nkT: 0, nkC: 100 }),
+      snN: snaps.length, snTip: snaps.length >= 2 ? '已满，先删除一个才能再创建' : '手动快照和定时快照共用', snNewC: snaps.length >= 2 ? 'kc-btn pri dis' : 'kc-btn pri', snNewTip: snaps.length >= 2 ? '快照已满 2 个' : '', snNew: () => { if (snaps.length >= 2) return; this.setState({ cvd: { k: 'snap' }, csD: disks[0].id, csN: '' }); }, sns, snEmpty: !sns.length,
+      scs, scEmpty: !scs.length, scNew: () => this.setState({ cvd: { k: 'sc' }, csD: disks[0].id, scF: 0, scT: 1 }),
+      cvdOn: !!d, cvdT: T, cvdTxt: txt, cvdNew: k === 'new', cvdExp: k === 'exp', cvdSnap: k === 'snap', cvdSc: k === 'sc', cvdX: close, cvdOk: ok, cvdOkT: okT, cvdOkC: okC,
+      nkT: NK.map(([t, p], i) => ({ t, s: '¥' + p + '/GB/月', cls: i === nkt ? 'on' : '', go: () => this.setState({ nkT: i }) })), nkC: String(nkc), nkIn: (e) => this.setState({ nkC: Math.max(20, Math.min(4000, parseInt(e.target.value, 10) || 20)) }),
+      nkDec: () => this.setState({ nkC: Math.max(20, nkc - 10) }), nkInc: () => this.setState({ nkC: Math.min(4000, nkc + 10) }), nkP: f(nkP), nkDev: '/dev/vd' + String.fromCharCode(98 + disks.length - 1),
+      exN: d && d.n, exC: d && d.cap, exV: String(exV), exIn: (e) => this.setState({ exV: parseInt(e.target.value, 10) || 0 }), exDec: () => this.setState({ exV: Math.max(d.cap, exV - 10) }), exInc: () => this.setState({ exV: Math.min(32000, exV + 10) }), exP: f(exP),
+      csD: dkOpts, csN: st.csN || '', csIn: (e) => this.setState({ csN: e.target.value }),
+      scF: FQ.map((t, i) => ({ t, cls: i === scf ? 'on' : '', go: () => this.setState({ scF: i }) })), scT: TT.map((t, i) => ({ t, cls: i === sct ? 'on' : '', go: () => this.setState({ scT: i }) })),
+      cvAk: !!st.ak, cvAkT: st.ak ? st.ak[0] : '', cvAkD: st.ak ? st.ak[1] : '', cvAkX: (e) => { ev(e); this.setState({ ak: null }); } };
+  }
+  /* /cv31 */
   _hdr() {
     const st = this.state || {}; const dd = st.dd || ''; const set = (v) => (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ dd: dd === v ? '' : v }); };
     const M = [

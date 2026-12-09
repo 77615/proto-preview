@@ -250,7 +250,7 @@
   </header>
   <div class="kc-body">
     <input type="checkbox" id="kcf-GameAnalytics" class="kc-fold-ck" aria-label="收起左侧菜单"><aside class="kc-side" aria-label="游戏盾 菜单">
-      <div class="kc-sh"><b>游戏盾</b><span>德迅科技 · 全部实例</span></div>
+      <div class="kc-sh"><b>游戏盾</b><div class="kc-is" data-rt><button type="button" class="kc-dd" aria-haspopup="listbox" aria-expanded="false" aria-label="切换游戏盾实例"><b>全部实例</b><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"></path></svg></button><div class="kc-is-p dd-p" role="listbox" aria-label="游戏盾实例"><button type="button" role="option" class="on" aria-selected="true">全部实例</button><button type="button" role="option" class="" aria-selected="false">游戏盾-001</button><button type="button" role="option" class="" aria-selected="false">游戏盾-002</button></div></div></div>
       <nav class="kc-nv" aria-label="产品菜单">
       <sc-for list="{{nav}}" as="g" hint-placeholder-count="2">
         <div class="kc-gl"><svg class="rx" width="8" height="8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"></path></svg>{{g.label}}</div>
@@ -333,7 +333,7 @@ class Component extends DCLogic {
   }
   /* /top70 */
   /* hdr62 */
-  renderVals() { if (typeof window !== 'undefined' && !window.__dx88) (function () {
+  renderVals() { /* kcis1208 */ if (typeof window !== 'undefined' && !window.__kcis) { window.__kcis = 1; (function (D) { var close = function (k) { [].forEach.call(D.querySelectorAll('.kc-is.on'), function (w) { if (w === k) return; w.classList.remove('on'); var b = w.querySelector('.kc-dd'); if (b) b.setAttribute('aria-expanded', 'false'); }); }; D.addEventListener('click', function (e) { var w = e.target.closest && e.target.closest('.kc-is[data-rt]'); close(w); if (!w) return; e.preventDefault(); e.stopPropagation(); var b = w.querySelector('.kc-dd'), o = e.target.closest('.kc-is-p button'); if (o) { [].forEach.call(w.querySelectorAll('.kc-is-p button'), function (x) { var on = x === o; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); }); b.querySelector('b').textContent = o.textContent; w.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); b.focus(); return; } if (e.target.closest('.kc-dd')) { var on = w.classList.toggle('on'); b.setAttribute('aria-expanded', on ? 'true' : 'false'); } }, true); D.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(null); }); })(document); } if (typeof window !== 'undefined' && !window.__dx88) (function () {
   if (window.__dx88) return; window.__dx88 = 1;
   var D = document;
   // ni1204：数字输入框（kc-ni）的交互：− / + 按住连发，↑↓ 一步、PgUp / PgDn 十步、Home / End 到上下限，失焦时夹到上下限并按千分位显示；到上下限的按钮变灰；数值变化时从变化方向滚入
@@ -542,7 +542,7 @@ class Component extends DCLogic {
       if (tg.closest('[data-out]')) { close(n); confirmBox(el, '退出当前账号并登录其他账号？', '退出后回到登录页。', '退出并登录', false, function () { toast(el, '已退出，正在前往登录页', 'info'); }); return; }
       var b = tg.closest('button[data-i]'); if (!b || b.closest('li.on')) return;
       var a = A[+b.getAttribute('data-i')]; close(n);
-      [].slice.call(D.querySelectorAll('.kc-user small, .kc-sh span')).forEach(function (x) { x.textContent = a[2].replace(/(网络|信息)?科技有限公司$/, '') + ' · ' + a[3]; });
+      [].slice.call(D.querySelectorAll('.kc-user small, .kc-sh > span')).forEach(function (x) { x.textContent = a[2].replace(/(网络|信息)?科技有限公司$/, '') + ' · ' + a[3]; });
       [].slice.call(D.querySelectorAll('.kc-top .kc-av')).forEach(function (x) { x.textContent = a[0]; });
       toast(el, '已切换到 ' + a[2] + ' · ' + a[3]);
     });

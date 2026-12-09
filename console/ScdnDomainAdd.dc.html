@@ -288,7 +288,7 @@
 .kc-top .tp-pp{top:100%!important}
 .kc-top .tp-dim{top:50px!important}
 </style>
-</helmet>
+<style data-emil1209="">/* emil1209 */[data-pg=ScdnDomainAdd] .sp-ta{max-width:480px}[data-pg=ScdnDomainAdd] .sp-ta.bad{border-color:#f53f3f}[data-pg=ScdnDomainAdd] .kc-err{grid-column:2;margin:-6px 0 0;font-size:12px;color:#cb2634}[data-pg=ScdnDomainAdd] input[aria-label="端口"],[data-pg=ScdnDomainAdd] .sp-inl .kc-in{max-width:120px}</style></helmet>
 <div class="kc ux-wrap">
   <header class="kc-top">
     <span class="tp-dw"><button class="{{hd.prodCls}}" type="button" aria-expanded="{{hd.prodEx}}" onClick="{{hd.prod}}" aria-label="产品与服务" title="产品与服务"><span class="tp-hb" aria-hidden="true"><i></i><i></i><i></i></span></button>
@@ -364,7 +364,7 @@
   </header>
   <div class="kc-body">
     <input type="checkbox" id="kcf-ScdnDomainAdd" class="kc-fold-ck" aria-label="收起左侧菜单"><aside class="kc-side" aria-label="SCDN 菜单">
-      <div class="kc-sh"><b>SCDN</b><span>德迅科技 · 全部实例</span></div>
+      <div class="kc-sh"><b>SCDN</b><div class="kc-is" data-rt><button type="button" class="kc-dd" aria-haspopup="listbox" aria-expanded="false" aria-label="切换SCDN实例"><b>全部实例</b><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"></path></svg></button><div class="kc-is-p dd-p" role="listbox" aria-label="SCDN实例"><button type="button" role="option" class="on" aria-selected="true">全部实例</button><button type="button" role="option" class="" aria-selected="false">SCDN-001</button><button type="button" role="option" class="" aria-selected="false">SCDN-002</button></div></div></div>
       <nav class="kc-nv" aria-label="产品菜单">
       <sc-for list="{{nav}}" as="g" hint-placeholder-count="2">
         <div class="kc-gl"><svg class="rx" width="8" height="8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"></path></svg>{{g.label}}</div>
@@ -380,14 +380,14 @@
     <main data-pg="ScdnDomainAdd" class="kc-main">
       <div class="kc-hd">
         <div class="kc-hdl"><div><h1 class="kc-h1">添加域名</h1></div></div>
-        <div class="kc-btns"><a class="kc-btn" href="Main.dc.html">返回域名列表</a></div>
+        <div class="kc-btns"></div>
       </div>
       <ol class="fl-steps"><li class="{{s0c}}"><i>1</i><div>填写域名</div></li><li class="{{s1c}}"><i>2</i><div>源站与回源</div></li><li class="{{s2c}}"><i>3</i><div>修改 CNAME</div></li></ol>
       <section class="kc-card sp-wz">
       <sc-if value="{{s0}}" hint-placeholder-val="{{true}}">
       <section class="sp-sec"><header><h4>域名</h4></header>
-      <div class="dt-f"><span class="req">接入域名</span><div><textarea class="sp-ta" rows="4" aria-label="内容" placeholder="">shop.example.com
-pay.example.com</textarea></div><p class="kc-hint">一行一个，单次最多 50 个；泛域名写成 *.example.com</p></div>
+      <div class="dt-f"><span class="req">接入域名</span><div><textarea class="{{taCls}}" rows="4" aria-label="接入域名" aria-invalid="{{taBad}}" spellcheck="false" placeholder="" onInput="{{dIn}}">shop.example.com
+pay.example.com</textarea></div><sc-if value="{{dBad}}" hint-placeholder-val="{{false}}"><p class="kc-err" role="alert">{{dErr}}</p></sc-if><p class="kc-hint">一行一个，单次最多 50 个；泛域名写成 *.example.com</p></div>
       <div class="dt-f"><span>域名分组</span><div><span class="{{ddC0}}" style="width:240px"><button data-dd="0" type="button" class="sp-sel" aria-haspopup="listbox" style="width:100%" onClick="{{ddT0}}"><span>{{ddV0}}</span><svg class="rx" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"></path></svg></button><sc-if value="{{ddO0}}" hint-placeholder-val="{{false}}"><span class="dd-m" onClick="{{ddX}}"></span><span class="dd-p" role="listbox"><sc-for list="{{ddL0}}" as="o" hint-placeholder-count="4"><button type="button" role="option" class="{{o.cls}}" onClick="{{o.go}}">{{o.t}}</button></sc-for></span></sc-if></span></div></div>
       <div class="dt-f"><span>加速区域</span><div><div class="dt-seg kc-rdo"><button type="button" class="on">中国内地</button><button type="button">全球（含海外）</button></div></div><p class="kc-hint">中国内地需要域名已备案</p></div>
       </section>
@@ -480,7 +480,7 @@ class Component extends DCLogic {
   }
   /* /top70 */
   /* hdr62 */
-  renderVals() { if (typeof window !== 'undefined' && !window.__dx88) (function () {
+  renderVals() { /* kcis1208 */ if (typeof window !== 'undefined' && !window.__kcis) { window.__kcis = 1; (function (D) { var close = function (k) { [].forEach.call(D.querySelectorAll('.kc-is.on'), function (w) { if (w === k) return; w.classList.remove('on'); var b = w.querySelector('.kc-dd'); if (b) b.setAttribute('aria-expanded', 'false'); }); }; D.addEventListener('click', function (e) { var w = e.target.closest && e.target.closest('.kc-is[data-rt]'); close(w); if (!w) return; e.preventDefault(); e.stopPropagation(); var b = w.querySelector('.kc-dd'), o = e.target.closest('.kc-is-p button'); if (o) { [].forEach.call(w.querySelectorAll('.kc-is-p button'), function (x) { var on = x === o; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); }); b.querySelector('b').textContent = o.textContent; w.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); b.focus(); return; } if (e.target.closest('.kc-dd')) { var on = w.classList.toggle('on'); b.setAttribute('aria-expanded', on ? 'true' : 'false'); } }, true); D.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(null); }); })(document); } if (typeof window !== 'undefined' && !window.__dx88) (function () {
   if (window.__dx88) return; window.__dx88 = 1;
   var D = document;
   // ni1204：数字输入框（kc-ni）的交互：− / + 按住连发，↑↓ 一步、PgUp / PgDn 十步、Home / End 到上下限，失焦时夹到上下限并按千分位显示；到上下限的按钮变灰；数值变化时从变化方向滚入
@@ -689,7 +689,7 @@ class Component extends DCLogic {
       if (tg.closest('[data-out]')) { close(n); confirmBox(el, '退出当前账号并登录其他账号？', '退出后回到登录页。', '退出并登录', false, function () { toast(el, '已退出，正在前往登录页', 'info'); }); return; }
       var b = tg.closest('button[data-i]'); if (!b || b.closest('li.on')) return;
       var a = A[+b.getAttribute('data-i')]; close(n);
-      [].slice.call(D.querySelectorAll('.kc-user small, .kc-sh span')).forEach(function (x) { x.textContent = a[2].replace(/(网络|信息)?科技有限公司$/, '') + ' · ' + a[3]; });
+      [].slice.call(D.querySelectorAll('.kc-user small, .kc-sh > span')).forEach(function (x) { x.textContent = a[2].replace(/(网络|信息)?科技有限公司$/, '') + ' · ' + a[3]; });
       [].slice.call(D.querySelectorAll('.kc-top .kc-av')).forEach(function (x) { x.textContent = a[0]; });
       toast(el, '已切换到 ' + a[2] + ' · ' + a[3]);
     });
@@ -1398,7 +1398,7 @@ class Component extends DCLogic {
 
     const sp = st.sp || 0;
     const XX = { s0: sp === 0, s1: sp === 1, s2: sp === 2, s0c: sp === 0 ? 'cur' : 'done', s1c: sp === 1 ? 'cur' : sp > 1 ? 'done' : '', s2c: sp === 2 ? 'cur' : '',
-      snx: sp < 2, sbk: sp === 1, snt: sp === 0 ? '下一步' : '提交，生成 CNAME', snext: () => this.setState({ sp: sp + 1 }), sprev: () => this.setState({ sp: sp - 1 }) };
+      snx: sp < 2, sbk: sp === 1, snt: sp === 0 ? '下一步' : '提交，生成 CNAME', snext: () => { if (sp === 0) { const ta = document.querySelector('[data-pg=ScdnDomainAdd] textarea'); const ls = (ta ? ta.value : '').split(/\n/).map((x) => x.trim()).filter(Boolean); const ok = /^(\*\.)?([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i; const bad = ls.find((x) => !ok.test(x)); const msg = !ls.length ? '请填写要接入的域名' : ls.length > 50 ? '单次最多 50 个，现在是 ' + ls.length + ' 个' : bad ? '第 ' + (ls.indexOf(bad) + 1) + ' 行「' + bad + '」不是有效的域名' : ''; if (msg) { this.setState({ dErr: msg }); if (ta) ta.focus(); return; } } this.setState({ sp: sp + 1, dErr: '' }); }, dBad: !!st.dErr, dErr: st.dErr || '', taBad: st.dErr ? 'true' : 'false', taCls: st.dErr ? 'sp-ta bad' : 'sp-ta', dIn: () => { if (st.dErr) this.setState({ dErr: '' }); }, sprev: () => this.setState({ sp: sp - 1 }) };
 
     const __R = Object.assign({ nav }, Object.assign(T, typeof XX === 'undefined' ? {} : XX, {}));
 

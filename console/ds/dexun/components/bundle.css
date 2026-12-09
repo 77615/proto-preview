@@ -2368,3 +2368,23 @@ td .kc-ni{width:100%;min-width:96px}
 .mo-tt{display:flex;align-items:center;gap:16px;margin:0 0 4px}
 .mo-tt .kc-h1{margin:0!important}
 .mo-sel{display:inline-flex;position:relative}
+/* kcis1208 侧栏实例选择（CON-16） */
+.kc-sh .kc-is{position:relative;margin:4px -8px 0}
+.kc-sh .kc-is .dd-w{display:flex;width:100%}
+.kc-sh .kc-is .kc-dd{display:flex;width:100%;flex:1;justify-content:space-between;height:32px;padding:0 12px 0 8px;border:0!important;background:transparent;box-shadow:none!important;font-size:13px}
+.kc-sh .kc-is .kc-dd b{display:inline;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:400;letter-spacing:0;color:var(--kc-text-2,rgba(0,0,0,.7))}
+.kc-sh .kc-is span{font-size:inherit;color:inherit}
+.kc-sh .kc-is .kc-dd svg{flex:none;margin:0;transition:transform .15s}
+.kc-sh .kc-is .kc-dd:hover,.kc-sh .kc-is .dd-w.on .kc-dd,.kc-sh .kc-is.on .kc-dd{background:var(--bg-3,#f2f4f8)}
+.kc-sh .kc-is .kc-dd:hover b,.kc-sh .kc-is .dd-w.on .kc-dd b,.kc-sh .kc-is.on .kc-dd b{color:var(--kc-text-1,rgba(0,0,0,.9))}
+.kc-sh .kc-is .kc-dd:focus-visible{outline:2px solid var(--kc-primary,#1664ff);outline-offset:-2px}
+.kc-sh .kc-is .dd-p{left:8px;right:12px;min-width:0;z-index:60}
+.kc-sh .kc-is .dd-p button{font-size:13px}
+.kc-sh .kc-is[data-rt] .kc-is-p{display:none}
+.kc-sh .kc-is.on .kc-is-p{display:flex}
+.kc-sh .kc-is.on .kc-dd svg{transform:rotate(180deg)}
+/* /kcis1208 */
+
+/* emil1209 面包屑：路径完整显示，搜索框先收缩 */
+.kc-top .kc-crumb{flex-shrink:0}
+.kc-top .tp-sw{min-width:160px}

@@ -113,7 +113,38 @@ td .sl-st.b{color:#165dff}
 .sv30-ak{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:90;min-width:420px;box-shadow:0 6px 16px rgba(29,33,41,.12)}
 /* /sv30 */
 </style>
-</helmet>
+<style>
+/* cv31 弹性云 / 裸金属 */
+.cv-opt{display:flex;flex-wrap:wrap;gap:8px}
+.cv-opt button{min-width:96px;height:auto;min-height:40px;padding:6px 12px;border:1px solid var(--border-1,#e6e9ef);background:#fff;font:inherit;font-size:13px;line-height:1.5;cursor:pointer;text-align:center}
+.cv-opt button small{display:block;font-size:12px;color:var(--text-3,rgba(0,0,0,.4))}
+.cv-opt button.on{border-color:var(--kc-primary,#1664ff);color:var(--kc-primary,#1664ff)}
+.cv-opt button.on small{color:var(--kc-primary,#1664ff)}
+.cv-kv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px 12px;align-items:center;font-size:13px}
+.cv-kv>span:nth-child(odd){color:var(--text-2,rgba(0,0,0,.6))}
+.cv-num{display:inline-flex;align-items:center}
+.cv-num button{width:32px;height:32px;border:1px solid var(--border-1,#e6e9ef);background:#fff;font:inherit;cursor:pointer}
+.cv-num input{width:72px;height:32px;border:1px solid var(--border-1,#e6e9ef);border-left:0;border-right:0;text-align:center;font:inherit;box-sizing:border-box}
+.cv-price{font-size:20px;font-weight:600;color:var(--warning-6,#e37318);font-variant-numeric:tabular-nums}
+.cv-note{font-size:12px;color:var(--text-3,rgba(0,0,0,.4));line-height:1.7;margin:12px 0 0}
+.s1-md .cv-opt button{min-width:72px}
+.cv-ak{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:90;min-width:420px;box-shadow:0 6px 16px rgba(29,33,41,.12)}
+.cv-bar{display:flex;align-items:center;gap:12px;padding:16px 20px 12px}
+.cv-bar .sp{flex:1}
+.cv-h{display:flex;align-items:center;gap:12px;margin:8px 20px 0;padding-top:20px;border-top:1px solid var(--border-1,#f0f2f5);font-size:14px;font-weight:600}
+.cv-h .kc-sub{font-weight:400}
+.cv-ops a{margin-right:16px;white-space:nowrap}
+.cv-ops a.dis{color:var(--text-4,rgba(0,0,0,.26));pointer-events:none}
+.cv-ops a.r{color:var(--danger-6,#d54941)}
+.cv-pw .dd-p{left:auto;right:0;min-width:160px}
+.cv-pw .dd-p button small{display:block;font-size:12px;color:var(--text-3,rgba(0,0,0,.4))}
+.cv-tw{padding:0 20px 20px}
+.cv-q{display:flex;align-items:center;gap:8px;font-size:13px}
+.kc-kvg .cv-v{font-style:normal}
+.kc-kvg .cv-v span{display:inline;width:auto;color:inherit}
+.kc-kvg .cv-v a{margin-left:12px}
+.cv-q b{font-variant-numeric:tabular-nums}
+</style></helmet>
 <div class="kc ux-wrap">
   <header class="kc-top">
     <span class="tp-dw"><button class="{{hd.prodCls}}" type="button" aria-expanded="{{hd.prodEx}}" onClick="{{hd.prod}}" aria-label="产品与服务" title="产品与服务"><span class="tp-hb" aria-hidden="true"><i></i><i></i><i></i></span></button>
@@ -216,9 +247,9 @@ td .sl-st.b{color:#165dff}
         <div class="kc-tw"><table class="kc-t lf-st5 op-fix">
           <thead><tr><th>服务器</th><th>类型</th><th>公网 IP / 线路</th><th>配置</th><th>系统</th><th>状态</th><th>安全</th><th>到期时间</th><th>操作</th></tr></thead>
           <tbody><sc-for list="{{rows}}" as="r" hint-placeholder-count="3"><tr>
-            <td><a href="IdcServerDetail.dc.html">{{r.n}}</a><div class="kc-sub">{{r.id}}</div></td><td>{{r.ty}}<div class="kc-sub">{{r.tyS}}</div></td>
+            <td><a href="{{r.dh}}">{{r.n}}</a><div class="kc-sub">{{r.id}}</div></td><td>{{r.ty}}<div class="kc-sub">{{r.tyS}}</div></td>
             <td>{{r.ip}}<div class="kc-sub">{{r.ln}}</div></td><td>{{r.cfg}}<div class="kc-sub">{{r.room}}</div></td><td>{{r.os}}</td>
-            <td><span class="{{r.tc}}">{{r.st}}</span><div class="kc-sub">CPU {{r.cpu}} · 带宽 {{r.bw}}</div></td>
+            <td><span class="{{r.tc}}">{{r.st}}</span><div class="kc-sub">{{r.stS}}</div></td>
             <td><span class="{{r.sc}}">{{r.sec}}</span><div class="kc-sub">{{r.secS}}</div><sc-if value="{{r.pg}}" hint-placeholder-val="{{false}}"><a class="s1-lk" href="#" onClick="{{r.pgo}}">{{r.pgT}}</a></sc-if></td>
             <td><span class="{{r.ec}}">{{r.exp}}</span><div class="{{r.lc}}">{{r.left}}</div></td>
             <td><span class="sv-ops sv30-more"><a href="BillConfirm.dc.html">续费</a><a href="IdcReinstall.dc.html">重装系统</a><span class="{{r.moC}}"><a href="#" onClick="{{r.mo}}" aria-haspopup="menu">更多</a><sc-if value="{{r.moOn}}" hint-placeholder-val="{{false}}"><span class="dd-m" onClick="{{moX}}"></span><span class="dd-p" role="menu"><sc-for list="{{r.items}}" as="m" hint-placeholder-count="6"><button type="button" role="menuitem" class="{{m.c}}" onClick="{{m.go}}">{{m.t}}</button></sc-for></span></sc-if></span></span></td>
@@ -237,6 +268,19 @@ td .sl-st.b{color:#165dff}
         <sc-if value="{{amInit}}" hint-placeholder-val="{{false}}"><div class="sv30-kv" style="margin-bottom:12px"><span>用户名</span><span class="sv30-mono">{{amU}}</span><span>初始密码</span><div class="sv30-pw"><span>{{amPwd}}</span><a href="#" onClick="{{amShow}}">{{amShowT}}</a></div></div></sc-if>
         <sc-if value="{{amRn}}" hint-placeholder-val="{{false}}"><div class="sv30-kv" style="margin-bottom:12px"><span>自动续费</span><button type="button" class="{{amSw}}" role="switch" aria-checked="{{amSwA}}" aria-label="自动续费" onClick="{{amSwT}}"></button><span>续费周期</span><span>1 个月 · 到期前 3 天从账户余额扣款；余额不足会提前发短信</span></div></sc-if>
         <sc-if value="{{amNote}}" hint-placeholder-val="{{false}}"><div class="sv30-kv" style="margin-bottom:12px"><span>备注</span><input class="kc-in" aria-label="备注" value="{{amNv}}" onChange="{{amNc}}" placeholder="例如 官网主站"></div></sc-if>
+        <sc-if value="{{amUp}}" hint-placeholder-val="{{false}}"><div class="cv-kv" style="margin-bottom:12px"><span>当前配置</span><span>{{upCur}}</span>
+          <span>{{upL1}}</span><div class="cv-opt"><sc-for list="{{upA}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" onClick="{{o.go}}">{{o.t}}<small>{{o.s}}</small></button></sc-for></div>
+          <span>带宽</span><div class="cv-opt"><sc-for list="{{upB}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" onClick="{{o.go}}">{{o.t}}<small>{{o.s}}</small></button></sc-for></div>
+          <span>补差价</span><span class="cv-price">{{upP}}</span></div><p class="cv-note">{{upN}}</p></sc-if>
+        <sc-if value="{{amSame}}" hint-placeholder-val="{{false}}"><div class="cv-kv" style="margin-bottom:12px"><span>配置</span><span>{{smCfg}}</span><span>地域</span><span>{{smZone}}</span><span>镜像</span><span>{{smOs}}</span>
+          <span>购买时长</span><div class="cv-opt"><sc-for list="{{smM}}" as="o" hint-placeholder-count="4"><button type="button" class="{{o.cls}}" onClick="{{o.go}}">{{o.t}}<small>{{o.s}}</small></button></sc-for></div>
+          <span>数量</span><div class="cv-num"><button type="button" aria-label="减少" onClick="{{smDec}}">−</button><input aria-label="数量" value="{{smN}}" readonly=""><button type="button" aria-label="增加" onClick="{{smInc}}">+</button></div>
+          <span>应付金额</span><span class="cv-price">{{smP}}</span></div><p class="cv-note">新服务器分配新的公网 IP 和登录密码，不复制数据。要连数据一起复制请用「克隆」。</p></sc-if>
+        <sc-if value="{{amCl}}" hint-placeholder-val="{{false}}"><div class="cv-kv" style="margin-bottom:12px"><span>源服务器</span><span>{{clSrc}}</span>
+          <span>新服务器名称</span><input class="kc-in" aria-label="新服务器名称" value="{{clName}}" onInput="{{clNi}}">
+          <span>复制内容</span><span>系统盘 + 全部数据盘（{{clDisk}}）</span>
+          <span>购买时长</span><div class="cv-opt"><sc-for list="{{smM}}" as="o" hint-placeholder-count="4"><button type="button" class="{{o.cls}}" onClick="{{o.go}}">{{o.t}}<small>{{o.s}}</small></button></sc-for></div>
+          <span>应付金额</span><span class="cv-price">{{clP}}</span></div><p class="cv-note">克隆时会给源服务器的磁盘各做一次快照（不占快照配额，克隆完成后自动删除），源服务器不用关机。新服务器分配新的公网 IP，登录密码与源服务器相同。</p></sc-if>
         <footer><button type="button" class="kc-btn" onClick="{{amX}}">取消</button><button type="button" class="{{amOkC}}" onClick="{{amOk}}">{{amOkT}}</button></footer></div></sc-if>
       <sc-if value="{{akOn}}" hint-placeholder-val="{{false}}"><div class="ac-al i sv30-ak"><i>✓</i><span><b>{{akT}}</b>{{akD}}</span><a class="s1-x" href="#" onClick="{{akX}}">知道了</a></div></sc-if>
     </main>
@@ -512,7 +556,7 @@ class Component extends DCLogic {
       if (tg.closest('[data-out]')) { close(n); confirmBox(el, '退出当前账号并登录其他账号？', '退出后回到登录页。', '退出并登录', false, function () { toast(el, '已退出，正在前往登录页', 'info'); }); return; }
       var b = tg.closest('button[data-i]'); if (!b || b.closest('li.on')) return;
       var a = A[+b.getAttribute('data-i')]; close(n);
-      [].slice.call(D.querySelectorAll('.kc-user small, .kc-sh span')).forEach(function (x) { x.textContent = a[2].replace(/(网络|信息)?科技有限公司$/, '') + ' · ' + a[3]; });
+      [].slice.call(D.querySelectorAll('.kc-user small, .kc-sh > span')).forEach(function (x) { x.textContent = a[2].replace(/(网络|信息)?科技有限公司$/, '') + ' · ' + a[3]; });
       [].slice.call(D.querySelectorAll('.kc-top .kc-av')).forEach(function (x) { x.textContent = a[0]; });
       toast(el, '已切换到 ' + a[2] + ' · ' + a[3]);
     });
@@ -985,10 +1029,13 @@ class Component extends DCLogic {
       '查看初始账户': ['{n} 的初始账户', '交付时设置的账号密码。改过密码后这里不会更新。', '复制', 0],
       '自动续费': ['自动续费 · {n}', '', '保存', 0],
       'DDoS 防护升级': ['升级 {n} 的 DDoS 防护', '当前 200G 峰值，可升级到 300G / 500G / 1T，按剩余天数补差价。', '去升级', 0],
-      '修改备注': ['修改 {n} 的备注', '', '保存', 0]
+      '修改备注': ['修改 {n} 的备注', '', '保存', 0],
+      '升级配置': ['升级配置 · {n}', '', '去支付', 0],
+      '购买相同配置': ['购买相同配置 · {n}', '', '去支付', 0],
+      '克隆': ['克隆 {n}', '', '去支付', 0]
     };
-    const ITEMS = (r) => { const off = offS[r.n] === 1 || (r.st !== '运行中' && offS[r.n] !== 0); return [off ? '开机' : '关机', '重启', '重置密码', '救援系统', 'VNC 远程连接', '查看初始账户', '自动续费', 'DDoS 防护升级', '修改备注']
-      .map((t) => ({ t, c: '', go: (e) => { ev(e); if (t === 'VNC 远程连接') { this.setState({ mo: '', ak: 1, akT: '已在新窗口打开 ' + r.n + ' 的 VNC 控制台', akD: '' }); return; } this.setState({ mo: '', am: { k: t, n: r.n }, amShow: 0, amNv: '' }); } })); };
+    const ITEMS = (r) => { const off = offS[r.n] === 1 || (r.st !== '运行中' && offS[r.n] !== 0); const __cv = /^(ecs|bm)-/.test(r.id); return [off ? '开机' : '关机', '重启'].concat(__cv ? ['升级配置', '购买相同配置', '克隆'] : []).concat(['重置密码', '救援系统', 'VNC 远程连接', '查看初始账户', '自动续费', 'DDoS 防护升级', '修改备注'])
+      .map((t) => ({ t, c: '', go: (e) => { ev(e); if (t === 'VNC 远程连接') { this.setState({ mo: '', ak: 1, akT: '已在新窗口打开 ' + r.n + ' 的 VNC 控制台', akD: '' }); return; } this.setState({ mo: '', am: { k: t, n: r.n, id: r.id }, amShow: 0, amNv: '', upA: 0, upB: 0, smM: 0, smN: 1, clName: r.n + '-clone' }); } })); };
     all.forEach((r) => { if (offS[r.n] === 1) { r.st = '已关机'; r.tc = 'kc-tag mut'; } if (offS[r.n] === 0 && r.st === '已关机') { r.st = '运行中'; r.tc = 'kc-tag ok'; } r.moOn = mo === r.n; r.moC = mo === r.n ? 'sv30-mo dd-w on' : 'sv30-mo'; r.mo = (e) => { ev(e); this.setState({ mo: mo === r.n ? '' : r.n }); }; r.items = ITEMS(r); });
     const ad = am ? A[am.k] : null; const rnOn = st.rnSw === undefined ? false : st.rnSw;
     const AMX = { moX: () => this.setState({ mo: '' }), amOn: !!am, amT: ad ? ad[0].replace('{n}', am.n) : '', amD: ad ? ad[1] : '', amOkT: ad ? ad[2] : '', amOkC: ad && ad[3] ? 'kc-btn lp-danger' : 'kc-btn pri',
@@ -999,14 +1046,36 @@ class Component extends DCLogic {
       amNv: st.amNv || '', amNc: (e) => this.setState({ amNv: e.target.value }),
       amX: (e) => { ev(e); this.setState({ am: null }); },
       amOk: () => { const k = am.k, n = am.n; const MSG = { '开机': [n + ' 正在开机', '约 1–3 分钟完成。'], '关机': [n + ' 正在关机', '已记入操作记录。'], '重启': [n + ' 正在重启', '约 2–5 分钟完成，已记入操作记录。'], '重置密码': [n + ' 密码已重置', '服务器正在重启，约 3 分钟后可用新密码登录。'], '救援系统': [n + ' 正在进入救援系统', '约 2 分钟后可用 VNC 登录救援系统。'], '查看初始账户': ['已复制初始密码', ''], '自动续费': [rnOn ? '已开启 ' + n + ' 自动续费' : '已关闭 ' + n + ' 自动续费', ''], 'DDoS 防护升级': ['', ''], '修改备注': ['已保存备注', ''] };
-        if (k === 'DDoS 防护升级') { this.setState({ am: null }); location.href = 'AcctPurchase.dc.html'; return; }
+        if (k === '升级配置' || k === '购买相同配置' || k === '克隆') { this.setState({ am: null }); location.href = 'BillPayment.dc.html'; return; } if (k === 'DDoS 防护升级') { this.setState({ am: null }); location.href = 'AcctPurchase.dc.html'; return; }
         const o = { am: null, ak: 1, akT: MSG[k][0], akD: MSG[k][1] }; if (k === '关机') o.offS = Object.assign({}, offS, { [n]: 1 }); if (k === '开机') o.offS = Object.assign({}, offS, { [n]: 0 }); this.setState(o); },
       akOn: !!st.ak, akT: st.akT || '', akD: st.akD || '', akX: (e) => { ev(e); this.setState({ ak: 0 }); } };
     /* /sv30-more */
+    /* cv31 */
+    const __CVP = { 'ecs-hz-1032': { m: 299, cfg: '4 核 / 8 GB · 系统盘 80 GB · 数据盘 200 GB', zone: '杭州 BGP 可用区 B', os: 'CentOS 7.9 64 位', disk: '80 GB + 200 GB', left: 60,
+        a: [['4 核 / 8 GB', 0], ['8 核 / 16 GB', 300], ['16 核 / 32 GB', 900]], b: [['10 Mbps', 0], ['20 Mbps', 100], ['50 Mbps', 400]], l1: 'CPU / 内存',
+        n: '按剩余 60 天补差价。支付后自动升级，服务器会重启一次（约 2 分钟），期间列表显示「弹性扩容中」。降配在下次续费时生效。' },
+      'bm-wz-0012': { m: 1899, cfg: '至强 6330×2 / 256 GB · NVMe 3.84 TB×2', zone: '温州电信 A 机房', os: 'Rocky Linux 9 64 位', disk: '系统盘 480 GB + 数据盘 3.84 TB×2', left: 112,
+        a: [['256 GB 内存', 0], ['512 GB 内存', 800], ['1 TB 内存', 2200]], b: [['100M 独享', 0], ['200M 独享', 600], ['500M 独享', 1800]], l1: '内存',
+        n: '按剩余 112 天补差价。裸金属加内存需要机房工程师上架操作，支付后会联系你约时间，停机约 1 小时；只升带宽不停机。' } };
+    const __am = st.am; const __cp = __am && __CVP[__am.id]; const __f = (n) => '¥' + n.toLocaleString('en-US') + '.00';
+    const __MS = [['1 个月', 1, 1], ['3 个月', 3, 1], ['6 个月', 6, 0.95], ['1 年', 12, 0.85]];
+    const __mi = st.smM || 0; const __n = st.smN || 1;
+    const CV = !__cp ? { amUp: false, amSame: false, amCl: false } : (() => {
+      const ai = st.upA || 0, bi = st.upB || 0; const diff = __cp.a[ai][1] + __cp.b[bi][1]; const up = Math.round(diff * __cp.left / 30);
+      const opt = (arr, cur, key) => arr.map(([t, d], i) => ({ t, s: i === 0 ? '当前' : '+¥' + d + '/月', cls: i === cur ? 'on' : '', go: () => this.setState({ [key]: i }) }));
+      const mon = __MS[__mi]; const one = Math.round(__cp.m * mon[1] * mon[2]);
+      return { amUp: __am.k === '升级配置', amSame: __am.k === '购买相同配置', amCl: __am.k === '克隆', upCur: __cp.cfg, upL1: __cp.l1, upA: opt(__cp.a, ai, 'upA'), upB: opt(__cp.b, bi, 'upB'), upP: diff ? __f(up) : '¥0.00', upN: __cp.n,
+        smCfg: __cp.cfg, smZone: __cp.zone, smOs: __cp.os, smM: __MS.map(([t, m, k], i) => ({ t, s: k < 1 ? (k * 100 / 10) + ' 折' : '', cls: i === __mi ? 'on' : '', go: () => this.setState({ smM: i }) })),
+        smN: String(__n), smDec: () => this.setState({ smN: Math.max(1, __n - 1) }), smInc: () => this.setState({ smN: Math.min(20, __n + 1) }), smP: __f(one * __n),
+        clSrc: __am.n + ' · ' + __cp.cfg, clName: st.clName === undefined ? __am.n + '-clone' : st.clName, clNi: (e) => this.setState({ clName: e.target.value }), clDisk: __cp.disk, clP: __f(one) }; })();
+    if (__cp && __am.k === '升级配置' && !(st.upA || st.upB)) CV.amOkC = 'kc-btn pri dis';
+    all.forEach((r) => { r.dh = /^(ecs|bm)-/.test(r.id) ? 'IdcServerDetail.dc.html?id=' + r.id : 'IdcServerDetail.dc.html'; r.stS = r.id === 'ecs-hz-1032' && st.scale ? '弹性扩容中 · 约 2 分钟' : 'CPU ' + r.cpu + ' · 带宽 ' + r.bw; if (r.id === 'ecs-hz-1032' && st.scale) { r.st = '弹性扩容中'; r.tc = 'kc-tag info'; } });
+    /* /cv31 */
+
     const __ty = st.ddv0 || (() => { try { const t = new URLSearchParams(location.search).get('type'); return { idc: '服务器租用', ecs: '弹性云服务器', bm: '裸金属服务器' }[t] || ''; } catch (x) { return ''; } })() /* p1203b */ || '全部';
     const rows = all.filter((r) => (!kk || r.k.indexOf(kk) >= 0) && (__ty === '全部' || r.ty === __ty));
 
-    const __R = Object.assign({ nav }, s1, AMX, { h1T: __ty === '全部' ? '服务器列表' : __ty, tabs, rows, total: rows.length,
+    const __R = Object.assign({ nav }, s1, AMX, CV, { h1T: __ty === '全部' ? '服务器列表' : __ty, tabs, rows, total: rows.length,
       insShow: ins !== 'ok', insIdle: !ins, insCls: ins === 'ing' || ins === 'done' ? 'ac-al i' : 'ac-al', insI: ins === 'ing' ? 'i' : ins === 'done' ? '✓' : '!', insB: f4 ? '一键安装 2 台' : '一键安装 3 台',
       insT: ins === 'done' ? (f4 ? '2 台服务器首次检测完成：web-new-03 正常，backup-02 发现 1 项中危' : '3 台服务器首次检测完成：2 台正常，backup-02 发现 1 项中危') : f4 && !ins ? '2 台服务器未受保护：未安装 1 台（web-new-03）· 已卸载 1 台（backup-02）' : ins === 'ing' ? '正在为 3 台服务器安装德迅安全卫士客户端…' : '3 台服务器未受保护：未安装 1 台（web-new-03）· 已卸载 1 台（backup-02）· 部署失败 1 台（web-new-04）',
       insD: ins === 'done' ? '默认使用标准模式：确定的攻击自动处置，其余只告警；风险已发站内信，处理方法见风险详情。' : ins === 'ing' ? '约 2 分钟，装好后自动开始第一次检测' : '没有客户端就不会检测入侵、漏洞和弱口令，出了问题也不会通知你。安装免费，不影响业务；部署失败的会先换用备用安装源。',

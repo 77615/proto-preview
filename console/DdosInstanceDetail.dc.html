@@ -231,7 +231,7 @@
 .kc-top .tp-pp{top:100%!important}
 .kc-top .tp-dim{top:50px!important}
 </style>
-</helmet>
+<style data-up66="">/* up66 升级抽屉（同 SCDN 实例详情的表单抽屉） */.dt-mask{position:absolute;left:0;right:0;top:56px;bottom:0;z-index:11;background:rgba(29,33,41,.18);animation:mo-fade-in .18s ease-out both}.dt-f{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 12px;align-items:center;margin-bottom:14px}.dt-f > span{font-size:12px;color:rgba(0,0,0,.7)}.dt-f > span.req::before{content:"*";color:#f53f3f;margin-right:3px}.ac-drw .bd .dt-f:last-child{margin-bottom:0}.sp-sum{color:rgba(0,0,0,.7);font-size:12px}.sp-sec{padding:18px 24px 6px;border-bottom:1px solid #f2f4f8}.sp-sec:last-child{border-bottom:0}.sp-sec > header,.ac-drw .sp-sec > header{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;padding:0;border:0;flex-wrap:wrap;background:none}.sp-sec > header h4{flex:0 0 auto;margin:0;font-size:12px;font-weight:500;color:rgba(0,0,0,.9)}.sp-sec > header p{margin:0;font-size:12px;color:rgba(0,0,0,.5);flex:1;min-width:200px}.sp-sec .dt-f{grid-template-columns:120px minmax(0,1fr);align-items:start}.sp-sec .dt-f > span{line-height:32px}.sp-sec .dt-f > div{min-height:32px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.sp-sec .dt-f .kc-hint{grid-column:2;margin:-6px 0 0;font-size:12px;color:rgba(0,0,0,.5)}</style><style data-emil1209="">/* emil1209 */.kc-lg .kc-dot.h{background:#ff7d00}.kc-lg .kc-dot.m{background:#f7ba1e}.kc-card > .kc-ch + .kc-cb.kc-tiles{padding-top:4px}</style></helmet>
 <div class="kc">
   <header class="kc-top">
     <span class="tp-dw"><button class="{{hd.prodCls}}" type="button" aria-expanded="{{hd.prodEx}}" onClick="{{hd.prod}}" aria-label="产品与服务" title="产品与服务"><span class="tp-hb" aria-hidden="true"><i></i><i></i><i></i></span></button>
@@ -307,7 +307,7 @@
   </header>
   <div class="kc-body">
     <input type="checkbox" id="kcf-DdosInstanceDetail" class="kc-fold-ck" aria-label="收起左侧菜单"><aside class="kc-side" aria-label="DDoS 高防 IP 菜单">
-      <div class="kc-sh"><b>DDoS 高防 IP</b><span>德迅科技 · 全部实例</span></div>
+      <div class="kc-sh"><b>DDoS 高防 IP</b><div class="kc-is" data-rt><button type="button" class="kc-dd" aria-haspopup="listbox" aria-expanded="false" aria-label="切换DDoS 高防 IP实例"><b>全部实例</b><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"></path></svg></button><div class="kc-is-p dd-p" role="listbox" aria-label="DDoS 高防 IP实例"><button type="button" role="option" class="on" aria-selected="true">全部实例</button><button type="button" role="option" class="" aria-selected="false">高防-001</button><button type="button" role="option" class="" aria-selected="false">高防-002</button><button type="button" role="option" class="" aria-selected="false">高防-003</button></div></div></div>
       <nav class="kc-nv" aria-label="产品菜单">
       <sc-for list="{{nav}}" as="g" hint-placeholder-count="2">
         <div class="kc-gl"><svg class="rx" width="8" height="8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"></path></svg>{{g.label}}</div>
@@ -326,7 +326,7 @@
           <h1 class="kc-h1">高防-001</h1>
           <p class="kc-desc">203.0.113.10 · BGP 线路 · 标准防护</p></div>
         </div>
-        <div class="kc-btns"><a class="kc-btn" href="DdosInstances.dc.html">返回列表</a><button class="kc-btn" type="button">续费</button><a class="kc-btn" href="DdosUrgent.dc.html">紧急升级</a><button class="kc-btn pri" type="button">升级防护</button></div>
+        <div class="kc-btns"><button class="kc-btn" type="button">续费</button><button class="kc-btn pri" type="button" onClick="{{upOpen}}">升级防护</button></div>
       </div>
       <div class="kc-dtabs" role="tablist">
         <sc-for list="{{tabs}}" as="t" hint-placeholder-count="6"><button class="{{t.cls}}" type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.n}}</button></sc-for>
@@ -354,7 +354,7 @@
       <sc-if value="{{lpT4}}" hint-placeholder-val="{{false}}"><div class="lp-g4"><div class="kc-card"><span>业务带宽 · 当前</span><b>3.6 Gbps</b><i>入 2.9 · 出 0.7</i></div><div class="kc-card"><span>今日峰值</span><b>4.8 Gbps</b><i>已用 96%</i></div><div class="kc-card"><span>并发连接</span><b>182,406</b><i>新建 2,310 /秒</i></div><div class="kc-card"><span>请求数 · 今日</span><b>936 万</b><i>QPS 峰值 1,820</i></div></div><section class="kc-card" style="margin-bottom:16px"><div class="kc-ch"><h2>业务带宽 · 今日</h2><a href="DdosMonitor.dc.html" style="margin-left:auto">完整流量监控 ›</a></div><div class="kc-cb"><div class="kc-spark"><i style="height:12%"></i><i style="height:10%"></i><i style="height:9%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:9%"></i><i style="height:14%"></i><i style="height:22%"></i><i style="height:30%"></i><i style="height:36%"></i><i style="height:40%"></i><i style="height:42%"></i><i style="height:46%"></i><i style="height:52%"></i><i style="height:60%"></i><i style="height:66%"></i><i style="height:74%"></i><i style="height:92%" class="hi"></i><i style="height:86%"></i><i style="height:70%"></i><i style="height:58%"></i><i style="height:40%"></i><i style="height:28%"></i><i style="height:18%"></i></div><div class="kc-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div></div></section></sc-if>
       <sc-if value="{{lpT5}}" hint-placeholder-val="{{false}}"><section class="kc-card" style="margin-bottom:16px"><div class="kc-ch"><h2>操作日志</h2></div><div class="kc-tw"><table class="kc-t"><thead><tr><th>时间</th><th>操作人</th><th>操作</th><th>对象</th></tr></thead><tbody><tr><td>10-27 16:20</td><td>张三</td><td>修改 CC 阈值 800 → 1,000</td><td>高防-001</td></tr><tr><td>10-26 10:05</td><td>李四</td><td>新增端口接入</td><td>203.0.113.10:8443</td></tr><tr><td>10-24 09:31</td><td>张三</td><td>加入黑名单 3 个 IP</td><td>高防-001</td></tr><tr><td>10-20 18:12</td><td>系统</td><td>弹性防护触发并自动恢复</td><td>高防-001</td></tr></tbody></table></div></section></sc-if>
     </main>
-  </div>
+  </div> <sc-if value="{{upOn}}" hint-placeholder-val="{{false}}"><div class="dt-mask" onClick="{{upX}}"></div><div class="ac-drw" role="dialog" aria-label="升级防护" style="width:560px"><header><b>升级防护 · 高防-001</b><button type="button" aria-label="关闭" onClick="{{upX}}">×</button></header><div class="bd"><section class="sp-sec"><header><h4>当前</h4></header><div class="dt-f"><span>保底防护</span><div>100 Gbps · 弹性至 300 Gbps</div></div><div class="dt-f"><span>到期时间</span><div>2027-03-01（升级后不变）</div></div></section><section class="sp-sec"><header><h4>升级到</h4></header><div class="dt-f"><span class="req">保底防护</span><div><div class="dt-seg kc-rdo"><button type="button" class="on">200 Gbps</button><button type="button" class="">300 Gbps</button></div></div><p class="kc-hint">可选规格和价格以线上实际为准</p></div><div class="dt-f"><span>代金券</span><div>无可用代金券</div></div></section><section class="sp-sec"><header><h4>费用</h4><p>提交后生成订单，付款后生效</p></header><div class="dt-f"><span>应付</span><div><span class="sp-sum">按剩余天数折算差价</span></div></div></section></div><footer style="justify-content:flex-end"><button class="kc-btn" type="button" onClick="{{upX}}">取消</button><button class="kc-btn pri" type="button" onClick="{{upX}}">提交订单</button></footer></div></sc-if> 
 
 </div>
 </x-dc>
@@ -419,7 +419,7 @@ class Component extends DCLogic {
   }
   /* /top70 */
   /* hdr62 */
-  renderVals() { if (typeof window !== 'undefined' && !window.__dx88) (function () {
+  renderVals() { /* kcis1208 */ if (typeof window !== 'undefined' && !window.__kcis) { window.__kcis = 1; (function (D) { var close = function (k) { [].forEach.call(D.querySelectorAll('.kc-is.on'), function (w) { if (w === k) return; w.classList.remove('on'); var b = w.querySelector('.kc-dd'); if (b) b.setAttribute('aria-expanded', 'false'); }); }; D.addEventListener('click', function (e) { var w = e.target.closest && e.target.closest('.kc-is[data-rt]'); close(w); if (!w) return; e.preventDefault(); e.stopPropagation(); var b = w.querySelector('.kc-dd'), o = e.target.closest('.kc-is-p button'); if (o) { [].forEach.call(w.querySelectorAll('.kc-is-p button'), function (x) { var on = x === o; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); }); b.querySelector('b').textContent = o.textContent; w.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); b.focus(); return; } if (e.target.closest('.kc-dd')) { var on = w.classList.toggle('on'); b.setAttribute('aria-expanded', on ? 'true' : 'false'); } }, true); D.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(null); }); })(document); } if (typeof window !== 'undefined' && !window.__dx88) (function () {
   if (window.__dx88) return; window.__dx88 = 1;
   var D = document;
   // ni1204：数字输入框（kc-ni）的交互：− / + 按住连发，↑↓ 一步、PgUp / PgDn 十步、Home / End 到上下限，失焦时夹到上下限并按千分位显示；到上下限的按钮变灰；数值变化时从变化方向滚入
@@ -628,7 +628,7 @@ class Component extends DCLogic {
       if (tg.closest('[data-out]')) { close(n); confirmBox(el, '退出当前账号并登录其他账号？', '退出后回到登录页。', '退出并登录', false, function () { toast(el, '已退出，正在前往登录页', 'info'); }); return; }
       var b = tg.closest('button[data-i]'); if (!b || b.closest('li.on')) return;
       var a = A[+b.getAttribute('data-i')]; close(n);
-      [].slice.call(D.querySelectorAll('.kc-user small, .kc-sh span')).forEach(function (x) { x.textContent = a[2].replace(/(网络|信息)?科技有限公司$/, '') + ' · ' + a[3]; });
+      [].slice.call(D.querySelectorAll('.kc-user small, .kc-sh > span')).forEach(function (x) { x.textContent = a[2].replace(/(网络|信息)?科技有限公司$/, '') + ' · ' + a[3]; });
       [].slice.call(D.querySelectorAll('.kc-top .kc-av')).forEach(function (x) { x.textContent = a[0]; });
       toast(el, '已切换到 ' + a[2] + ' · ' + a[3]);
     });
@@ -1042,7 +1042,7 @@ class Component extends DCLogic {
     const tab = this.state.tab || T[0];
     const tabs = T.map((n) => ({ n, on: n === tab, cls: n === tab ? 'on' : '', pick: () => this.setState({ tab: n }) }));
     const lpT = {}; T.forEach((n, i) => { lpT['lpT' + i] = n === tab; });
-    return Object.assign({ nav, tabs }, lpT);
+    return Object.assign({ upOn: !!(this.state || {}).upOn, upOpen: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ upOn: true }); }, upX: () => this.setState({ upOn: false }), nav, tabs }, lpT);
   }
 }
 </script>
