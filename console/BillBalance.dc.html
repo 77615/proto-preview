@@ -385,7 +385,7 @@
       </div>
       <div class="hier-box bsy"><div class="hier-in" style="background-color: var(--bg-1, #ffffff)">
       <div class="b8" style="display:block"><div class="b8-m" style="padding-top: 0px; padding-right: 0px">
-        <div class="b8-hero"><div class="b8-lb">可用余额</div><div class="b8-amt"><small>¥</small>1,260.00</div><p style="margin:8px 0 16px;font-size:12px;color:rgba(0,0,0,.7)">余额来自充值、多汇的款项、退款和旧账户迁入，可以支付新购、续费和升级。</p><div class="b8-act"><a class="kc-btn pri" href="BillRecharge.dc.html">充值</a><button class="kc-btn" type="button" onClick="{{openAcc}}">对公转账账户</button></div></div>
+        <div class="b8-hero"><div class="b8-lb">可用余额</div><div class="b8-amt"><small>¥</small>1,260.00</div><p style="margin:8px 0 16px;font-size:12px;color:rgba(0,0,0,.7)">余额来自充值、多汇的款项、退款和旧账户迁入，可以支付新购、续费、升级和按量账单；不用时可以申请提现，退回付款来源。</p><div class="b8-act"><a class="kc-btn pri" href="BillRecharge.dc.html">充值</a><a class="kc-btn" href="SupTicketNew.dc.html?wd=1">申请提现</a><button class="kc-btn" type="button" onClick="{{openAcc}}">对公转账账户</button></div></div>
         <div class="b8-sec"><div class="b8-st"><h2>收支明细</h2><div class="b8-seg"><button type="button" class="on">近 3 个月</button><button type="button">近 12 个月</button></div></div><table class="b8-t"><thead><tr><th>时间</th><th>类型</th><th class="num">金额</th><th class="num">余额</th><th>关联单号</th><th>说明</th></tr></thead><tbody><tr><td>2026-11-01 09:30</td><td><span class="kc-tag ok">充值</span></td><td class="num" style="color:#00b42a">+¥1,000.00</td><td class="num">¥1,260.00</td><td><a href="BillOrderDetail.dc.html">CZ20261101001</a></td><td>对公转账充值</td></tr><tr><td>2026-09-17 00:00</td><td><span class="kc-tag info">迁入</span></td><td class="num" style="color:#00b42a">+¥260.00</td><td class="num">¥260.00</td><td>—</td><td>旧版账户余额迁入</td></tr></tbody></table></div>
       </div></div>
     </div></div></main>
@@ -397,7 +397,7 @@
     <div class="bd">
       <ul class="b8-acc"><sc-for list="{{accRows}}" as="a" hint-placeholder-count="3"><li><span>{{a.k}}</span><b>{{a.v}}</b><a href="#" onClick="{{a.cp}}">{{a.ct}}</a></li></sc-for></ul>
       <sc-if value="{{accRe}}" hint-placeholder-val="{{false}}"><ol class="b8-flow"><li><b>对公转账</b>转到上面的账户</li><li><b>财务核验</b>1–2 个工作日</li><li><b>计入余额</b>短信通知</li></ol>
-      <p class="b8-note">充值只能从企业对公账户转入；到账后可以用余额支付新购、续费和升级。</p></sc-if><sc-if value="{{accOrd}}" hint-placeholder-val="{{true}}"><ol class="b8-flow"><li><b>提交订单</b>生成订单号</li><li><b>对公转账</b>备注订单号</li><li><b>财务核验</b>1–2 个工作日</li><li><b>开通生效</b>短信通知</li></ol>
+      <p class="b8-note">也可以用支付宝、微信支付或银联在线充值，付款成功即到账；余额可以支付新购、续费、升级和按量账单。</p></sc-if><sc-if value="{{accOrd}}" hint-placeholder-val="{{true}}"><ol class="b8-flow"><li><b>提交订单</b>生成订单号</li><li><b>对公转账</b>备注订单号</li><li><b>财务核验</b>1–2 个工作日</li><li><b>开通生效</b>短信通知</li></ol>
       <p class="b8-note">合并付款时，汇款备注填写合并付款单号。</p></sc-if>
     </div>
     <footer style="justify-content:flex-end"><button class="kc-btn" type="button" onClick="{{acc_x}}">关闭</button><button class="kc-btn pri" type="button" onClick="{{cpAll}}">{{cpAllT}}</button></footer>

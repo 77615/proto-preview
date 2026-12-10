@@ -285,6 +285,7 @@
       <sc-if value="{{amOn}}" hint-placeholder-val="{{false}}"><div class="vf-mask" onClick="{{amX}}"></div><div class="vf-mask" style="background:none;pointer-events:none"><div class="vf-dlg" role="dialog" aria-modal="true" aria-label="{{amT}}" style="pointer-events:auto;width:440px">
         <header><b>{{amT}}</b><button type="button" aria-label="关闭" onClick="{{amX}}">×</button></header>
         <div class="bd"><p style="margin:0;line-height:1.7">{{amD}}</p>
+          <sc-if value="{{amGm}}" hint-placeholder-val="{{false}}"><div class="kc-kvg c1" style="margin-top:12px"><div><span>推荐套餐</span>{{amGt}}</div><div><span>需重新接入</span>客户端换游戏盾 SDK / 封装；转发规则、黑白名单重新配置，顾问协助</div><div><span>两者对比</span><a href="../ProductGame.dc.html#pick" target="_blank" rel="noopener">游戏盾和应用加速怎么选</a></div></div></sc-if>
           <sc-if value="{{amSw}}" hint-placeholder-val="{{false}}"><div class="x30-kv"><span>自动续费</span><button type="button" class="{{amSwC}}" role="switch" aria-checked="{{amSwA}}" aria-label="自动续费" onClick="{{amSwT}}"></button></div></sc-if>
           <sc-if value="{{amNote}}" hint-placeholder-val="{{false}}"><input class="kc-in" aria-label="备注" placeholder="例如 官网 App" value="{{amNv}}" onChange="{{amNc}}"></sc-if>
           <sc-if value="{{amFmt}}" hint-placeholder-val="{{false}}"><div class="x30-fmt"><sc-for list="{{fmts}}" as="f" hint-placeholder-count="4"><button type="button" class="{{f.c}}" onClick="{{f.go}}">{{f.t}}</button></sc-for></div></sc-if>
@@ -981,22 +982,24 @@ class Component extends DCLogic {
     ];
     const ev = (e) => { if (e && e.preventDefault) e.preventDefault(); };
     const A = {
+      '改用游戏盾': ['改用游戏盾 · {n}', '游戏盾和应用加速是两种实例，对接接口也不同，不能直接转换：需要新购游戏盾实例，按游戏盾的 SDK / 封装重新接入，转发规则在游戏盾控制台重新配置，顾问可以协助。游戏盾增加抗 DDoS / TCP CC、真人识别（拦外挂、模拟器），被攻击打死无理由退款。当前应用加速实例照常运行到期。', '去购买游戏盾', 0, '', (n) => { const r = R.find((x) => x[0] === n); const lim = r ? r[5].split('/ ')[1] : '400'; return 'AcctPurchase.dc.html?p=game&v=' + ({ '100': 0, '300': 1, '400': 2 }[lim] ?? 2); }],
       '升级': ['升级 {n}', '可升级到更高版本，增加设备在线数、转发端口和带宽，按剩余天数补差价。', '去升级', 0, '', "AcctPurchase.dc.html"],
       '停止实例': ['停止 {n}？', '停止后客户端无法连接，转发规则和接入配置会保留，计费不会暂停。', '停止实例', 1, '{n} 已停止', '', (n) => ({ stop: Object.assign({}, st.stop || {}, { [n]: 1 }) })],
       '启动实例': ['启动 {n}？', '启动后约 1 分钟恢复转发。', '启动', 0, '{n} 已启动', '', (n) => ({ stop: Object.assign({}, st.stop || {}, { [n]: 0 }) })],
       '过户': ['过户 {n}', '把实例转给其他德迅账号，对方确认接收后生效。', '去过户', 0, '', 'AcctTransfer.dc.html'],
-      '自动续费': ['自动续费 · {n}', '到期前 3 天从账户余额扣款，余额不足会提前发短信。', '保存', 0, '已保存 {n} 的自动续费设置'],
+      '续费方式': ['续费方式 · {n}', '当前：手动续费。续费方式（自动续费 / 手动续费 / 到期不续）在「我的产品」卡片「更多」里统一设置；自动续费在到期前 7 / 3 / 1 天从账户余额扣款。', '去设置', 0, '', 'AcctProducts.dc.html'],
       '修改备注': ['修改 {n} 的备注', '', '保存', 0, '已保存备注']
     };
-    const am = st.am || null; const mo = st.mo || '';
+    const am = st.am || (!st.amH && typeof location !== 'undefined' && location.hash.indexOf('#to-game') === 0 ? { k: '改用游戏盾', n: decodeURIComponent(location.hash.slice(9)) || '应用加速-001' } : null); const mo = st.mo || '';
     const ad = am ? A[am.k] : null; const rnOn = !!st.rnSw; const fmt = st.fmt || 'Nginx';
     const AMX = { amOn: !!am, amT: ad ? ad[0].replace('{n}', am.n) : '', amD: ad ? ad[1] : '', amOkT: ad ? ad[2] : '', amOkC: ad && ad[3] ? 'kc-btn lp-danger' : 'kc-btn pri',
       amSw: !!am && am.k === '自动续费', amSwC: rnOn ? 'kc-sw on' : 'kc-sw', amSwA: rnOn ? 'true' : 'false', amSwT: () => this.setState({ rnSw: !rnOn }),
       amNote: !!am && am.k === '修改备注', amNv: st.amNv || '', amNc: (e) => this.setState({ amNv: e.target.value }),
       amFmt: !!am && am.k === '下载', fmts: ['Nginx', 'Apache', 'IIS', 'Tomcat'].map((t) => ({ t, c: t === fmt ? 'on' : '', go: () => this.setState({ fmt: t }) })),
       amDns: !!am && am.k === '验证信息',
-      amX: (e) => { ev(e); this.setState({ am: null }); },
-      amOk: () => { const t = typeof ad[4] === 'function' ? ad[4]() : ad[4]; if (ad[5]) { location.href = ad[5]; return; } const o = Object.assign({ am: null, ak: t.replace('{n}', am.n) }, (ad[6] && ad[6](am.n)) || {}); this.setState(o); },
+      amGm: !!am && am.k === '改用游戏盾',
+      amX: (e) => { ev(e); this.setState({ am: null, amH: 1 }); },
+      amOk: () => { const t = typeof ad[4] === 'function' ? ad[4]() : ad[4]; if (ad[5]) { location.href = typeof ad[5] === 'function' ? ad[5](am.n) : ad[5]; return; } const o = Object.assign({ am: null, amH: 1, ak: t.replace('{n}', am.n) }, (ad[6] && ad[6](am.n)) || {}); this.setState(o); },
       akOn: !!st.ak, akT: st.ak || '', akX: (e) => { ev(e); this.setState({ ak: '' }); } };
     const MORE = (n, items) => ({ moOn: mo === n, moC: mo === n ? 'x30-mo dd-w on' : 'x30-mo', mo: (e) => { ev(e); this.setState({ mo: mo === n ? '' : n }); }, moX: () => this.setState({ mo: '' }),
       items: items.map((t) => ({ t, go: (e) => { ev(e); this.setState({ mo: '', am: { k: t, n }, amNv: '' }); } })) });
@@ -1010,9 +1013,9 @@ class Component extends DCLogic {
     const SC = { '运行中': 'kc-tag ok', '即将到期': 'kc-tag warn', '已停止': 'kc-tag mut' };
     const fs = st.ddv0 || '全部';
     const rows = R.map((r) => { let s0 = r[3]; if (stop[r[0]] === 1) s0 = '已停止'; if (stop[r[0]] === 0) s0 = '运行中';
-      return Object.assign({ n: r[0], id: r[1], pk: r[2], st: s0, tc: SC[s0], pay: r[4], dev: r[5], bw: r[6], rt: s0 === '已停止' ? '0' : r[7], d1: r[8], d2: r[9], pr: r[10], note: r[11] }, MORE(r[0], [s0 === '已停止' ? '启动实例' : '停止实例', '升级', '自动续费', '过户', '修改备注'])); })
+      return Object.assign({ n: r[0], id: r[1], pk: r[2], st: s0, tc: SC[s0], pay: r[4], dev: r[5], bw: r[6], rt: s0 === '已停止' ? '0' : r[7], d1: r[8], d2: r[9], pr: r[10], note: r[11] }, MORE(r[0], [s0 === '已停止' ? '启动实例' : '停止实例', '升级', '改用游戏盾', '续费方式', '过户', '修改备注'])); })
       .filter((r) => fs === '全部' || r.st === fs);
-    const __R = Object.assign({ nav, rows, total: rows.length }, AMX);
+    const __R = Object.assign({ nav, rows, total: rows.length, amGt: (() => { if (!am) return ''; const r = R.find((x) => x[0] === am.n); const lim = r ? r[5].split('/ ')[1] : '400'; const G = {"100": ["入门级", "200", "799"], "300": ["基础级", "300", "1,399"], "400": ["专业级", "400", "1,999"]}; const g = G[lim] || ['专业级', '400', '1,999']; return g[0] + ' · 在线峰数 ' + g[1] + ' · ¥' + g[2] + ' / 月（按当前上限 ' + lim + ' 台推荐）'; })() }, AMX);
     const __o = st.ddo === undefined ? -1 : st.ddo; const DDX = { ddX: () => this.setState({ ddo: -1 }) };
     [["全部", ["全部", "运行中", "即将到期", "已停止"]]].forEach(([v0, opts], i) => { const v = st['ddv' + i] || v0; const on = __o === i; DDX['ddV' + i] = v; DDX['ddO' + i] = on; DDX['ddC' + i] = on ? 'dd-w on' : 'dd-w';
       DDX['ddT' + i] = () => this.setState({ ddo: on ? -1 : i }); DDX['ddL' + i] = opts.map((t) => ({ t, cls: t === v ? 'on' : '', go: () => this.setState({ ['ddv' + i]: t, ddo: -1 }) })); });

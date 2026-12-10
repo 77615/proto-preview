@@ -895,12 +895,12 @@ class Component extends DCLogic {
 
     const TY = [['产品使用', '配置、接入、功能问题', 'SCDN · shop.example.com'], ['故障报修', '访问异常、服务中断', '服务器租用 · web-prod-01'], ['安全事件', '正在被攻击，紧急', 'DDoS 高防 IP · 高防-002'],
       ['财务问题', '付款、发票、合同', '不关联资源'], ['账号与认证', '登录、认证、成员', '不关联资源']];
-    const __ty = __qs && __qs.get('ty'); const __cp = __qs && __qs.get('copy'); const __od = __qs && (__qs.get('refund') || __qs.get('order') || __cp); const isRf = !!(__qs && __qs.get('refund'));
-    const ty = st.ty || __ty || '产品使用'; const cur0 = TY.find((t) => t[0] === ty);
+    const __ty = __qs && __qs.get('ty'); const __cp = __qs && __qs.get('copy'); const __od = __qs && (__qs.get('refund') || __qs.get('order') || __cp); const isRf = !!(__qs && __qs.get('refund')); const isWd = !!(__qs && __qs.get('wd'));
+    const ty = st.ty || __ty || (isWd ? '财务问题' : '产品使用'); const cur0 = TY.find((t) => t[0] === ty);
     const types = TY.map(([n, s]) => ({ n, s, cls: (n === ty ? 'on' : '') + (n === '安全事件' ? ' r' : ''), go: () => this.setState({ ty: n }) }));
     const urgent = ty === '安全事件'; const done = !!st.done;
 
-    const __R = Object.assign({ nav }, { types, urgent, res: cur0[2], eta: urgent ? '安全事件请同时拨打热线' : '', odOn: !!__od, odId: __od || '', odT: isRf ? '退款申请' : __cp ? '复制自' : '关联订单', odS: __cp ? '已复制原工单的类型、资源和描述，可以修改后提交，新工单会关联原单。' : isRf ? '退款由财务审核，退回账户余额；退款后订单变为「已退款」，服务同时停止。已开发票需先退回或红冲。新购 5 天内全额退，之后按剩余天数退，扣除代金券和已产生用量（5 天为示例值）。' : ty !== '故障报修' ? '已带上订单号，财务会按订单核对到账情况。' : '已带上订单号。订单已付款的事实不会因开通失败改变，款项保留，工程师处理后继续开通或按退款流程退回。', todo: !done, done, submit: () => this.setState({ done: true }), back: () => this.setState({ done: false }) });
+    const __R = Object.assign({ nav }, { types, urgent, res: cur0[2], eta: urgent ? '安全事件请同时拨打热线' : '', odOn: !!__od || isWd, odId: isWd ? '可提现 ¥1,260.00' : __od || '', odT: isWd ? '余额提现' : isRf ? '退款申请' : __cp ? '复制自' : '关联订单', odS: isWd ? '财务审核后退回付款来源：对公转账、多汇和退款来的钱退回付款的对公账户，在线充值的钱退回原支付渠道。代金券和赠送金额不能提现；有待付款或核验中的订单请先处理。' : __cp ? '已复制原工单的类型、资源和描述，可以修改后提交，新工单会关联原单。' : isRf ? '退款由财务审核，退回账户余额；退款后订单变为「已退款」，服务同时停止。已开发票需先退回或红冲。新购 5 天内全额退，之后按剩余天数退，扣除代金券和已产生用量（5 天为示例值）。' : ty !== '故障报修' ? '已带上订单号，财务会按订单核对到账情况。' : '已带上订单号。订单已付款的事实不会因开通失败改变，款项保留，工程师处理后继续开通或按退款流程退回。', todo: !done, done, submit: () => this.setState({ done: true }), back: () => this.setState({ done: false }) });
 
     const __s = this.state || {}; const __o = __s.ddo === undefined ? -1 : __s.ddo; const DDX = { ddX: () => this.setState({ ddo: -1 }) };
 

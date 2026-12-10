@@ -192,10 +192,10 @@
   <div class="kc-body"><input type="checkbox" id="kcf-AcctPurchase" class="kc-fold-ck" aria-label="收起左侧菜单"><aside class="kc-side ctr-side" aria-label="费用中心菜单"><div class="kc-sh"><b>费用中心</b><span>德迅科技 · 余额 ¥1,260.00</span></div><nav class="kc-nv" aria-label="费用中心菜单"><a class="kc-it" href="BillOverview.dc.html"><i class="kc-ic i-grid"></i><span>概览</span></a><a class="kc-it on" href="BillOrders.dc.html" aria-current="page"><i class="kc-ic i-doc"></i><span>订单</span></a><a class="kc-it" href="BillPay.dc.html"><i class="kc-ic i-check"></i><span>付款</span></a><a class="kc-it" href="BillBalance.dc.html"><i class="kc-ic i-chart"></i><span>收支明细</span></a><a class="kc-it" href="BillInvoice.dc.html"><i class="kc-ic i-layers"></i><span>发票</span></a><a class="kc-it" href="BillContract.dc.html"><i class="kc-ic i-policy"></i><span>合同</span></a></nav><div class="kc-foldbar"><label for="kcf-AcctPurchase" class="kc-fold" title="收起菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label></div></aside><label for="kcf-AcctPurchase" class="kc-unfold" title="展开菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label>
     <main data-pg="AcctPurchase" class="kc-main">
       <div class="kc-hd">
-        <div class="kc-hdl"><div><h1 class="kc-h1">选购产品 · {{modeT}}</h1><p class="kc-desc">选好规格和时长后提交订单，付款方式为对公转账，到账核验后开通。</p></div></div>
+        <div class="kc-hdl"><div><h1 class="kc-h1">选购产品 · {{modeT}}</h1><p class="kc-desc">选好规格和时长后提交订单，可用账户余额或对公转账付款，余额扣款成功或转账核验到账后开通。</p></div></div>
         <div class="kc-btns"><sc-if value="{{isG}}" hint-placeholder-val="{{true}}"><div class="fl-seg pu-demo" aria-label="演示状态"><sc-for list="{{modes}}" as="d" hint-placeholder-count="3"><button type="button" class="{{d.cls}}" onClick="{{d.go}}">{{d.n}}</button></sc-for></div></sc-if><a class="kc-btn" href="AcctProducts.dc.html">返回</a></div>
       </div>
-      <sc-if value="{{isS}}" hint-placeholder-val="{{false}}"><div class="ac-al i"><i>!</i><span>{{sTip}}</span></div></sc-if><sc-if value="{{isG}}" hint-placeholder-val="{{true}}"><div class="ac-al i"><i>!</i><span>德迅安全卫士每个账号免费 3 台，当前已用 {{used}}；超出按台购买，只数台数，不绑定 IP 和设备。德迅云服务器随服务器赠送，不占授权。下单前需完成个人实名认证，对公转账付款，核验到账后生效</span></div></sc-if>
+      <sc-if value="{{isS}}" hint-placeholder-val="{{false}}"><div class="ac-al i"><i>!</i><span>{{sTip}}</span></div></sc-if><sc-if value="{{isG}}" hint-placeholder-val="{{true}}"><div class="ac-al i"><i>!</i><span>德迅安全卫士每个账号免费 3 台，当前已用 {{used}}；超出按台购买，只数台数，不绑定 IP 和设备。德迅云服务器随服务器赠送，不占授权。下单前需完成个人实名认证，用账户余额或对公转账付款，付款成功后生效</span></div></sc-if>
       <sc-if value="{{hasAl}}" hint-placeholder-val="{{false}}"><div class="{{alC}}"><i>!</i><span>{{alT}}</span><a class="kc-btn sm" href="{{alHref}}">{{alBtn}}</a></div></sc-if>
       <div class="by31-pk"><span class="kc-sub">演示产品</span><div class="fl-seg pu-demo" aria-label="演示产品"><sc-for list="{{prods}}" as="d" hint-placeholder-count="10"><button type="button" class="{{d.cls}}" onClick="{{d.go}}">{{d.n}}</button></sc-for></div><span class="kc-sub">服务器：<a href="../ServerBuy.dc.html">租用</a> · <a href="../CloudBuy.dc.html">弹性云 / 裸金属</a>（官网直达购买页）</span></div>
       <section class="kc-card">
@@ -214,7 +214,7 @@
       </section>
       <section class="kc-card" style="margin-top:16px">
         <div class="kc-ch"><h2><i class="fi-i fi-wallet"></i>付款与票据</h2></div>
-        <div class="fl-row"><span>付款方式</span><div><b style="font-weight:500">对公转账</b><p class="kc-hint">{{openH}}</p></div></div>
+        <div class="fl-row"><span>付款方式</span><div><sc-if value="{{payShow}}" hint-placeholder-val="{{true}}"><div class="fl-seg kc-rbtn"><sc-for list="{{pays}}" as="d" hint-placeholder-count="2"><button type="button" class="{{d.cls}}" onClick="{{d.go}}">{{d.n}}</button></sc-for></div></sc-if><p class="kc-hint"><sc-if value="{{payBal}}" hint-placeholder-val="{{true}}">{{payBH}}<sc-if value="{{payLow}}" hint-placeholder-val="{{false}}"> <a href="BillRecharge.dc.html">去充值</a></sc-if></sc-if><sc-if value="{{payTr}}" hint-placeholder-val="{{false}}">{{openH}}</sc-if></p></div></div>
         <div class="fl-row"><span>合同</span><div><div class="fl-seg kc-rck"><sc-for list="{{cons}}" as="d" hint-placeholder-count="2"><button type="button" class="{{d.cls}}" onClick="{{d.go}}">{{d.n}}</button></sc-for></div></div></div>
         <div class="fl-row"><span>发票</span><div>付款完成后在「发票管理」申请，抬头默认 <b style="font-weight:500">浙江德迅科技有限公司</b></div></div>
       </section>
@@ -965,22 +965,26 @@ class Component extends DCLogic {
     /* /by31-x */
     const sRows = [ROW([{ t: SPk[0], s: '新购' }, { t: tier[0], s: sExtra || tier[1] }, sdn, { t: '开通日起 ' + sdn, s: '核验到账后开通', sc: '' }, { t: nego ? NG : money(tier[2]).replace('.00', '') + ' ' + SPk[3], c: 'ac-n m', td: 'num' }, { t: nego ? NG : money(sTot), c: 'ac-n', td: 'num' }], [])];
     const OPEN = { ddos: ['实例出现在 DDoS 高防 IP 实例列表，状态「待接入」，配置转发规则、把业务解析到高防 IP 后开始防护', 'DdosInstances.dc.html'], game: ['实例出现在游戏盾「应用接入」，状态「待接入」，接入 SDK 或配置转发后开始防护', 'GameAccess.dc.html'], ssl: ['证书出现在「我的产品」，状态「待提交资料」，完成域名验证后签发（通常 10 分钟到 1 个工作日）', 'AcctProducts.dc.html'], vss: ['在漏洞扫描控制台添加扫描目标，按套餐次数发起扫描', ''], eye: ['在德迅云眼控制台添加监测资产，按套餐开始监测', ''], acc: ['实例出现在应用加速实例列表，配置转发规则或接入 SDK 后生效', ''], djbh: ['专家 1 个工作日内联系你确认定级和配套产品，配套产品逐项开通', ''], light: ['系统自动部署所选游戏服务端，开通后在服务器控制台查看连接地址', ''], scdn: ['', ''] }[pk] || ['', ''];
+    /* p69 */ const BAL = 1260; const pAmt = isS && !nego ? sTot : 0; const pLow = pAmt > BAL; const payM = (!nego && st.payM) || (pLow || nego ? '对公转账' : '账户余额');
+    const PAYS = nego ? [] : ['账户余额', '对公转账'].map((n) => ({ n, cls: n === payM ? 'on' : '', go: () => this.setState({ payM: n }) }));
+    const payBH = pLow ? '可用余额 ¥1,260.00，还差 ' + money(pAmt - BAL) + '。充值 ' + Math.ceil(pAmt - BAL) + ' 元后用余额支付，或改用对公转账' : '提交后从账户余额扣款' + (pAmt ? ' ' + money(pAmt) : '') + '，扣款成功即' + (isS ? '开通' : '生效') + '，不用等核验；可用余额 ¥1,260.00'; /* /p69 */
     const __R = Object.assign({ nav }, {
+      pays: PAYS, payShow: !nego, payBal: payM === '账户余额', payTr: payM !== '账户余额', payLow: payM === '账户余额' && pLow, payBH,
       durs, modes, isNew, notNew: !isNew, isGrace, qty, hosts: base + qty, used: mode === 'new' ? '3 / 3' : isLap ? '3 / 3（另有 54 台已停止检测）' : '57 / 57',
       modeT: isS ? SPk[0] : isLap ? '重新购买' : isNew ? '新购' : isGrace ? '宽限期内' : '扩容',
       modeB: isLap ? '重新购买授权' : isNew ? '新购授权' : '扩容 · 并入现有授权',
-      modeH: isLap ? '原授权已过宽限期，重新购买的授权从到账日起算，和原授权无关' : isNew ? '账号还没有已购授权，选择台数和服务期限' : isNear ? '现有 54 台，2026-12-10 到期（剩 17 天）' : isPend ? '现有 54 台，2027-01-26 到期（剩 64 天）' : isAdd ? '现有 54 台，2027-01-26 到期（剩 64 天）。扩容的台数跟随这个到期日，按剩余天数折算价格（以核验到账日计算，这里按今天预估）；剩余不足 30 天时请先续费' : '现有 54 台已到期，处于宽限期',
+      modeH: isLap ? '原授权已过宽限期，重新购买的授权从到账日起算，和原授权无关' : isNew ? '账号还没有已购授权，选择台数和服务期限' : isNear ? '现有 54 台，2026-12-10 到期（剩 17 天）' : isPend ? '现有 54 台，2027-01-26 到期（剩 64 天）' : isAdd ? '现有 54 台，2027-01-26 到期（剩 64 天）。扩容的台数跟随这个到期日，按剩余天数折算价格（以核验到账日计算，这里按今天预估；多付的部分退回账户余额）；剩余不足 30 天时请先续费' : '现有 54 台已到期，处于宽限期',
       termTxt: isGrace ? '宽限期内不能扩容，请先续费' : isNear ? '剩余不足 30 天，不能扩容' : '跟随现有授权，到期 2027-01-26（折算 64 天）',
       hasAl: !!AL, alC: AL ? AL[0] : '', alT: AL ? AL[1] : '', alBtn: AL ? AL[2] : '', alHref: AL ? AL[3] : '#',
       qtyTip: isLap ? '购买后共 ' + (3 + qty) + ' 台（含免费 3 台）；到账后恢复 ' + Math.min(qty, 54) + ' 台被停主机' + (qty < 54 ? '，其余 ' + (54 - qty) + ' 台仍停止检测' : '') : '购买后共 ' + (base + qty) + ' 台（含免费 3 台）',
-      subTxt: nego ? (pk === 'light' ? '咨询开服' : '咨询专家') : isS ? '提交订单' : isPend ? '去付款' : '提交订单', subHref: nego ? '../Contact.dc.html' : 'BillPayment.dc.html',
+      subTxt: nego ? (pk === 'light' ? '咨询开服' : '咨询专家') : isS ? '提交订单' : isPend ? '去付款' : '提交订单', subHref: nego ? '../Contact.dc.html' : payM === '账户余额' && !pLow && !isPend ? 'BillOrders.dc.html' : payM === '账户余额' && pLow ? 'BillRecharge.dc.html' : 'BillPayment.dc.html',
       rows: isS ? sRows : rows, cons, stepCls: blocked ? 'pu-step dis' : 'pu-step', niCls: blocked ? 'kc-ni kc-ni-dis' : 'kc-ni',
       prods, isS, isG, specs, sdurs, sQty, sStepCls: nego || pk === 'djbh' ? 'pu-step dis' : 'pu-step', sNiCls: nego || pk === 'djbh' ? 'kc-ni kc-ni-dis' : 'kc-ni',
       sDec: () => this.setState({ sq: Math.max(1, sQty - 1) }), sInc: () => this.setState({ sq: Math.min(20, sQty + 1) }), sSet: (e) => { const v = parseInt(String(e.target.value).replace(/\D/g, ''), 10); if (!isNaN(v)) this.setState({ sq: Math.min(20, Math.max(1, v)) }); },
       sQtyU: pk === 'ssl' ? '张' : pk === 'light' ? '台' : '个', qtyL: pk === 'ssl' ? '购买张数' : pk === 'eye' ? '监测数量' : pk === 'light' ? '购买台数' : '购买数量', sQtyTip: pk === 'light' ? '规格和价格待定，上线后以这里为准；现在可以先咨询开服' : nego ? '该规格没有公开价格，请咨询专家定制' : pk === 'djbh' ? '每套方案对应一个等保对象，多个系统请分别下单' : pk === 'eye' ? '按监测资产个数计费，每个 ' + money(tier[2]).replace('.00', '') + '/月' : '每个' + (pk === 'ssl' ? '证书' : '实例') + '单独计费、单独到期',
       specH: pk === 'light' ? '按同时在线人数选择档位；CPU、内存、带宽待定' : pk === 'scdn' ? 'SCDN 没有公开套餐，提交后由专家按域名数、带宽和防护需求报价' : pk === 'djbh' ? '套餐价已含下面勾选的配套产品；增减产品后由专家确认最终报价' : nego ? '没有公开价格，提交后由专家联系你，按方案报价' : '来自官网规格选择，可以在同一产品内更换规格；升配在实例上操作',
       durH: pk === 'djbh' ? '等保套餐按年购买' : pk === 'ssl' ? '证书按年签发，到期前 30 天提醒重新签发' : '到期前 30 / 7 / 1 天提醒；到期后保留 7 天，服务降级，续费核验到账后恢复',
-      sTip: nego ? SPk[0] + '：' + (pk === 'light' ? '规格和价格还没有定，先选模板和档位，提交后客服联系你开服' : '没有公开价格，提交后由专家联系你报价') : SPk[0] + '：下单前需完成个人实名认证，对公转账付款，核验到账后开通。开通后' + OPEN[0],
+      sTip: nego ? SPk[0] + '：' + (pk === 'light' ? '规格和价格还没有定，先选模板和档位，提交后客服联系你开服' : '没有公开价格，提交后由专家联系你报价') : SPk[0] + '：下单前需完成个人实名认证，用账户余额或对公转账付款，付款成功后开通。开通后' + OPEN[0],
       prodN: isS ? SPk[0] : '德迅安全卫士 · 主机授权',
       prodH: '按规格购买，规格从官网产品页带过来。服务器租用、弹性云和裸金属请在官网直达购买页选配置',
       openH: isS && nego ? '先由专家确认方案和价格，确认后生成订单，再对公转账付款' : isS ? '提交后在付款页查看收款账户；核验到账后开通，订单状态变为「开通中」，开通失败会提示提交工单' : '提交后在付款页查看收款账户；财务核验到账后自动开通',

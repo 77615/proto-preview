@@ -2388,3 +2388,16 @@ td .kc-ni{width:100%;min-width:96px}
 /* emil1209 面包屑：路径完整显示，搜索框先收缩 */
 .kc-top .kc-crumb{flex-shrink:0}
 .kc-top .tp-sw{min-width:160px}
+
+/* nb1209 轻提示栏 kc-nb：层级不高的提醒、建议用一行，不用 ac-al 提示框（2026-12-09，#69） */
+.kc-nb{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;margin-bottom:16px;background:#fff;border:1px solid #e6e9ef;font-size:12px;color:var(--kc-text-2,rgba(0,0,0,.7));white-space:nowrap;overflow:hidden}
+.kc-nb .kc-nb-i{display:inline-flex;flex:none;color:var(--kc-primary,#1664ff)}
+.kc-nb .kc-nb-k{flex:none;padding:0 6px;line-height:20px;background:#e8f3ff;color:var(--kc-primary,#1664ff)}
+.kc-nb .kc-nb-t{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.kc-nb > a{flex:none;margin-left:auto;color:var(--kc-primary,#1664ff);text-decoration:none}
+.kc-nb > a:hover{text-decoration:underline}
+.kc-kvg.c1{grid-template-columns:minmax(0,1fr);gap:10px}
+.kc-kvg.c1 > div{display:flex;gap:8px;align-items:baseline;line-height:20px}
+.kc-kvg.c1 > div > span:first-child{flex:none;width:72px}
+.kc-kvg.c1 > div > span + span{width:auto;flex:1;min-width:0;color:inherit}
+/* /nb1209 */

@@ -957,10 +957,13 @@ class Component extends DCLogic {
     if (/^(显示真实 IP|自动更新)$/.test(t)) { var tg = el.classList.toggle('on'); toast(el, (tg ? '已开启' : '已关闭') + t.replace('显示', '')); return; }
     // 菜单
     if (t === '更多' && pre('AcctProducts')) {
-      var pn = ((el.closest('li') || el).querySelector('.pc-nm b') || {}).textContent || '该产品'; var nr = el.getAttribute('data-nr') === '1';
-      menu(el, [[nr ? '撤销到期不续' : '到期不续', function () {
+      var pn = ((el.closest('li') || el).querySelector('.pc-nm b') || {}).textContent || '该产品'; var nr = el.getAttribute('data-nr') === '1'; var ar = el.getAttribute('data-ar') === '1';
+      menu(el, [[ar ? '关闭自动续费' : '开启自动续费', function () {
+        if (ar) { el.setAttribute('data-ar', '0'); toast(el, '已关闭自动续费，' + pn + ' 改为手动续费'); return; }
+        confirmBox(el, pn + ' 开启自动续费？', '到期前 7 / 3 / 1 天各从账户余额扣一次续费款，扣成功就续上；余额不足只发通知，不生成待付款订单。' + (nr ? '开启后会撤销「到期不续」。' : '') + (pn === '德迅安全卫士' ? '按当前已购台数续费。' : ''), '开启', false, function () { el.setAttribute('data-ar', '1'); el.setAttribute('data-nr', '0'); toast(el, '已开启自动续费，可在「更多」里关闭'); });
+      }], [nr ? '撤销到期不续' : '到期不续', function () {
         if (nr) { el.setAttribute('data-nr', '0'); toast(el, '已撤销，' + pn + ' 恢复续费提醒'); return; }
-        confirmBox(el, pn + ' 到期不续？', '打开后不再发续费提醒，到期后进入保留期，保留期结束释放资源；到期前随时可以撤销。只改续费意向，不生成订单。' + (pn === '德迅安全卫士' ? '德迅安全卫士授权到期不续，宽限期后已购授权绑定的主机停止检测；只想少买几台的话，续费时减少台数即可。' : '不支持降配：想换小规格，到期后再买新规格。'), '确定', false, function () { el.setAttribute('data-nr', '1'); toast(el, '已设为到期不续，可在「更多」里撤销'); });
+        confirmBox(el, pn + ' 到期不续？', '打开后不再发续费提醒，到期后进入保留期，保留期结束释放资源；到期前随时可以撤销。只改续费意向，不生成订单。' + (ar ? '会同时关闭自动续费。' : '') + (pn === '德迅安全卫士' ? '德迅安全卫士授权到期不续，宽限期后已购授权绑定的主机停止检测；只想少买几台的话，续费时减少台数即可。' : '不支持降配：想换小规格，到期后再买新规格。'), '确定', false, function () { el.setAttribute('data-nr', '1'); el.setAttribute('data-ar', '0'); toast(el, '已设为到期不续，可在「更多」里撤销'); });
       }], ['操作记录', function () { go(el, 'Notifications.dc.html'); }]]); return;
     }
     if (t === '更多') {
@@ -1094,8 +1097,8 @@ class Component extends DCLogic {
         [['查看攻击', ATK, 1], ['续费', BUY]], DDOS, [['实例', '4 个'], ['保底防护', '100 Gbps']], [['攻击峰值 86 Gbps，清洗中', '今天 10:24'], ['高防-002 开始被攻击，已自动清洗', '今天 10:06'], ['高防-001 续费成功', '10-27']]],
       ['host', '德迅安全卫士', '免费 3 台 + 已购 54 台', '主机安全', '已购的 54 台授权 11-01 到期，宽限至 11-08，宽限期内只能续费；11-08 后已购授权绑定的主机停止检测。授权 57 台已用满，app-07 待绑定；另有 7 台德迅云服务器随服务器赠送。', '宽限期', 'err', '11-01 到期 · 宽限至 11-08', 'r', ['57 / 57 台', 100, 'r'],
         [['续费', BUY, 1]], HOST, [['授权', '57 台'], ['已用', '57 台']], [['app-07 装好客户端，待绑定', '11-03'], ['已购授权到期，进入宽限期', '11-01']]],
-      ['game', '游戏盾', '专业版 · 2,000 并发', '云安全', '并发已用 85%，晚高峰可能超过上限，超出部分会被限流。', '接近上限', 'warn', '2027-01-12 到期 · 剩 77 天', '', ['1,700 / 2,000 并发', 85, 'o'],
-        [['升级', BUY, 1], ['续费', BUY]], GAME, [['并发上限', '2,000'], ['当前并发', '1,700']], [['并发峰值 1,700', '昨天 21:52'], ['并发超过 80%', '昨天 21:40']]],
+      ['game', '游戏盾', '尊享级 · 1 万并发', '云安全', '并发已用 85%，晚高峰可能超过上限，超出部分会被限流。', '接近上限', 'warn', '2027-01-12 到期 · 剩 77 天', '', ['8,500 / 10,000 并发', 85, 'o'],
+        [['升级', BUY, 1], ['续费', BUY]], GAME, [['并发上限', '10,000'], ['当前并发', '8,500']], [['并发峰值 8,500', '昨天 21:00'], ['并发超过 80%', '昨天 21:40']]],
       ['ssl', 'SSL 证书', 'DV × 3 张', '云安全', 'www.example.com 的证书 8 天后到期，到期后浏览器会提示网站不安全。', '即将到期', 'warn', '最早 11-04 到期 · 剩 8 天', 'o', null,
         [['续费', BUY, 1]], 'SslCerts.dc.html', [['证书', '3 张']], [['到期提醒已发送', '10-27'], ['m.example.com 证书签发', '09-12']]],
       ['idc', '服务器租用', '独享型 · 3 台', 'IDC 服务', '3 台服务器运行中，最早一台 24 天后到期。', '即将到期', 'warn', '最早 11-20 到期 · 剩 24 天', 'o', null,
@@ -1166,7 +1169,7 @@ class Component extends DCLogic {
     const R = [
       ['云安全', [{ t: 'SCDN', a: 'Main.dc.html' }, '企业版 · 10 域名', { t: '6 / 10 域名' }, { t: '2027-03-18', s: '剩 142 天' }, { t: '运行中', tag: 'ok' }], [['进入控制台', 'Main.dc.html'], ['续费', 'BillConfirm.dc.html']], ''],
       ['云安全', [{ t: 'DDoS 高防 IP', a: 'DdosInstances.dc.html' }, '4 个实例', '—', { t: '2026-11-09', s: '最早一个剩 13 天', sc: 'o' }, { t: '攻击中', tag: 'err' }], [['进入控制台', 'DdosInstances.dc.html'], ['续费', 'BillConfirm.dc.html']], 'att exp'],
-      ['云安全', [{ t: '游戏盾', a: 'GameAccess.dc.html' }, '专业版 · 2,000 并发', { t: '1,700 / 2,000', c: 'o', s: '已用 85%', sc: 'o' }, { t: '2027-01-12', s: '剩 77 天' }, { t: '接近上限', tag: 'warn' }], [['进入控制台', 'GameAccess.dc.html'], ['升级', 'BillConfirm.dc.html']], 'att'],
+      ['云安全', [{ t: '游戏盾', a: 'GameAccess.dc.html' }, '尊享级 · 1 万并发', { t: '8,500 / 10,000', c: 'o', s: '已用 85%', sc: 'o' }, { t: '2027-01-12', s: '剩 77 天' }, { t: '接近上限', tag: 'warn' }], [['进入控制台', 'GameAccess.dc.html'], ['升级', 'BillConfirm.dc.html']], 'att'],
       ['主机安全', [{ t: '德迅安全卫士', a: 'SecHome.dc.html' }, '免费 3 + 已购 54 台', { t: '57 / 57 台', c: 'o', s: '已用满', sc: 'o' }, { t: '2026-10-25', s: '已到期，保留至 11-08', sc: 'r' }, { t: '已到期 · 保留中', tag: 'err' }], [['进入控制台', 'SecHome.dc.html'], ['续费', 'BillConfirm.dc.html']], 'att exp'],
       ['安全运营', [{ t: '德迅云眼', a: 'EyeRisk.dc.html' }, '标准版 · 20 资产', '12 / 20 资产', { t: '2027-05-02', s: '剩 187 天' }, { t: '运行中', tag: 'ok' }], [['进入控制台', 'EyeRisk.dc.html'], ['续费', 'BillConfirm.dc.html']], ''],
       ['云安全', [{ t: 'SSL 证书', a: 'SslCerts.dc.html' }, 'DV × 3 张', '3 张', { t: '2026-11-04', s: '最早一张剩 8 天', sc: 'o' }, { t: '即将到期', tag: 'warn' }], [['进入控制台', 'SslCerts.dc.html'], ['续费', 'BillConfirm.dc.html']], 'att exp'],
