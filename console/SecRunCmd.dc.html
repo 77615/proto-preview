@@ -2065,7 +2065,7 @@ class Component extends DCLogic {
     const st = this.state || {}; const S = (o) => this.setState(o);
     const ev = (f) => (e) => { if (e && e.preventDefault) e.preventDefault(); if (e && e.stopPropagation) e.stopPropagation(); f(); };
     const toast = (t, k) => { S({ shT: { t, c: 'sh-ti ' + (k || 'ok') } }); clearTimeout(this.__shTo); this.__shTo = setTimeout(() => this.setState({ shT: null }), 2400); };
-    const navT = (n) => ev(() => toast('跳转到「' + n + '」页', 'info'));
+    const navT = (n) => { /* lk1215 */ const P = { '告警中心': ['SecEvents', {}], '资产管理': ['SecHosts', {}], '通知设置': ['SecNotify', {}], '处置记录': ['SecEvents', { '状态': '全部' }] }; return P[n] ? this._sd().GO(P[n][0], P[n][1]) : ev(() => toast('跳转到「' + n + '」页', 'info')); };
     const H = (rows) => rows.map(([a, b, c, cc, o, go]) => ({ a, b, c: Array.isArray(c) ? c[0] : c, x: Array.isArray(c) ? c[1] : '', cc: cc || '', o: o || '', go: go ? ev(go) : undefined }));
     const openDw = (k) => S({ shDw: k, shMd: '', shDc: 0 });
     const openMd = (k) => S({ shMd: k, shDw: '', shCp: 0 });
@@ -2073,12 +2073,12 @@ class Component extends DCLogic {
     const done = (i, msg) => () => { S({ pd: Object.assign({}, this.state.pd || {}, { [i]: 1 }), shMd: '' }); toast(msg); };
     const HOST = {
       '正常': ['共 57 台，以下为最近检测的 5 台。', [['web-prod-02', '10.0.1.12', '持续检测中', 'kc-tag ok'], ['web-prod-03', '10.0.1.13', '持续检测中', 'kc-tag ok'], ['api-01', '10.0.2.21', '持续检测中', 'kc-tag ok'], ['cache-01', '10.0.3.31', '持续检测中', 'kc-tag ok'], ['db-01', '10.0.4.41', '持续检测中', 'kc-tag ok']]],
-      '有风险': ['', [['web-prod-01', '10.0.1.11', ['高危', '3 项'], 'kc-tag err', '查看风险', () => toast('跳转到「web-prod-01」主机详情', 'info')], ['app-03', '10.0.2.23', '高危端口开放', 'kc-tag warn', '查看风险', () => toast('跳转到「app-03」主机详情', 'info')]]],
-      '未受保护': ['共 6 台，按原因处理：能装的直接装，离线先排查，待绑定的到授权管理绑定。', [['web-new-03', '203.0.113.21', '未安装', 'kc-tag warn', '一键安装', () => openMd('install')], ['backup-02', '203.0.**.40', '已卸载', 'kc-tag warn', '重新安装', () => openMd('install')], ['web-new-04', '203.0.113.22', '部署失败', 'kc-tag warn', '重试安装', () => openMd('install')], ['cache-03', '10.0.3.33', '离线', 'kc-tag mut', '排查', () => toast('已发起连通性检测，约 1 分钟出结果', 'info')], ['app-06', '10.0.2.26', '检测过期', 'kc-tag warn', '立即检测', () => toast('已下发检测任务', 'info')], ['app-07', '10.0.2.27', '待绑定', 'kc-tag warn', '绑定授权', () => toast('跳转到「授权管理」：有可用授权后勾选 app-07 绑定', 'info')]]],
+      '有风险': ['', [['web-prod-01', '10.0.1.11', ['高危', '3 项'], 'kc-tag err', '查看风险', () => this._sd().GO('SecHostDetail', {}, 'web-prod-01')()], ['app-03', '10.0.2.23', '高危端口开放', 'kc-tag warn', '查看风险', () => this._sd().GO('SecHostDetail', {}, 'app-03')()]]],
+      '未受保护': ['共 6 台，按原因处理：能装的直接装，离线先排查，待绑定的到授权管理绑定。', [['web-new-03', '203.0.113.21', '未安装', 'kc-tag warn', '一键安装', () => openMd('install')], ['backup-02', '203.0.**.40', '已卸载', 'kc-tag warn', '重新安装', () => openMd('install')], ['web-new-04', '203.0.113.22', '部署失败', 'kc-tag warn', '重试安装', () => openMd('install')], ['cache-03', '10.0.3.33', '离线', 'kc-tag mut', '排查', () => toast('已发起连通性检测，约 1 分钟出结果', 'info')], ['app-06', '10.0.2.26', '检测过期', 'kc-tag warn', '立即检测', () => toast('已下发检测任务', 'info')], ['app-07', '10.0.2.27', '待绑定', 'kc-tag warn', '绑定授权', () => this._sd().GO('SecLicense', {})()]]],
       '接入中': ['新接入主机首次检测约需 10 分钟。', [['db-new-01', '10.0.4.61', '首次检测中', 'kc-tag info'], ['db-new-02', '10.0.4.62', '首次检测中', 'kc-tag info']]],
       '已停机': ['停机期间不检测，开机后自动恢复。', [['test-07', '10.0.9.17', ['已停机', '3 天'], 'kc-tag mut']]],
       '离线': ['', [['test-07', '10.0.9.17', ['已停机', '3 天'], 'kc-tag mut']]],
-      'Agent 异常': ['', [['backup-02', '10.0.5.52', '客户端已卸载', 'kc-tag warn', '重新安装', () => openMd('install')], ['cache-02', '10.0.3.32', ['心跳超时', '12 分钟'], 'kc-tag warn', '排查', () => toast('跳转到「cache-02」主机详情', 'info')], ['app-05', '10.0.2.25', ['版本过旧', 'V4.1'], 'kc-tag warn', '升级', () => toast('已下发升级任务')]]],
+      'Agent 异常': ['', [['backup-02', '10.0.5.52', '客户端已卸载', 'kc-tag warn', '重新安装', () => openMd('install')], ['cache-02', '10.0.3.32', ['心跳超时', '12 分钟'], 'kc-tag warn', '排查', () => this._sd().GO('SecHostDetail', {}, 'cache-02')()], ['app-05', '10.0.2.25', ['版本过旧', 'V4.1'], 'kc-tag warn', '升级', () => toast('已下发升级任务')]]],
       '策略未生效': ['新接入主机首次下发策略约需 5 分钟。', [['db-new-01', '10.0.4.61', '策略下发中', 'kc-tag info'], ['db-new-02', '10.0.4.62', '策略下发中', 'kc-tag info']]],
       '未覆盖': ['', [['backup-02', '10.0.5.52', '客户端已卸载', 'kc-tag warn', '重新安装', () => openMd('install')], ['test-07', '10.0.9.17', '已停机', 'kc-tag mut'], ['db-new-01', '10.0.4.61', '接入中', 'kc-tag info'], ['db-new-02', '10.0.4.62', '接入中', 'kc-tag info']]]
     };
@@ -2089,7 +2089,7 @@ class Component extends DCLogic {
     const DW = {
       score: { t: '评分详情', p: '安全评分 = 100 − 扣分。修复后下次检测时更新评分。', h: ['扣分项', '主机', '扣分', '操作'],
         r: H([['OpenSSH 远程代码执行漏洞', 'web-prod-01', '−6', 'sh-red', '去修复', () => openDw('vuln')], ['异常登录', 'web-prod-01', '−4', 'sh-red', 'AI 研判', () => openDw('judge')], ['弱口令（3 个账号）', 'web-prod-01', '−3', 'sh-red', '处理', () => openMd('retry')],
-          ['基线不合规 5 项', '2 台', '−2', 'sh-red', '查看', () => toast('跳转到「基线检查」页', 'info')], ['客户端已卸载', 'backup-02', '−2', 'sh-red', '重新安装', () => openMd('install')], ['高危端口开放', 'app-03', '−1', 'sh-red', '查看', () => toast('跳转到「网络防火墙」页', 'info')]]), lk: '', lkGo: undefined },
+          ['基线不合规 5 项', '2 台', '−2', 'sh-red', '查看', () => this._sd().GO('SecBaseline', {})()], ['客户端已卸载', 'backup-02', '−2', 'sh-red', '重新安装', () => openMd('install')], ['高危端口开放', 'app-03', '−1', 'sh-red', '查看', () => this._sd().GO('SecNetGuard', {})()]]), lk: '', lkGo: undefined },
       ai: { t: 'AI 分析详情', p: '基于近 24 小时的告警、日志和资产信息生成，结论供参考，处置前请确认。', h: ['事件', '研判结论', '可信度', '操作'],
         r: H([['异常登录', '疑似撞库成功，来源 IP 近 1 小时尝试 312 次', '高', 'kc-tag err', '封禁 IP', () => toast('已封禁 198.51.xx.xx，24 小时后自动解封')], ['OpenSSH 漏洞', '端口对公网开放，可被远程利用', '高', 'kc-tag err', '去修复', () => openMd('fix')], ['客户端已卸载', '10-29 由 root 手动卸载', '中', 'kc-tag warn', '重新安装', () => openMd('install')]]), lk: '', lkGo: undefined },
       judge: { t: 'AI 研判 · 异常登录', p: 'web-prod-01 在 10:12 被 198.51.xx.xx（荷兰）以 root 登录，此前 1 小时该 IP 尝试登录 312 次。', h: ['证据', '内容', '判断', '操作'],
@@ -2113,7 +2113,8 @@ class Component extends DCLogic {
     ['防勒索', '网页防篡改'].forEach((n) => { MD['plug:' + n] = { t: '安装' + n + '插件？', p: '将为 64 台受保护主机安装，安装时不重启服务器，约需 3 分钟。安装后在「防护能力」中默认开启。', ok: '安装',
       run: () => { S({ shMd: '', plug: Object.assign({}, this.state.plug || {}, { [n]: 'ing' }) }); setTimeout(() => { this.setState({ plug: Object.assign({}, this.state.plug || {}, { [n]: 'ok' }) }); toast(n + '插件已安装'); }, 1800); } }; });
     const dk = st.shDw || '', mk = st.shMd || '';
-    const dw = dk.indexOf('host:') === 0 ? hostDw(dk.slice(5)) : dk.indexOf('rec:') === 0 ? recDw(dk.slice(4)) : DW[dk] || { t: '', p: '', h: [], r: [], lk: '' };
+    const scoreDw = (lv) => { /* lk1215 */ const { RK: RK2, PEND: PD2, GO: GO2 } = this._sd(); const DD = (r) => (r.lv === '高危' ? (r.ty === '漏洞' ? 5 : 4) : r.lv === '中危' ? 1 : 0.6); const L = RK2.filter((r) => !r.ext && PD2.indexOf(r.st) >= 0 && r.lv === lv); return { t: '扣分明细 · ' + lv, p: lv + ' ' + L.length + ' 项，共扣 ' + (Math.round(L.reduce((n, r) => n + DD(r), 0) * 10) / 10) + ' 分。', h: ['扣分项', '主机', '扣分', '操作'], r: H(L.map((r) => [r.n, r.as, '−' + DD(r), 'sh-red', '查看', () => GO2('SecRiskDetail', {}, r.id)()])), lk: '', lkGo: undefined }; };
+    const dw = dk.indexOf('score:') === 0 ? scoreDw(dk.slice(6)) : dk.indexOf('host:') === 0 ? hostDw(dk.slice(5)) : dk.indexOf('rec:') === 0 ? recDw(dk.slice(4)) : DW[dk] || { t: '', p: '', h: [], r: [], lk: '' };
     dw.h = (dw.h || []).map((t) => ({ t })); dw.more = dw.more || ''; ['p', 'desc', 'code', 'fix', 'tT', 'pb', 'lk'].forEach((k) => { dw[k] = dw[k] || ''; }); dw.kv = dw.kv || []; dw.hasKv = !!dw.kv.length;
     const HM = [['已人工处理', '已经完成人工排查并处理时选择，告警标记为已处理。'], ['加入白名单', '同一主机、同一来源的告警以后不再提醒，可在「告警白名单」中撤销。'], ['端上处理', '由客户端在主机上终止可疑进程并隔离文件，无需登录服务器。']];
     const hm = st.hdM || '端上处理', ht = st.hdT || '真实入侵', hk = st.hdK || { 0: 1, 1: 1 };
@@ -2122,7 +2123,7 @@ class Component extends DCLogic {
     const md = MD[mk] || { t: '', p: '', ok: '', code: '' };
     Object.assign(sx, {
       go: { report: navT('安全报告'), install: ev(() => openMd('install')), score: ev(() => openDw('score')), ai: ev(() => openDw('ai')), allPri: navT('告警中心'), allAl: navT('告警中心'), rec: ev(() => openDw('rec:')), assets: navT('资产管理'), notify: navT('通知设置') },
-      nbGo: (st.ni || 0) === 0 ? ev(() => openMd('scanOne')) : (st.ni || 0) === 2 ? navT('产品动态') : undefined,
+      nbGo: (st.ni || 0) === 1 ? ev(() => openMd('scanOne')) : (st.ni || 0) === 2 ? navT('产品动态') : undefined,
       scan: () => { if (st.scan === 'ing') return; openMd('scanAll'); },
       refresh: () => { if (st.rf === 'ing') return; S({ rf: 'ing' }); setTimeout(() => { this.setState({ rf: 'ok' }); toast('数据已更新'); }, 900); },
       rfC: st.rf === 'ing' ? 'sh-rf spin' : 'sh-rf',
@@ -2268,12 +2269,12 @@ class Component extends DCLogic {
       { desc: (TXT[id] || [])[0] || n + '，详细信息见处置记录。', fix: (TXT[id] || [])[1] || '', kv: ((TXT[id] || [])[2] || []).map(([k, v]) => ({ k, v })) }));
     const LVC = { '高危': 'kc-lv3 r', '未受保护': 'kc-lv3 o', '中危': 'kc-lv3 y', '低危': 'kc-lv3 b' };
     const PEND = ['待处理', '处置中', '处置失败'];
-    const GO = (p, f, x) => (e) => { if (e && e.preventDefault) e.preventDefault(); if (e && e.stopPropagation) e.stopPropagation(); /* split160 */ if (p === 'SecRisks') { const t0 = (f || {})['类型'], s0 = (f || {})['检测项']; if (t0 === '漏洞' || s0 === '漏洞检测') { p = 'SecVuln'; f = Object.assign({}, f); delete f['类型']; } else if (t0 === '基线' || t0 === '网络' || s0 === '基线检查' || s0 === '网络防火墙') p = 'SecBaseline'; }
+    const GO = (p, f, x) => (e) => { if (e && e.preventDefault) e.preventDefault(); if (e && e.stopPropagation) e.stopPropagation(); let qs = ''; /* split160 */ if (p === 'SecRisks') { const t0 = (f || {})['类型'], s0 = (f || {})['检测项']; if (t0 === '漏洞' || s0 === '漏洞检测') { p = 'SecVuln'; f = Object.assign({}, f); delete f['类型']; } else if (t0 === '基线' || t0 === '网络' || s0 === '基线检查' || s0 === '网络防火墙') p = 'SecBaseline'; } /* lk1215 */ if (p === 'SecRisks') { const g = f || {}; const lv = g['级别'], s0 = g['检测项']; if (!g['类型'] && !g['主机'] && !s0 && (lv === '中危' || lv === '低危') && document.querySelector('main[data-pg=SecHome]')) { this.setState({ shDw: 'score:' + lv, shMd: '', shDc: 0 }); return; } if (s0 === '威胁狩猎' || g['AI 研判']) { p = 'SecHunt'; f = {}; } else if (s0 === '病毒查杀') { p = 'SecVirus'; f = {}; } else p = 'SecEvents'; } if (p === 'SecEvents') { const g = f || {}; const SM = { '待处置': '待研判', '待处理': '待研判', '已忽略': '已忽略' }; const u = new URLSearchParams(); if (g['状态']) u.set('st', SM[g['状态']] || '全部'); if (g['级别']) u.set('lv', g['级别']); if (g['主机']) u.set('h', g['主机']); qs = u.toString() ? '?' + u.toString() : ''; f = {}; } if (p === 'SecBaseline') { const g = f || {}; if (g['类型'] === '网络' || g['检测项'] === '网络防火墙') { p = 'SecNetGuard'; qs = '?tab=rule'; } else if (g['状态'] !== '全部') qs = '?st=' + encodeURIComponent('未通过'); f = {}; }
       const sc = (this.state || {}).scope || ''; const ff = Object.assign({}, f || {}); if (p !== 'SecRiskDetail') { if (sc.indexOf('德迅服务器') === 0) ff['机房'] = '德迅服务器'; else if (sc.indexOf('其他机房') === 0) ff['机房'] = '其他机房'; }
       try { localStorage.setItem('dxSecNav', JSON.stringify({ p, f: ff, x: x || null, t: Date.now() })); } catch (y) {} try { window.dispatchEvent(new Event('dxSecNav')); } catch (y) {}
-      const a = document.createElement('a'); a.href = p + '.dc.html'; a.style.display = 'none'; (document.querySelector('x-dc') || document.body).appendChild(a); a.click(); setTimeout(() => a.remove(), 0); };
+      const a = document.createElement('a'); a.href = p + '.dc.html' + qs; a.style.display = 'none'; (document.querySelector('x-dc') || document.body).appendChild(a); a.click(); setTimeout(() => a.remove(), 0); };
     const GOX = (href) => (e) => { if (e && e.preventDefault) e.preventDefault(); if (e && e.stopPropagation) e.stopPropagation(); const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.style.display = 'none'; (document.querySelector('x-dc') || document.body).appendChild(a); a.click(); setTimeout(() => a.remove(), 0); };
-    const HOSTGO = (n) => (HM[n] && HM[n].dx ? GO('IdcServerDetail', {}) : GO('SecHosts', { '主机': n }));
+    const HOSTGO = (n) => GO('SecHostDetail', {}, n); /* lk1215 */
     this.__sd = { HS, HM, RK, LVC, PEND, GO, GOX, HOSTGO, SD };
     return this.__sd;
   }
