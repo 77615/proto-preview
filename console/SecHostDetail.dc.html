@@ -616,6 +616,12 @@
 .sl .hd-pn{padding:16px 20px 20px}
 .sl .hd-pn h3{margin:4px 0 12px;font-size:12px;font-weight:600;color:rgba(0,0,0,.9)}
 .sl .hd-kv2{padding:0 0 20px !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+/* 系统时间 2026-12-14 */
+.sl .sl-kv .hd-clk{position:relative;align-self:flex-start;color:var(--kc-warning-text,#d25f00);text-decoration:underline dashed rgba(210,95,0,.45);text-underline-offset:4px;cursor:help}
+.sl .sl-kv .hd-clkp{display:none;position:absolute;left:0;top:26px;z-index:40;grid-template-columns:auto auto;gap:4px 16px;width:max-content;padding:10px 14px;background:#fff;box-shadow:0 4px 14px rgba(29,33,41,.16);font-size:12px;line-height:1.7;color:rgba(0,0,0,.9);font-variant-numeric:tabular-nums;cursor:default}
+.sl .sl-kv .hd-clk:hover .hd-clkp{display:grid}
+.sl .sl-kv .hd-clkp b{font-weight:400;color:rgba(0,0,0,.5)}
+.sl .sl-kv .hd-clkp em{grid-column:1/-1;margin-top:4px;padding-top:8px;border-top:.5px solid rgba(0,0,0,.1);font-style:normal;color:rgba(0,0,0,.5)}
 .sl .hd-grid{display:grid;align-items:center;min-height:44px;border-bottom:1px solid #f2f4f8;font-size:12px;color:rgba(0,0,0,.9)}
 .sl .hd-grid > span{padding:0 12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sl .hd-grid.g4{grid-template-columns:1.1fr 1.6fr 1fr 1.4fr}
@@ -1192,7 +1198,7 @@ button.tw-s.on{background:#f0f5ff;box-shadow:inset 0 -2px 0 #1664ff}
         <div class="hd-kv"><sc-for list="{{ls.top}}" as="k" hint-placeholder-count="5"><div><small>{{k.k}}</small><span class="{{k.c}}">{{k.v}}</span></div></sc-for></div></div>
         <div class="kc-btns"><button type="button" class="kc-btn" onClick="{{ls.upd}}">更新客户端</button><button type="button" class="kc-btn pri" onClick="{{ls.scan}}">{{ls.scanT}}</button></div></section>
       <div class="{{ls.layC}}"><section class="kc-card hd-main"><div class="kc-tabs" role="tablist"><sc-for list="{{ls.tabs}}" as="t" hint-placeholder-count="5"><button class="{{t.cls}}" type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.n}}<sc-if value="{{t.c}}" hint-placeholder-val="{{false}}"> <span class="kc-cnt">{{t.c}}</span></sc-if></button></sc-for><sc-if value="{{ls.tProc}}" hint-placeholder-val="{{false}}"><a href="#" class="hd-rt" onClick="{{ls.railT}}">{{ls.railN}}</a></sc-if></div>
-        <sc-if value="{{ls.tInfo}}" hint-placeholder-val="{{true}}"><div class="hd-pn"><h3>资产信息</h3><div class="sl-kv hd-kv2"><sc-for list="{{ls.hw}}" as="k" hint-placeholder-count="6"><div><small>{{k.k}}</small><span>{{k.v}}</span></div></sc-for></div>
+        <sc-if value="{{ls.tInfo}}" hint-placeholder-val="{{true}}"><div class="hd-pn"><h3>资产信息</h3><div class="sl-kv hd-kv2"><sc-for list="{{ls.hw}}" as="k" hint-placeholder-count="6"><div><small>{{k.k}}</small><span class="{{k.c}}">{{k.v}}<sc-if value="{{k.tip}}" hint-placeholder-val="{{false}}"><span class="hd-clkp" role="tooltip"><b>主机时间</b><span>{{k.hh}}</span><b>平台时间</b><span>{{k.pp}}</span><em>建议在主机上开启 NTP 自动校时</em></span></sc-if></span></div></sc-for></div>
           <h3>网卡信息</h3><div class="hd-grid g4 hd-gh"><span>网卡名称</span><span>MAC 地址</span><span>IPv4 地址</span><span>IPv6 地址</span></div><sc-for list="{{ls.nics}}" as="r" hint-placeholder-count="2"><div class="hd-grid g4"><span>{{r.a}}</span><span>{{r.b}}</span><span>{{r.c}}</span><span>{{r.d}}</span></div></sc-for></div></sc-if>
         <sc-if value="{{ls.tRisk}}" hint-placeholder-val="{{false}}"><div class="hd-pn"><div class="hd-seg"><sc-for list="{{ls.rty}}" as="t" hint-placeholder-count="5"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.n}} {{t.c}}</button></sc-for><a class="hd-all" href="#" onClick="{{ls.goAll}}">{{ls.allT}}</a></div>
           <sc-if value="{{ls.rHas}}" hint-placeholder-val="{{true}}"><div class="hd-grid g5 hd-gh"><span>风险</span><span>类型</span><span>状态</span><span>发现时间</span><span>操作</span></div><sc-for list="{{ls.rrows}}" as="r" hint-placeholder-count="3"><div class="hd-grid g5"><span><i class="{{r.lc}}"></i><a class="sl-a" href="#" onClick="{{r.go}}">{{r.n}}</a></span><span>{{r.ty}}</span><span class="{{r.sc}}">{{r.st}}</span><span>{{r.t}}</span><span class="hd-ops"><a class="sl-op" href="#" onClick="{{r.go}}">{{r.op}}</a><sc-if value="{{r.pi}}" hint-placeholder-val="{{false}}"><a class="sl-op" href="#" onClick="{{r.piGo}}">进程调查</a></sc-if></span></div></sc-for></sc-if>
@@ -2208,7 +2214,14 @@ class Component extends DCLogic {
       ls.tInfo = tab === '基本信息'; ls.tRisk = tab === '待处理'; ls.tRemote = tab === '登录安全防护'; ls.tMon = tab === '资源监控'; ls.tHard = tab === '基线检查'; ls.tProc = tab === '进程调查';
       const seed = h.n.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
       const cpu = [2, 4, 8, 16][seed % 4]; const mem = [3.8, 7.6, 15.5, 31.2][seed % 4]; const disk = [49, 99, 199, 499][seed % 4];
-      ls.hw = [['CPU', 'Intel Xeon Platinum 8170 · ' + cpu + ' 核'], ['内存', mem + ' GB'], ['硬盘', disk + ' GB'], ['内核版本', OS.indexOf('Windows') === 0 ? '10.0.17763' : '5.15.0-91-generic'], ['主机 ID', 'dx-' + (seed * 7919).toString(16).slice(0, 8)], ['最后更新', '11-02 10:4' + (seed % 10)]].map(([k, v]) => ({ k, v }));
+      ls.hw = [['CPU', 'Intel Xeon Platinum 8170（' + cpu + ' 核）'], ['内存', mem + ' GB'], ['硬盘', disk + ' GB'], ['内核版本', OS.indexOf('Windows') === 0 ? '10.0.17763' : '5.15.0-91-generic'], ['主机 ID', 'dx-' + (seed * 7919).toString(16).slice(0, 8)], ['最后更新', '11-02 10:4' + (seed % 10)], ['系统时间', '']].map(([k, v]) => ({ k, v, c: '', tip: false, hh: '', pp: '' }));
+      { /* 系统时间：最后一次上报时主机时钟 - 平台时钟，DET-19：相差 5 秒以内算一致（VAL-43） */
+        const tm = ls.hw[ls.hw.length - 1]; const off = [0, 3, 0, -95, 0, 1820, -467, 12][seed % 8];
+        const p0 = 10 * 3600 + (40 + seed % 10) * 60 + 18; const hms = (x) => [Math.floor(x / 3600), Math.floor(x / 60) % 60, x % 60].map((n) => String(n).padStart(2, '0')).join(':');
+        const a = Math.abs(off); const dur = a >= 3600 ? Math.floor(a / 3600) + ' 小时 ' + Math.floor(a / 60) % 60 + ' 分' : a >= 60 ? Math.floor(a / 60) + ' 分 ' + a % 60 + ' 秒' : a + ' 秒';
+        if (nov || h.ps === '已停机' || h.ps === '接入中') { tm.v = '—'; }
+        else if (a <= 5) { tm.v = '与平台一致'; }
+        else { tm.v = (off < 0 ? '比平台慢 ' : '比平台快 ') + dur; tm.c = 'hd-clk'; tm.tip = true; tm.hh = '11-02 ' + hms(p0 + off); tm.pp = '11-02 ' + hms(p0); } }
       const ip4 = h.ip;
       ls.nics = [['lo', '00:00:00:00:00:00', '127.0.0.1', '::1'], ['eth0', '1a:6b:34:00:' + (seed % 90 + 10) + ':6a', ip4, 'fe80::186b:34ff:fe00:16a']].map(([a1, b1, c1, d1]) => ({ a: a1, b: b1, c: c1, d: d1 }));
       const rty = st.hdr || '全部';
