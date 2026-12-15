@@ -3424,7 +3424,7 @@ class Component extends DCLogic {
         return { k: pn || '', tt: h2 + ' · ' + (pn ? pn + ' 个待研判' : '没有待研判'), c: 'hu-qd' + (pn ? ' p' : ' z') + (cur ? ' on' : ''), t: ev(() => S({ huQ: true, huI: (its.find((x) => stOf(x) === '待研判') || its[0]).id, huN: '', huH: '' })) }; });
       const s0 = stOf(inc); const alP = s0 === '待研判' ? inc.al.length : 0; const slI = slaOf(inc);
       ls.inc = { id: inc.id, n: inc.n, lv: inc.lv, lvC: inc.lv === '高危' ? 'kc-tag err' : inc.lv === '中危' ? 'kc-tag warn' : 'kc-tag info', entry: inc.entry, host: hn, ip: hh.ip || '', first: inc.first, last: inc.last, st: s0, stC: STC[s0] || 'kc-tag mut', pend: alP || '', sla: slI ? slI[0] + '时限：' + slI[1] : '', slaC: 'hu-sla' + (slI && slI[2] ? ' r' : ''), slaAl: !!(slI && slI[2]), slaAlT: '响应已超时 12 分钟，已按升级规则短信通知安全负责人 张敏（高危事件 30 分钟未研判即升级）。' + (own[inc.id] ? '' : '请先指定负责人。'),
-        hostGo: GO('SecHostDetail', {}, hn) };
+        hostGo: GO('SecHostDetail', { '来源': '威胁狩猎 · ' + inc.id, '事件': inc.id }, hn) };
       { const ow = own[inc.id] || ''; const oo = st.huOo === inc.id;
         ls.ownN = ow || '未分配'; ls.ownC = ow ? 'kc-dd hu-ownb' : 'kc-dd hu-ownb no'; ls.ownW = oo ? 'dd-w on' : 'dd-w'; ls.ownOn = oo;
         ls.ownT = ev(() => S({ huOo: oo ? '' : inc.id })); ls.ownX = ev(() => S({ huOo: '' }));

@@ -324,8 +324,8 @@
     <div class="kc-foldbar"><label for="kcf-VssResult" class="kc-fold" title="收起菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label></div></aside><label for="kcf-VssResult" class="kc-unfold" title="展开菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label>
     <main data-pg="VssResult" class="kc-main x30 vs">
       <div class="kc-hd">
-        <div class="kc-hdl"><div><h1 class="kc-h1">{{t.n}}</h1><p class="kc-desc">{{t.tg}} · {{t.ty}} · {{t.tm}} 开始</p></div></div>
-        <div class="kc-btns"><a class="kc-btn" href="VssTasks.dc.html">返回列表</a><button class="kc-btn" type="button" onClick="{{again}}">重新扫描</button><button class="kc-btn pri" type="button" onClick="{{dl}}">下载报告</button></div>
+        <div class="kc-hdl"><a class="kc-back" href="VssTasks.dc.html" title="返回扫描任务" aria-label="返回扫描任务"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a><div><h1 class="kc-h1">{{t.n}}</h1><p class="kc-desc">{{t.tg}} · {{t.ty}} · {{t.tm}} 开始</p></div></div>
+        <div class="kc-btns"><button class="kc-btn" type="button" onClick="{{again}}">重新扫描</button><button class="kc-btn pri" type="button" onClick="{{dl}}">下载报告</button></div>
       </div>
       <section class="kc-card"><div class="kc-ch"><b>扫描概况</b></div><div class="kc-cb kc-kvg"><sc-for list="{{kv}}" as="k" hint-placeholder-count="8"><div><span>{{k.k}}</span>{{k.v}}</div></sc-for></div></section>
       <div class="kc-kpis" style="margin-top:16px"><sc-for list="{{kpis}}" as="k" hint-placeholder-count="4"><a class="{{k.cls}}" href="#" role="button" aria-pressed="{{k.on}}" onClick="{{k.go}}"><span>{{k.l}}</span><b>{{k.v}}</b><i>{{k.s}}</i></a></sc-for></div>
