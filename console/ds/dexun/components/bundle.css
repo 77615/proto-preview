@@ -2425,3 +2425,4 @@ td .kc-ni{width:100%;min-width:96px}
 .kc-crumb .cb-pop a.on{background:var(--kc-primary-bg,#f2f7ff);color:var(--kc-primary,#1664ff);font-weight:500}
 .kc-crumb .cb-none{margin:0;padding:12px 10px;color:var(--kc-text-3,rgba(0,0,0,.5))}
 /* /back1215 */
+/* pnall1217 */ .kc-pn .kc-pn-c{font-style:normal;font-size:12px;color:var(--kc-text-3,rgba(0,0,0,.5));margin-right:4px;font-variant-numeric:tabular-nums}.kc-crumb .cb-pop .cb-all{display:block;position:sticky;bottom:-4px;flex:none;background:#fff;margin:4px 0 0;padding:8px 10px;border-top:.5px solid rgba(0,0,0,.1);color:var(--kc-primary,#1664ff)}.kc-crumb .cb-pop .cb-all:hover{background:none;text-decoration:underline} /* /pnall1217 */
