@@ -435,7 +435,7 @@ _tcxReveal() {
       while ((t = w.nextNode()) && !/\d/.test(t.nodeValue)) {}
       if (!t) return;
       const m = t.nodeValue.match(/\d[\d,]*/); const goal = parseInt(m[0].replace(/,/g, ''), 10);
-      if (!(goal >= 2)) return;
+      if (!(goal >= 2) || /^0\d/.test(m[0])) return;
       n._cu = 1;
       const pre = t.nodeValue.slice(0, m.index), post = t.nodeValue.slice(m.index + m[0].length), comma = m[0].indexOf(',') > -1;
       const t0 = performance.now();
