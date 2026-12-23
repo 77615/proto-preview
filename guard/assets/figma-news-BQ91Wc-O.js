@@ -1,0 +1,1 @@
+var e=`/proto-preview/guard/assets/hero-disc-BJ1Nq0wb.png`;export{e as t};
