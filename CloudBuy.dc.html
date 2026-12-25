@@ -319,6 +319,39 @@ td .kc-ni{width:100%;min-width:96px}
 @media (pointer:coarse){.kc-ni{height:40px}.kc-ni-b{width:32px;height:32px}}
 @media (prefers-reduced-motion:reduce){.kc-ni,.kc-ni-b,.kc-ni-b svg{transition:none}}
 /* /ni1204 */
+/* la1224-buy */
+.bz-dd{position:relative;display:inline-block}
+.bz-dd-b{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:space-between;gap:8px;height:32px;min-width:180px;padding:0 10px 0 12px;border:1px solid #E5E6EB;border-radius:2px;background:#FFFFFF;font-size:14px;color:#1D2129}
+.bz-dd-b.w{min-width:280px}
+.bz-dd-b.ph{color:#86909C}
+.bz-dd-b.err{border-color:#F53F3F}
+.bz-dd-b:hover{border-color:#94BFFF}
+.bz-dd-b:focus-visible{outline:2px solid #165DFF;outline-offset:1px}
+.bz-dd-m{position:fixed;inset:0;z-index:20}
+.bz-dd-p{position:absolute;left:0;top:calc(100% + 4px);z-index:21;min-width:100%;max-height:264px;overflow:auto;box-sizing:border-box;background:#FFFFFF;border:1px solid #E5E6EB;border-radius:2px;box-shadow:0 4px 16px rgba(29,33,41,.12);padding:4px 0}
+.bz-dd-p button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:0 12px;height:34px;line-height:34px;font-size:14px;color:#1D2129;white-space:nowrap}
+.bz-dd-p button:hover{background:#F7F8FA}
+.bz-dd-p button.on{color:#165DFF;background:#F2F7FF}
+.bz-flt{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.bz-pg{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:12px;font-size:13px;color:#86909C}
+.bz-pg button{all:unset;cursor:pointer;min-width:28px;height:28px;line-height:28px;text-align:center;border:1px solid #E5E6EB;border-radius:2px;color:#1D2129;font-size:13px}
+.bz-pg button.on{border-color:#165DFF;color:#165DFF}
+.bz-empty{padding:32px 0;text-align:center;font-size:14px;color:#86909C}
+.bz-disk{display:flex;flex-direction:column;gap:8px}
+.bz-disk-r{display:flex;align-items:center;gap:12px;font-size:13px;color:#86909C}
+.bz-add{all:unset;cursor:pointer;font-size:14px;color:#165DFF;line-height:32px}
+.bz-add.dis{color:#C9CDD4;cursor:not-allowed}
+.bz-x{all:unset;cursor:pointer;color:#86909C;font-size:13px}
+.bz-x:hover{color:#F53F3F}
+.bz-in{height:32px;width:220px;box-sizing:border-box;padding:0 12px;border:1px solid #E5E6EB;border-radius:2px;font-size:14px;font-family:inherit;color:#1D2129}
+.bz-in:focus{outline:none;border-color:#165DFF}
+.bz-pw{display:flex;gap:12px;flex-wrap:wrap}
+.bz-err{margin-top:6px;font-size:13px;line-height:20px;color:#F53F3F}
+.bz-yh{margin-left:4px;font-size:12px;opacity:.75}
+.bz-ban{margin-top:8px;display:inline-block;padding:4px 10px;font-size:13px;line-height:20px;color:#B54E00;background:#FFF7E8;border-radius:2px}
+.bz-sum{flex:1;min-width:0;font-size:13px;line-height:20px;color:#4E5969;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bz-sum b{font-weight:500;color:#1D2129;margin-right:8px}
+.bz-ar{white-space:nowrap}
 </style>
 </helmet>
 
@@ -337,54 +370,93 @@ td .kc-ni{width:100%;min-width:96px}
 <div class="wrap sb2">
   <div class="sb2-card">
     <div class="sb2-sec">
-      <h2>类型与地域</h2>
+      <h2>地域与机型</h2>
       <div class="sb2-row"><div class="sb2-lb">类型</div>
         <div><div class="sb2-seg kc-rbtn"><button type="button" class="{{ tyC0 }}" onClick="{{ tyP0 }}">弹性云服务器</button><button type="button" class="{{ tyC1 }}" onClick="{{ tyP1 }}">裸金属服务器</button></div><div class="sb2-hint">{{ tyDesc }}</div></div>
       </div>
-      <div class="sb2-row"><div class="sb2-lb">地域</div>
-        <div><div class="sb2-chips"><sc-for list="{{ regs }}" as="o" hint-placeholder-count="2"><button type="button" class="{{ o.cls }}" onClick="{{ o.go }}">{{ o.n }}</button></sc-for></div>
-        <div class="sb2-hint">{{ regDesc }}</div></div>
+      <div class="sb2-row"><div class="sb2-lb">地区</div>
+        <div class="sb2-chips"><sc-for list="{{ regs }}" as="o" hint-placeholder-count="2"><button type="button" class="{{ o.cls }}" onClick="{{ o.go }}">{{ o.n }}<sc-if value="{{ o.tj }}" hint-placeholder-val="{{ false }}"><small>推荐</small></sc-if></button></sc-for></div>
+      </div>
+      <div class="sb2-row"><div class="sb2-lb">机型</div>
+        <div><div class="sb2-chips"><sc-for list="{{ jxs }}" as="o" hint-placeholder-count="2"><button type="button" class="{{ o.cls }}" onClick="{{ o.go }}">{{ o.n }}<sc-if value="{{ o.tj }}" hint-placeholder-val="{{ false }}"><small>推荐</small></sc-if></button></sc-for></div><div class="sb2-hint">{{ jxDesc }}</div></div>
       </div>
     </div>
     <div class="sb2-sec">
       <h2>规格<small>{{ specNote }}</small></h2>
+      <sc-if value="{{ isE }}" hint-placeholder-val="{{ true }}"><div class="bz-flt"><sc-for list="{{ ddCpu }}" as="x" hint-placeholder-count="1"><div class="bz-dd"><button type="button" class="{{ x.cls }}" aria-label="vCPU" aria-haspopup="listbox" aria-expanded="{{ x.ex }}" onClick="{{ x.tog }}"><span>{{ x.v }}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#86909C" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{ x.open }}" hint-placeholder-val="{{ false }}"><div class="bz-dd-m" onClick="{{ x.x }}"></div><div class="bz-dd-p" role="listbox" aria-label="vCPU"><sc-for list="{{ x.opts }}" as="p" hint-placeholder-count="4"><button type="button" role="option" aria-selected="{{ p.sel }}" class="{{ p.cls }}" onClick="{{ p.go }}">{{ p.n }}</button></sc-for></div></sc-if></div></sc-for><sc-for list="{{ ddMem }}" as="x" hint-placeholder-count="1"><div class="bz-dd"><button type="button" class="{{ x.cls }}" aria-label="内存" aria-haspopup="listbox" aria-expanded="{{ x.ex }}" onClick="{{ x.tog }}"><span>{{ x.v }}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#86909C" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{ x.open }}" hint-placeholder-val="{{ false }}"><div class="bz-dd-m" onClick="{{ x.x }}"></div><div class="bz-dd-p" role="listbox" aria-label="内存"><sc-for list="{{ x.opts }}" as="p" hint-placeholder-count="4"><button type="button" role="option" aria-selected="{{ p.sel }}" class="{{ p.cls }}" onClick="{{ p.go }}">{{ p.n }}</button></sc-for></div></sc-if></div></sc-for></div>
       <table class="sb2-tbl">
-        <thead><tr><th style="width:28px"></th><th>{{ th1 }}</th><th style="width:140px">vCPU</th><th style="width:200px">{{ th3 }}</th><th style="width:120px;text-align:right">月付</th></tr></thead>
-        <tbody><sc-for list="{{ cfgs }}" as="o" hint-placeholder-count="8"><tr class="sb-tr {{ o.cls }}" onClick="{{ o.go }}"><td><span class="rd"></span></td><td>{{ o.n }}</td><td>{{ o.cpu }}</td><td>{{ o.mem }}</td><td class="pr">¥{{ o.p }}<small>/月起</small></td></tr></sc-for></tbody>
+        <thead><tr><th style="width:28px"></th><th>套餐名称</th><th style="width:110px">vCPU</th><th style="width:110px">内存</th><th style="width:110px">处理器</th><th style="width:120px">DDoS 防御</th><th style="width:120px;text-align:right">参考价格</th></tr></thead>
+        <tbody><sc-for list="{{ cfgs }}" as="o" hint-placeholder-count="10"><tr class="sb-tr {{ o.cls }}" onClick="{{ o.go }}"><td><span class="rd"></span></td><td>{{ o.n }}</td><td>{{ o.cpu }} vCPU</td><td>{{ o.mem }} GiB</td><td>Intel</td><td>{{ o.hh }} G峰值</td><td class="pr">¥{{ o.p }}<small>/月起</small></td></tr></sc-for>
+        <sc-if value="{{ noCfg }}" hint-placeholder-val="{{ false }}"><tr><td colspan="7" class="bz-empty">没有符合条件的套餐，换个筛选条件试试</td></tr></sc-if></tbody>
       </table>
+      <div class="bz-pg"><span>共 {{ cfgN }} 条</span><sc-for list="{{ pgs }}" as="g" hint-placeholder-count="2"><button type="button" class="{{ g.cls }}" aria-label="第 {{ g.n }} 页" onClick="{{ g.go }}">{{ g.n }}</button></sc-for></div></sc-if>
+      <sc-if value="{{ isB }}" hint-placeholder-val="{{ false }}"><table class="sb2-tbl">
+        <thead><tr><th style="width:28px"></th><th>套餐名称</th><th style="width:160px">带宽</th><th style="width:140px;text-align:right">参考价格</th></tr></thead>
+        <tbody><sc-for list="{{ bcfgs }}" as="o" hint-placeholder-count="7"><tr class="sb-tr {{ o.cls }}" onClick="{{ o.go }}"><td><span class="rd"></span></td><td>{{ o.n }}</td><td>{{ o.bw }}</td><td class="pr">¥{{ o.p }}<small>/月起</small></td></tr></sc-for></tbody>
+      </table></sc-if>
     </div>
     <div class="sb2-sec">
-      <h2>系统与时长</h2>
-      <div class="sb2-row"><div class="sb2-lb">操作系统</div>
-        <div class="sb2-sels"><select class="sb2-sel" value="{{ osFi }}" onChange="{{ osFam }}" aria-label="系统"><sc-for list="{{ osf }}" as="o" hint-placeholder-count="7"><option value="{{ o.i }}">{{ o.n }}</option></sc-for></select><select class="sb2-sel w" value="{{ osV }}" onChange="{{ osPick }}" aria-label="系统版本"><sc-for list="{{ osvs }}" as="v" hint-placeholder-count="4"><option value="{{ v.n }}">{{ v.n }}</option></sc-for></select></div>
+      <h2>网络与存储</h2>
+      <sc-if value="{{ isB }}" hint-placeholder-val="{{ false }}">      <div class="sb2-row"><div class="sb2-lb">防护峰值</div>
+        <div class="sb2-seg kc-rbtn"><sc-for list="{{ fhs }}" as="o" hint-placeholder-count="3"><button type="button" class="{{ o.cls }}" onClick="{{ o.go }}">{{ o.n }}<sc-if value="{{ o.yh }}" hint-placeholder-val="{{ false }}"><span class="bz-yh">{{ o.yh }}</span></sc-if></button></sc-for></div>
       </div>
-      <div class="sb2-row"><div class="sb2-lb">登录凭证</div>
-        <div class="sb2-seg kc-rbtn"><button type="button" class="{{ pwC0 }}" onClick="{{ pwP0 }}">随机密码</button><button type="button" class="{{ pwC1 }}" onClick="{{ pwP1 }}">自定义密码</button></div>
+</sc-if>
+      <sc-if value="{{ isE }}" hint-placeholder-val="{{ true }}">      <div class="sb2-row"><div class="sb2-lb">带宽</div>
+        <div><span class="kc-ni" data-min="{{ bwMin }}" data-max="1000" style="width:160px"><input type="text" aria-label="带宽" value="{{ bw }}" onChange="{{ bwSet }}"><span class="kc-ni-u">Mbps</span><span class="kc-ni-st"><button type="button" class="kc-ni-b" data-d="-1" tabindex="-1" aria-label="减少"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4"></path></svg></button><button type="button" class="kc-ni-b" data-d="1" tabindex="-1" aria-label="增加"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M20 12H4"></path></svg></button></span></span><div class="sb2-hint">套餐含 {{ bwMin }} Mbps，超出部分 ¥10/Mbps/月</div></div>
+      </div>
+</sc-if>
+      <div class="sb2-row"><div class="sb2-lb">系统盘</div>
+        <div><span class="kc-ni" data-min="{{ sdMin }}" data-max="1000" style="width:160px"><input type="text" aria-label="系统盘" value="{{ sd }}" onChange="{{ sdSet }}"><span class="kc-ni-u">GB</span><span class="kc-ni-st"><button type="button" class="kc-ni-b" data-d="-1" tabindex="-1" aria-label="减少"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4"></path></svg></button><button type="button" class="kc-ni-b" data-d="1" tabindex="-1" aria-label="增加"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M20 12H4"></path></svg></button></span></span><div class="sb2-hint">{{ sdHint }}</div></div>
+      </div>
+      <div class="sb2-row"><div class="sb2-lb">数据盘</div>
+        <div class="bz-disk"><div class="bz-disk-r"><span class="kc-ni" data-min="{{ dkMin }}" data-max="{{ dkMax }}" style="width:160px"><input type="text" aria-label="数据盘" value="{{ dk }}" onChange="{{ dkSet }}"><span class="kc-ni-u">GB</span><span class="kc-ni-st"><button type="button" class="kc-ni-b" data-d="-1" tabindex="-1" aria-label="减少"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4"></path></svg></button><button type="button" class="kc-ni-b" data-d="1" tabindex="-1" aria-label="增加"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M20 12H4"></path></svg></button></span></span><span>{{ dkHint }}</span></div><sc-for list="{{ exs }}" as="d" hint-placeholder-count="1"><div class="bz-disk-r"><span class="kc-ni" data-min="10" data-max="{{ dkMax }}" style="width:160px"><input type="text" aria-label="附加数据盘 {{ d.i }}" value="{{ d.v }}" onChange="{{ d.set }}"><span class="kc-ni-u">GB</span></span><span>附加数据盘 {{ d.i }}</span><button type="button" class="bz-x" onClick="{{ d.del }}">删除</button></div></sc-for><div><button type="button" class="{{ exAddC }}" onClick="{{ exAdd }}">+ 附加数据盘</button><span class="sb2-hint" style="margin-left:12px">{{ exHint }}</span></div></div>
+      </div>
+      <div class="sb2-row"><div class="sb2-lb">网络类型</div>
+        <div class="sb2-seg kc-rbtn"><sc-for list="{{ nets }}" as="o" hint-placeholder-count="2"><button type="button" class="{{ o.cls }}" onClick="{{ o.go }}">{{ o.n }}<sc-if value="{{ o.yh }}" hint-placeholder-val="{{ false }}"><span class="bz-yh">{{ o.yh }}</span></sc-if></button></sc-for></div>
+      </div>
+    </div>
+    <div class="sb2-sec">
+      <h2>系统与购买</h2>
+      <div class="sb2-row"><div class="sb2-lb">业务员</div>
+        <div><sc-for list="{{ ddSale }}" as="x" hint-placeholder-count="1"><div class="bz-dd"><button type="button" class="{{ x.cls }}" aria-label="业务员" aria-haspopup="listbox" aria-expanded="{{ x.ex }}" onClick="{{ x.tog }}"><span>{{ x.v }}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#86909C" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{ x.open }}" hint-placeholder-val="{{ false }}"><div class="bz-dd-m" onClick="{{ x.x }}"></div><div class="bz-dd-p" role="listbox" aria-label="业务员"><sc-for list="{{ x.opts }}" as="p" hint-placeholder-count="4"><button type="button" role="option" aria-selected="{{ p.sel }}" class="{{ p.cls }}" onClick="{{ p.go }}">{{ p.n }}</button></sc-for></div></sc-if></div></sc-for><sc-if value="{{ saErr }}" hint-placeholder-val="{{ false }}"><div class="bz-err">请选择一个业务员</div></sc-if></div>
       </div>
       <div class="sb2-row"><div class="sb2-lb">购买时长</div>
-        <div class="sb2-seg"><sc-for list="{{ months }}" as="o" hint-placeholder-count="7"><button type="button" class="{{ o.cls }}" onClick="{{ o.go }}">{{ o.n }}</button></sc-for></div>
+        <div class="sb2-seg kc-rbtn"><sc-for list="{{ months }}" as="o" hint-placeholder-count="7"><button type="button" class="{{ o.cls }}" onClick="{{ o.go }}">{{ o.n }}<sc-if value="{{ o.yh }}" hint-placeholder-val="{{ false }}"><span class="bz-yh">{{ o.yh }}</span></sc-if></button></sc-for></div>
+      </div>
+      <div class="sb2-row"><div class="sb2-lb">系统</div>
+        <div class="sb2-sels"><sc-for list="{{ ddOsF }}" as="x" hint-placeholder-count="1"><div class="bz-dd"><button type="button" class="{{ x.cls }}" aria-label="系统" aria-haspopup="listbox" aria-expanded="{{ x.ex }}" onClick="{{ x.tog }}"><span>{{ x.v }}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#86909C" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{ x.open }}" hint-placeholder-val="{{ false }}"><div class="bz-dd-m" onClick="{{ x.x }}"></div><div class="bz-dd-p" role="listbox" aria-label="系统"><sc-for list="{{ x.opts }}" as="p" hint-placeholder-count="4"><button type="button" role="option" aria-selected="{{ p.sel }}" class="{{ p.cls }}" onClick="{{ p.go }}">{{ p.n }}</button></sc-for></div></sc-if></div></sc-for><sc-for list="{{ ddOsV }}" as="x" hint-placeholder-count="1"><div class="bz-dd"><button type="button" class="{{ x.cls }}" aria-label="系统版本" aria-haspopup="listbox" aria-expanded="{{ x.ex }}" onClick="{{ x.tog }}"><span>{{ x.v }}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#86909C" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{ x.open }}" hint-placeholder-val="{{ false }}"><div class="bz-dd-m" onClick="{{ x.x }}"></div><div class="bz-dd-p" role="listbox" aria-label="系统版本"><sc-for list="{{ x.opts }}" as="p" hint-placeholder-count="4"><button type="button" role="option" aria-selected="{{ p.sel }}" class="{{ p.cls }}" onClick="{{ p.go }}">{{ p.n }}</button></sc-for></div></sc-if></div></sc-for></div>
+      </div>
+      <div class="sb2-row"><div class="sb2-lb">登录凭证</div>
+        <div><div class="sb2-seg kc-rbtn"><button type="button" class="{{ pwC0 }}" onClick="{{ pwP0 }}">随机密码</button><button type="button" class="{{ pwC1 }}" onClick="{{ pwP1 }}">自定义密码</button></div><sc-if value="{{ pwOwn }}" hint-placeholder-val="{{ false }}"><div class="bz-pw" style="margin-top:12px"><input class="bz-in" type="password" autocomplete="new-password" aria-label="登录密码" placeholder="请输入密码"><input class="bz-in" type="password" autocomplete="new-password" aria-label="确认密码" placeholder="请再次输入密码"></div></sc-if><sc-if value="{{ pwRnd }}" hint-placeholder-val="{{ true }}"><div class="sb2-hint">系统随机生成，创建后在实例详情查看</div></sc-if></div>
       </div>
       <div class="sb2-row"><div class="sb2-lb">数量</div>
-        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><span class="kc-ni" data-min="1" data-max="20" style="width:140px"><input type="text" aria-label="购买数量" value="{{ q }}" onChange="{{ qSet }}"><span class="kc-ni-u">台</span><span class="kc-ni-st"><button type="button" class="kc-ni-b" data-d="-1" tabindex="-1" aria-label="减少"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4"></path></svg></button><button type="button" class="kc-ni-b" data-d="1" tabindex="-1" aria-label="增加"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M20 12H4"></path></svg></button></span></span><span style="font-size:13px;color:#86909C">单次最多 20 台</span></div>
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><span class="kc-ni" data-min="1" data-max="20" style="width:140px"><input type="text" aria-label="购买数量" value="{{ q }}" onChange="{{ qSet }}"><span class="kc-ni-u">台</span><span class="kc-ni-st"><button type="button" class="kc-ni-b" data-d="-1" tabindex="-1" aria-label="减少"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4"></path></svg></button><button type="button" class="kc-ni-b" data-d="1" tabindex="-1" aria-label="增加"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M20 12H4"></path></svg></button></span></span></div>
+      </div>
+      <div class="sb2-row"><div class="sb2-lb">代金券</div>
+        <div><sc-for list="{{ ddVou }}" as="x" hint-placeholder-count="1"><div class="bz-dd"><button type="button" class="{{ x.cls }}" aria-label="代金券" aria-haspopup="listbox" aria-expanded="{{ x.ex }}" onClick="{{ x.tog }}"><span>{{ x.v }}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#86909C" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{ x.open }}" hint-placeholder-val="{{ false }}"><div class="bz-dd-m" onClick="{{ x.x }}"></div><div class="bz-dd-p" role="listbox" aria-label="代金券"><sc-for list="{{ x.opts }}" as="p" hint-placeholder-count="4"><button type="button" role="option" aria-selected="{{ p.sel }}" class="{{ p.cls }}" onClick="{{ p.go }}">{{ p.n }}</button></sc-for></div></sc-if></div></sc-for><div class="sb2-hint">暂无可用代金券</div></div>
+      </div>
+      <div class="sb2-row"><div class="sb2-lb"></div>
+        <div><button type="button" class="sb-ck {{ agCls }}" role="checkbox" aria-checked="{{ agA }}" onClick="{{ agTog }}"><i></i>我已阅读并同意《SLA 服务等级协议》《信息安全协议》</button><sc-if value="{{ agErr }}" hint-placeholder-val="{{ false }}"><div class="bz-err">请先阅读并同意协议</div></sc-if></div>
       </div>
     </div>
   </div>
-  <div class="sb2-notes"><div><b>默认配置</b>{{ sFh }} DDoS 防护 · {{ sBase }}，下单后可在控制台升级</div><div><b>付款</b>对公转账，财务核验到账后交付</div><div><b>实名</b>下单前需完成实名认证</div></div>
+  <div class="sb2-notes"><div><b>付款</b>账户余额或对公转账</div><div><b>实名</b>下单前需完成实名认证</div></div>
 </div>
 </section>
 <div class="sb2-bar"><div class="wrap">
-  <div class="sb2-sum"><b>{{ sType }} · {{ sReg }}</b>　{{ sName }} · {{ sCpu }} · {{ sMem }} · {{ osV }} · {{ sM }} × {{ q }} 台</div>
-  <div class="sb2-tot"><span>配置费用</span><b>¥{{ total }}</b><small>¥{{ sP }}/月</small></div>
-  <button type="button" class="sb-buy" onClick="{{ openDlg }}">立即购买</button>
+  <div class="bz-sum"><b>当前配置</b>{{ sum }}</div>
+  <div class="sb2-tot"><span>配置价格</span><b>¥{{ total }}</b></div>
+  <button type="button" class="sb-ck bz-ar {{ arCls }}" role="checkbox" aria-checked="{{ arA }}" onClick="{{ arTog }}"><i></i>到期自动续费</button>
+  <button type="button" class="sb-buy" onClick="{{ buy }}">立即购买</button>
   <a class="sb2-cs" href="Contact.dc.html">咨询售前</a>
 </div></div>
 <dc-import name="Footer" hint-size="100%,480px"></dc-import>
 <aside class="qnav" aria-label="快捷咨询" style="position:fixed;right:16px;bottom:96px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:10px"><a href="Contact.dc.html" title="AI 安全助手" class="qai" aria-label="AI 安全助手"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.2 3.2c-.4.3-.8 0-.8-.4V17h.5A2.5 2.5 0 0 1 4 14.5z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 7.4l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z" fill="#fff"/></svg><span>AI</span></a><div style="width:56px;display:flex;flex-direction:column;background:#FFFFFF;border-radius:999px;padding:10px 0"><a href="Contact.dc.html" class="qn" style="position:relative;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;color:#1D2129"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 17V10C4 5.58172 7.58172 2 12 2C16.4183 2 20 5.58172 20 10V17C20 19.7614 17.7614 22 15 22H11M9 13V14C9 15.6569 10.3431 17 12 17C13.6569 17 15 15.6569 15 14V13M1 10V17M23 10V17M11 21H15"></path></svg>售前</a><a href="Contact.dc.html" class="qn" style="position:relative;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;color:#1D2129"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 14H9M15 10H9M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 14.6624 3.04042 17.0817 4.73686 18.8737L3 22H12Z" stroke-linecap="square"></path></svg>咨询</a><a href="Feedback.dc.html" class="qn" style="position:relative;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;color:#1D2129"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2C6.48 2 2 6.48 2 12Z"></path><path d="M16 11V9M8 11V9M8.54 15C9.23 16.2 10.52 17 12 17C13.48 17 14.77 16.2 15.47 15" stroke-linecap="square"></path></svg>反馈<span style="position:absolute;right:12px;top:12px;width:6px;height:6px;border-radius:2px;background:#F53F3F"></span></a></div></aside>
 <sc-if value="{{ dlg1 }}" hint-placeholder-val="{{ false }}"><div class="sb-mask" onClick="{{ closeDlg }}"><div class="sb-dlg" role="dialog" aria-modal="true" aria-label="确认订单" onClick="{{ stop }}">
   <header>确认订单<button type="button" class="sb-x" onClick="{{ closeDlg }}" aria-label="关闭">×</button></header>
-  <dl class="sb-dl"><dt>产品</dt><dd>{{ sType }} · {{ sReg }}</dd><dt>规格</dt><dd>{{ sName }} · {{ sCpu }} · {{ sMem }}</dd><dt>默认配置</dt><dd>{{ sFh }} DDoS 防护 · {{ sBase }}</dd><dt>操作系统</dt><dd>{{ osV }}</dd><dt>时长 × 数量</dt><dd>{{ sM }} × {{ q }} 台</dd><dt>应付金额</dt><dd><span class="sb-pr">¥{{ total }}</span></dd></dl>
-  <div class="sb-pay">付款方式：对公转账。提交后在控制台付款页查看收款账户，财务核验到账后安排交付。未登录时会先进入登录页。</div>
-  <div class="sb-ft"><button type="button" class="sb-ck {{ agCls }}" onClick="{{ agTog }}"><i></i>我已阅读并同意《SLA 服务等级协议》《信息安全协议》</button><button type="button" class="sb-buy" disabled="{{ noAg }}" onClick="{{ submit }}">提交订单</button></div>
+  <dl class="sb-dl"><dt>产品</dt><dd>{{ sType }} · {{ sReg }}</dd><dt>套餐</dt><dd>{{ sName }}</dd><dt>防护</dt><dd>{{ sFh }}</dd><dt>网络与存储</dt><dd>{{ sNet }}</dd><dt>操作系统</dt><dd>{{ osV }}</dd><dt>时长 × 数量</dt><dd>{{ sM }} × {{ q }} 台</dd><dt>业务员</dt><dd>{{ sSale }}</dd><dt>应付金额</dt><dd><span class="sb-pr">¥{{ total }}</span></dd></dl>
+  <div class="sb-pay">付款方式：账户余额或对公转账。提交后在控制台付款页完成付款，对公转账在财务核验到账后安排交付。未登录时会先进入登录页。</div>
+  <div class="sb-ft" style="justify-content:flex-end"><button type="button" class="btn btn-s btn-sm" onClick="{{ closeDlg }}">返回修改</button><button type="button" class="sb-buy" onClick="{{ submit }}">提交订单</button></div>
 </div></div></sc-if>
 <sc-if value="{{ dlg2 }}" hint-placeholder-val="{{ false }}"><div class="sb-mask" onClick="{{ closeDlg }}"><div class="sb-dlg" role="dialog" aria-modal="true" aria-label="订单已提交" onClick="{{ stop }}">
   <div class="sb-ok"><i><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#00B42A" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></i><h4>订单已提交</h4><p>订单号 DX20261109{{ ordNo }} · 应付 ¥{{ total }}<br>请在控制台完成对公转账，到账核验后安排交付。</p></div>
@@ -458,40 +530,97 @@ componentDidMount() {
   try { const m = /[?&]t=(\d)/.exec(window.location.search || ''); if (m) this.setState({ t: +m[1] }); } catch (e) {}
 }
 renderVals() {
-const D = {"T": [["弹性云服务器", "分钟级交付，配置与带宽可随时升降", "10G 峰值", "10 Mbps 带宽 · 50 GB 系统盘", [["华东（宁波）", "企业型 Xeon Platinum，性能均衡稳定", [["dcs.e2.c4m4", "4 vCPU", "4 GiB", 98], ["dcs.e2.c2m8", "2 vCPU", "8 GiB", 108], ["dcs.e2.c4m8", "4 vCPU", "8 GiB", 118], ["dcs.e2.c2m16", "2 vCPU", "16 GiB", 158], ["dcs.e2.c4m16", "4 vCPU", "16 GiB", 168], ["dcs.e2.c8m8", "8 vCPU", "8 GiB", 168], ["dcs.e2.c8m16", "8 vCPU", "16 GiB", 228], ["dcs.e2.c4m32", "4 vCPU", "32 GiB", 268], ["dcs.e2.c8m32", "8 vCPU", "32 GiB", 328], ["dcs.e2.c16m16", "16 vCPU", "16 GiB", 368], ["dcs.e2.c8m64", "8 vCPU", "64 GiB", 468], ["dcs.e2.c16m32", "16 vCPU", "32 GiB", 468], ["dcs.e2.c16m64", "16 vCPU", "64 GiB", 568], ["dcs.e2.c16m96", "16 vCPU", "96 GiB", 698], ["dcs.e2.c32m32", "32 vCPU", "32 GiB", 698], ["dcs.e2.c16m128", "16 vCPU", "128 GiB", 798], ["dcs.e2.c32m64", "32 vCPU", "64 GiB", 798], ["dcs.e2.c32m96", "32 vCPU", "96 GiB", 928], ["dcs.e2.c32m128", "32 vCPU", "128 GiB", 998], ["dcs.e2.c52m64", "52 vCPU", "64 GiB", 998], ["dcs.e2.c52m96", "52 vCPU", "96 GiB", 1198], ["dcs.e2.c32m192", "32 vCPU", "192 GiB", 1288], ["dcs.e2.c52m128", "52 vCPU", "128 GiB", 1298], ["dcs.e2.c32m256", "32 vCPU", "256 GiB", 1498], ["dcs.e2.c52m192", "52 vCPU", "192 GiB", 1498], ["dcs.e2.c52m256", "52 vCPU", "256 GiB", 1698], ["dcs.e2.c104m128", "104 vCPU", "128 GiB", 1998], ["dcs.e2.c104m192", "104 vCPU", "192 GiB", 2298], ["dcs.e2.c104m256", "104 vCPU", "256 GiB", 2598], ["dcs.e2.c104m384", "104 vCPU", "384 GiB", 2998]]], ["华东（温州）", "温州机房在售规格", [["dcs.g1.c2m4", "2 vCPU", "4 GiB", 118], ["dcs.g1.c2m6", "2 vCPU", "6 GiB", 138], ["dcs.g1.c2m8", "2 vCPU", "8 GiB", 158], ["dcs.g1.c4m8", "4 vCPU", "8 GiB", 228], ["dcs.g1.c4m12", "4 vCPU", "12 GiB", 258], ["dcs.g1.c4m16", "4 vCPU", "16 GiB", 298], ["dcs.g1.c6m8", "6 vCPU", "8 GiB", 308], ["dcs.g1.c6m12", "6 vCPU", "12 GiB", 348], ["dcs.g1.c6m16", "6 vCPU", "16 GiB", 368], ["dcs.g1.c6m24", "6 vCPU", "24 GiB", 428], ["dcs.g1.c8m8", "8 vCPU", "8 GiB", 428], ["dcs.g1.c8m12", "8 vCPU", "12 GiB", 458], ["dcs.g1.c8m16", "8 vCPU", "16 GiB", 488], ["dcs.g1.c8m24", "8 vCPU", "24 GiB", 528], ["dcs.g1.c8m32", "8 vCPU", "32 GiB", 598]]]]], ["裸金属服务器", "物理机性能，云的交付方式", "50G 峰值", "100 GB 系统盘", [["华东（宁波）", "企业型 Xeon Platinum 8170", [["Platinum 8170", "26 vCPU", "32G · 30M", 399], ["Platinum 8170", "52 vCPU", "32G · 30M", 499], ["Platinum 8170", "52 vCPU", "64G · 50M", 799], ["Platinum 8170", "52 vCPU", "128G · 50M", 899], ["Platinum 8170", "104 vCPU", "128G · 100M", 1299], ["Platinum 8170", "104 vCPU", "256G · 100M", 1599], ["Platinum 8170", "104 vCPU", "384G · 100M", 1899]]], ["华东（温州）", "企业型 Xeon Platinum 8170", [["Platinum 8170", "26 vCPU", "32G · 30M", 399], ["Platinum 8170", "52 vCPU", "32G · 30M", 499], ["Platinum 8170", "52 vCPU", "64G · 50M", 799], ["Platinum 8170", "52 vCPU", "128G · 50M", 899], ["Platinum 8170", "104 vCPU", "128G · 100M", 1299], ["Platinum 8170", "104 vCPU", "256G · 100M", 1599], ["Platinum 8170", "104 vCPU", "384G · 100M", 1899]]]]]], "OS": [["Windows", ["Windows Server 2025 64位", "Windows Server 2022 64位", "Windows Server 2019 64位", "Windows Server 2016 64位", "Windows Server 2012 R2 64位", "Windows Server 2008 R2 64位", "Windows 10 64位", "Windows 7 64位"]], ["CentOS", ["CentOS 7.9 64位", "CentOS 7.6 64位", "CentOS 8.5 64位", "CentOS 8 Stream 64位", "CentOS 9 Stream 64位", "CentOS 6.9 64位"]], ["Ubuntu", ["Ubuntu 22.04 64位", "Ubuntu 20.04 64位", "Ubuntu 18.04 64位", "Ubuntu 16.04 64位"]], ["Debian", ["Debian 11.6 64位", "Debian 11.3 64位", "Debian 10.1 64位", "Debian 9.4 64位"]], ["Rocky", ["Rocky Linux 10", "Rocky Linux 9.6", "Rocky Linux 9.5", "Rocky Linux 8.9"]], ["Fedora", ["Fedora 35.0", "Fedora 34.0"]], ["FreeBSD", ["FreeBSD 15.0", "FreeBSD 14.3", "FreeBSD 13.5", "FreeBSD 12.1"]]], "M": [[1, "1 个月"], [2, "2 个月"], [3, "3 个月"], [6, "6 个月"], [12, "1 年"], [24, "2 年"], [36, "3 年"]]};
+const D = {"E": [["华东（宁波）", [["Xeon® Platinum", "企业型：新一代 Intel 铂金系列，性能均衡稳定", [["dcs.e2.c4m4", 4, 4, 98, 10, 10], ["dcs.e2.c2m8", 2, 8, 108, 10, 10], ["dcs.e2.c4m8", 4, 8, 118, 10, 10], ["dcs.e2.c2m16", 2, 16, 158, 10, 10], ["dcs.e2.c4m16", 4, 16, 168, 10, 10], ["dcs.e2.c8m8", 8, 8, 168, 10, 10], ["dcs.e2.c8m16", 8, 16, 228, 10, 10], ["dcs.e2.c4m32", 4, 32, 268, 10, 10], ["dcs.e2.c8m32", 8, 32, 328, 10, 10], ["dcs.e2.c16m16", 16, 16, 368, 10, 10], ["dcs.e2.c8m64", 8, 64, 468, 10, 10], ["dcs.e2.c16m32", 16, 32, 468, 10, 10], ["dcs.e2.c16m64", 16, 64, 568, 10, 10], ["dcs.e2.c16m96", 16, 96, 698, 10, 10], ["dcs.e2.c32m32", 32, 32, 698, 10, 10], ["dcs.e2.c16m128", 16, 128, 798, 10, 10], ["dcs.e2.c32m64", 32, 64, 798, 10, 10], ["dcs.e2.c32m96", 32, 96, 928, 10, 10], ["dcs.e2.c32m128", 32, 128, 998, 10, 10], ["dcs.e2.c52m64", 52, 64, 998, 10, 10], ["dcs.e2.c52m96", 52, 96, 1198, 10, 10], ["dcs.e2.c32m192", 32, 192, 1288, 10, 10], ["dcs.e2.c52m128", 52, 128, 1298, 10, 10], ["dcs.e2.c32m256", 32, 256, 1498, 10, 10], ["dcs.e2.c52m192", 52, 192, 1498, 10, 10], ["dcs.e2.c52m256", 52, 256, 1698, 10, 10], ["dcs.e2.c104m128", 104, 128, 1998, 10, 10], ["dcs.e2.c104m192", 104, 192, 2298, 10, 10], ["dcs.e2.c104m256", 104, 256, 2598, 10, 10], ["dcs.e2.c104m384", 104, 384, 2998, 10, 10]]], ["Core® I9-9900K", "游戏型：性价比游戏 CPU，超频 4.8GHz，中小型游戏推荐", [["dcs.g2.c4m4", 4, 4, 98, 10, 10], ["dcs.g2.c2m8", 2, 8, 108, 10, 10], ["dcs.g2.c4m8", 4, 8, 118, 10, 10], ["dcs.g2.c4m12", 4, 12, 138, 10, 10], ["dcs.g2.c6m8", 6, 8, 148, 10, 10], ["dcs.g2.c4m16", 4, 16, 168, 10, 10], ["dcs.g2.c6m12", 6, 12, 168, 10, 10], ["dcs.g2.c8m8", 8, 8, 168, 10, 10], ["dcs.g2.c6m16", 6, 16, 188, 10, 10], ["dcs.g2.c8m12", 8, 12, 198, 10, 10], ["dcs.g2.c6m24", 6, 24, 228, 10, 10], ["dcs.g2.c8m16", 8, 16, 228, 10, 10], ["dcs.g2.c8m24", 8, 24, 288, 10, 10], ["dcs.g2.c8m32", 8, 32, 348, 10, 10]]]]], ["华东（温州）", [["Core® I9-14900K", "高效型：I9 最新一代旗舰 U，纯大核，中大型游戏推荐", [["dcs.g1.c2m4", 2, 4, 118, 10, 10], ["dcs.g1.c2m6", 2, 6, 138, 10, 10], ["dcs.g1.c2m8", 2, 8, 158, 10, 10], ["dcs.g1.c4m8", 4, 8, 228, 10, 10], ["dcs.g1.c4m12", 4, 12, 258, 10, 10], ["dcs.g1.c4m16", 4, 16, 298, 10, 10], ["dcs.g1.c6m8", 6, 8, 308, 10, 10], ["dcs.g1.c6m12", 6, 12, 348, 10, 10], ["dcs.g1.c6m16", 6, 16, 368, 10, 10], ["dcs.g1.c6m24", 6, 24, 428, 10, 10], ["dcs.g1.c8m8", 8, 8, 428, 10, 10], ["dcs.g1.c8m12", 8, 12, 458, 10, 10], ["dcs.g1.c8m16", 8, 16, 488, 10, 10], ["dcs.g1.c8m24", 8, 24, 528, 10, 10], ["dcs.g1.c8m32", 8, 32, 598, 10, 10]]], ["Xeon® Platinum", "企业型：新一代 Intel 铂金系列，性能均衡稳定", [["dcs.e1.c4m4", 4, 4, 98, 10, 10], ["dcs.e1.c2m8", 2, 8, 108, 10, 10], ["dcs.e1.c4m8", 4, 8, 118, 10, 10], ["dcs.e1.c2m16", 2, 16, 158, 10, 10], ["dcs.e1.c4m16", 4, 16, 168, 10, 10], ["dcs.e1.c8m8", 8, 8, 168, 10, 10], ["dcs.e1.c8m16", 8, 16, 228, 10, 10], ["dcs.e1.c4m32", 4, 32, 268, 10, 10], ["dcs.d1.c4m4", 4, 4, 298, 100, 30], ["dcs.e1.c8m32", 8, 32, 328, 10, 10], ["dcs.d1.c4m8", 4, 8, 328, 100, 30], ["dcs.e1.c16m16", 16, 16, 368, 10, 10], ["dcs.d1.c8m8", 8, 8, 398, 100, 30], ["dcs.e1.c8m64", 8, 64, 468, 10, 10], ["dcs.e1.c16m32", 16, 32, 468, 10, 10], ["dcs.d1.c8m16", 8, 16, 468, 100, 30], ["dcs.d1.c16m16", 16, 16, 528, 100, 30], ["dcs.e1.c16m64", 16, 64, 568, 10, 10], ["dcs.d1.c16m32", 16, 32, 598, 100, 30], ["dcs.e1.c16m96", 16, 96, 698, 10, 10], ["dcs.e1.c32m32", 32, 32, 698, 10, 10], ["dcs.e1.c16m128", 16, 128, 798, 10, 10], ["dcs.e1.c32m64", 32, 64, 798, 10, 10], ["dcs.d1.c32m32", 32, 32, 898, 100, 30], ["dcs.e1.c32m96", 32, 96, 928, 10, 10], ["dcs.e1.c32m128", 32, 128, 998, 10, 10], ["dcs.e1.c52m64", 52, 64, 998, 10, 10], ["dcs.e1.c52m96", 52, 96, 1198, 10, 10], ["dcs.e1.c32m192", 32, 192, 1288, 10, 10], ["dcs.e1.c52m128", 52, 128, 1298, 10, 10], ["dcs.d1.c52m64", 52, 64, 1298, 100, 30], ["dcs.e1.c32m256", 32, 256, 1498, 10, 10], ["dcs.e1.c52m192", 52, 192, 1498, 10, 10], ["dcs.e1.c52m256", 52, 256, 1698, 10, 10], ["dcs.e1.c104m128", 104, 128, 1998, 10, 10], ["dcs.e1.c104m192", 104, 192, 2298, 10, 10], ["dcs.e1.c104m256", 104, 256, 2598, 10, 10], ["dcs.e1.c104m384", 104, 384, 2998, 10, 10]]]]]], "B": [["华东（宁波）", [[26, 32, 30, [[50, 399], [100, 599], [200, 999]]], [52, 32, 30, [[50, 499], [100, 699], [200, 1099]]], [52, 64, 50, [[100, 799], [200, 999]]], [52, 128, 50, [[100, 899], [200, 1099]]], [104, 128, 100, [[200, 1299]]], [104, 256, 100, [[200, 1599]]], [104, 384, 100, [[200, 1899]]]]], ["华东（温州）", [[26, 32, 30, [[50, 399], [100, 599], [200, 999]]], [52, 32, 30, [[50, 499], [100, 699], [200, 1099]]], [52, 64, 50, [[100, 799], [200, 999]]], [52, 128, 50, [[100, 899], [200, 1099]]], [104, 128, 100, [[200, 1299]]], [104, 256, 100, [[200, 1599]]], [104, 384, 100, [[200, 1899]]]]]], "OS": [["Windows", ["Windows-2003-Enterprise-cn", "Windows-2008R2-Datacenter", "Windows-2012R2-Datacenter", "Windows-2016-Datacenter", "Windows-2019-Datacenter", "Windows-2022-Datacenter", "Windows-2025R2-Datacenter", "Windows10", "Windows11", "Windows7-enterprise"]], ["CentOS", ["CentOS-7.9.2111-x64", "CentOS-5.9-x64", "CentOS-6.10.1907-x32", "CentOS-6.10.1907-x64", "CentOS-6.3.1206-x64", "CentOS-6.7.1504-x64", "CentOS-6.8.1607-x64", "CentOS-6.9.1704-x64", "CentOS-7.1.1503-x64", "CentOS-7.2.1511-x64", "CentOS-7.3.1611-x64", "CentOS-7.4.1708-x64", "CentOS-7.5.1804-x64", "CentOS-7.6.1810-x64", "CentOS-7.7.1908-x64", "CentOS-7.8.2003-x64", "CentOS-7.8.2003-x64-BT", "CentOS-8-Stream-x64", "CentOS-8.1.1911-x64", "CentOS-8.2.2004-x64", "CentOS-8.3.2011-x64", "CentOS-8.4.2105-x64", "CentOS-8.5.2111-x64", "CentOS-9-Stream-x64"]], ["Ubuntu", ["Ubuntu-16.04-x64", "Ubuntu-18.04-x64", "Ubuntu-20.04.1-x64", "Ubuntu-22.04-x64", "Ubuntu-24.04-deepseek-r1-1.5b"]], ["Debian", ["Debian-10.3.3-x64", "Debian-11.1-x64", "Debian-12.0_x64", "Debian-9.12.1-x64", "Debian13-x86"]], ["AlmaLinux", ["AlmaLinux-9.2-x64"]]], "osDef": 1, "MS": [[[1, "1 个月", 1, ""], [2, "2 个月", 2, ""], [3, "3 个月", 2.7, "9折"], [6, "6 个月", 5.1, "8.5折"], [12, "1 年", 9.6, "8折"], [24, "2 年", 19.2, "8折"], [36, "3 年", 28.8, "8折"]], [[1, "1 个月", 1, ""], [2, "2 个月", 1.9, "9.5折"], [3, "3 个月", 2.7, "9折"], [6, "6 个月", 6, "送1个月"], [12, "1 年", 10, "减2个月"], [24, "2 年", 20, "减4个月"], [36, "3 年", 30, "减6个月"]]]};
 const s = this.state || {};
 const set = (o) => this.setState(o);
-const t = Math.min(s.t ?? 0, D.T.length - 1), T = D.T[t];
-const ri = Math.min(s.r ?? 0, T[4].length - 1), R = T[4][ri];
-const ci = Math.min(s.c ?? 0, R[2].length - 1), Cf = R[2][ci];
-const osF = s.osF ?? 0, OSF = D.OS[osF], osV = s.osV && OSF[1].indexOf(s.osV) > -1 ? s.osV : OSF[1][0];
-const mi = s.m ?? 0, Mo = D.M[mi], q = s.q ?? 1, ag = !!s.ag, pw = s.pw ?? 0;
-const fmt = (n) => n.toLocaleString('en-US');
-const total = Cf[3] * Mo[0] * q;
-const o = {
-  tyDesc: T[1], tyHref: t === 0 ? 'ProductECS.dc.html' : 'ProductBareMetal.dc.html',
-  th1: t === 0 ? '规格名称' : 'CPU', th3: t === 0 ? '内存' : '内存 · 带宽',
-  specNote: R[0] + ' 在售 ' + R[2].length + ' 款，价格为每台每月',
-  osFi: String(osF), osFam: (e) => set({ osF: +e.target.value, osV: null }),
-  regs: T[4].map((x, i) => ({ n: x[0], cls: i === ri ? 'sb-on' : '', go: () => set({ r: i, c: 0 }) })),
-  regDesc: R[1],
-  cfgs: R[2].map((x, i) => ({ n: x[0], cpu: x[1], mem: x[2], p: fmt(x[3]), cls: i === ci ? 'sb-tr-on' : '', go: () => set({ c: i }) })),
-  osf: D.OS.map((x, i) => ({ i: String(i), n: x[0] })),
-  osvs: OSF[1].map((n) => ({ n })),
-  osV, osPick: (e) => set({ osV: e.target.value }),
-  months: D.M.map((x, i) => ({ n: x[1], cls: i === mi ? 'sb-on' : '', go: () => set({ m: i }) })),
-  q, qDec: () => set({ q: Math.max(1, q - 1) }), qInc: () => set({ q: Math.min(20, q + 1) }), qSet: (e) => { const v = parseInt(String(e.target.value).replace(/\D/g, ''), 10); if (!isNaN(v)) set({ q: Math.min(20, Math.max(1, v)) }); },
-  pwC0: pw === 0 ? 'sb-on' : '', pwC1: pw === 1 ? 'sb-on' : '', pwP0: () => set({ pw: 0 }), pwP1: () => set({ pw: 1 }),
-  sType: T[0], sReg: R[0], sFh: T[2], sBase: T[3], sName: Cf[0], sCpu: Cf[1], sMem: Cf[2],
-  sP: fmt(Cf[3]), sM: Mo[1], total: fmt(total),
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+const num = (e, lo, hi) => { const v = parseInt(String(e.target.value).replace(/\D/g, ''), 10); return isNaN(v) ? null : Math.min(hi, Math.max(lo, v)); };
+const DD = (id, v, opts, cls) => [{ v, cls: 'bz-dd-b' + (cls ? ' ' + cls : ''), open: s.open === id, ex: s.open === id ? 'true' : 'false', tog: () => set({ open: s.open === id ? null : id }), x: () => set({ open: null }),
+  opts: opts.map(([n, on, st]) => ({ n, sel: on ? 'true' : 'false', cls: on ? 'on' : '', go: () => set(Object.assign({ open: null }, st)) })) }];
+const SALES = ['销售顾问 A', '销售顾问 B', '销售顾问 C'];
+const osF = s.osF ?? D.osDef, OSF = D.OS[osF], osV = s.osV && OSF[1].indexOf(s.osV) > -1 ? s.osV : OSF[1][0];
+const MM = D.MS ? D.MS[Math.min(s.t ?? 0, D.MS.length - 1)] : D.M;
+const mi = Math.min(s.m ?? 0, MM.length - 1), Mo = MM[mi], ag = !!s.ag, ar = !!s.ar, sale = s.sale;
+const common = {
+  ddSale: DD('sale', sale || '请选择业务员', SALES.map((n) => [n, n === sale, { sale: n, saErr: false }]), (sale ? '' : 'ph') + (s.saErr ? ' err' : '')),
+  saErr: !!s.saErr,
+  ddOsF: DD('osF', OSF[0], D.OS.map((x, i) => [x[0], i === osF, { osF: i, osV: null }])),
+  ddOsV: DD('osV', osV, OSF[1].map((n) => [n, n === osV, { osV: n }]), 'w'),
+  osV,
+  ddVou: DD('vou', '不使用代金券', [['不使用代金券', true, {}]]),
+  months: MM.map((x, i) => ({ n: x[1], yh: x[3], cls: i === mi ? 'sb-on' : '', go: () => set({ m: i }) })),
+  agCls: ag ? 'sb-ck-on' : '', agA: ag ? 'true' : 'false', agTog: () => set({ ag: !ag, agErr: false }), agErr: !!s.agErr,
+  arCls: ar ? 'sb-ck-on' : '', arA: ar ? 'true' : 'false', arTog: () => set({ ar: !ar }),
+  buy: () => { if (!sale || !ag) { set({ saErr: !sale, agErr: !ag }); return; } set({ dlg: 1 }); },
+  sM: Mo[1], sSale: sale || '',
   dlg1: s.dlg === 1, dlg2: s.dlg === 2,
-  openDlg: () => set({ dlg: 1 }), closeDlg: () => set({ dlg: 0 }), stop: (e) => e && e.stopPropagation && e.stopPropagation(),
-  agCls: ag ? 'sb-ck-on' : '', agTog: () => set({ ag: !ag }), noAg: !ag,
-  submit: () => { if (ag) set({ dlg: 2, ord: String(Math.floor(100000 + Math.random() * 899999)) }); },
+  closeDlg: () => set({ dlg: 0 }), stop: (e) => e && e.stopPropagation && e.stopPropagation(),
+  submit: () => set({ dlg: 2, ord: String(Math.floor(100000 + Math.random() * 899999)) }),
   ordNo: s.ord || '000000',
 };
-D.T.forEach((x, i) => { o['tyC' + i] = i === t ? 'sb-on' : ''; o['tyP' + i] = () => set({ t: i, r: 0, c: 0 }); });
+
+const t = Math.min(s.t ?? 0, 1), isE = t === 0;
+const RS = isE ? D.E : D.B, ri = Math.min(s.r ?? 0, RS.length - 1), R = RS[ri];
+const JX = isE ? R[1] : [['Xeon® Platinum', '企业型：新一代 Intel 铂金系列，性能均衡稳定']];
+const ji = Math.min(s.j ?? 0, JX.length - 1);
+let o2 = {}, mon = 0, sName = '', sFh = '', sNet = '';
+const ex = s.ex || [], exSum = ex.reduce((a, b) => a + b, 0);
+const nets = ['经典网络', '专有网络'], ne = s.ne ?? 0;
+if (isE) {
+  const all = JX[ji][2], fc = s.fc || 0, fm = s.fm || 0;
+  const list = all.filter((x) => (!fc || x[1] === fc) && (!fm || x[2] === fm));
+  const Cf = all.find((x) => x[0] === s.cn) || list[0] || all[0];
+  const per = 10, pn = Math.max(1, Math.ceil(list.length / per)), pg = Math.min(s.pg || 1, pn);
+  const cpus = [...new Set(all.map((x) => x[1]))].sort((a, b) => a - b), mems = [...new Set(all.map((x) => x[2]))].sort((a, b) => a - b);
+  const bwMin = Cf[5], bw = Math.max(bwMin, s.bw ?? bwMin), sd = s.sd ?? 50, dk = s.dk ?? 0;
+  mon = Cf[3] + Math.max(0, bw - bwMin) * 10 + Math.max(0, sd - 50) * 0.3 + (dk + exSum) * 0.3;
+  sName = Cf[0] + '（' + Cf[1] + ' vCPU / ' + Cf[2] + ' GiB）'; sFh = Cf[4] + ' G峰值';
+  sNet = '带宽 ' + bw + ' Mbps · 系统盘 ' + sd + ' GB · 数据盘 ' + (dk + exSum) + ' GB · ' + nets[ne];
+  o2 = {
+    ddCpu: DD('cpu', fc ? fc + ' vCPU' : '全部 vCPU', [['全部 vCPU', !fc, { fc: 0, pg: 1 }]].concat(cpus.map((n) => [n + ' vCPU', n === fc, { fc: n, pg: 1 }]))),
+    ddMem: DD('mem', fm ? fm + ' GiB' : '全部内存', [['全部内存', !fm, { fm: 0, pg: 1 }]].concat(mems.map((n) => [n + ' GiB', n === fm, { fm: n, pg: 1 }]))),
+    cfgs: list.slice((pg - 1) * per, pg * per).map((x) => ({ n: x[0], cpu: x[1], mem: x[2], hh: x[4], p: fmt(x[3]), cls: x === Cf ? 'sb-tr-on' : '', go: () => set({ cn: x[0], bw: null }) })),
+    noCfg: !list.length, cfgN: list.length,
+    pgs: Array.from({ length: pn }, (_, i) => ({ n: i + 1, cls: i + 1 === pg ? 'on' : '', go: () => set({ pg: i + 1 }) })),
+    specNote: JX[ji][0] + ' 在售 ' + all.length + ' 款，价格为每台每月',
+    bw, bwMin, bwSet: (e) => { const v = num(e, bwMin, 1000); if (v != null) set({ bw: v }); },
+    sd, sdMin: 50, sdHint: '套餐含 50 GB，超出部分 ¥0.3/GB/月', sdSet: (e) => { const v = num(e, 50, 1000); if (v != null) set({ sd: v }); },
+    dk, dkMin: 0, dkMax: 1000, dkHint: '¥0.3/GB/月', dkSet: (e) => { const v = num(e, 0, 1000); if (v != null) set({ dk: v }); },
+  };
+} else {
+  const ci = Math.min(s.c ?? 0, R[1].length - 1), Cf = R[1][ci];
+  const fi = Math.min(s.f ?? 0, Cf[3].length - 1), F = Cf[3][fi];
+  const sd = s.sd ?? 100, dk = s.dk ?? 200;
+  mon = F[1] + Math.max(0, sd - 100) * 0.3 + Math.max(0, dk - 200) * 0.3 + exSum * 0.3;
+  const nm = (x) => 'CPU:Platinum 8170（' + x[0] + ' vCPU 内存:' + x[1] + 'G）';
+  sName = nm(Cf) + ' · ' + Cf[2] + 'M'; sFh = F[0] + 'G 峰值';
+  sNet = '系统盘 ' + sd + ' GB · 数据盘 ' + (dk + exSum) + ' GB · ' + nets[ne];
+  o2 = {
+    bcfgs: R[1].map((x, i) => ({ n: nm(x), bw: x[2] + 'M', p: fmt(x[3][0][1]), cls: i === ci ? 'sb-tr-on' : '', go: () => set({ c: i, f: 0 }) })),
+    fhs: Cf[3].map((x, i) => ({ n: x[0] + 'G 峰值', yh: '', cls: i === fi ? 'sb-on' : '', go: () => set({ f: i }) })),
+    specNote: R[0] + ' 在售 ' + R[1].length + ' 款，价格为每台每月',
+    sd, sdMin: 100, sdHint: '套餐含 100 GB，超出部分 ¥0.3/GB/月', sdSet: (e) => { const v = num(e, 100, 1000); if (v != null) set({ sd: v }); },
+    dk, dkMin: 200, dkMax: 3000, dkHint: '套餐含 200 GB，超出部分 ¥0.3/GB/月', dkSet: (e) => { const v = num(e, 200, 3000); if (v != null) set({ dk: v }); },
+  };
+}
+const q = s.q ?? 1, pw = s.pw ?? 0;
+const total = Math.round(mon * Mo[2]) * q;
+const o = Object.assign(common, o2, {
+  isE, isB: !isE, tyDesc: isE ? '分钟级交付，配置与带宽可随时升降' : '物理机性能，云的交付方式',
+  tyHref: isE ? 'ProductECS.dc.html' : 'ProductBareMetal.dc.html', sType: isE ? '弹性云服务器' : '裸金属服务器', sReg: R[0],
+  regs: RS.map((x, i) => ({ n: x[0], tj: false, cls: i === ri ? 'sb-on' : '', go: () => set({ r: i, j: 0, c: 0, cn: null, fc: 0, fm: 0, pg: 1, bw: null }) })),
+  jxs: JX.map((x, i) => ({ n: x[0], tj: false, cls: i === ji ? 'sb-on' : '', go: () => set({ j: i, cn: null, fc: 0, fm: 0, pg: 1, bw: null }) })), jxDesc: JX[ji][1],
+  exs: ex.map((v, i) => ({ i: i + 1, v, set: (e) => { const n = num(e, 10, isE ? 1000 : 3000); if (n == null) return; const a = ex.slice(); a[i] = n; set({ ex: a }); }, del: () => set({ ex: ex.filter((_, k) => k !== i) }) })),
+  exAddC: ex.length >= 7 ? 'bz-add dis' : 'bz-add', exAdd: () => { if (ex.length < 7) set({ ex: ex.concat([100]) }); }, exHint: '每台最多 8 块数据盘，附加盘 ¥0.3/GB/月',
+  nets: nets.map((n, i) => ({ n, yh: '', cls: i === ne ? 'sb-on' : '', go: () => set({ ne: i }) })),
+  pwC0: pw === 0 ? 'sb-on' : '', pwC1: pw === 1 ? 'sb-on' : '', pwP0: () => set({ pw: 0 }), pwP1: () => set({ pw: 1 }), pwOwn: pw === 1, pwRnd: pw === 0,
+  q, qSet: (e) => { const v = num(e, 1, 20); if (v != null) set({ q: v }); },
+  sName, sFh, sNet, total: fmt(total),
+  sum: R[0] + ' · ' + sName + ' · ' + sFh + ' · ' + sNet + ' · ' + Mo[1] + ' · ' + osV + ' · ' + q + ' 台',
+});
+[0, 1].forEach((i) => { o['tyC' + i] = i === t ? 'sb-on' : ''; o['tyP' + i] = () => set({ t: i, r: 0, j: 0, c: 0, f: 0, cn: null, fc: 0, fm: 0, pg: 1, bw: null, sd: null, dk: null, ex: [] }); });
 return o;
+
 }
 }
 </script>

@@ -188,6 +188,7 @@
 /* gap-v1 产品与服务弹窗贴住顶栏 */
 .kc-top .tp-pp{top:100%!important}
 .kc-top .tp-dim{top:50px!important}
+/* la1224-ui */ .kc .kc-tw{overflow-y:hidden}
 </style>
 </helmet>
 <div class="kc">
@@ -286,31 +287,40 @@
           <p class="kc-desc">{{desc}}</p></div>
         </div>
         <div class="kc-btns">
-          <button class="kc-btn" type="button">批量导入</button>
-          <button class="kc-btn pri" type="button">{{addLabel}}</button>
+<!-- la1224-acc2 --><sc-if value="{{cpOn}}" hint-placeholder-val="{{false}}"><button class="kc-btn" type="button">批量删除</button><button class="kc-btn" type="button">批量新增</button><button class="kc-btn pri" type="button">新增</button></sc-if>
         </div>
       </div>
-      <div class="kc-grid2">
+      <sc-if value="{{listOn}}" hint-placeholder-val="{{true}}"><section class="kc-card">
+        <div class="kc-bar"><input class="kc-in" style="width: 240px;" type="search" aria-label="搜索" placeholder="请输入实例 / 站点名"><button class="kc-btn" type="button">搜索</button></div>
+        <div class="kc-tw"><table class="kc-t op-fix">
+          <thead><tr><th>实例名</th><th>高防 IP</th><th>CNAME</th><th>操作</th></tr></thead>
+          <tbody><sc-for list="{{insts}}" as="r" hint-placeholder-count="5"><tr>
+            <td>{{r.xn}}<div class="kc-sub">{{r.pk}}</div></td><td>{{r.ip}}</td><td><span class="kc-code">{{r.cn}}</span></td>
+            <td style="white-space: nowrap;"><a href="#" onClick="{{r.cp}}">端口配置</a><a href="#" style="margin-left: 12px;">黑白名单导出</a><a href="DdosLogPush.dc.html" style="margin-left: 12px;">日志推送</a><a href="#" style="margin-left: 12px;" onClick="{{r.ipw}}">IP 黑白名单</a><a href="DdosMonitor.dc.html" style="margin-left: 12px;">带宽报表</a></td>
+          </tr></sc-for></tbody>
+        </table></div>
+        <div class="kc-foot lf-foot"><span class="lf-note">共 5 条</span></div>
+      </section></sc-if>
+      <sc-if value="{{cpOn}}" hint-placeholder-val="{{false}}"><div style="margin: 0 0 12px; font-size: 13px;"><a href="#" onClick="{{toList}}">‹ 返回{{cur}}</a><span class="kc-sub" style="margin-left: 8px;">{{cpN}}</span></div><div class="kc-grid2">
         <section class="kc-card" style="flex: 999 1 640px; min-width: 0;">
                     <div class="kc-bar">
             <input class="kc-in" style="width: 240px;" type="search" aria-label="搜索" placeholder="{{ph}}">
-            <span class="{{ddC0}}"><button data-dd="0" class="kc-dd" type="button" aria-haspopup="listbox" onClick="{{ddT0}}"><span>状态</span><b>{{ddV0}}</b><svg class="rx" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"></path></svg></button><sc-if value="{{ddO0}}" hint-placeholder-val="{{false}}"><span class="dd-m" onClick="{{ddX}}"></span><span class="dd-p" role="listbox"><sc-for list="{{ddL0}}" as="o" hint-placeholder-count="4"><button type="button" role="option" class="{{o.cls}}" onClick="{{o.go}}">{{o.t}}</button></sc-for></span></sc-if></span>
-            <span style="margin-left: auto;" class="kc-sub">配额 {{quota}}</span>
+            <button class="kc-btn" type="button">搜索</button>
+            
           </div>
                     
             <div class="kc-tw">
-              <table class="kc-t lf-st6 op-fix">
-                <thead><tr><th>转发协议</th><th>高防端口</th><th>源站 IP : 端口</th><th>负载方式</th><th>会话保持</th><th>状态</th><th>操作</th></tr></thead>
+              <table class="kc-t op-fix">
+                <thead><tr><th>转发协议</th><th>监听端口</th><th>Proxy Protocol</th><th>负载均衡</th><th>源地址</th><th>操作</th></tr></thead>
                 <tbody>
                   <sc-for list="{{ports}}" as="r" hint-placeholder-count="4">
                     <tr>
                       <td>{{r.p}}</td>
                       <td>{{r.fp}}</td>
-                      <td>{{r.src}}</td>
-                      <td>{{r.lb}}</td>
                       <td>{{r.ss}}</td>
-                      <td><span class="{{r.sc}}">{{r.st}}</span></td>
-                      <td><a href="#">编辑</a><a href="#" style="margin-left: 12px;">健康检查</a><a href="#" style="margin-left: 12px;">删除</a></td>
+                      <td>{{r.lb}}</td>
+                      <td>{{r.src}}</td>
+                      <td><a href="#">编辑</a><a href="#" style="margin-left: 12px;">删除</a></td>
                     </tr>
                   </sc-for>
                 </tbody>
@@ -319,19 +329,15 @@
           
           <div class="kc-foot lf-foot"><span class="lf-note">共 4 条</span><div class="lf-pgr"><span></span><div class="kc-pg"><button type="button" aria-label="上一页"><svg class="rx" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z"></path></svg></button><button class="on" type="button" aria-current="page">1</button><button type="button" aria-label="下一页"><svg class="rx" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></button></div><span class="{{ddC1}}"><button data-dd="1" class="kc-dd lf-sz" type="button" aria-haspopup="listbox" onClick="{{ddT1}}"><b>{{ddV1}}</b><svg class="rx" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"></path></svg></button><sc-if value="{{ddO1}}" hint-placeholder-val="{{false}}"><span class="dd-m" onClick="{{ddX}}"></span><span class="dd-p up" role="listbox"><sc-for list="{{ddL1}}" as="o" hint-placeholder-count="4"><button type="button" role="option" class="{{o.cls}}" onClick="{{o.go}}">{{o.t}}</button></sc-for></span></sc-if></span><label class="lf-jp">跳至<input class="kc-in" aria-label="跳至页码" value="1">页</label></div></div>
         </section>
-        <aside class="kc-card" style="flex: 1 1 280px; padding: 18px 20px;">
-          <h2 class="kc-sec">接入三步</h2>
-          <div style="margin-top: 8px;">
-            <div class="kc-step"><b>1</b><div>{{s1}}<p>{{s1d}}</p></div></div>
-            <div class="kc-step"><b>2</b><div>{{s2}}<p>{{s2d}}</p></div></div>
-            <div class="kc-step"><b>3</b><div>放行回源 IP 段<p>在源站防火墙只放行德迅回源地址，防止攻击者绕过高防直连源站。</p></div></div>
-          </div>
-          <div style="display: flex; gap: 8px; margin-top: 12px;">
-            <button class="kc-btn sm" type="button">复制回源 IP 段</button>
-            <a class="kc-btn sm" href="#">接入文档</a>
-          </div>
-        </aside>
-      </div>
+      </div></sc-if>
+      <sc-if value="{{ipOn}}" hint-placeholder-val="{{false}}"><div style="margin: 0 0 12px; font-size: 13px;"><a href="#" onClick="{{toList}}">‹ 返回{{cur}}</a><span class="kc-sub" style="margin-left: 8px;">{{cpN}}</span></div><section class="kc-card">
+        <div class="kc-bar"><input class="kc-in" style="width: 240px;" type="search" aria-label="搜索" placeholder="请输入 IP"><button class="kc-btn" type="button">搜索</button><span style="margin-left: auto; display: flex; gap: 8px;"><button class="kc-btn" type="button">清空</button><button class="kc-btn" type="button">批量删除</button><button class="kc-btn pri" type="button">新增</button></span></div>
+        <div class="kc-tw"><table class="kc-t">
+          <thead><tr><th>IP</th><th>类型</th><th>封禁类型</th><th>解封时间</th><th>操作</th></tr></thead>
+          <tbody><sc-for list="{{ipRows}}" as="r" hint-placeholder-count="4"><tr><td>{{r.ip}}</td><td>{{r.t}}</td><td>{{r.b}}</td><td>{{r.u}}</td><td><a href="#">删除</a></td></tr></sc-for></tbody>
+        </table></div>
+        <div class="kc-foot lf-foot"><span class="lf-note">共 4 条</span></div>
+      </section></sc-if>
     </main>
   </div>
 </div>
@@ -366,7 +372,7 @@ class Component extends DCLogic {
       ['访问控制 · IP 黑名单', 'SCDN › 防护策略', 'ScdnAcl.dc.html', 'shield', '封 ip 封禁 黑名单 拉黑'], ['实例列表', 'DDoS 高防 IP', 'DdosInstances.dc.html', 'box', '高防 实例'], ['攻击报表', 'DDoS 高防 IP › 日志与报表', 'DdosReport.dc.html', 'chart', '攻击 报表 流量'],
       ['防护策略', 'DDoS 高防 IP', 'DdosPolicy.dc.html', 'shield', '策略 清洗 cc'], ['应用接入', '游戏盾', 'GameAccess.dc.html', 'link', '游戏 sdk'], ['转发规则', '游戏盾', 'GameRules.dc.html', 'shield', '规则 转发'],
       ['风险中心', '德迅云眼', 'EyeRisk.dc.html', 'shield', '风险 暗链 篡改 漏洞'], ['监测资产', '德迅云眼', 'EyeAssets.dc.html', 'layers', '资产 监测'],
-      ['服务器列表', '服务器', 'IdcServers.dc.html', 'box', '服务器 主机 idc'], ['服务器租用', '服务器', 'IdcServers.dc.html?type=idc', 'box', '服务器租用 物理服务器 idc'], ['弹性云服务器', '服务器', 'IdcServers.dc.html?type=ecs', 'box', '弹性云 云服务器 ecs'], ['裸金属服务器', '服务器', 'IdcServers.dc.html?type=bm', 'box', '裸金属 物理机 bm'], ['重装系统', '服务器租用 › web-prod-01', 'IdcReinstall.dc.html', 'gear', '重装 系统 镜像 os'], ['重启服务器', '服务器租用 › web-prod-01', 'IdcServerDetail.dc.html', 'gear', '重启 关机'],
+      ['服务器租用', '服务器', 'IdcServers.dc.html?type=idc', 'box', '服务器租用 服务器列表 物理服务器 主机 idc'], ['弹性云服务器', '服务器', 'IdcServers.dc.html?type=ecs', 'box', '弹性云 云服务器 ecs'], ['裸金属服务器', '服务器', 'IdcServers.dc.html?type=bm', 'box', '裸金属 物理机 bm'], ['重装系统', '服务器租用 › web-prod-01', 'IdcReinstall.dc.html', 'gear', '重装 系统 镜像 os'], ['重启服务器', '服务器租用 › web-prod-01', 'IdcServerDetail.dc.html', 'gear', '重启 关机'],
       ['我的订单', '费用', 'BillOrders.dc.html', 'doc', '订单'], ['合并付款', '费用', 'BillPayment.dc.html', 'doc', '付款 转账 对公'], ['申请开票', '费用 › 发票管理', 'BillInvoiceApply.dc.html', 'doc', '发票 开票 专票'],
       ['续费', '我的产品 › 订阅与资源', 'AcctSubs.dc.html', 'box', '续费 到期'], ['提交工单', '支持服务', 'SupTicketNew.dc.html', 'help', '工单 客服 报障'], ['成员管理', '企业', 'OrgMembers.dc.html', 'users', '成员 子用户 权限'],
       ['安全设置', '企业', 'OrgSecurity.dc.html', 'lock', '密码 二次验证 微信 手机'], ['企业认证', '企业', 'OrgVerify.dc.html', 'users', '认证 营业执照'], ['消息', '消息中心', 'Notifications.dc.html', 'bell', '消息 通知 告警']];
@@ -884,6 +890,11 @@ class Component extends DCLogic {
     if (TO[t]) { if (t === '忽略' || t === '已修复' || t === '误报' || t === '加白') { var rr = el.closest('tr'); if (rr) rr.classList.add('lp-done'); } toast(el, TO[t]); return; }
     if (t === '上移') { var rw2 = row(el); if (rw2 && rw2.previousElementSibling) { rw2.parentElement.insertBefore(rw2, rw2.previousElementSibling); toast(el, '已上移，优先级 +1'); } else toast(el, '已经是第一条', 'info'); return; }
     if (/^(显示真实 IP|自动更新)$/.test(t)) { var tg = el.classList.toggle('on'); toast(el, (tg ? '已开启' : '已关闭') + t.replace('显示', '')); return; }
+    if (t === '黑白名单导出') { toast(el, '导出任务已创建，生成后在「消息」里下载'); return; }
+    if (t === '批量清除缓存') { confirmBox(el, '清除所有域名的缓存？', '清除后首批请求会回源，源站压力会短暂上升。', '清除缓存', false, function () { toast(el, '已提交，约 5 分钟全网生效'); }); return; }
+    if (t === '批量源地址更换') { drawer(el, '批量源地址更换', '<label class="lp-f"><span>原源地址</span><input class="kc-in" placeholder="例如 192.0.2.10"></label><label class="lp-f"><span>新源地址</span><input class="kc-in" placeholder="例如 192.0.2.20"></label>', '更换', function () { toast(el, '已更换，约 1 分钟生效'); }); return; }
+    if (t === '证书夹') { drawer(el, '证书夹', '<table class="kc-t"><thead><tr><th>证书</th><th>绑定域名</th><th>到期</th></tr></thead><tbody><tr><td>*.example.com</td><td>3 个</td><td>2027-03-01</td></tr><tr><td>shop.example.com</td><td>1 个</td><td>2026-12-31</td></tr></tbody></table>', '上传证书', function () { toast(el, '已上传'); }); return; }
+    if (t === '安全规则') { drawer(el, '安全规则', '<p class="kc-sub">内置 3558 条规则，随防护模板生效，只读。</p><table class="kc-t"><thead><tr><th>规则 ID</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td>100001</td><td>SQL 注入</td><td>union select 注入</td></tr><tr><td>200014</td><td>XSS</td><td>script 标签注入</td></tr><tr><td>300027</td><td>命令执行</td><td>系统命令拼接</td></tr></tbody></table>', '关闭', function () {}); return; }
     // 菜单
     if (t === '更多') {
       var items = pre('Main') || pre('Scdn') ? [['访问统计', function () { go(el, 'ScdnStats.dc.html'); }], ['拦截记录', function () { go(el, 'ScdnBlocks.dc.html'); }], ['复制配置到其他域名', function () { drawer(el, '复制配置', '<label class="lp-f"><span>来源域名</span><input class="kc-in" value="' + esc(nm2) + '" disabled></label><label class="lp-f"><span>复制到</span><input class="kc-in" placeholder="选择域名，可多选"></label>' + sw([['源站与回源', '', true], ['缓存规则', '', true], ['防护策略', '', true], ['HTTPS 证书', '证书需单独绑定', false]]), '复制'); }], ['暂停加速', function () { confirmBox(el, '暂停 ' + nm2 + ' 的加速和防护？', '暂停后流量直接回源，不再有防护。', '暂停', true, function () { toast(el, '已暂停'); }); }], ['删除域名', function () { confirmBox(el, '删除 ' + nm2 + '？', '删除前请先把 DNS 解析改回源站，否则网站会无法访问。', '删除', true, function () { var x = el.closest('tr'); if (x) x.remove(); toast(el, '已删除'); }); }, 1]]
@@ -1006,7 +1017,7 @@ class Component extends DCLogic {
   _rv() {
     const isD = false, isP = true;
     const cur = isD ? '域名接入' : '端口接入';
-    const pages = { 'CC 防护': 'DdosCC.dc.html', '访问控制': 'DdosAcl.dc.html', '告警设置': 'DdosAlerts.dc.html', '实例列表': 'DdosInstances.dc.html', '域名接入': 'DdosAccess.dc.html', '端口接入': 'DdosPorts.dc.html', 'DDoS 防护': 'DdosPolicy.dc.html', '攻击报表': 'DdosReport.dc.html', '策略模板': 'DdosTemplates.dc.html', '流量监控': 'DdosMonitor.dc.html', '日志查询': 'DdosLogs.dc.html', '日志推送': 'DdosLogPush.dc.html' };
+    const pages = { 'CC 防护': 'DdosCC.dc.html', '访问控制': 'DdosAcl.dc.html', '告警设置': 'DdosAlerts.dc.html', '实例列表': 'DdosInstances.dc.html', '域名接入': 'DdosAccess.dc.html', '端口接入': 'DdosPorts.dc.html', 'DDoS 防护': 'DdosPolicy.dc.html', '防护日志': 'DdosReport.dc.html', '防护配置': 'DdosTemplates.dc.html', '流量监控': 'DdosMonitor.dc.html', '全量日志服务': 'DdosLogs.dc.html', '日志推送': 'DdosLogPush.dc.html' };
     const st = this.state || {};
     const noop = () => {};
     const L = (t, ic, ext) => ({ t, ic: 'kc-ic i-' + ic, ext: ext || '', href: pages[t] || '#', cls: t === cur ? 'kc-it on' : 'kc-it', chev: '', open: false, ex: '', kids: [], tog: noop });
@@ -1015,7 +1026,7 @@ class Component extends DCLogic {
       return { t, ic: 'kc-ic i-' + ic, ext: '', href: '#', cls: has ? 'kc-it cur' : 'kc-it', chev: open ? 'kc-chev up' : 'kc-chev', open, ex: open ? 'true' : 'false', kids, tog: () => this.setState({ [key]: !open }) }; };
     const nav = [
       { label: '工作区', items: [L("实例列表", 'box'), L("告警设置", 'bell')] },
-      { label: '能力区', items: [P("接入管理", 'link', ["域名接入", "端口接入"]), P("防护策略", 'shield', ["DDoS 防护", "CC 防护", "访问控制", "策略模板"]), P("日志与报表", 'chart', ["攻击报表", "流量监控", "日志查询", "日志推送"])] }
+      { label: '能力区', items: [P("接入管理", 'link', ["域名接入", "端口接入"]), P("防护策略", 'shield', ["DDoS 防护", "CC 防护", "访问控制", "防护配置"]), P("日志与报表", 'chart', ["防护日志", "流量监控", "全量日志服务", "日志推送"])] }
     ];
     const ok = 'kc-tag ok', warn = 'kc-tag warn', err = 'kc-tag err';
     const doms = [
@@ -1027,16 +1038,25 @@ class Component extends DCLogic {
       { d: 'bbs.example.com', p: 'HTTP / HTTPS', src: '192.0.2.55', lb: '单源站', cn: 'a1x9.dxgf.cn', st: 'CNAME 未生效', sc: err }
     ];
     const ports = [
-      { p: 'TCP', fp: '7000', src: '192.0.2.60 : 7000', lb: '轮询', ss: '开启', st: '防护中', sc: ok },
+      { p: 'TCP', fp: '7000', src: '192.0.2.60 : 7000', lb: '轮询', ss: '关闭', st: '防护中', sc: ok },
       { p: 'TCP', fp: '7001-7010', src: '192.0.2.60 : 7001-7010', lb: '轮询', ss: '开启', st: '防护中', sc: ok },
-      { p: 'UDP', fp: '9000', src: '192.0.2.61 : 9000', lb: '源 IP 哈希', ss: '—', st: '防护中', sc: ok },
+      { p: 'UDP', fp: '9000', src: '192.0.2.61 : 9000', lb: '源 IP 哈希', ss: '关闭', st: '防护中', sc: ok },
       { p: 'TCP', fp: '3306', src: '192.0.2.70 : 3306', lb: '单源站', ss: '关闭', st: '源站不可达', sc: err }
     ];
+    /* la1224-acc2 */ const __ev = (e) => { if (e && e.preventDefault) e.preventDefault(); };
+    const __v = st.v || '', __ci = st.ci || 0;
+    const XI = [['Dx_7f3c9a21b04e', '商务型', '1286', '官网主站', '203.0.113.20'], ['Dx_2b8e61d0c5a7', '基础型', '0', '测试', '198.51.100.8'], ['Dx_c41f07e9a3d2', '专业型', '0', '', '203.0.113.50'], ['Dx_9e05b3a8f16c', '企业型', '0', '游戏登录服', '203.0.113.40'], ['Dx_5a7d2c4e9b80', '旗舰型-01', '37', 'API', '203.0.113.10']];
+    const insts = XI.map(([xn, pk, thr, note, ip], i) => ({ xn, pk, thr, note: note || '—', ip, cn: xn.slice(3, 13).toLowerCase() + '.dxgf.cn',
+      cp: (e) => { __ev(e); this.setState({ v: 'cp', ci: i }); }, sr: (e) => { __ev(e); this.setState({ v: 'sr', ci: i }); }, ipw: (e) => { __ev(e); this.setState({ v: 'ip', ci: i }); } }));
+    const srRows = [['100001', 'union select 注入', 'SQL 注入', '高危'], ['100214', '<script> 标签注入', 'XSS', '高危'], ['100360', '../ 目录穿越', '路径遍历', '中危'], ['100512', 'eval / system 函数调用', '命令注入', '高危'], ['100688', '常见扫描器 UA', '恶意扫描', '低危'], ['100903', '.git / .env 敏感文件访问', '信息泄露', '中危']].map(([id, d, t, lv]) => ({ id, d, t, lv }));
+    const ipRows = [['198.51.100.23', '黑名单', '永久封禁', '—'], ['203.0.113.77', '黑名单', '临时封禁', '2026-12-24 18:00'], ['192.0.2.88', '白名单', '—', '—'], ['198.51.100.0/24', '黑名单', '永久封禁', '—']].map(([ip, t, b, u]) => ({ ip, t, b, u }));
+    doms.forEach((d) => { const p = d.p.indexOf('HTTP /') >= 0 ? '80 / 443' : d.p.indexOf('HTTPS') >= 0 ? '443' : '80'; d.lis = p + ' → ' + d.src.split(',')[0]; d.ba = '已备案'; const ns = d.st === 'CNAME 未生效'; d.st = ns ? '未解析' : '已解析'; d.sc = ns ? err : ok; });
+    const ACC2 = { listOn: !__v, cpOn: __v === 'cp', srOn: __v === 'sr', ipOn: __v === 'ip', insts, srRows, ipRows, cpN: XI[__ci][0], cur, toList: (e) => { __ev(e); this.setState({ v: '' }); } };
     const __R = {
       isD, isP, nav, doms, ports,
       tabD: isD ? 'kc-tab on' : 'kc-tab', tabP: isP ? 'kc-tab on' : 'kc-tab',
       showD: () => { this.setState({ tab: 'd' }); try { if (/\.dc\.html$/.test(location.pathname)) { const u = new URL(location.href); u.searchParams.delete('tab'); history.replaceState(null, '', u); } } catch (x) {} }, showP: () => { this.setState({ tab: 'p' }); try { if (/\.dc\.html$/.test(location.pathname)) { const u = new URL(location.href); u.searchParams.set('tab', 'p'); history.replaceState(null, '', u); } } catch (x) {} },
-      title: cur,
+      title: !__v ? cur : ({ cp: isD ? '控制面板' : '端口配置', sr: '安全规则', ip: 'IP 黑白名单' })[__v],
       desc: isD ? '网站类业务按域名接入，支持 HTTP / HTTPS，可在这里上传证书。' : '游戏、App、TCP / UDP 业务按端口转发，高防 IP 与源站端口一一对应。',
       addLabel: isD ? '添加域名' : '添加转发规则',
       ph: isD ? '搜索域名或源站 IP' : '搜索端口或源站 IP',
@@ -1049,7 +1069,7 @@ class Component extends DCLogic {
     const __s = this.state || {}; const __o = __s.ddo === undefined ? -1 : __s.ddo; const DDX = { ddX: () => this.setState({ ddo: -1 }) };
     [["全部", ["全部", "待处理", "处理中", "已处理", "已忽略"]], ["10 条/页", ["10 条/页", "20 条/页", "50 条/页", "100 条/页"]]].forEach(([v0, opts], i) => { const v = __s['ddv' + i] || (v0[0] === '@' ? __R[v0.slice(1)] : v0); const on = __o === i; DDX['ddV' + i] = v; DDX['ddO' + i] = on; DDX['ddC' + i] = on ? 'dd-w on' : 'dd-w';
       DDX['ddT' + i] = () => this.setState({ ddo: on ? -1 : i }); DDX['ddL' + i] = opts.map((t) => ({ t, cls: t === v ? 'on' : '', go: () => this.setState({ ['ddv' + i]: t, ddo: -1 }) })); });
-    return Object.assign(__R, DDX);
+    return Object.assign(__R, DDX, ACC2);
   }
 }
 </script>

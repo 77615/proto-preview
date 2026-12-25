@@ -716,7 +716,7 @@ a:hover{color:#1759dd}
 .kc-kpi{padding:16px 20px}
 .kc-kpi b{display:block;margin-top:6px}
 .kc-kpi i{font-style:normal;font-size:12px;color:var(--kc-text-3,rgba(0,0,0,.5))}
-.kc-tabs{display:flex;border-bottom:1px solid var(--kc-border-2,#e6e9ef);overflow-x:auto}
+.kc-tabs{display:flex;border-bottom:1px solid var(--kc-border-2,#e6e9ef);overflow-x:auto;overflow-y:hidden}
 .kc-tab{display:flex;align-items:center;gap:6px;border:0;border-bottom:2px solid transparent;background:none;font:inherit;cursor:pointer;padding:0;white-space:nowrap}
 .kc-tab.on{border-bottom-color:var(--kc-primary,#1664ff)}
 .kc-cnt{font-size:12px;background:var(--bg-3,#f2f4f8);color:var(--kc-text-2,rgba(0,0,0,.7));border-radius:0;padding:0 7px;line-height:18px;font-weight:400}

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>DDoS 策略模板</title>
+<title>DDoS 防护配置</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="ds/dexun/tokens.css">
 <link rel="stylesheet" href="ds/dexun/components/bundle.css">
@@ -173,6 +173,7 @@
 /* gap-v1 产品与服务弹窗贴住顶栏 */
 .kc-top .tp-pp{top:100%!important}
 .kc-top .tp-dim{top:50px!important}
+/* la1224-ui */ .kc .kc-tw{overflow-y:hidden}
 </style>
 </helmet>
 <div class="kc">
@@ -192,7 +193,7 @@
       </div>
       <div class="tp-ft"><span>未开通的产品点击后进入官网产品页了解和购买</span><a href="AcctPurchase.dc.html">选购产品<svg class="rx rx-go" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></a></div>
     </div></sc-if></span><a class="kc-logo" href="ConsoleHome.dc.html" title="返回德迅云控制台总览"><span class="kc-mark">德</span><span class="kc-ln"><span class="kc-ln-c">DDoS 高防 IP</span><span class="kc-ln-b" aria-hidden="true">德迅云控制台</span></span></a>
-    <nav data-cb="" class="kc-crumb" aria-label="面包屑"><a class="cb-home" href="ConsoleHome.dc.html">首页</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><a href="DdosInstances.dc.html">DDoS 高防 IP</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><a href="DdosPolicy.dc.html">防护策略</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><b>策略模板</b></nav>
+    <nav data-cb="" class="kc-crumb" aria-label="面包屑"><a class="cb-home" href="ConsoleHome.dc.html">首页</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><a href="DdosInstances.dc.html">DDoS 高防 IP</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><a href="DdosPolicy.dc.html">防护策略</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><b>防护配置</b></nav>
     <span class="tp-sw"><button class="kc-search tp-sb" type="button" aria-label="全局搜索" onClick="{{hd.srch}}"><svg class="rx rx-q" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z"></path></svg><span>搜索功能、域名、IP、实例或文档</span><kbd>Ctrl K</kbd></button>
     <sc-if value="{{hd.srchOn}}" hint-placeholder-val="{{false}}"><div class="tp-dim all" onClick="{{hd.close}}"></div><div class="tp-sp" role="dialog" aria-label="全局搜索">
       <div class="tp-sh"><i class="fi-i fi-srch"></i><input type="search" aria-label="搜索" placeholder="搜功能、域名、IP、实例或文档，例如 封 IP、发票、203.0.113.12" value="{{hd.q}}" onChange="{{hd.onQ}}"><kbd>Esc</kbd></div>
@@ -266,31 +267,22 @@
     <main data-pg="DdosTemplates" class="kc-main">
       <div class="kc-hd">
         <div class="kc-hdl"><span class="kc-ico" aria-hidden="true"><svg class="rx" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 11.5C4.51472 11.5 2.5 9.48528 2.5 7C2.5 4.51472 4.51472 2.5 7 2.5C9.48528 2.5 11.5 4.51472 11.5 7C11.5 9.48528 9.48528 11.5 7 11.5ZM7 21.5C4.51472 21.5 2.5 19.4853 2.5 17C2.5 14.5147 4.51472 12.5 7 12.5C9.48528 12.5 11.5 14.5147 11.5 17C11.5 19.4853 9.48528 21.5 7 21.5ZM17 11.5C14.5147 11.5 12.5 9.48528 12.5 7C12.5 4.51472 14.5147 2.5 17 2.5C19.4853 2.5 21.5 4.51472 21.5 7C21.5 9.48528 19.4853 11.5 17 11.5ZM17 21.5C14.5147 21.5 12.5 19.4853 12.5 17C12.5 14.5147 14.5147 12.5 17 12.5C19.4853 12.5 21.5 14.5147 21.5 17C21.5 19.4853 19.4853 21.5 17 21.5ZM7 9.5C8.38071 9.5 9.5 8.38071 9.5 7C9.5 5.61929 8.38071 4.5 7 4.5C5.61929 4.5 4.5 5.61929 4.5 7C4.5 8.38071 5.61929 9.5 7 9.5ZM7 19.5C8.38071 19.5 9.5 18.3807 9.5 17C9.5 15.6193 8.38071 14.5 7 14.5C5.61929 14.5 4.5 15.6193 4.5 17C4.5 18.3807 5.61929 19.5 7 19.5ZM17 9.5C18.3807 9.5 19.5 8.38071 19.5 7C19.5 5.61929 18.3807 4.5 17 4.5C15.6193 4.5 14.5 5.61929 14.5 7C14.5 8.38071 15.6193 9.5 17 9.5ZM17 19.5C18.3807 19.5 19.5 18.3807 19.5 17C19.5 15.6193 18.3807 14.5 17 14.5C15.6193 14.5 14.5 15.6193 14.5 17C14.5 18.3807 15.6193 19.5 17 19.5Z"></path></svg></span><div>
-          <h1 class="kc-h1">策略模板</h1>
+          <h1 class="kc-h1">防护配置</h1>
           <p class="kc-desc">把常用的防护设置存成模板，一次应用到多个域名或端口。</p></div>
         </div>
         
       </div>
-      <div class="kc-note"><span class="kc-tag info">替代原「安全规则 / 规则应用 / 域名配置」</span><span>平时直接在域名或端口上改策略；需要多个对象用同一套策略时，存成模板再批量应用。</span></div>
-      <section class="kc-card">
-        <div class="kc-bar lf-bar lf-s"><div class="lf-q"><svg class="rx lf-qi" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z"></path></svg><input class="kc-in" style="width:360px" type="search" aria-label="搜索模板" placeholder="搜索模板名称"></div><span class="{{ddC0}}"><button data-dd="0" class="kc-dd" type="button" aria-haspopup="listbox" onClick="{{ddT0}}"><span>适用对象</span><b>{{ddV0}}</b><svg class="rx" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"></path></svg></button><sc-if value="{{ddO0}}" hint-placeholder-val="{{false}}"><span class="dd-m" onClick="{{ddX}}"></span><span class="dd-p" role="listbox"><sc-for list="{{ddL0}}" as="o" hint-placeholder-count="4"><button type="button" role="option" class="{{o.cls}}" onClick="{{o.go}}">{{o.t}}</button></sc-for></span></sc-if></span><div class="lf-r"><a class="kc-btn pri" href="#">新建模板</a></div></div>
-        <div class="kc-tw"><table class="kc-t op-fix">
-          <thead><tr><th>模板名称</th><th>包含的策略</th><th>适用对象</th><th>已应用</th><th>更新时间</th><th>操作</th></tr></thead>
-          <tbody>
-            <tr><td>网站 · 标准<div class="kc-sub">系统默认</div></td><td>DDoS 标准 · CC 宽松 · 海外不封禁</td><td>域名</td><td><a href="#">4 个域名</a></td><td>2026-10-01</td><td><a href="#">查看</a><a href="#">应用到…</a><a href="#">复制</a></td></tr>
-            <tr><td>游戏 · 严格</td><td>DDoS 严格 · UDP 反射过滤 · 指纹校验</td><td>端口</td><td><a href="#">3 个端口</a></td><td>2026-10-18</td><td><a href="#">编辑</a><a href="#">应用到…</a><a href="#" style="color:#f53f3f">删除</a></td></tr>
-            <tr><td>大促 · 临时</td><td>CC 严格 · 人机验证 · 海外封禁</td><td>域名</td><td>0</td><td>2026-10-20</td><td><a href="#">编辑</a><a href="#">应用到…</a><a href="#" style="color:#f53f3f">删除</a></td></tr>
-          </tbody>
+      <!-- la1224-tpl2 --><section class="kc-card">
+        <div class="kc-tabs" role="tablist"><sc-for list="{{tTabs}}" as="t" hint-placeholder-count="2"><button class="{{t.cls}}" type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.n}}</button></sc-for></div>
+        <div class="kc-bar"><input class="kc-in" style="width: 220px;" type="search" aria-label="关键字" placeholder="请输入关键字"><button class="kc-btn" type="button">搜索</button><span style="margin-left: auto;"><a class="kc-btn pri" href="#">新增模板</a></span></div>
+        <div class="kc-tw"><table class="kc-t lf-st3 op-fix">
+          <thead><tr><th>模板名称</th><th>防护对象</th><th>模板状态</th><th>操作</th></tr></thead>
+          <tbody><sc-for list="{{tRows}}" as="r" hint-placeholder-count="2"><tr>
+            <td>{{r.n}}<div class="kc-sub">{{r.d}}</div></td><td>{{r.o}}<div class="kc-sub">{{r.os}}</div></td><td><span class="{{r.sc}}">{{r.st}}</span></td>
+            <td><a href="#">编辑</a><a href="#" style="margin-left: 12px; color: #f53f3f;">删除</a></td>
+          </tr></sc-for></tbody>
         </table></div>
-        <div class="kc-foot lf-foot"><span class="lf-note">共计 3 条 · 示例数据</span><div class="lf-pgr"><span></span><div class="kc-pg"><button type="button" aria-label="上一页"><svg class="rx" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z"></path></svg></button><button class="on" type="button" aria-current="page">1</button><button type="button" aria-label="下一页"><svg class="rx" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></button></div><span class="{{ddC1}}"><button data-dd="1" class="kc-dd lf-sz" type="button" aria-haspopup="listbox" onClick="{{ddT1}}"><b>{{ddV1}}</b><svg class="rx" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"></path></svg></button><sc-if value="{{ddO1}}" hint-placeholder-val="{{false}}"><span class="dd-m" onClick="{{ddX}}"></span><span class="dd-p up" role="listbox"><sc-for list="{{ddL1}}" as="o" hint-placeholder-count="4"><button type="button" role="option" class="{{o.cls}}" onClick="{{o.go}}">{{o.t}}</button></sc-for></span></sc-if></span><label class="lf-jp">跳至<input class="kc-in" aria-label="跳至页码" value="1">页</label></div></div>
-      </section>
-      <section class="kc-card" style="margin-top:16px">
-        <div class="kc-ch"><h2>应用模板的方式</h2></div>
-        <div class="kc-steps">
-          <div class="kc-step"><i>1</i><div><b>在策略页「存为模板」</b><span>把当前域名或端口的 DDoS、CC、访问控制设置存下来。</span></div></div>
-          <div class="kc-step"><i>2</i><div><b>选择要应用的对象</b><span>可按实例、分组批量勾选，应用前显示会被覆盖的设置。</span></div></div>
-          <div class="kc-step"><i>3</i><div><b>对象上可单独修改</b><span>改过的项标「已单独设置」，模板更新时不覆盖。</span></div></div>
-        </div>
+        <div class="kc-foot lf-foot"><span class="lf-note">共 {{tCnt}} 条</span></div>
       </section>
     </main>
   </div>
@@ -326,7 +318,7 @@ class Component extends DCLogic {
       ['访问控制 · IP 黑名单', 'SCDN › 防护策略', 'ScdnAcl.dc.html', 'shield', '封 ip 封禁 黑名单 拉黑'], ['实例列表', 'DDoS 高防 IP', 'DdosInstances.dc.html', 'box', '高防 实例'], ['攻击报表', 'DDoS 高防 IP › 日志与报表', 'DdosReport.dc.html', 'chart', '攻击 报表 流量'],
       ['防护策略', 'DDoS 高防 IP', 'DdosPolicy.dc.html', 'shield', '策略 清洗 cc'], ['应用接入', '游戏盾', 'GameAccess.dc.html', 'link', '游戏 sdk'], ['转发规则', '游戏盾', 'GameRules.dc.html', 'shield', '规则 转发'],
       ['风险中心', '德迅云眼', 'EyeRisk.dc.html', 'shield', '风险 暗链 篡改 漏洞'], ['监测资产', '德迅云眼', 'EyeAssets.dc.html', 'layers', '资产 监测'],
-      ['服务器列表', '服务器', 'IdcServers.dc.html', 'box', '服务器 主机 idc'], ['服务器租用', '服务器', 'IdcServers.dc.html?type=idc', 'box', '服务器租用 物理服务器 idc'], ['弹性云服务器', '服务器', 'IdcServers.dc.html?type=ecs', 'box', '弹性云 云服务器 ecs'], ['裸金属服务器', '服务器', 'IdcServers.dc.html?type=bm', 'box', '裸金属 物理机 bm'], ['重装系统', '服务器租用 › web-prod-01', 'IdcReinstall.dc.html', 'gear', '重装 系统 镜像 os'], ['重启服务器', '服务器租用 › web-prod-01', 'IdcServerDetail.dc.html', 'gear', '重启 关机'],
+      ['服务器租用', '服务器', 'IdcServers.dc.html?type=idc', 'box', '服务器租用 服务器列表 物理服务器 主机 idc'], ['弹性云服务器', '服务器', 'IdcServers.dc.html?type=ecs', 'box', '弹性云 云服务器 ecs'], ['裸金属服务器', '服务器', 'IdcServers.dc.html?type=bm', 'box', '裸金属 物理机 bm'], ['重装系统', '服务器租用 › web-prod-01', 'IdcReinstall.dc.html', 'gear', '重装 系统 镜像 os'], ['重启服务器', '服务器租用 › web-prod-01', 'IdcServerDetail.dc.html', 'gear', '重启 关机'],
       ['我的订单', '费用', 'BillOrders.dc.html', 'doc', '订单'], ['合并付款', '费用', 'BillPayment.dc.html', 'doc', '付款 转账 对公'], ['申请开票', '费用 › 发票管理', 'BillInvoiceApply.dc.html', 'doc', '发票 开票 专票'],
       ['续费', '我的产品 › 订阅与资源', 'AcctSubs.dc.html', 'box', '续费 到期'], ['提交工单', '支持服务', 'SupTicketNew.dc.html', 'help', '工单 客服 报障'], ['成员管理', '企业', 'OrgMembers.dc.html', 'users', '成员 子用户 权限'],
       ['安全设置', '企业', 'OrgSecurity.dc.html', 'lock', '密码 二次验证 微信 手机'], ['企业认证', '企业', 'OrgVerify.dc.html', 'users', '认证 营业执照'], ['消息', '消息中心', 'Notifications.dc.html', 'bell', '消息 通知 告警']];
@@ -964,8 +956,8 @@ class Component extends DCLogic {
   }
   /* /hdr62 */
   _rv() {
-    const cur = '策略模板';
-    const pages = { 'CC 防护': 'DdosCC.dc.html', '访问控制': 'DdosAcl.dc.html', '告警设置': 'DdosAlerts.dc.html', '实例列表': 'DdosInstances.dc.html', '域名接入': 'DdosAccess.dc.html', '端口接入': 'DdosPorts.dc.html', 'DDoS 防护': 'DdosPolicy.dc.html', '攻击报表': 'DdosReport.dc.html', '策略模板': 'DdosTemplates.dc.html', '流量监控': 'DdosMonitor.dc.html', '日志查询': 'DdosLogs.dc.html', '日志推送': 'DdosLogPush.dc.html' };
+    const cur = '防护配置';
+    const pages = { 'CC 防护': 'DdosCC.dc.html', '访问控制': 'DdosAcl.dc.html', '告警设置': 'DdosAlerts.dc.html', '实例列表': 'DdosInstances.dc.html', '域名接入': 'DdosAccess.dc.html', '端口接入': 'DdosPorts.dc.html', 'DDoS 防护': 'DdosPolicy.dc.html', '防护日志': 'DdosReport.dc.html', '防护配置': 'DdosTemplates.dc.html', '流量监控': 'DdosMonitor.dc.html', '全量日志服务': 'DdosLogs.dc.html', '日志推送': 'DdosLogPush.dc.html' };
     const st = this.state || {};
     const noop = () => {};
     const L = (t, ic, ext) => ({ t, ic: 'kc-ic i-' + ic, ext: ext || '', href: pages[t] || '#', cls: t === cur ? 'kc-it on' : 'kc-it', chev: '', open: false, ex: '', kids: [], tog: noop });
@@ -974,13 +966,19 @@ class Component extends DCLogic {
       return { t, ic: 'kc-ic i-' + ic, ext: '', href: '#', cls: has ? 'kc-it cur' : 'kc-it', chev: open ? 'kc-chev up' : 'kc-chev', open, ex: open ? 'true' : 'false', kids, tog: () => this.setState({ [key]: !open }) }; };
     const nav = [
       { label: '工作区', items: [L("实例列表", 'box'), L("告警设置", 'bell')] },
-      { label: '能力区', items: [P("接入管理", 'link', ["域名接入", "端口接入"]), P("防护策略", 'shield', ["DDoS 防护", "CC 防护", "访问控制", "策略模板"]), P("日志与报表", 'chart', ["攻击报表", "流量监控", "日志查询", "日志推送"])] }
+      { label: '能力区', items: [P("接入管理", 'link', ["域名接入", "端口接入"]), P("防护策略", 'shield', ["DDoS 防护", "CC 防护", "访问控制", "防护配置"]), P("日志与报表", 'chart', ["防护日志", "流量监控", "全量日志服务", "日志推送"])] }
     ];
+    /* la1224-tpl2 */ const __tt = (this.state || {}).tt || 'b';
+    const TR = { b: [['海外封禁', '区域封禁：中国大陆以外', 'Dx_9e05b3a8f16c', '3 个端口', 1], ['运维白名单', 'IP 黑白名单：白名单 3 条', 'Dx_5a7d2c4e9b80', '2 个端口', 1]],
+      w: [['网站默认', 'CC 防火墙、Web 应用防火墙、防盗链、恶意爬虫拦截', 'Dx_7f3c9a21b04e', '4 个域名', 1], ['大促临时', 'CC 防火墙（严格）、动态防护、API 防护', '—', '未关联', 0]] };
+    const TPL2 = { tTabs: [['基础设施防护', 'b'], ['网站业务防护', 'w']].map(([n, k]) => ({ n, on: k === __tt, cls: k === __tt ? 'kc-tab on' : 'kc-tab', pick: () => this.setState({ tt: k }) })),
+      tRows: TR[__tt].map(([n, d, o, os, on]) => ({ n, d, o, os, st: on ? '启用' : '停用', sc: on ? 'kc-tag ok' : 'kc-tag' })), tCnt: TR[__tt].length };
     const __R = { nav };
     const __s = this.state || {}; const __o = __s.ddo === undefined ? -1 : __s.ddo; const DDX = { ddX: () => this.setState({ ddo: -1 }) };
     [["全部", ["全部", "域名", "端口"]], ["10 条/页", ["10 条/页", "20 条/页", "50 条/页", "100 条/页"]]].forEach(([v0, opts], i) => { const v = __s['ddv' + i] || (v0[0] === '@' ? __R[v0.slice(1)] : v0); const on = __o === i; DDX['ddV' + i] = v; DDX['ddO' + i] = on; DDX['ddC' + i] = on ? 'dd-w on' : 'dd-w';
       DDX['ddT' + i] = () => this.setState({ ddo: on ? -1 : i }); DDX['ddL' + i] = opts.map((t) => ({ t, cls: t === v ? 'on' : '', go: () => this.setState({ ['ddv' + i]: t, ddo: -1 }) })); });
-    return Object.assign(__R, DDX);
+    /* la1225-nosel */
+    return Object.assign(__R, DDX, TPL2);
   }
 }
 </script>

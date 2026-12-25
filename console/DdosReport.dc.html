@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>DDoS 高防 IP 攻击报表</title>
+<title>DDoS 高防 IP 防护日志</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="ds/dexun/tokens.css">
 <link rel="stylesheet" href="ds/dexun/components/bundle.css">
@@ -207,6 +207,131 @@
 /* gap-v1 产品与服务弹窗贴住顶栏 */
 .kc-top .tp-pp{top:100%!important}
 .kc-top .tp-dim{top:50px!important}
+/* la1224-rep3 */
+.kc .rp3-ov{padding:0!important;margin-top:0}
+.kc .rp3-row{display:grid;grid-template-columns:80px minmax(0,1fr)}
+.kc .rp3-row + .rp3-row{border-top:1px solid #eef0f3}
+.kc .rp3-rl{margin:0;padding:18px 0 0 20px;font-size:14px;font-weight:500;line-height:22px;color:rgba(0,0,0,.9)}
+.kc .rp3-ks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.kc .rp3-k{display:flex;flex-direction:column;gap:2px;min-width:0;padding:18px 20px;border-left:1px solid #eef0f3}
+.kc .rp3-k > span{font-size:12px;line-height:20px;color:rgba(0,0,0,.56)}
+.kc .rp3-k > b{font-family:Barlow,Inter,"PingFang SC",sans-serif;font-size:24px;line-height:32px;font-weight:600;color:rgba(0,0,0,.9);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kc .rp3-k > b small{margin-left:4px;font-family:Inter,"PingFang SC",sans-serif;font-size:12px;font-weight:400;color:rgba(0,0,0,.56)}
+.kc .rp3-k > em{min-height:20px;font-style:normal;font-size:12px;line-height:20px;color:rgba(0,0,0,.56)}
+.kc .rp3-ch{margin-top:16px;padding:0!important}
+.kc .rp3-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.kc .rp3-p{min-width:0;padding:20px;border-top:1px solid #eef0f3}
+.kc .rp3-p:nth-child(odd){border-right:1px solid #eef0f3}
+.kc .rp3-ph{display:flex;align-items:baseline;gap:8px;margin-bottom:16px}
+.kc .rp3-ph > span{font-size:12px;color:rgba(0,0,0,.56)}
+.kc .rp3-bc{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px}
+.kc .rp3-ya{position:relative;height:180px;min-width:28px;font-size:12px;line-height:12px;color:rgba(0,0,0,.56);text-align:right}
+.kc .rp3-ya > span{position:absolute;right:0;transform:translateY(-50%);font-variant-numeric:tabular-nums}
+.kc .rp3-ya > span:nth-child(1){top:0}
+.kc .rp3-ya > span:nth-child(2){top:50%}
+.kc .rp3-ya > span:nth-child(3){top:100%}
+.kc .rp3-bs{position:relative;display:flex;align-items:flex-end;gap:4px;height:180px;border-top:1px solid #eef0f3;border-bottom:1px solid #c9cdd4;background:linear-gradient(#eef0f3,#eef0f3) 0 50%/100% 1px no-repeat}
+.kc .rp3-bs > i{flex:1 1 0;min-height:2px;background:#165dff}
+.kc .rp3-bs > i:hover{background:#0e42d2}
+.kc .rp3-xa{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:rgba(0,0,0,.56)}
+.kc .rp3-hl{display:flex;flex-direction:column;gap:14px}
+.kc .rp3-hb{display:grid;grid-template-columns:120px minmax(0,1fr) 72px;align-items:center;gap:12px;font-size:12px;line-height:20px}
+.kc .rp3-hb > span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:rgba(0,0,0,.9)}
+.kc .rp3-hb > div{height:8px;background:#f0f2f5}
+.kc .rp3-hb > div > i{display:block;height:100%;background:#165dff}
+.kc .rp3-hb > b{font-weight:400;text-align:right;font-variant-numeric:tabular-nums;color:rgba(0,0,0,.9)}
+/* la1224-rep4 */
+.kc .rp4-tr{margin-top:16px;padding:0!important}
+.kc .rp4-ms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #eef0f3}
+.kc .rp4-ms > button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;margin:0 0 -1px;padding:16px 20px 14px;border:0;border-right:1px solid #eef0f3;border-bottom:2px solid transparent;background:#fff;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.kc .rp4-ms > button:hover{background:#fafbfc}
+.kc .rp4-ms > button.on{border-bottom-color:#165dff}
+.kc .rp4-ms > button:focus-visible{outline:2px solid #165dff;outline-offset:-2px}
+.kc .rp4-ms > button > span{font-size:12px;line-height:20px;color:rgba(0,0,0,.56)}
+.kc .rp4-ms > button.on > span{color:#165dff}
+.kc .rp4-ms > button > b{font-family:Barlow,Inter,"PingFang SC",sans-serif;font-size:20px;line-height:28px;font-weight:600;color:rgba(0,0,0,.9);font-variant-numeric:tabular-nums}
+.kc .rp4-ms > button > b small{margin-left:4px;font-family:Inter,"PingFang SC",sans-serif;font-size:12px;font-weight:400;color:rgba(0,0,0,.56)}
+.kc .rp4-ms > button > em{font-style:normal;font-size:12px;line-height:20px;color:rgba(0,0,0,.56)}
+.kc .rp4-cb{padding:20px 20px 16px}
+.kc .rp4-cu{margin:0 0 12px;font-size:12px;color:rgba(0,0,0,.56)}
+.kc .rp4-cw{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px}
+.kc .rp4-ya{position:relative;height:220px;min-width:36px;font-size:12px;line-height:12px;color:rgba(0,0,0,.56);text-align:right}
+.kc .rp4-ya > span{position:absolute;right:0;transform:translateY(-50%);font-variant-numeric:tabular-nums}
+.kc .rp4-ya > span:nth-child(1){top:0}
+.kc .rp4-ya > span:nth-child(2){top:50%}
+.kc .rp4-ya > span:nth-child(3){top:100%}
+.kc .rp4-pl{position:relative;height:220px;border-top:1px solid #eef0f3;border-bottom:1px solid #c9cdd4;background:linear-gradient(#eef0f3,#eef0f3) 0 50%/100% 1px no-repeat}
+.kc .rp4-pl > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kc .rp4-ar{fill:rgba(22,93,255,.12);stroke:none}
+.kc .rp4-ln{fill:none;stroke:#165dff;stroke-width:2;stroke-linejoin:round}
+.kc .rp4-hv{position:absolute;inset:0;display:flex}
+.kc .rp4-hv > i{flex:1 1 0;cursor:crosshair}
+.kc .rp4-hv > i:hover{background:linear-gradient(#165dff,#165dff) 50% 0/1px 100% no-repeat,rgba(22,93,255,.05)}
+.kc .rp4-xa{display:flex;justify-content:space-between;margin:8px 0 0 44px;font-size:12px;color:rgba(0,0,0,.56)}
+.kc .rp4-tp{margin-top:16px;padding:0!important}
+.kc .rp4-tp .rp3-p:nth-child(-n+2){border-top:0}
+.kc .rp4-r{display:grid;grid-template-columns:16px 120px minmax(0,1fr) 72px 44px;align-items:center;gap:12px;font-size:12px;line-height:20px}
+.kc .rp4-r + .rp4-r{margin-top:12px}
+.kc .rp4-r > em{font-style:normal;color:rgba(0,0,0,.56);font-variant-numeric:tabular-nums}
+.kc .rp4-r > span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:rgba(0,0,0,.9)}
+.kc .rp4-r > div{height:6px;background:#f0f2f5}
+.kc .rp4-r > div > i{display:block;height:100%;background:#165dff}
+.kc .rp4-r > b{font-weight:400;text-align:right;font-variant-numeric:tabular-nums;color:rgba(0,0,0,.9)}
+.kc .rp4-r > small{font-size:12px;text-align:right;color:rgba(0,0,0,.56);font-variant-numeric:tabular-nums}
+/* la1224-rep5 */
+.kc .rp5-top{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
+.kc .rp5-c{display:flex;flex-direction:column;margin:0;padding:20px!important}
+.kc .rp5-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.kc .rp5-ch > h2{margin:0}
+.kc .rp5-l{font-size:12px;line-height:20px;color:rgba(0,0,0,.56)}
+.kc .rp5-big{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.kc .rp5-big > b{font-family:Barlow,Inter,"PingFang SC",sans-serif;font-size:32px;line-height:40px;font-weight:600;color:rgba(0,0,0,.9);font-variant-numeric:tabular-nums}
+.kc .rp5-big > b small,.kc .rp5-s > b small{margin-left:4px;font-family:Inter,"PingFang SC",sans-serif;font-size:12px;font-weight:400;color:rgba(0,0,0,.56)}
+.kc .rp5-big > em,.kc .rp5-s > em{font-style:normal;font-size:12px;line-height:20px;color:rgba(0,0,0,.56)}
+.kc .rp5-m{position:relative;height:8px;margin:16px 0 6px;background:#f0f2f5}
+.kc .rp5-m > i{display:block;height:100%;background:#165dff}
+.kc .rp5-ml{display:flex;justify-content:space-between;font-size:12px;color:rgba(0,0,0,.56);font-variant-numeric:tabular-nums}
+.kc .rp5-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px -20px -20px;border-top:1px solid #eef0f3}
+.kc .rp5-st > .rp5-s{padding:14px 20px}
+.kc .rp5-st > .rp5-s + .rp5-s{border-left:1px solid #eef0f3}
+.kc .rp5-s{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kc .rp5-s > span{font-size:12px;line-height:20px;color:rgba(0,0,0,.56)}
+.kc .rp5-s > b{font-family:Barlow,Inter,"PingFang SC",sans-serif;font-size:20px;line-height:28px;font-weight:600;color:rgba(0,0,0,.9);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kc .rp5-ag{flex:1 1 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;margin:0 -20px -20px;border-top:1px solid #eef0f3}
+.kc .rp5-ag > .rp5-s{padding:16px 20px}
+.kc .rp5-ag > .rp5-s:nth-child(even){border-left:1px solid #eef0f3}
+.kc .rp5-ag > .rp5-s:nth-child(n+3){border-top:1px solid #eef0f3}
+.kc .rp5-tr{margin-top:16px;padding:0!important}
+.kc .rp5-th{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:20px 20px 0}
+.kc .rp5-rk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.kc .rp5-rk .rp4-r{grid-template-columns:16px 120px minmax(0,1fr) 72px 40px}
+/* la1224-rep6 */
+.kc .rp6-rg{margin-top:16px}
+.kc .rp5-rk .rp5-ch{min-height:32px}
+.kc .rp6-map > svg{margin:0 auto}
+.kc .rp6-b{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;align-items:center}
+.kc .rp6-map{position:relative;min-width:0}
+.kc .rp6-map > svg{display:block;width:100%;height:auto;max-height:380px}
+.kc .rp6-map path{stroke:#fff;stroke-width:.8;stroke-linejoin:round}
+.kc .rp6-map path:hover{stroke:#0e42d2;stroke-width:1.2}
+.kc .rp6-map path.rp6-0{fill:#eef1f5}
+.kc .rp6-map path.rp6-1{fill:#d6e3ff}
+.kc .rp6-map path.rp6-2{fill:#a9c4ff}
+.kc .rp6-map path.rp6-3{fill:#6f9bff}
+.kc .rp6-map path.rp6-4{fill:#3a76ff}
+.kc .rp6-map path.rp6-5{fill:#165dff}
+.kc .rp6-map path.rp6-nh{fill:none;stroke:#a6adb8;stroke-width:.6}
+.kc .rp6-lg{display:flex;align-items:center;gap:4px;margin-top:8px;font-size:12px;color:rgba(0,0,0,.56)}
+.kc .rp6-lg > i{width:16px;height:8px}
+.kc .rp6-lg > i:nth-of-type(1){background:#d6e3ff}
+.kc .rp6-lg > i:nth-of-type(2){background:#a9c4ff}
+.kc .rp6-lg > i:nth-of-type(3){background:#6f9bff}
+.kc .rp6-lg > i:nth-of-type(4){background:#3a76ff}
+.kc .rp6-lg > i:nth-of-type(5){background:#165dff}
+.kc .rp6-lg > span + i{margin-left:4px}
+.kc .rp6-lg > i + span{margin-left:4px}
+.kc .rp6-ls .rp4-r{grid-template-columns:16px 72px minmax(0,1fr) 56px 36px}
+/* la1224-ui */ .kc .kc-tw{overflow-y:hidden}
 </style>
 </helmet>
 <div class="kc">
@@ -226,7 +351,7 @@
       </div>
       <div class="tp-ft"><span>未开通的产品点击后进入官网产品页了解和购买</span><a href="AcctPurchase.dc.html">选购产品<svg class="rx rx-go" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></a></div>
     </div></sc-if></span><a class="kc-logo" href="ConsoleHome.dc.html" title="返回德迅云控制台总览"><span class="kc-mark">德</span><span class="kc-ln"><span class="kc-ln-c">DDoS 高防 IP</span><span class="kc-ln-b" aria-hidden="true">德迅云控制台</span></span></a>
-    <nav data-cb="" class="kc-crumb" aria-label="面包屑"><a class="cb-home" href="ConsoleHome.dc.html">首页</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><a href="DdosInstances.dc.html">DDoS 高防 IP</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><a href="DdosReport.dc.html">日志与报表</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><b>攻击报表</b></nav>
+    <nav data-cb="" class="kc-crumb" aria-label="面包屑"><a class="cb-home" href="ConsoleHome.dc.html">首页</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><a href="DdosInstances.dc.html">DDoS 高防 IP</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><a href="DdosReport.dc.html">日志与报表</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><b>防护日志</b></nav>
     <span class="tp-sw"><button class="kc-search tp-sb" type="button" aria-label="全局搜索" onClick="{{hd.srch}}"><svg class="rx rx-q" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z"></path></svg><span>搜索功能、域名、IP、实例或文档</span><kbd>Ctrl K</kbd></button>
     <sc-if value="{{hd.srchOn}}" hint-placeholder-val="{{false}}"><div class="tp-dim all" onClick="{{hd.close}}"></div><div class="tp-sp" role="dialog" aria-label="全局搜索">
       <div class="tp-sh"><i class="fi-i fi-srch"></i><input type="search" aria-label="搜索" placeholder="搜功能、域名、IP、实例或文档，例如 封 IP、发票、203.0.113.12" value="{{hd.q}}" onChange="{{hd.onQ}}"><kbd>Esc</kbd></div>
@@ -298,96 +423,53 @@
       </nav>
     <div class="kc-foldbar"><label for="kcf-DdosReport" class="kc-fold" title="收起菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label></div></aside><label for="kcf-DdosReport" class="kc-unfold" title="展开菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label>
     <main data-pg="DdosReport" class="kc-main">
-      <div class="kc-hd">
-        <div class="kc-hdl"><span class="kc-ico" aria-hidden="true"><svg class="rx" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3H21C21.5523 3 22 3.44772 22 4V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V4C2 3.44772 2.44772 3 3 3ZM4 5V19H20V5H4ZM7 13H9V17H7V13ZM11 7H13V17H11V7ZM15 10H17V17H15V10Z"></path></svg></span><div>
-          <div class="kc-eb">日志与报表</div>
-          <h1 class="kc-h1">攻击报表</h1>
-          <p class="kc-desc">看本实例受到了多大的攻击、什么类型、是否都已清洗。原「防护日志」里的攻击记录汇总在这里。</p></div>
+      <!-- la1224-rep2 --><div class="kc-hd">
+        <div class="kc-hdl"><div>
+          <div class="kc-eb">DDoS 高防 IP</div>
+          <h1 class="kc-h1">防护日志</h1>
+          <p class="kc-desc">按实例看攻击和访问趋势。</p></div>
         </div>
         <div class="kc-btns">
-          <div class="kc-seg" role="group" aria-label="时间范围">
-            <button class="on" type="button" aria-pressed="true">今天</button>
-            <button type="button" aria-pressed="false">近 7 天</button>
-            <button type="button" aria-pressed="false">近 30 天</button>
-            <button type="button" aria-pressed="false">自定义</button>
-          </div>
-          <button class="kc-btn" type="button">订阅日报</button>
-          <button class="kc-btn" type="button">导出报表</button>
+          
+          <div class="kc-seg" role="group" aria-label="时间范围"><sc-for list="{{rRng}}" as="g" hint-placeholder-count="5"><button class="{{g.cls}}" type="button" aria-pressed="{{g.on}}" onClick="{{g.pick}}">{{g.n}}</button></sc-for></div>
         </div>
       </div>
-      <div class="kc-kpis">
-        <div class="kc-card kc-kpi"><span>攻击峰值带宽</span><b>86 <i>Gbps</i></b><i>14:32 · 未超出弹性上限</i></div>
-        <div class="kc-card kc-kpi"><span>峰值包速率</span><b>41.2 <i>Mpps</i></b><i>14:32</i></div>
-        <div class="kc-card kc-kpi"><span>攻击次数</span><b>7</b><i>已清洗 6 · 进行中 1</i></div>
-        <div class="kc-card kc-kpi"><span>业务可用性</span><b style="color:#00754e;">100%</b><i>今日无黑洞、无回源中断</i></div>
-      </div>
-      <div class="kc-grid2">
-        <section class="kc-card" style="flex: 0 1 220px; padding: 20px; display: flex; flex-direction: column; gap: 14px;">
-          <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 8px 0 14px; border-bottom: 1px solid #e9ecf1;">
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 4 7 9v10c0 8.3 5.5 14.6 13 17 7.5-2.4 13-8.7 13-17V9z" fill="#fff0f0" stroke="#cb2634" stroke-width="1.8"></path><path d="M20 13v9M20 26.5v.5" stroke="#cb2634" stroke-width="2.2" stroke-linecap="round"></path></svg>
-            <b style="font-size: 14px;">正在清洗攻击</b>
-            <span class="kc-sub">业务正常 · 回源未中断</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; font-size: 12px;"><span style="color:rgba(0,0,0,.7);">防护等级</span><span>标准</span></div>
-          <div style="display: flex; justify-content: space-between; font-size: 12px;"><span style="color:rgba(0,0,0,.7);">弹性防护</span><span>已开启</span></div>
-          <div style="display: flex; justify-content: space-between; font-size: 12px;"><span style="color:rgba(0,0,0,.7);">遭受攻击模式</span><span>关闭</span></div>
-          <a class="kc-btn sm" href="DdosPolicy.dc.html" style="justify-content: center;">调整防护策略</a>
+      <!-- la1224-rep5 --><div class="rp5-top">
+        <section class="kc-card rp5-c" aria-label="攻击">
+          <div class="rp5-ch"><h2 class="kc-sec">攻击</h2></div>
+          <span class="rp5-l">攻击流量峰值</span>
+          <div class="rp5-big"><b>86<small>G</small></b><em>防御套餐峰值 400 G（商务型），已用 21%</em></div>
+          <div class="rp5-m" role="meter" aria-valuemin="0" aria-valuemax="400" aria-valuenow="86" aria-label="攻击流量峰值占防御套餐峰值"><i style="width: 21.5%;"></i></div>
+          <div class="rp5-ml"><span>0</span><span>400 G</span></div>
+          <div class="rp5-st"><sc-for list="{{rAt}}" as="k" hint-placeholder-count="3"><div class="rp5-s"><span>{{k.n}}</span><b>{{k.v}}<small>{{k.u}}</small></b><em>{{k.s}}</em></div></sc-for></div>
         </section>
-        <section class="kc-card" style="flex: 999 1 520px; min-width: 0; padding: 18px 20px;">
-          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;">
-            <h2 class="kc-sec">攻击带宽（Gbps，每小时峰值）</h2>
-            <a href="#" style="font-size: 12px;">以表格查看</a>
-          </div>
-          <div class="kc-ch" role="img" aria-label="今日每小时攻击峰值带宽，14 时最高 86 Gbps">
-            <div class="kc-gr" style="top: 0;"><span>90</span></div>
-            <div class="kc-gr" style="top: 33.3%;"><span>60</span></div>
-            <div class="kc-gr" style="top: 66.6%;"><span>30</span></div>
-            <div class="kc-gr" style="top: 100%; border-color: #c9cdd4;"><span>0</span></div>
-            <div class="kc-bars">
-              <sc-for list="{{bars}}" as="b" hint-placeholder-count="24">
-                <div class="{{b.cls}}" title="{{b.tip}}"><i style="{{b.h}}"></i></div>
-              </sc-for>
-            </div>
-          </div>
-          <div class="kc-xa"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div>
-        </section>
-        <section class="kc-card" style="flex: 1 1 300px; padding: 18px 20px;">
-          <h2 class="kc-sec">攻击类型（按次数）</h2>
-          <sc-for list="{{types}}" as="t" hint-placeholder-count="5">
-            <div class="kc-hb"><span>{{t.n}}</span><div><i style="{{t.w}}"></i></div><b>{{t.c}}</b></div>
-          </sc-for>
-          <p class="kc-sub" style="margin: 16px 0 0; line-height: 1.6;">CC 攻击单独统计，见 CC 防护 › 拦截记录。</p>
+        <section class="kc-card rp5-c" aria-label="访问">
+          <div class="rp5-ch"><h2 class="kc-sec">访问</h2></div>
+          <div class="rp5-ag"><sc-for list="{{rAc}}" as="k" hint-placeholder-count="4"><div class="rp5-s"><span>{{k.n}}</span><b>{{k.v}}<small>{{k.u}}</small></b><em>{{k.s}}</em></div></sc-for></div>
         </section>
       </div>
-      <div class="kc-grid2">
-      <section class="kc-card" style="flex: 999 1 640px; min-width: 0;">
-        <div style="padding: 16px 20px 12px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;">
-          <h2 class="kc-sec">攻击事件</h2>
-          <a href="#" style="font-size: 12px;">在防护日志中查看全部</a>
-        </div>
-        <div class="kc-tw">
-          <table class="kc-t lf-st6 op-fix">
-            <thead><tr><th>开始时间</th><th>持续</th><th>攻击类型</th><th>峰值</th><th>被攻击目标</th><th>状态</th><th>操作</th></tr></thead>
-            <tbody>
-              <sc-for list="{{ev}}" as="e" hint-placeholder-count="4">
-                <tr>
-                  <td>{{e.t}}</td><td>{{e.d}}</td><td>{{e.k}}</td><td>{{e.p}}</td><td>{{e.tg}}</td>
-                  <td><span class="{{e.sc}}">{{e.s}}</span></td>
-                  <td><a href="#">详情</a></td>
-                </tr>
-              </sc-for>
-            </tbody>
-          </table>
+      <section class="kc-card rp5-tr">
+        <div class="kc-tabs" role="tablist"><sc-for list="{{rTabs}}" as="t" hint-placeholder-count="2"><button class="{{t.cls}}" type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.n}}</button></sc-for></div>
+        <div class="rp5-th"><div class="rp5-s"><span>{{cN}}峰值</span><div class="rp5-big"><b>{{cPk}}<small>{{cUu}}</small></b><em>出现在 {{cAt}}</em></div></div>
+          <div class="kc-seg" role="tablist" aria-label="趋势指标"><sc-for list="{{rM}}" as="m" hint-placeholder-count="4"><button class="{{m.cls}}" type="button" role="tab" aria-selected="{{m.on}}" onClick="{{m.pick}}">{{m.n}}</button></sc-for></div></div>
+        <div class="rp4-cb">
+          <p class="rp4-cu">{{cU}}</p>
+          <div class="rp4-cw"><div class="rp4-ya" aria-hidden="true"><span>{{cY2}}</span><span>{{cY1}}</span><span>0</span></div>
+            <div class="rp4-pl" role="img" aria-label="{{cN}}"><svg viewBox="0 0 240 100" preserveAspectRatio="none" aria-hidden="true"><path class="rp4-ar" d="{{cA}}"></path><path class="rp4-ln" d="{{cL}}" vector-effect="non-scaling-stroke"></path></svg><div class="rp4-hv"><sc-for list="{{cP}}" as="q" hint-placeholder-count="24"><i title="{{q.tip}}"></i></sc-for></div></div></div>
+          <div class="rp4-xa"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div>
         </div>
       </section>
-      <section class="kc-card" style="flex: 1 1 300px; padding: 18px 20px;">
-        <h2 class="kc-sec">被攻击最多的端口</h2>
-        <sc-for list="{{tports}}" as="t" hint-placeholder-count="4">
-          <div class="kc-hb"><span>{{t.n}}</span><div><i style="{{t.w}}"></i></div><b>{{t.c}}</b></div>
-        </sc-for>
-        <p class="kc-sub" style="margin: 16px 0 0; line-height: 1.6;">按攻击流量占比。端口长期被打可以考虑换端口或单独加严策略。</p>
+      <sc-if value="{{rIsW}}" hint-placeholder-val="{{true}}"><!-- la1224-rep6 --><section class="kc-card rp5-c rp6-rg">
+        <div class="rp5-ch"><h2 class="kc-sec">攻击区域</h2><span class="rp5-l">单位：次</span></div>
+        <div class="rp6-b"><div class="rp6-map"><svg viewBox="0 0 600 461" role="img" aria-label="攻击区域地图"><sc-for list="{{rMap}}" as="m" hint-placeholder-count="35"><path d="{{m.d}}" class="{{m.c}}"><title>{{m.t}}</title></path></sc-for></svg>
+          <div class="rp6-lg" aria-hidden="true"><span>少</span><i></i><i></i><i></i><i></i><i></i><span>多</span></div></div>
+          <div class="rp6-ls"><sc-for list="{{rReg}}" as="t" hint-placeholder-count="10"><div class="rp4-r"><em>{{t.i}}</em><span title="{{t.n}}">{{t.n}}</span><div><i style="{{t.w}}"></i></div><b>{{t.c}}</b><small>{{t.p}}</small></div></sc-for></div></div>
       </section>
-      </div>
+      <div class="rp5-rk"><sc-for list="{{rRk6}}" as="g" hint-placeholder-count="2"><section class="kc-card rp5-c">
+        <div class="rp5-ch"><h2 class="kc-sec">{{g.t}}</h2><sc-if value="{{g.hasT}}" hint-placeholder-val="{{true}}"><div class="kc-seg" role="tablist" aria-label="{{g.t}}"><sc-for list="{{g.tabs}}" as="b" hint-placeholder-count="2"><button class="{{b.cls}}" type="button" role="tab" aria-selected="{{b.on}}" onClick="{{b.pick}}">{{b.n}}</button></sc-for></div></sc-if></div>
+        <p class="rp4-cu">单位：次</p>
+        <sc-for list="{{g.rows}}" as="t" hint-placeholder-count="5"><div class="rp4-r"><em>{{t.i}}</em><span title="{{t.n}}">{{t.n}}</span><div><i style="{{t.w}}"></i></div><b>{{t.c}}</b><small>{{t.p}}</small></div></sc-for>
+      </section></sc-for></div></sc-if>
     </main>
   </div>
 </div>
@@ -421,7 +503,7 @@ class Component extends DCLogic {
       ['访问控制 · IP 黑名单', 'SCDN › 防护策略', 'ScdnAcl.dc.html', 'shield', '封 ip 封禁 黑名单 拉黑'], ['实例列表', 'DDoS 高防 IP', 'DdosInstances.dc.html', 'box', '高防 实例'], ['攻击报表', 'DDoS 高防 IP › 日志与报表', 'DdosReport.dc.html', 'chart', '攻击 报表 流量'],
       ['防护策略', 'DDoS 高防 IP', 'DdosPolicy.dc.html', 'shield', '策略 清洗 cc'], ['应用接入', '游戏盾', 'GameAccess.dc.html', 'link', '游戏 sdk'], ['转发规则', '游戏盾', 'GameRules.dc.html', 'shield', '规则 转发'],
       ['风险中心', '德迅云眼', 'EyeRisk.dc.html', 'shield', '风险 暗链 篡改 漏洞'], ['监测资产', '德迅云眼', 'EyeAssets.dc.html', 'layers', '资产 监测'],
-      ['服务器列表', '服务器', 'IdcServers.dc.html', 'box', '服务器 主机 idc'], ['服务器租用', '服务器', 'IdcServers.dc.html?type=idc', 'box', '服务器租用 物理服务器 idc'], ['弹性云服务器', '服务器', 'IdcServers.dc.html?type=ecs', 'box', '弹性云 云服务器 ecs'], ['裸金属服务器', '服务器', 'IdcServers.dc.html?type=bm', 'box', '裸金属 物理机 bm'], ['重装系统', '服务器租用 › web-prod-01', 'IdcReinstall.dc.html', 'gear', '重装 系统 镜像 os'], ['重启服务器', '服务器租用 › web-prod-01', 'IdcServerDetail.dc.html', 'gear', '重启 关机'],
+      ['服务器租用', '服务器', 'IdcServers.dc.html?type=idc', 'box', '服务器租用 服务器列表 物理服务器 主机 idc'], ['弹性云服务器', '服务器', 'IdcServers.dc.html?type=ecs', 'box', '弹性云 云服务器 ecs'], ['裸金属服务器', '服务器', 'IdcServers.dc.html?type=bm', 'box', '裸金属 物理机 bm'], ['重装系统', '服务器租用 › web-prod-01', 'IdcReinstall.dc.html', 'gear', '重装 系统 镜像 os'], ['重启服务器', '服务器租用 › web-prod-01', 'IdcServerDetail.dc.html', 'gear', '重启 关机'],
       ['我的订单', '费用', 'BillOrders.dc.html', 'doc', '订单'], ['合并付款', '费用', 'BillPayment.dc.html', 'doc', '付款 转账 对公'], ['申请开票', '费用 › 发票管理', 'BillInvoiceApply.dc.html', 'doc', '发票 开票 专票'],
       ['续费', '我的产品 › 订阅与资源', 'AcctSubs.dc.html', 'box', '续费 到期'], ['提交工单', '支持服务', 'SupTicketNew.dc.html', 'help', '工单 客服 报障'], ['成员管理', '企业', 'OrgMembers.dc.html', 'users', '成员 子用户 权限'],
       ['安全设置', '企业', 'OrgSecurity.dc.html', 'lock', '密码 二次验证 微信 手机'], ['企业认证', '企业', 'OrgVerify.dc.html', 'users', '认证 营业执照'], ['消息', '消息中心', 'Notifications.dc.html', 'bell', '消息 通知 告警']];
@@ -1059,8 +1141,8 @@ class Component extends DCLogic {
   }
   /* /hdr62 */
   _rv() {
-    const cur = '攻击报表';
-    const pages = { 'CC 防护': 'DdosCC.dc.html', '访问控制': 'DdosAcl.dc.html', '告警设置': 'DdosAlerts.dc.html', '实例列表': 'DdosInstances.dc.html', '域名接入': 'DdosAccess.dc.html', '端口接入': 'DdosPorts.dc.html', 'DDoS 防护': 'DdosPolicy.dc.html', '攻击报表': 'DdosReport.dc.html', '策略模板': 'DdosTemplates.dc.html', '流量监控': 'DdosMonitor.dc.html', '日志查询': 'DdosLogs.dc.html', '日志推送': 'DdosLogPush.dc.html' };
+    const cur = '防护日志';
+    const pages = { 'CC 防护': 'DdosCC.dc.html', '访问控制': 'DdosAcl.dc.html', '告警设置': 'DdosAlerts.dc.html', '实例列表': 'DdosInstances.dc.html', '域名接入': 'DdosAccess.dc.html', '端口接入': 'DdosPorts.dc.html', 'DDoS 防护': 'DdosPolicy.dc.html', '防护日志': 'DdosReport.dc.html', '防护配置': 'DdosTemplates.dc.html', '流量监控': 'DdosMonitor.dc.html', '全量日志服务': 'DdosLogs.dc.html', '日志推送': 'DdosLogPush.dc.html' };
     const st = this.state || {};
     const noop = () => {};
     const L = (t, ic, ext) => ({ t, ic: 'kc-ic i-' + ic, ext: ext || '', href: pages[t] || '#', cls: t === cur ? 'kc-it on' : 'kc-it', chev: '', open: false, ex: '', kids: [], tog: noop });
@@ -1069,7 +1151,7 @@ class Component extends DCLogic {
       return { t, ic: 'kc-ic i-' + ic, ext: '', href: '#', cls: has ? 'kc-it cur' : 'kc-it', chev: open ? 'kc-chev up' : 'kc-chev', open, ex: open ? 'true' : 'false', kids, tog: () => this.setState({ [key]: !open }) }; };
     const nav = [
       { label: '工作区', items: [L("实例列表", 'box'), L("告警设置", 'bell')] },
-      { label: '能力区', items: [P("接入管理", 'link', ["域名接入", "端口接入"]), P("防护策略", 'shield', ["DDoS 防护", "CC 防护", "访问控制", "策略模板"]), P("日志与报表", 'chart', ["攻击报表", "流量监控", "日志查询", "日志推送"])] }
+      { label: '能力区', items: [P("接入管理", 'link', ["域名接入", "端口接入"]), P("防护策略", 'shield', ["DDoS 防护", "CC 防护", "访问控制", "防护配置"]), P("日志与报表", 'chart', ["防护日志", "流量监控", "全量日志服务", "日志推送"])] }
     ];
     const vals = [0, 0, 1.2, 0, 0, 0, 0, 0, 3.5, 22, 6, 0, 0, 0, 86, 0, 0, 0, 0, 0, 0, 0, 0, 0];
     const bars = vals.map((v, i) => ({
@@ -1086,7 +1168,56 @@ class Component extends DCLogic {
       { t: '02:10', d: '6 分钟', k: '反射放大（NTP）', p: '1.2 Gbps', tg: '203.0.113.20', s: '已清洗', sc: ok }
     ];
     const tports = [['UDP 9000', 74], ['TCP 7000', 19], ['TCP 7001', 4], ['全端口反射', 3]].map(([n, c]) => ({ n, c: c + '%', w: 'width: ' + c + '%' }));
-    return { nav, bars, types, ev, tports };
+    /* la1224-rep2 */ const __s2 = this.state || {}; const __rt = __s2.rt || 'w', __rg = __s2.rg || '24小时';
+    const __hb = (a) => { const m = Math.max(...a.map((x) => x[1])); return a.map(([n, c]) => ({ n, c: c.toLocaleString(), w: 'width: ' + (m ? c / m * 100 : 0) + '%' })); };
+    const __bars = (seed, max, unit) => Array.from({ length: 24 }, (_, i) => { const v = Math.round(max * (0.25 + 0.6 * Math.abs(Math.sin((i + seed) * 0.55)) * (i > 8 && i < 22 ? 1 : 0.45))); return { h: 'height: ' + Math.max(v / max * 100, 1.5) + '%', tip: String(i).padStart(2, '0') + ':00  ' + v + ' ' + unit }; });
+    const B = (t, u, seed, max, unit) => ({ t, u: u + '，峰值刻度 ' + max, isB: true, isH: false, max: String(max), mid: String(max / 2), bars: __bars(seed, max, unit), rows: [] });
+    const H = (t, u, rows) => ({ t, u, isB: false, isH: true, max: '', mid: '', bars: [], rows: __hb(rows) });
+    const PW = [H('攻击区域', '单位：次', [['广东', 3120], ['浙江', 1840], ['江苏', 1265], ['北京', 802], ['境外', 655]]),
+      H('攻击类型', '单位：次', [['CC 防护', 2860], ['精准访问控制', 1320], ['Web 攻击防护', 940], ['IP 黑名单', 610], ['区域访问限制', 420], ['其他', 135]]),
+      B('流量', '单位：MB（接收流量）', 1, 800, 'MB'), B('HTTP 访问', '单位：次', 3, 60000, '次'),
+      H('域名攻击次数排行', '单位：次', [['www.example.com', 3410], ['api.example.com', 1580], ['pay.example.com', 760], ['m.example.com', 420]]),
+      H('域名访问量排行', '单位：次', [['www.example.com', 612400], ['m.example.com', 388020], ['api.example.com', 201330], ['img.example.com', 82810]])];
+    const PT = [B('TCP 连接', '单位：个', 2, 4000, '个'), B('TCP 防护', '单位：次', 5, 1200, '次'), B('UDP 连接', '单位：个', 4, 2000, '个'), B('UDP 防护', '单位：次', 6, 800, '次')];
+    const REP2 = { rRng: ['24小时', '48小时', '72小时', '7天', '自定义'].map((n) => ({ n, on: n === __rg ? 'true' : 'false', cls: n === __rg ? 'on' : '', pick: () => this.setState({ rg: n }) })),
+      rK1: [['防御套餐峰值', '400', 'G', '商务型'], ['攻击流量峰值', '86', 'G', '占套餐 21%'], ['攻击次数（次）', '7', '', '已全部清洗'], ['攻击峰值（Mb）', '88,064', '', '14:32'], ['黑洞次数（次）', '0', '', '未触发黑洞']].map(([n, v, u, s]) => ({ n, v, u, s })),
+      rK2: [['带宽峰值（Mbps）', '312', '14:05'], ['请求总流量（GB）', '18.60', '近 24 小时'], ['请求数（次）', '1,284,560', '近 24 小时'], ['缓存命中率（%）', '63.20', '近 24 小时']].map(([n, v, s]) => ({ n, v, s })),
+      rTabs: [['网站风险趋势图', 'w'], ['TCP 风险趋势图', 't']].map(([n, k]) => ({ n, on: k === __rt ? 'true' : 'false', cls: k === __rt ? 'kc-tab on' : 'kc-tab', pick: () => this.setState({ rt: k }) })),
+      rPanels: __rt === 'w' ? PW : PT };
+    /* la1225-nosel */
+    const REP3 = { rRows: [{ t: '攻击', k: [['防御套餐峰值', '400', 'G', '商务型套餐'], ['攻击流量峰值', '86', 'G', '占套餐 21%'], ['攻击次数', '7', '次', '已全部清洗'], ['攻击峰值', '88,064', 'Mb', '出现在 14:32'], ['黑洞次数', '0', '次', '未触发黑洞']] },
+      { t: '访问', k: [['带宽峰值', '312', 'Mbps', '出现在 14:05'], ['请求总流量', '18.60', 'GB', ''], ['请求数', '1,284,560', '次', ''], ['缓存命中率', '63.20', '%', '']] }].map((w) => ({ t: w.t, k: w.k.map(([n, v, u, s]) => ({ n, v, u, s })) })),
+      rP3: REP2.rPanels.map((p) => Object.assign({}, p, { u: p.u.replace(/，峰值刻度 \d+$/, ''), y2: p.isB ? Number(p.max).toLocaleString() : '', y1: p.isB ? Number(p.mid).toLocaleString() : '' })) };
+    const __s4 = this.state || {}; const __tw = (__s4.rt || 'w') === 'w';
+    const __ser = (seed, max) => Array.from({ length: 24 }, (_, i) => Math.round(max * (0.25 + 0.6 * Math.abs(Math.sin((i + seed) * 0.55)) * (i > 8 && i < 22 ? 1 : 0.45))));
+    const __MS = __tw ? [['flow', '流量', 'MB', '接收流量', 1, 800], ['http', 'HTTP 访问', '次', '', 3, 60000]] : [['tcpc', 'TCP 连接', '个', '', 2, 4000], ['tcpd', 'TCP 防护', '次', '', 5, 1200], ['udpc', 'UDP 连接', '个', '', 4, 2000], ['udpd', 'UDP 防护', '次', '', 6, 800]];
+    const __mk = __MS.some((m) => m[0] === __s4.rm) ? __s4.rm : __MS[0][0];
+    const __M = __MS.map(([k, n, u, note, seed, max]) => { const v = __ser(seed, max); const pk = Math.max(...v); const at = v.indexOf(pk); return { k, n, u, note, max, v, pk, at }; });
+    const __c = __M.find((m) => m.k === __mk);
+    const __pts = __c.v.map((x, i) => (i * 240 / 23).toFixed(1) + ',' + (100 - x / __c.max * 100).toFixed(1));
+    const __hh = (i) => String(i).padStart(2, '0') + ':00';
+    const __top = (rows) => { const m = Math.max(...rows.map((r) => r[1])); const sum = rows.reduce((a, r) => a + r[1], 0); return rows.map(([n, c], i) => ({ i: String(i + 1), n, c: c.toLocaleString(), w: 'width: ' + (c / m * 100) + '%', p: Math.round(c / sum * 100) + '%' })); };
+    const REP4 = { rM: __M.map((m) => ({ n: m.n, v: m.pk.toLocaleString(), u: m.u, s: '峰值出现在 ' + __hh(m.at), on: m.k === __mk ? 'true' : 'false', cls: m.k === __mk ? 'on' : '', pick: () => this.setState({ rm: m.k }) })),
+      cN: __c.n, cU: '单位：' + __c.u + (__c.note ? '（' + __c.note + '）' : '') + '，每小时一个点', cY2: __c.max.toLocaleString(), cY1: (__c.max / 2).toLocaleString(),
+      cL: 'M' + __pts.join(' L'), cA: 'M' + __pts.join(' L') + ' L240,100 L0,100 Z',
+      cP: __c.v.map((x, i) => ({ tip: __hh(i) + '  ' + x.toLocaleString() + ' ' + __c.u })), rIsW: __tw,
+      rTop: [['攻击区域', [['广东', 3120], ['浙江', 1840], ['江苏', 1265], ['北京', 802], ['境外', 655]]], ['攻击类型', [['CC 防护', 2860], ['精准访问控制', 1320], ['Web 攻击防护', 940], ['IP 黑名单', 610], ['区域访问限制', 420], ['其他', 135]]],
+        ['域名攻击次数排行', [['www.example.com', 3410], ['api.example.com', 1580], ['pay.example.com', 760], ['m.example.com', 420]]], ['域名访问量排行', [['www.example.com', 612400], ['m.example.com', 388020], ['api.example.com', 201330], ['img.example.com', 82810]]]].map(([t, rows]) => ({ t, rows: __top(rows) })) };
+    const __s5 = this.state || {}; const __sel = REP4.rM.find((m) => m.on === 'true');
+    const __tabs = (key, names) => names.map((n, i) => ({ n, on: (__s5[key] || 0) === i ? 'true' : 'false', cls: (__s5[key] || 0) === i ? 'on' : '', pick: () => this.setState({ [key]: i }) }));
+    const REP5 = { rAt: [['攻击次数', '7', '次', '已全部清洗'], ['攻击峰值', '88,064', 'Mb', '出现在 14:32'], ['黑洞次数', '0', '次', '未触发黑洞']].map(([n, v, u, s]) => ({ n, v, u, s })),
+      rAc: [['带宽峰值', '312', 'Mbps', '出现在 14:05'], ['请求总流量', '18.60', 'GB', ''], ['请求数', '1,284,560', '次', ''], ['缓存命中率', '63.20', '%', '']].map(([n, v, u, s]) => ({ n, v, u, s })),
+      cPk: __sel.v, cUu: __sel.u, cAt: __sel.s.replace('峰值出现在 ', ''),
+      rRk: [{ t: '攻击分布', key: 'rk1', tabs: ['攻击区域', '攻击类型'], src: [0, 1] }, { t: '域名排行', key: 'rk2', tabs: ['攻击次数', '访问量'], src: [2, 3] }].map((g) => ({ t: g.t, tabs: __tabs(g.key, g.tabs), rows: REP4.rTop[g.src[__s5[g.key] || 0]].rows })) };
+    const __s6 = this.state || {};
+    const __REG = [['广东', 3120], ['浙江', 1840], ['江苏', 1265], ['北京', 802], ['境外', 655], ['上海', 540], ['福建', 410], ['山东', 360], ['四川', 280], ['湖北', 210], ['河南', 180]];
+    const __rm = Math.max(...__REG.map((r) => r[1])); const __rv = Object.fromEntries(__REG);
+    const __MAP = [["台湾","M453 391L454 390L453 391ZM457 404L453 396L454 388L463 370L469 367L472 371L467 395L463 402L461 411L460 411L457 404ZM448 389L448 390L448 389ZM450 390L449 390L450 390ZM468 409L469 410L468 409ZM472 365L472 366L472 365ZM485 362L489 362L489 361L488 360L486 360L485 362ZM499 357L498 358L499 360L500 359L500 358L499 357Z"],["河北","M423 180L422 176L426 175L425 181L423 180ZM441 189L441 188L441 189L440 189L441 189ZM392 223L389 219L392 217L392 213L396 206L395 206L394 206L393 200L390 199L390 195L393 192L392 189L399 187L400 182L399 181L398 178L394 176L400 172L398 171L395 164L393 162L395 160L393 158L397 157L396 153L399 151L400 149L403 148L403 156L407 156L412 151L415 153L417 150L422 150L423 145L431 142L435 150L436 150L437 152L435 154L437 159L446 159L442 166L446 169L449 169L449 173L452 176L447 180L446 184L445 184L444 186L439 187L439 190L436 189L432 184L433 182L431 181L431 182L429 179L429 176L431 177L431 175L426 171L426 169L429 168L423 167L420 162L419 165L417 164L417 164L419 166L416 166L415 168L412 169L414 173L409 176L409 181L412 183L416 182L418 183L420 181L422 181L423 188L422 188L421 189L421 192L426 195L430 194L431 197L433 197L433 197L428 204L422 204L418 209L417 208L416 210L416 210L414 211L411 218L407 222L409 226L407 227L407 226L405 225L403 228L403 226L400 227L392 223Z"],["山西","M396 167L398 171L400 172L394 176L398 178L399 181L400 182L398 188L396 188L395 187L392 189L393 192L391 194L390 197L396 206L392 213L392 217L389 219L392 223L391 233L383 238L376 237L376 241L375 240L373 240L371 243L367 244L362 246L358 246L358 242L361 233L359 215L363 208L361 200L364 196L365 189L367 188L368 185L366 184L367 184L369 184L370 181L374 181L378 173L380 172L382 174L385 171L390 172L395 169L396 167Z"],["内蒙古","M512 34L509 37L510 39L504 45L503 51L504 57L500 58L497 65L497 70L496 71L496 71L494 65L477 81L481 84L480 85L480 86L482 89L487 86L488 89L482 91L482 93L484 95L480 97L480 102L477 99L475 101L471 98L469 101L472 102L475 108L473 113L475 121L479 121L483 118L486 122L487 129L485 131L489 133L488 137L485 137L484 139L481 141L477 139L476 141L472 141L470 144L467 144L463 147L458 149L454 154L452 147L448 145L446 148L447 149L446 153L447 156L445 160L437 159L435 154L437 152L436 150L435 150L431 142L423 145L422 150L417 150L415 153L412 151L407 156L403 156L403 149L400 148L396 153L397 157L393 158L395 160L393 162L395 164L395 169L390 172L385 172L382 174L380 172L378 173L374 181L370 181L369 184L366 184L367 182L366 182L362 186L357 183L358 186L354 186L355 188L354 188L352 189L346 197L345 199L346 202L345 203L345 202L344 202L344 206L338 207L328 200L321 198L326 189L324 184L322 184L319 186L316 192L314 205L299 210L291 204L291 202L291 201L293 200L292 199L291 197L299 189L298 184L291 185L287 188L284 187L282 186L280 187L276 188L278 191L277 192L275 194L271 192L270 189L268 190L266 189L266 184L263 184L261 180L253 178L260 173L260 167L259 165L250 165L250 166L249 167L249 167L248 166L246 167L246 168L245 167L245 166L242 169L242 164L235 157L237 155L231 140L241 142L253 143L267 141L273 143L276 144L278 147L285 148L291 152L296 153L298 153L302 152L302 155L306 155L307 156L314 151L331 144L351 144L360 140L366 133L375 128L369 120L374 111L379 110L383 113L391 115L396 112L400 106L408 106L416 102L420 94L427 94L428 91L431 92L437 89L441 89L442 88L447 90L452 90L450 83L439 72L432 72L427 77L425 75L422 74L417 74L415 75L413 76L410 73L409 70L412 69L412 65L421 48L432 53L439 47L443 46L444 46L447 44L447 42L444 41L454 24L459 21L461 18L459 16L460 13L457 12L454 13L453 10L461 4L468 3L469 4L470 7L464 13L470 16L471 17L472 17L474 14L480 17L479 19L482 29L486 30L489 29L489 28L496 30L500 28L503 25L505 25L512 33Z"],["辽宁","M461 170L461 169L461 169L461 170L461 170ZM483 183L483 183L483 183ZM467 187L467 187L467 187ZM484 189L484 188L484 188L484 189ZM476 187L476 187L476 187ZM489 179L489 179L490 179L489 179ZM483 184L483 183L483 183L483 184ZM479 186L480 186L479 186ZM477 186L477 186L478 186L477 186ZM477 186L477 186L477 186ZM476 185L476 185L476 185L476 185ZM481 188L481 189L480 189L481 188ZM482 182L482 182L482 182L482 182ZM481 188L481 188L481 188ZM478 186L479 186L478 186ZM452 176L449 169L446 169L442 166L447 157L446 153L447 149L446 148L448 145L452 147L454 154L458 149L463 147L467 144L470 144L472 141L476 141L477 139L481 141L484 139L485 137L488 137L490 131L495 134L496 140L501 136L500 140L505 148L506 148L505 151L505 154L506 154L506 154L509 161L507 164L508 166L501 170L495 175L493 179L490 178L485 179L476 184L473 188L471 189L472 189L472 190L469 189L470 191L465 193L464 190L469 188L468 186L470 184L465 184L465 182L466 181L467 181L467 179L471 176L472 173L475 170L471 165L463 166L463 167L461 167L458 174L452 176Z"],["吉林","M523 156L521 153L518 153L517 159L512 164L507 165L509 161L506 154L506 154L505 154L505 151L506 148L505 148L500 140L501 136L496 140L495 134L490 131L489 132L486 132L485 130L487 128L483 118L479 121L475 121L473 113L475 108L472 102L469 101L471 100L471 99L470 98L475 101L477 99L480 102L480 97L484 95L491 94L492 101L495 104L497 106L500 106L501 105L501 104L502 106L508 104L511 109L517 108L521 109L522 117L523 116L527 117L526 119L529 123L532 122L531 120L535 118L539 130L543 130L543 127L548 126L550 124L551 126L554 124L554 129L559 132L563 131L562 138L554 141L556 141L557 145L555 142L555 143L553 141L553 140L553 138L549 137L548 145L546 146L544 144L540 150L531 150L534 155L533 158L523 156Z"],["黑龙江","M563 131L559 132L554 129L554 124L551 126L550 124L548 126L543 127L543 130L539 130L535 118L531 120L532 122L529 123L526 119L527 117L523 116L522 117L521 109L517 108L511 109L508 104L505 106L502 106L501 104L501 105L500 106L496 106L492 101L492 94L484 95L482 93L483 90L488 89L488 87L487 88L487 87L487 86L486 86L485 85L486 87L482 89L480 86L480 85L481 84L477 81L494 65L496 71L497 70L497 65L500 58L504 57L503 51L504 45L510 39L509 37L512 34L505 25L503 25L499 28L496 30L489 28L489 29L486 30L482 29L479 19L480 17L474 14L471 17L464 13L471 7L468 3L487 0L500 6L503 5L508 6L508 7L509 8L508 9L513 10L511 12L516 16L514 18L517 19L516 21L520 28L519 30L521 29L520 31L520 32L524 37L524 42L525 43L527 43L526 49L529 52L539 52L538 53L542 55L546 54L553 61L557 61L556 64L559 68L557 71L560 76L575 76L576 73L581 71L585 71L591 67L600 66L596 69L595 72L597 76L591 81L592 84L588 92L589 95L584 100L584 103L581 106L581 110L579 111L569 107L565 112L560 113L563 124L562 130L562 131L563 131Z"],["江苏","M442 286L438 283L437 279L440 276L439 272L442 272L444 274L445 269L442 268L441 271L437 271L436 265L434 265L433 264L435 257L431 258L430 254L426 253L423 249L418 246L418 242L422 241L425 248L427 246L428 248L432 247L431 246L433 245L435 247L435 249L437 249L438 245L441 245L442 241L446 240L446 244L456 250L461 263L462 272L467 274L467 278L471 281L472 284L472 285L465 282L464 283L466 286L464 287L463 291L462 291L462 293L458 296L457 295L457 294L454 294L453 293L452 291L449 292L447 289L441 290L441 289L440 289L442 286Z"],["浙江","M479 296L479 295L479 295L479 296ZM481 297L480 297L480 297L481 297ZM480 297L480 297L480 297L480 297ZM478 298L478 298L478 297L478 297L478 298ZM475 310L475 309L475 310ZM474 314L474 314L475 313L474 314ZM471 326L471 326L471 325L472 326L471 326ZM468 331L468 331L468 331ZM465 333L464 332L465 332L465 333ZM464 333L463 333L463 332L464 333L464 333ZM473 306L473 306L473 306L473 306ZM474 306L474 307L474 306L474 306ZM474 307L474 307L474 307L474 307ZM475 307L475 307L475 307ZM464 339L463 339L463 339L464 339ZM473 298L473 298L473 298L473 298ZM477 297L477 296L477 297ZM476 296L476 296L476 296ZM479 304L479 303L479 304ZM477 303L477 303L477 303ZM476 303L476 303L476 303ZM475 303L476 303L475 303L475 303ZM474 302L475 303L474 303L473 302L473 302L474 302ZM474 304L475 304L474 304L474 304ZM472 302L472 302L472 302L472 302ZM475 305L475 305L475 305L475 305ZM472 305L472 305L472 305L472 305L472 305ZM471 305L471 305L471 305L471 305ZM471 305L471 306L471 305ZM476 307L477 308L476 307ZM475 308L475 308L476 308L476 308L475 308ZM475 308L476 309L475 308ZM473 309L473 310L473 309L473 309ZM475 310L475 310L475 310ZM473 317L473 317L473 317ZM470 318L470 318L471 318L471 318L470 318ZM471 322L471 321L471 322L471 322ZM467 331L467 331L467 331ZM464 335L464 335L463 335L464 335ZM477 296L478 297L477 297L477 296ZM474 311L473 309L474 311ZM477 301L475 301L475 300L476 300L477 301ZM449 291L452 291L453 293L454 294L457 294L457 295L458 296L460 293L463 293L463 295L465 297L464 300L470 306L474 307L471 311L472 311L472 318L469 317L470 321L468 324L469 328L467 328L465 332L463 331L463 333L465 334L462 333L461 335L458 343L456 340L454 340L451 341L449 336L446 340L442 339L440 331L441 329L441 329L440 328L438 329L437 322L434 318L434 315L442 307L442 302L447 301L446 298L448 298L449 291ZM476 306L476 306L477 306L476 306ZM475 305L476 307L473 306L472 304L472 304L475 305Z"],["安徽","M442 286L442 287L442 287L442 286ZM421 310L421 310L420 310L421 310ZM418 246L423 249L425 253L430 254L431 258L435 257L433 264L434 265L436 265L437 271L441 271L442 268L445 269L444 274L442 272L439 272L440 276L437 281L440 285L442 285L441 290L447 289L447 291L449 291L449 295L446 298L447 301L442 302L442 307L440 311L437 314L435 313L429 311L428 308L426 307L425 310L421 312L421 310L423 307L420 305L420 305L419 307L415 308L412 297L415 293L411 290L411 290L410 291L408 289L409 284L413 283L413 273L410 275L406 272L406 269L403 267L403 265L407 265L408 261L410 260L410 256L411 253L414 254L416 258L420 256L420 251L418 251L416 248L418 246Z"],["福建","M456 346L456 346L456 345L457 346L456 346ZM450 350L451 349L450 350L450 350ZM454 351L454 351L455 350L455 351L454 351ZM453 352L453 351L454 351L454 352L453 352ZM453 355L453 355L453 355L453 355ZM452 356L452 356L453 356L452 356ZM450 367L450 367L450 367L450 367ZM452 363L452 363L452 363L452 363ZM449 356L449 356L450 356L449 356ZM452 359L452 358L453 358L452 359ZM458 353L458 353L458 353L458 353L458 353ZM449 363L449 363L449 362L449 363ZM450 366L450 366L450 366L450 366ZM438 377L438 379L436 379L438 377ZM435 380L435 380L435 380ZM448 368L449 368L448 368ZM435 377L434 378L435 377ZM449 366L447 364L447 365L446 366L445 365L447 367L446 369L444 368L444 371L444 368L442 368L443 373L440 373L441 374L439 377L438 376L435 377L435 381L428 389L427 390L426 390L423 386L422 375L419 376L418 373L416 374L413 372L413 369L415 360L418 359L418 358L419 356L418 355L420 353L419 347L423 344L425 341L424 337L429 332L431 335L432 333L437 331L438 328L441 329L440 331L442 339L446 340L449 336L451 341L456 340L457 343L453 347L454 350L451 351L453 348L452 350L450 348L449 350L453 353L449 356L450 358L448 363L449 365L451 362L452 364L451 366L449 366Z"],["江西","M394 363L395 358L397 356L394 356L396 351L393 349L393 340L392 341L391 341L390 338L392 333L395 332L395 331L394 330L397 328L395 325L396 321L394 319L395 316L398 314L403 314L404 312L406 312L405 310L408 311L409 308L413 310L417 309L420 305L423 307L420 310L421 312L425 310L426 307L428 308L429 311L435 312L434 319L437 322L438 328L437 329L437 330L437 331L432 333L431 335L429 332L424 337L425 342L419 347L420 352L418 355L419 356L418 358L418 359L415 360L413 368L413 377L411 377L408 374L398 378L396 375L402 369L402 367L400 366L395 368L394 363Z"],["山东","M462 197L462 197L462 197L462 197ZM462 198L462 197L462 197L462 198ZM461 198L461 198L461 198ZM461 198L461 198L461 198L461 198ZM460 200L460 200L461 200L460 200ZM462 202L462 202L462 202ZM460 203L460 203L460 203ZM463 223L462 223L462 223L463 223ZM455 231L455 231L455 231L455 232L455 231ZM457 205L457 205L457 205L457 205ZM459 203L459 203L459 202L459 202L459 203ZM460 203L460 203L460 204L460 203L460 203ZM409 230L408 231L408 231L409 225L407 222L411 218L414 211L416 210L416 210L417 208L418 209L422 204L428 204L432 198L432 199L434 200L435 198L434 200L439 201L443 201L446 206L443 207L443 208L443 211L446 214L450 213L451 210L455 208L455 206L460 204L464 206L464 207L465 208L466 207L468 209L474 208L474 210L479 210L477 217L474 217L472 216L467 219L461 220L462 222L460 223L460 226L456 228L457 226L455 226L454 227L456 229L452 231L452 233L450 233L447 240L442 241L441 245L439 245L437 249L436 249L433 245L431 246L432 247L428 248L427 246L426 248L422 241L418 242L416 247L409 247L406 242L402 240L404 236L414 229L415 227L409 230Z"],["河南","M409 226L408 231L415 227L415 227L414 229L404 236L403 241L406 242L410 247L416 247L416 249L420 251L420 255L416 258L414 254L411 253L410 256L410 260L408 261L407 265L403 265L403 267L406 269L406 272L410 275L413 273L413 283L409 284L407 288L406 285L403 287L400 286L400 283L396 282L394 283L394 282L392 280L392 275L389 277L387 274L378 276L371 272L366 265L365 260L361 256L362 252L360 251L359 247L371 243L373 240L375 240L376 241L376 237L382 239L390 234L392 223L400 227L403 226L403 228L405 225L407 226L407 227L409 226Z"],["湖北","M366 264L366 265L366 264ZM384 309L384 309L384 309ZM365 264L371 272L378 276L387 274L389 277L392 275L392 280L394 283L396 282L400 283L400 286L403 287L406 285L410 291L411 290L415 293L412 297L415 308L415 308L413 310L409 308L408 311L405 310L406 312L404 312L403 314L397 314L393 319L391 318L391 316L392 313L391 310L391 310L390 310L390 308L386 313L384 311L385 310L385 309L382 311L378 313L377 310L373 307L369 307L363 304L360 305L362 309L359 311L357 309L351 311L348 318L347 314L345 315L345 311L343 310L343 308L341 310L340 308L341 308L342 303L340 300L343 298L344 300L345 298L346 298L347 299L349 298L349 300L355 294L356 296L357 293L357 288L352 284L351 276L352 272L356 273L358 272L357 271L357 270L354 269L353 268L354 266L350 265L352 264L358 265L361 264L362 266L365 264Z"],["湖南","M384 309L384 309L384 309L384 309ZM355 349L354 352L356 354L354 360L352 357L351 358L350 356L350 355L350 354L349 355L349 354L350 351L349 349L354 348L355 349ZM394 363L393 367L390 367L388 364L383 367L385 368L385 372L383 372L381 369L377 369L377 373L376 374L375 374L372 374L370 376L369 369L365 372L365 369L370 360L367 359L368 355L365 353L365 355L362 354L358 359L355 355L356 353L354 350L355 349L351 349L350 343L345 345L344 344L344 344L347 339L350 338L349 329L349 324L348 324L350 312L354 309L361 310L362 309L360 305L364 304L369 307L373 307L377 310L378 313L385 309L385 310L384 311L386 313L390 308L390 310L392 311L391 318L394 318L396 321L395 325L397 327L394 330L395 331L395 332L392 333L390 338L391 341L392 341L393 340L393 349L396 351L394 356L397 356L395 358L394 363Z"],["广东","M401 404L401 404L401 404L401 404ZM393 405L392 405L393 405L393 405ZM395 409L395 409L395 409L395 409ZM397 410L398 409L397 410ZM392 410L392 410L392 410L392 410ZM396 410L396 410L397 410L396 410ZM392 410L392 410L392 410L392 410ZM392 411L392 411L392 411L392 411ZM362 424L361 424L361 424L362 424ZM413 422L415 422L413 422ZM413 423L414 423L414 424L414 424L413 423ZM361 432L361 431L361 432ZM383 416L383 413L383 416ZM361 422L361 422L361 424L358 423L361 422ZM361 422L361 420L362 420L361 422L361 422ZM380 415L381 414L380 415ZM385 412L385 412L385 412L385 412L385 412ZM379 414L380 414L380 415L379 414ZM360 427L360 427L360 427L360 427ZM422 426L423 427L422 428L421 428L422 428L423 427L422 426ZM425 391L424 391L425 391ZM386 412L386 412L387 412L386 412ZM393 408L393 408L393 408ZM390 407L390 408L390 409L388 412L386 408L384 412L383 411L381 413L380 413L379 413L379 414L378 414L376 413L374 416L366 417L360 420L357 424L359 425L361 430L359 433L355 433L352 424L355 417L353 414L354 415L355 414L355 412L359 411L359 407L362 408L363 402L369 398L369 391L374 384L374 383L374 381L375 381L376 379L374 376L377 373L377 369L381 369L384 372L385 372L385 368L383 367L387 365L388 364L390 367L395 365L395 368L400 366L401 367L402 369L396 375L399 378L408 374L411 377L412 377L412 372L416 374L418 373L419 376L422 375L423 386L426 389L423 390L422 394L420 395L419 398L412 400L411 399L410 402L406 399L403 403L401 400L400 401L401 403L399 404L398 402L393 404L392 401L392 400L390 407Z"],["广西","M347 423L347 422L347 422L347 423L347 423ZM308 372L311 372L317 376L318 372L326 368L327 364L328 364L329 363L331 368L333 367L335 370L336 368L337 368L339 364L342 367L343 363L347 364L347 362L345 362L347 361L349 362L351 358L353 358L353 360L355 355L359 358L362 354L365 355L365 353L368 355L368 360L370 360L365 369L365 372L368 369L370 371L370 375L375 374L374 384L370 389L369 395L367 400L363 402L362 408L359 407L359 411L355 412L355 414L354 415L353 414L353 415L353 417L352 417L352 416L347 418L346 417L347 416L343 415L342 414L338 417L338 415L337 416L335 415L330 415L327 412L327 411L323 410L322 404L325 400L322 398L320 399L318 397L315 398L312 396L313 392L318 390L319 386L317 383L309 383L308 379L304 378L304 380L303 379L302 375L304 376L308 372Z"],["海南","M357 436L362 434L365 436L366 439L366 441L362 445L360 453L354 457L353 460L349 459L342 456L342 446L348 437L357 436Z"],["四川","M319 303L319 304L319 303ZM336 292L335 296L333 295L331 295L331 298L327 306L324 306L322 302L319 304L315 300L312 304L314 306L314 308L310 311L310 313L311 315L314 315L315 320L319 321L320 325L316 322L316 324L313 325L313 328L315 328L315 330L319 330L320 334L313 336L312 335L310 335L310 336L309 332L307 331L306 333L303 334L300 331L302 329L300 328L300 325L301 325L301 324L296 323L296 328L292 330L292 335L286 341L288 351L287 354L285 355L283 353L279 357L276 357L272 351L273 348L272 349L269 345L270 343L265 333L261 336L260 333L258 330L260 328L255 321L252 325L252 328L252 330L250 327L248 296L245 291L245 289L245 289L246 290L247 288L243 282L241 276L234 272L232 268L236 262L233 259L233 256L235 255L237 251L243 253L246 263L251 269L255 271L257 266L259 269L259 272L262 270L265 273L265 271L267 272L270 271L269 264L273 264L274 266L276 259L277 261L275 264L276 265L276 266L279 263L280 264L282 260L279 254L284 253L284 252L287 250L289 253L289 257L299 259L299 262L301 263L300 263L301 267L300 269L303 272L308 272L311 271L311 268L313 271L317 269L321 272L327 271L328 275L331 273L336 278L341 277L339 281L341 284L338 287L336 292Z"],["贵州","M351 348L352 348L351 349L351 348ZM350 347L351 347L350 347ZM350 347L349 349L350 351L348 354L349 355L350 354L351 356L349 362L347 361L345 362L347 362L346 364L343 363L342 367L339 364L337 368L334 369L333 367L331 368L328 363L326 365L326 368L318 372L317 376L309 371L304 376L302 375L302 373L305 368L300 362L304 352L301 349L298 351L295 351L295 346L293 344L296 339L299 342L301 339L303 341L309 340L310 336L310 335L311 335L313 336L320 334L319 331L315 330L315 328L313 328L313 325L316 324L316 322L320 326L322 325L321 321L323 324L322 326L324 326L325 322L327 320L329 322L331 320L330 317L334 316L335 320L339 318L339 323L342 324L342 328L343 326L343 330L347 330L348 326L350 338L347 339L344 344L344 344L345 345L350 343L350 347Z"],["云南","M279 404L276 405L275 403L273 407L276 415L275 421L270 420L269 413L264 417L262 416L260 417L260 414L258 412L258 409L250 408L252 404L251 400L254 398L253 396L247 395L247 389L245 387L247 382L240 383L235 386L235 386L234 385L236 382L236 378L234 378L235 375L234 374L237 373L236 372L236 370L240 366L240 363L241 363L242 364L244 360L245 361L246 360L244 357L246 356L246 350L246 338L243 336L242 338L240 333L241 327L243 331L246 329L245 320L246 319L247 322L248 321L248 316L249 317L250 316L250 327L252 330L252 325L255 321L260 328L258 330L261 335L265 333L270 343L269 345L271 347L272 349L273 348L272 351L276 357L279 357L283 353L284 355L287 354L287 340L289 340L292 335L292 330L296 328L296 323L301 324L301 325L300 325L300 328L302 329L300 331L301 332L301 333L303 334L304 333L305 334L307 331L309 332L310 334L309 340L303 341L301 339L299 342L296 339L293 344L295 346L295 351L298 351L301 349L304 352L300 362L305 368L301 376L304 380L304 378L308 379L309 383L312 384L312 382L313 382L315 384L317 382L319 386L317 391L316 391L315 390L313 392L312 395L310 392L305 396L304 399L301 401L300 400L300 399L298 399L297 403L296 403L294 400L293 402L291 399L288 404L282 400L279 404Z"],["西藏","M148 224L153 224L158 227L155 228L156 230L159 230L158 235L155 238L157 243L159 242L159 244L158 245L159 250L157 254L164 263L170 266L176 266L180 269L182 269L182 269L183 271L190 270L195 274L197 273L201 274L206 271L209 275L212 275L210 276L211 277L212 276L214 278L213 281L214 283L217 284L218 282L219 282L221 285L221 281L222 281L223 281L227 284L226 280L232 279L232 273L236 273L241 276L243 282L247 288L246 290L245 289L245 289L245 291L248 296L250 316L248 317L248 321L247 322L246 319L245 320L246 328L245 330L244 330L243 331L241 327L240 330L234 325L232 329L233 334L230 335L224 330L218 328L213 330L212 333L209 334L208 335L205 337L202 337L198 345L181 347L181 340L176 338L177 334L175 333L175 332L174 331L171 334L168 331L159 329L153 335L153 340L151 342L149 339L149 332L147 331L142 334L140 333L139 335L134 334L129 331L126 333L124 332L124 330L122 333L119 327L118 329L113 328L114 324L111 325L107 323L104 320L103 315L98 317L95 312L85 305L84 302L77 301L77 303L74 306L73 303L64 299L60 293L57 292L57 293L57 294L55 293L51 288L52 285L50 282L51 281L48 277L48 273L50 272L50 272L51 271L53 276L57 272L55 265L50 259L50 253L53 252L54 249L62 248L64 241L67 239L66 237L67 235L80 238L83 237L83 237L83 235L87 232L92 232L94 236L104 236L112 231L113 231L115 231L118 233L122 230L124 226L129 224L145 222L148 224Z"],["陕西","M333 204L337 207L344 206L344 202L345 202L345 203L346 202L345 199L346 197L355 188L354 186L358 186L357 183L362 186L367 182L366 184L368 185L367 188L365 189L364 196L361 200L363 208L359 215L361 233L358 244L360 251L362 252L361 256L365 260L366 263L362 266L361 264L359 265L351 264L350 265L354 266L353 268L357 269L358 272L352 272L351 276L352 284L350 284L349 284L343 279L341 277L336 278L331 273L329 275L327 271L321 272L317 269L313 271L312 269L316 267L316 264L314 262L316 259L322 260L321 255L322 252L321 251L323 251L324 249L320 247L322 244L322 240L326 240L328 243L333 242L335 241L333 237L342 237L341 230L343 228L342 223L329 216L329 207L333 204Z"],["甘肃","M317 235L317 236L317 235ZM317 235L316 235L316 236L318 235L320 238L322 236L321 232L325 231L326 227L322 225L322 222L321 221L320 221L323 219L323 213L328 213L329 216L342 223L343 228L341 230L342 237L333 237L335 241L333 242L328 243L326 240L322 240L322 244L320 247L324 249L323 251L321 251L322 252L321 255L322 260L316 259L314 262L316 264L316 267L313 269L311 268L311 271L308 272L300 269L301 267L300 263L301 263L299 262L299 259L289 257L289 253L287 250L284 252L284 253L279 254L282 261L276 266L276 260L274 261L273 258L270 259L269 256L266 252L267 249L273 252L277 253L280 250L277 246L277 243L282 239L280 236L283 234L285 235L285 234L284 231L287 230L286 227L288 225L286 224L286 224L284 219L284 219L285 218L282 216L283 213L279 209L278 206L276 207L273 204L270 204L267 202L267 200L262 199L259 195L259 199L247 188L246 188L244 190L241 189L240 192L232 187L229 186L229 187L229 194L229 195L227 194L226 199L223 199L222 200L216 197L214 198L209 197L205 198L203 192L199 193L197 190L193 191L192 190L191 187L184 188L184 186L185 184L186 182L189 169L197 168L200 162L201 160L205 157L211 153L212 156L213 155L215 153L218 152L220 151L221 147L219 143L220 142L223 141L229 140L231 140L237 155L235 157L242 164L242 169L245 166L245 167L246 168L246 167L248 166L249 167L249 167L250 166L250 165L259 165L260 167L260 173L253 178L261 180L263 184L266 184L266 189L268 190L270 189L271 192L273 193L274 194L278 191L276 188L280 187L282 186L284 187L287 188L291 185L298 184L299 189L291 197L292 199L293 200L291 201L291 202L291 204L299 210L304 210L303 212L305 212L308 215L312 226L310 228L311 231L314 232L315 235L317 235Z"],["青海","M286 224L286 223L286 224ZM191 187L192 190L193 191L197 190L199 193L203 192L205 198L209 197L214 198L216 197L222 200L223 199L226 199L227 194L229 195L229 194L229 187L229 186L232 187L240 192L241 189L244 190L246 188L247 188L259 199L259 195L262 199L267 200L267 202L270 204L273 204L276 207L278 206L279 209L284 213L282 216L285 218L284 219L284 219L286 224L286 224L288 225L286 227L287 230L285 230L284 231L285 234L285 235L283 234L280 236L282 239L277 243L277 246L280 250L275 253L267 249L266 252L269 256L270 259L273 258L274 261L275 261L275 260L274 266L271 264L270 264L269 265L270 269L269 272L265 271L265 273L262 270L259 272L259 269L257 266L255 271L251 269L246 263L243 253L237 251L236 254L233 256L233 259L236 262L232 268L236 273L232 273L232 279L226 280L227 284L223 281L222 281L221 281L221 285L219 282L218 282L217 284L214 283L213 281L214 278L212 276L211 277L210 276L212 275L209 275L206 271L201 274L197 273L195 274L190 270L183 271L182 269L182 269L180 269L175 266L168 265L161 260L160 257L157 254L159 250L158 245L159 244L159 242L157 243L155 238L158 235L159 230L156 230L155 228L160 227L161 225L169 228L172 227L171 221L168 221L168 218L174 215L171 209L166 206L166 198L163 199L162 196L185 188L191 187Z"],["宁夏","M324 185L326 190L321 198L328 200L333 204L329 207L329 214L322 213L323 219L320 221L321 221L322 222L322 225L325 225L326 227L325 231L323 232L321 232L322 236L320 238L319 237L319 236L318 236L317 235L317 235L315 235L314 232L311 231L310 228L312 226L309 220L310 217L305 212L303 212L304 210L300 210L314 205L316 190L319 186L322 184L324 185ZM317 235L316 235L317 235Z"],["新疆","M129 60L130 58L136 58L139 57L140 60L139 61L142 63L141 65L146 67L147 70L152 72L157 72L158 74L161 74L164 77L166 83L171 89L169 94L171 97L171 98L167 104L169 109L195 112L207 120L213 120L213 124L215 124L218 134L223 139L223 141L219 145L221 147L221 150L212 156L211 153L205 157L201 160L200 162L197 168L189 169L186 182L185 184L184 186L184 189L162 196L163 199L166 198L166 206L171 209L173 213L173 215L168 218L168 221L171 221L172 227L169 228L161 225L160 227L158 227L150 223L149 224L146 222L137 224L136 223L124 226L122 230L118 233L115 231L113 231L112 231L104 236L94 236L92 232L87 232L83 235L83 237L83 237L80 238L68 235L66 237L67 239L64 241L62 248L54 249L53 249L46 246L44 238L45 235L36 234L32 233L30 229L26 230L24 227L25 225L23 219L19 219L19 216L16 215L14 216L13 215L13 214L10 214L10 212L13 212L16 211L14 207L14 206L15 205L13 200L13 196L9 194L6 193L5 195L3 194L2 191L3 189L0 184L4 181L3 179L4 176L14 172L13 170L13 169L14 170L17 170L20 168L21 173L27 170L28 172L33 163L42 163L45 158L65 150L66 139L69 139L67 137L71 135L67 123L67 116L62 112L64 111L72 110L81 106L82 108L88 109L88 106L86 104L85 103L93 82L102 86L110 85L111 86L112 87L115 84L115 85L117 85L119 82L118 70L120 67L127 65L129 63L129 60Z"],["北京","M426 175L422 176L423 180L420 181L418 183L416 181L412 183L409 181L409 176L411 174L414 173L412 169L415 168L416 166L419 166L417 164L419 165L420 162L423 167L429 168L426 170L428 174L426 175Z"],["天津","M428 173L431 175L431 177L429 176L429 179L431 182L431 181L433 182L432 184L434 186L432 188L432 191L431 191L430 191L431 193L426 194L421 192L421 190L423 188L422 181L423 180L425 181L426 175L428 173Z"],["上海","M470 289L468 287L470 289ZM469 287L468 287L469 287ZM471 290L472 290L472 291L471 290ZM471 288L472 289L471 289L471 288ZM472 285L472 287L472 287L466 286L464 283L465 282L466 282L472 285ZM468 288L470 289L472 292L472 296L465 297L464 295L463 295L461 292L462 291L463 291L464 287L466 286L468 288Z"],["重庆","M327 306L331 298L331 295L336 295L338 287L341 284L339 281L340 279L340 278L340 278L346 281L349 284L353 284L353 286L357 288L356 296L355 294L349 300L349 298L347 299L346 298L345 298L344 300L343 298L340 300L342 303L341 308L340 308L341 310L343 308L343 310L345 311L345 315L347 314L349 318L348 324L349 325L347 330L343 330L343 326L342 328L342 324L339 323L339 318L335 320L334 316L332 316L330 317L331 320L329 322L327 320L325 322L324 326L322 326L323 324L321 321L322 325L320 325L319 321L315 320L314 315L311 315L310 312L314 308L314 306L312 304L313 302L315 300L319 304L322 302L324 306L327 306ZM347 298L347 298L347 298L347 298Z"],["香港","M398 404L398 404L398 404ZM398 406L397 405L398 406ZM397 405L397 405L397 405ZM397 403L398 403L397 404L399 405L397 408L395 406L393 407L395 406L395 404L397 403ZM396 407L396 408L396 407L396 407Z"],["澳门","M390 409L390 408L390 407L391 408L390 409Z"],["南海诸岛","M511.4 374.3L517.9 381.4L525.3 382.1L539.3 377.5L550.4 371.7L559.7 371.7L563.4 378.2L566.2 371.7L570.8 371.7L570.8 371.0L516.1 371.0L511.4 374.3ZM523.5 386.0L529.0 384.7L526.3 391.2L521.6 392.5L523.5 386.0ZM522.6 400.9L524.4 406.7L525.3 406.7L523.5 400.9L522.6 400.9ZM526.3 415.2L522.6 420.4L523.5 420.4L528.1 415.2L526.3 415.2ZM517.0 430.8L518.8 436.0L519.8 436.0L518.8 430.8L517.0 430.8ZM532.8 447.7L538.3 445.1L539.3 445.1L534.6 447.7L532.8 447.7ZM545.7 436.6L551.3 428.8L552.2 428.8L547.6 436.6L545.7 436.6ZM556.0 418.4L558.7 413.2L560.6 413.2L557.8 418.4L556.0 418.4ZM558.7 403.5L558.7 397.7L560.6 397.7L560.6 403.5L558.7 403.5ZM559.7 391.8L562.4 387.3L563.4 387.3L560.6 391.8L559.7 391.8ZM565.2 382.7L568.9 377.5L569.9 377.5L567.1 382.7L565.2 382.7ZM511.4 374.3L511.4 457.4L570.8 457.4L570.8 371.0L569.9 371.0L569.9 456.8L512.3 456.8L512.3 374.3L511.4 374.3Z"]];
+    const __lv = (v) => !v ? 0 : v >= __rm * 0.8 ? 5 : v >= __rm * 0.45 ? 4 : v >= __rm * 0.2 ? 3 : v >= __rm * 0.1 ? 2 : 1;
+    const REP6 = { rMap: __MAP.map(([n, d]) => n === '南海诸岛' ? { d, c: 'rp6-nh', t: '南海诸岛' } : { d, c: 'rp6-' + __lv(__rv[n]), t: n + '  ' + (__rv[n] || 0).toLocaleString() + ' 次' }),
+      rReg: REP4.rTop.length ? (() => { const sum = __REG.reduce((a, r) => a + r[1], 0); return __REG.slice(0, 10).map(([n, c], i) => ({ i: String(i + 1), n, c: c.toLocaleString(), w: 'width: ' + (c / __rm * 100) + '%', p: Math.round(c / sum * 100) + '%' })); })() : [],
+      rRk6: [{ t: '攻击类型', hasT: false, tabs: [], rows: REP4.rTop[1].rows }, { t: '域名排行', hasT: true, tabs: ['攻击次数', '访问量'].map((n, i) => ({ n, on: (__s6.rk2 || 0) === i ? 'true' : 'false', cls: (__s6.rk2 || 0) === i ? 'on' : '', pick: () => this.setState({ rk2: i }) })), rows: REP4.rTop[(__s6.rk2 || 0) === 0 ? 2 : 3].rows }] };
+    return Object.assign({ nav, bars, types, ev, tports }, REP2, REP3, REP4, REP5, REP6);
   }
 }
 </script>
