@@ -502,7 +502,7 @@ td .sl-st.b{color:#165dff}
     <span class="tp-dw"><button class="{{hd.prodCls}}" type="button" aria-expanded="{{hd.prodEx}}" onClick="{{hd.prod}}" aria-label="产品与服务" title="产品与服务"><span class="tp-hb" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <sc-if value="{{hd.prodOn}}" hint-placeholder-val="{{false}}"><div class="tp-dim" onClick="{{hd.close}}"></div><div class="tp-pp" role="dialog" aria-label="产品与服务">
       <div class="tp-l">
-        <ul class="tp-fix" aria-label="常用入口"><li><a href="ConsoleHome.dc.html"><span class="tp-n"><i class="kc-ic i-grid"></i><b>控制台总览</b></span></a></li><li><a href="AcctProducts.dc.html"><span class="tp-n"><i class="kc-ic i-box"></i><b>我的产品</b></span></a></li><li><a href="SecHome.dc.html"><span class="tp-n"><i class="kc-ic i-shield"></i><b>安全中心</b></span><small class="r">18 条待处理</small></a></li><li><a href="BillOverview.dc.html"><span class="tp-n"><i class="kc-ic i-doc"></i><b>费用中心</b></span></a></li><li><a href="OrgInfo.dc.html"><span class="tp-n"><i class="kc-ic i-users"></i><b>企业中心</b></span></a></li><li><a href="SupTickets.dc.html"><span class="tp-n"><i class="kc-ic i-help"></i><b>支持中心</b></span></a></li></ul>
+        <ul class="tp-fix" aria-label="常用入口"><li><a href="ConsoleHome.dc.html"><span class="tp-n"><i class="kc-ic i-grid"></i><b>控制台总览</b></span></a></li><li><a href="AcctProducts.dc.html"><span class="tp-n"><i class="kc-ic i-box"></i><b>我的产品</b></span></a></li><li><a href="SecHome.dc.html" target="_blank" rel="noopener"><span class="tp-n"><i class="kc-ic i-shield"></i><b>安全中心</b></span><small class="r">18 条待处理</small></a></li><li><a href="BillOverview.dc.html"><span class="tp-n"><i class="kc-ic i-doc"></i><b>费用中心</b></span></a></li><li><a href="OrgInfo.dc.html"><span class="tp-n"><i class="kc-ic i-users"></i><b>企业中心</b></span></a></li><li><a href="SupTickets.dc.html"><span class="tp-n"><i class="kc-ic i-help"></i><b>支持中心</b></span></a></li></ul>
         <h4>最近访问</h4><ul><sc-for list="{{hd.recent}}" as="r" hint-placeholder-count="3"><li><a href="{{r.href}}"><span class="tp-n"><i class="{{r.di}}"></i>{{r.n}}</span><small>{{r.s}}</small></a></li></sc-for></ul>
         <h4>我的收藏</h4><ul><sc-for list="{{hd.favList}}" as="r" hint-placeholder-count="2"><li><a href="{{r.href}}"><span class="tp-n"><i class="{{r.di}}"></i>{{r.n}}</span><small>{{r.cat}}</small></a></li></sc-for></ul>
         <sc-if value="{{hd.noFav}}" hint-placeholder-val="{{false}}"><p>点产品右侧的星标收藏</p></sc-if>
@@ -759,15 +759,15 @@ td .sl-st.b{color:#165dff}
       <p class="kc-sub cf-tip">{{hdN}} · 德迅安全卫士。这台用「默认策略」（标准模式），开关和模式在德迅安全卫士「防护策略」里改，这里只看不改。</p>
       <div class="cq-pol"><div class="cq-ph"><small>防护模式</small><b>{{cq.n}}</b><span class="{{cq.stC}}">{{cq.st}}</span></div>
         <p class="cq-pd">{{cq.d}}</p>
-        <div class="cq-po"><a class="kc-btn sm" href="SecPolicy.dc.html">查看防护策略</a><span class="cq-pn">{{cq.share}}</span></div>
+        <div class="cq-po"><a class="kc-btn sm" href="SecPolicy.dc.html" target="_blank" rel="noopener">查看防护策略</a><span class="cq-pn">{{cq.share}}</span></div>
       </div>
       <h4 class="cf-h">客户端</h4>
       <div class="kc-sw-row"><div>{{cliTxt}}<div class="kc-sub">{{cliSub}}</div></div><sc-if value="{{secOnC}}" hint-placeholder-val="{{true}}"><a href="#" class="ss-op" onClick="{{uninstall}}">卸载客户端</a></sc-if><sc-if value="{{secGoneC}}" hint-placeholder-val="{{false}}"><button type="button" class="kc-btn sm pri" onClick="{{reinstall}}">{{reTxt}}</button></sc-if></div>
       <h4 class="cf-h">防护能力与模式</h4>
       <sc-for list="{{cq.caps}}" as="c" hint-placeholder-count="6"><div class="{{c.rc}}"><div>{{c.n}}<div class="kc-sub">{{c.d}}</div></div><span class="{{c.tc}}">{{c.t}}</span></div></sc-for>
       <h4 class="cf-h">通知与登录</h4>
-      <div class="kc-sw-row"><div>风险通知<div class="kc-sub">紧急、高危风险发送到 177****1234，接收人和方式是全局设置</div></div><a href="SecNotify.dc.html" class="ss-op">在通知设置中修改</a></div>
-      <div class="kc-sw-row"><div>登录 IP 白名单<div class="kc-sub">{{wlTip}}</div></div><a href="SecPolicy.dc.html" class="ss-op">在全局黑白名单中管理</a></div>
+      <div class="kc-sw-row"><div>风险通知<div class="kc-sub">紧急、高危风险发送到 177****1234，接收人和方式是全局设置</div></div><a href="SecNotify.dc.html" class="ss-op" target="_blank" rel="noopener">在通知设置中修改</a></div>
+      <div class="kc-sw-row"><div>登录 IP 白名单<div class="kc-sub">{{wlTip}}</div></div><a href="SecPolicy.dc.html" class="ss-op" target="_blank" rel="noopener">在全局黑白名单中管理</a></div>
     </div>
     <div class="kc-dwf"><button class="kc-btn pri" type="button" onClick="{{close}}">完成</button></div>
   </aside>
@@ -891,6 +891,7 @@ class Component extends DCLogic {
   __rv0() { if (typeof window !== 'undefined' && !window.__dx88) (function () {
   if (window.__dx88) return; window.__dx88 = 1;
   var D = document;
+  /* gd98 */ D.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.tp-pp a[href], .tp-sp a[href]'); if (!a) return; var h = a.getAttribute('href') || ''; if (!/(^|\/)Sec[A-Z]\w*\.dc\.html|LE5cNnQWZjPMjXvXCC4MG7/.test(h)) return; e.preventDefault(); e.stopPropagation(); window.open(a.href, '_blank', 'noopener'); }, true); 
   // ni1204：数字输入框（kc-ni）的交互：− / + 按住连发，↑↓ 一步、PgUp / PgDn 十步、Home / End 到上下限，失焦时夹到上下限并按千分位显示；到上下限的按钮变灰；数值变化时从变化方向滚入
   (function () { if (window.__ni1204) return; window.__ni1204 = 1; var D = document;
     var num = function (i, k, d) { var v = parseFloat(i.closest('.kc-ni').getAttribute('data-' + k)); return isNaN(v) ? d : v; };

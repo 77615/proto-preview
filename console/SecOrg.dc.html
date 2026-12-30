@@ -836,6 +836,88 @@
 
 /* soon27 */
 .kc-side .kc-ki[href*="SecRunCmd"] em{flex:none;margin-left:auto;padding:0 8px;line-height:18px;border-radius:2px;background:#f2f3f5;color:rgba(0,0,0,.56);font-size:11px}
+
+/* gd98：卫士单独系统的顶栏和侧栏外链（DET-01、DET-23） */
+.kc .kc-top.gd-top .kc-logo{margin-left:8px!important;width:204px!important;flex:0 0 204px!important}
+.kc .kc-top.gd-top .kc-ln-b{white-space:nowrap}
+.kc .kc-top.gd-top .kc-tl{margin-left:auto}
+.kc .kc-top.gd-top .gd-cc{display:inline-flex;align-items:center;gap:4px}
+.kc-side a.kc-it.gd-x > span{display:inline-flex;align-items:center;gap:4px;flex:0 1 auto}
+.kc-side a.kc-it.gd-x > span::after{content:"";width:12px;height:12px;background:currentColor;opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 6V8H5V19H16V14H18V20C18 20.55 17.55 21 17 21H4C3.45 21 3 20.55 3 20V7C3 6.45 3.45 6 4 6H10ZM21 3V11H19L19 6.41L11.21 14.21L9.79 12.79L17.58 5H13V3H21Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 6V8H5V19H16V14H18V20C18 20.55 17.55 21 17 21H4C3.45 21 3 20.55 3 20V7C3 6.45 3.45 6 4 6H10ZM21 3V11H19L19 6.41L11.21 14.21L9.79 12.79L17.58 5H13V3H21Z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* /gd98 */
+/* uc1 用户中心三页（用户账号、组织架构、角色权限） */
+.uc-n{margin-left:8px;font-weight:400;color:rgba(0,0,0,.45)}
+.kc .kc-main.kc-main .uc-card,.kc .kc-main.kc-main .uc-stats,.kc .kc-main.kc-main .uc-org{padding:20px!important;margin:0 0 16px!important}
+.kc .kc-main.kc-main .uc-org{padding:0!important}
+.kc .kc-main.kc-main .uc-card > .kc-tw,.kc .kc-main.kc-main .uc-det > .kc-tw{margin:0!important;border:0!important}
+.uc-card .kc-t,.uc-det .kc-t{border:0}
+.uc-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.uc-ddw{position:relative;display:inline-flex}
+.uc-end{margin-left:auto}
+.uc-selbar{display:flex;align-items:center;gap:8px;height:40px;margin:0 0 12px;padding:0 8px 0 12px;background:#f2f7ff;font-size:12px;color:rgba(0,0,0,.9)}
+.uc-selbar > b{font-weight:500;margin-right:8px}
+.uc-bb{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border:0.5px solid #c9cdd4;background:#fff;font:inherit;font-size:12px;color:rgba(0,0,0,.9);cursor:pointer}
+.uc-bb:hover{border-color:#1664ff;color:#1664ff}
+.uc-bb.d{color:#f53f3f}.uc-bb.d:hover{border-color:#f53f3f}
+.uc-selbar .uc-bb.uc-end{border-color:transparent;background:transparent;color:rgba(0,0,0,.55)}
+.uc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.kc .kc-main.kc-main .uc-stats{padding:0!important}
+.uc-stat{display:flex;flex-direction:column;gap:4px;padding:16px 20px}
+.uc-stat + .uc-stat{box-shadow:inset 0.5px 0 0 #e5e6eb}
+.uc-stat > span{font-size:12px;color:rgba(0,0,0,.55)}
+.uc-stat b{font-size:20px;line-height:28px;font-weight:500;color:rgba(0,0,0,.9)}
+.uc-stat b i{margin-left:4px;font-size:12px;font-style:normal;font-weight:400;color:rgba(0,0,0,.45)}
+.uc-stat small{font-size:12px;color:rgba(0,0,0,.45)}
+.uc-bar1{display:block;height:4px;background:#f2f3f5}.uc-bar1 i{display:block;height:4px;background:#1664ff}
+.uc-pp{display:flex;align-items:center;gap:8px}
+.uc-av{display:grid;flex:none;place-items:center;width:24px;height:24px;border-radius:50%;background:#e8f3ff;font-size:12px;font-style:normal;color:#1664ff}
+.kc-t .uc-ckc{width:40px}
+.uc-nm{color:rgba(0,0,0,.9)}
+.uc-sub{margin-top:2px;font-size:12px;color:rgba(0,0,0,.45)}
+.uc-st{white-space:nowrap}
+.uc-st::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#c9cdd4;vertical-align:middle}
+.uc-st.on::before{background:#00b42a}
+.uc-ft{margin:12px 0 0;font-size:12px;color:rgba(0,0,0,.55)}
+.uc-ft .sl-op,.uc-empty .sl-op{margin-left:8px}
+.uc-empty{padding:40px 0;font-size:12px;text-align:center;color:rgba(0,0,0,.45)}
+.uc-ro{height:32px;font-size:12px;line-height:32px;color:rgba(0,0,0,.9)}
+.fx-chs.uc-box{max-height:240px;overflow:auto}
+.uc-tag{font-size:12px;font-weight:400;color:rgba(0,0,0,.45)}
+.uc-tag.cu{color:#1664ff}
+.uc-cnt{color:rgba(0,0,0,.55);text-decoration:none}
+.uc-cnt:hover{color:#1664ff;text-decoration:underline}
+.uc-yes{display:inline-block;width:16px;height:16px;vertical-align:middle;background:#1664ff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/16px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/16px no-repeat}
+.uc-no{color:rgba(0,0,0,.25)}
+.uc-org{display:grid;grid-template-columns:240px minmax(0,1fr);align-items:stretch}
+.uc-tree{padding:20px 0 12px;box-shadow:inset -0.5px 0 0 #e5e6eb}
+.uc-det{min-width:0;padding:20px}
+.uc-lh{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px}
+.uc-lh b{font-size:14px;font-weight:500;color:rgba(0,0,0,.9)}
+.uc-lh b i{margin-left:8px;font-style:normal;font-weight:400;color:rgba(0,0,0,.45)}
+.uc-tbar{display:flex;flex-direction:column;gap:8px;padding:0 20px 12px}
+.uc-tbar .uc-lh{align-self:stretch}
+.uc-tbar .sl-q{width:100%;box-sizing:border-box}
+.uc-tbar .sl-q input{width:100%}
+.uc-tl{display:flex;flex-direction:column}
+.uc-ti{display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 20px;font-size:12px;color:rgba(0,0,0,.9);text-decoration:none}
+.uc-ti.l1{padding-left:36px}.uc-ti.l2{padding-left:52px}.uc-ti.l3{padding-left:68px}
+.uc-ti:hover{background:#f7f8fa}
+.uc-ti.on{background:#f2f7ff;color:#1664ff}
+.uc-ti em{font-style:normal;color:rgba(0,0,0,.45)}
+.uc-ti.un{color:rgba(0,0,0,.55)}
+.uc-dh{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:0 0 16px}
+.uc-dh h2,.uc-ph h2{margin:0;font-size:14px;line-height:22px;font-weight:500;color:rgba(0,0,0,.9)}
+.uc-dh p{margin:4px 0 0;font-size:12px;color:rgba(0,0,0,.45)}
+.uc-db{display:flex;gap:8px}
+.kc .kc-btn.uc-del,.kc a.sl-op.uc-del{color:#f53f3f}
+.uc-det .kc-tabs{margin:0 0 16px}
+.uc-rlist .uc-lh{margin:0 0 12px}
+.uc-rt2 b{font-weight:500}
+.uc-rt2 td:nth-child(2){max-width:0;width:50%}
+.uc-pmn{display:inline-block;width:40px;color:rgba(0,0,0,.9)}
+.uc-pmt{display:inline-block;max-width:calc(100% - 48px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;vertical-align:bottom;color:rgba(0,0,0,.55)}
+.uc-mh{display:flex;align-items:center;gap:8px}
+/* /uc1 */
 </style>
 <style>
 /* lay1113: 内容区间距规范
@@ -897,70 +979,14 @@
 </style>
 </helmet>
 <div class="kc ux-wrap">
-  <header class="kc-top">
-    <span class="tp-dw"><button class="{{hd.prodCls}}" type="button" aria-expanded="{{hd.prodEx}}" onClick="{{hd.prod}}" aria-label="产品与服务" title="产品与服务"><span class="tp-hb" aria-hidden="true"><i></i><i></i><i></i></span></button>
-    <sc-if value="{{hd.prodOn}}" hint-placeholder-val="{{false}}"><div class="tp-dim" onClick="{{hd.close}}"></div><div class="tp-pp" role="dialog" aria-label="产品与服务">
-      <div class="tp-l">
-        <ul class="tp-fix" aria-label="常用入口"><li><a href="ConsoleHome.dc.html"><span class="tp-n"><i class="kc-ic i-grid"></i><b>控制台总览</b></span></a></li><li><a href="AcctProducts.dc.html"><span class="tp-n"><i class="kc-ic i-box"></i><b>我的产品</b></span></a></li><li><a class="on" href="SecHome.dc.html"><span class="tp-n"><i class="kc-ic i-shield"></i><b>安全中心</b></span><small class="r">18 条待处理</small></a></li><li><a href="BillOverview.dc.html"><span class="tp-n"><i class="kc-ic i-doc"></i><b>费用中心</b></span></a></li><li><a href="OrgInfo.dc.html"><span class="tp-n"><i class="kc-ic i-users"></i><b>企业中心</b></span></a></li><li><a href="SupTickets.dc.html"><span class="tp-n"><i class="kc-ic i-help"></i><b>支持中心</b></span></a></li></ul>
-        <h4>最近访问</h4><ul><sc-for list="{{hd.recent}}" as="r" hint-placeholder-count="3"><li><a href="{{r.href}}"><span class="tp-n"><i class="{{r.di}}"></i>{{r.n}}</span><small>{{r.s}}</small></a></li></sc-for></ul>
-        <h4>我的收藏</h4><ul><sc-for list="{{hd.favList}}" as="r" hint-placeholder-count="2"><li><a href="{{r.href}}"><span class="tp-n"><i class="{{r.di}}"></i>{{r.n}}</span><small>{{r.cat}}</small></a></li></sc-for></ul>
-        <sc-if value="{{hd.noFav}}" hint-placeholder-val="{{false}}"><p>点产品右侧的星标收藏</p></sc-if>
-      </div>
-      <div class="tp-r">
-        <label class="tp-q"><i class="fi-i fi-srch"></i><input type="search" aria-label="搜索产品" placeholder="搜索产品，例如 高防、证书、服务器" value="{{hd.pq}}" onChange="{{hd.onPq}}"><small>共 {{hd.allN}} 个产品</small></label>
-        <div class="tp-cols"><sc-for list="{{hd.cats}}" as="c" hint-placeholder-count="4"><div><h5>{{c.n}}</h5><ul><sc-for list="{{c.items}}" as="p" hint-placeholder-count="5"><li><a href="{{p.href}}" title="{{p.s}}"><i class="{{p.di}}"></i><b>{{p.n}}</b><small>{{p.s}}</small></a><button type="button" class="{{p.fc}}" aria-label="{{p.fl}}" onClick="{{p.fav}}"><svg class="rx rx-star" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.0006 18.26L4.94715 22.2082L6.52248 14.2799L0.587891 8.7918L8.61493 7.84006L12.0006 0.5L15.3862 7.84006L23.4132 8.7918L17.4787 14.2799L19.054 22.2082L12.0006 18.26ZM12.0006 15.968L16.2473 18.3451L15.2988 13.5717L18.8719 10.2674L14.039 9.69434L12.0006 5.27502L9.96214 9.69434L5.12921 10.2674L8.70231 13.5717L7.75383 18.3451L12.0006 15.968Z"></path><path class="rx-sf" fill="currentColor" d="M12.0006 18.26L4.94715 22.2082L6.52248 14.2799L0.587891 8.7918L8.61493 7.84006L12.0006 0.5L15.3862 7.84006L23.4132 8.7918L17.4787 14.2799L19.054 22.2082L12.0006 18.26Z"></path></svg></button></li></sc-for></ul></div></sc-for></div>
-        <sc-if value="{{hd.pNone}}" hint-placeholder-val="{{false}}"><div class="tp-none">没有找到「{{hd.pq}}」相关的产品 · <a href="SupTicketNew.dc.html">提交工单</a>或拨打 0577-26676666</div></sc-if>
-      </div>
-      <div class="tp-ft"><span>未开通的产品点击后进入官网产品页了解和购买</span><a href="AcctPurchase.dc.html">选购产品<svg class="rx rx-go" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></a></div>
-    </div></sc-if></span><a class="kc-logo" href="ConsoleHome.dc.html" title="返回德迅云控制台总览"><span class="kc-mark">德</span><span class="kc-ln"><span class="kc-ln-c">安全中心</span><span class="kc-ln-b" aria-hidden="true">德迅云控制台</span></span></a>
-    <nav data-cb="" class="kc-crumb" aria-label="面包屑"><a class="cb-home" href="ConsoleHome.dc.html">首页</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><a href="SecHome.dc.html">德迅安全卫士</a><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i><b>组织架构</b></nav>
-    <span class="tp-sw"><button class="kc-search tp-sb" type="button" aria-label="全局搜索" onClick="{{hd.srch}}"><svg class="rx rx-q" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z"></path></svg><span>搜索功能、域名、IP、实例或文档</span><kbd>Ctrl K</kbd></button>
-    <sc-if value="{{hd.srchOn}}" hint-placeholder-val="{{false}}"><div class="tp-dim all" onClick="{{hd.close}}"></div><div class="tp-sp" role="dialog" aria-label="全局搜索">
-      <div class="tp-sh"><i class="fi-i fi-srch"></i><input type="search" aria-label="搜索" placeholder="搜功能、域名、IP、实例或文档，例如 封 IP、发票、203.0.113.12" value="{{hd.q}}" onChange="{{hd.onQ}}"><kbd>Esc</kbd></div>
-      <sc-if value="{{hd.hasQ}}" hint-placeholder-val="{{false}}"><div class="tp-st"><sc-for list="{{hd.stabs}}" as="t" hint-placeholder-count="4"><button type="button" class="{{t.cls}}" onClick="{{t.go}}">{{t.n}}<span>{{t.c}}</span></button></sc-for></div></sc-if>
-      <div class="tp-sbd">
-        <sc-if value="{{hd.noQ}}" hint-placeholder-val="{{true}}">
-          <h6>试试搜</h6><div class="tp-chips"><sc-for list="{{hd.tries}}" as="t" hint-placeholder-count="4"><button type="button" onClick="{{t.go}}">{{t.n}}</button></sc-for></div>
-          <h6>最近访问<a href="#" onClick="{{hd.toProd}}">按产品浏览 ›</a></h6><ul class="tp-rs tp-g"><sc-for list="{{hd.sRecent}}" as="r" hint-placeholder-count="3"><li class="{{r.lc}}"><a href="{{r.href}}"><i><span class="{{r.ic}}"></span></i><span><b>{{r.n}}</b><small>{{r.p}}</small></span><em>{{r.e}}</em></a></li></sc-for></ul>
-          <h6>快捷操作</h6><ul class="tp-rs tp-g"><sc-for list="{{hd.quick}}" as="r" hint-placeholder-count="3"><li><a href="{{r.href}}"><i><span class="{{r.ic}}"></span></i><span><b>{{r.n}}</b><small>{{r.p}}</small></span><em>{{r.e}}</em></a></li></sc-for></ul>
-        </sc-if>
-        <sc-if value="{{hd.isIp}}" hint-placeholder-val="{{false}}"><h6><span>对 IP {{hd.q}} 可以</span></h6><ul class="tp-rs"><sc-for list="{{hd.ipActs}}" as="r" hint-placeholder-count="3"><li><a href="{{r.href}}"><i><span class="{{r.ic}}"></span></i><span><b>{{r.n}}</b><small>{{r.p}}</small></span><em class="go">{{r.e}}</em></a></li></sc-for></ul></sc-if>
-        <sc-for list="{{hd.groups}}" as="g" hint-placeholder-count="0"><h6>{{g.n}}<span>{{g.c}} 条</span></h6><ul class="tp-rs"><sc-for list="{{g.items}}" as="r" hint-placeholder-count="3"><li class="{{r.lc}}"><a href="{{r.href}}"><i><span class="{{r.ic}}"></span></i><span><b>{{r.n}}</b><small>{{r.p}}</small></span><em>{{r.e}}</em></a></li></sc-for></ul></sc-for>
-        <sc-if value="{{hd.sNone}}" hint-placeholder-val="{{false}}"><div class="tp-empty"><b>没有找到「{{hd.q}}」</b><p>换个说法试试，或者让我们帮你找</p><div><a class="kc-btn" href="../Docs.dc.html?product=idc" target="_blank" rel="noopener">搜帮助文档<svg class="dx-ext" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6V8H5V19H16V14H18V20C18 20.5523 17.5523 21 17 21H4C3.44772 21 3 20.5523 3 20V7C3 6.44772 3.44772 6 4 6H10ZM21 3V11H19L18.9999 6.413L11.2071 14.2071L9.79289 12.7929L17.5849 5H13V3H21Z"></path></svg></a><a class="kc-btn" href="SupTicketNew.dc.html">提交工单</a><span class="kc-btn dis">7×24 热线 0577-26676666</span></div></div></sc-if>
-      </div>
-      <div class="tp-sf"><span>Ctrl K 随时打开</span><span>Esc 关闭</span><a href="#" onClick="{{hd.toProd}}">按产品浏览<svg class="rx rx-go" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></a></div>
-    </div></sc-if></span>
+  <header class="kc-top gd-top">
+    <a class="kc-logo" href="SecHome.dc.html" title="德迅安全卫士首页"><span class="kc-mark">德</span><span class="kc-ln"><span class="kc-ln-c">德迅安全卫士</span><span class="kc-ln-b" aria-hidden="true">主机安全</span></span></a>
+    <nav data-cb="" class="kc-crumb" aria-label="面包屑"><b>组织架构</b></nav>
     <nav class="kc-tl ac-tl" aria-label="快捷入口">
-      <a href="SupTickets.dc.html">工单</a><a href="../Docs.dc.html?product=idc" target="_blank" rel="noopener">文档<svg class="dx-ext" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6V8H5V19H16V14H18V20C18 20.5523 17.5523 21 17 21H4C3.44772 21 3 20.5523 3 20V7C3 6.44772 3.44772 6 4 6H10ZM21 3V11H19L18.9999 6.413L11.2071 14.2071L9.79289 12.7929L17.5849 5H13V3H21Z"></path></svg></a>
-      <span class="ac-dw"><button type="button" class="{{hd.feeCls}}" aria-expanded="{{hd.feeEx}}" onClick="{{hd.fee}}">费用</button>
-        <sc-if value="{{hd.feeOn}}" hint-placeholder-val="{{false}}"><div class="ac-pop" role="dialog" aria-label="费用">
-          <div class="ac-ph"><small>待付款（1 笔）</small><b class="amt">¥ 320.00</b><em>对公转账 · 另有 1 笔汇款核验未匹配，补充信息即可</em>
-            <div class="ac-pbtn"><a class="kc-btn" href="BillPay.dc.html">付款管理</a><a class="kc-btn pri" href="BillPayment.dc.html">去付款</a></div></div>
-          <ul class="ac-rows">
-            <li><a href="BillPay.dc.html">付款核验中<em>1 笔 · ¥4,200.00</em><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i></a></li>
-            <li><a href="AcctSubs.dc.html">即将到期<em>5 项 · 30 天内</em><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i></a></li>
-            <li><a href="BillInvoice.dc.html">可开票金额<em>¥1,169.84</em><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i></a></li>
-            <li><a href="BillCoupons.dc.html">代金券<em>1 张可用</em><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i></a></li>
-          </ul>
-          <div class="ac-qk"><a href="BillOrders.dc.html">我的订单</a><a href="BillInvoice.dc.html">发票</a><a href="BillContract.dc.html">合同</a><a href="BillOverview.dc.html">账务概览</a></div>
-          <div class="ac-pf" style="justify-content:center"><a href="BillOverview.dc.html">进入费用中心<svg class="rx rx-go" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></a></div>
-        </div></sc-if></span>
-      <span class="ac-dw"><button type="button" class="{{hd.msgCls}}" aria-expanded="{{hd.msgEx}}" onClick="{{hd.msg}}">消息<sc-if value="{{hd.hasUnread}}" hint-placeholder-val="{{true}}"><i class="ac-bdg">{{hd.unread}}</i></sc-if></button>
-        <sc-if value="{{hd.msgOn}}" hint-placeholder-val="{{false}}"><div class="ac-pop" role="dialog" aria-label="消息">
-          <div class="ac-mh"><b>消息 · {{hd.unread}} 条未读</b><a href="Notifications.dc.html">消息设置</a></div>
-          <div class="ac-mtabs"><sc-for list="{{hd.mtabs}}" as="t" hint-placeholder-count="4"><button type="button" class="{{t.cls}}" onClick="{{t.go}}">{{t.n}}</button></sc-for></div>
-          <ul class="ac-ml"><sc-for list="{{hd.msgs}}" as="m" hint-placeholder-count="5"><li class="{{m.lc}}"><a href="{{m.href}}"><i class="{{m.dot}}"></i><b><span>{{m.c}}</span>{{m.t}}</b><time>{{m.d}}</time><small>{{m.s}}</small></a></li></sc-for></ul>
-          <div class="ac-pf"><button type="button" onClick="{{hd.readAll}}">全部已读</button><a href="Notifications.dc.html">查看全部消息<svg class="rx rx-go" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></a></div>
-        </div></sc-if></span>
+      <a href="../Docs.dc.html?product=idc" target="_blank" rel="noopener">文档<svg class="rx" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6V8H5V19H16V14H18V20C18 20.5523 17.5523 21 17 21H4C3.44772 21 3 20.5523 3 20V7C3 6.44772 3.44772 6 4 6H10ZM21 3V11H19L18.9999 6.413L11.2071 14.2071L9.79289 12.7929L17.5849 5H13V3H21Z"></path></svg></a><a class="gd-cc" href="ConsoleHome.dc.html" target="_blank" rel="noopener">德迅云控制台<svg class="rx" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6V8H5V19H16V14H18V20C18 20.5523 17.5523 21 17 21H4C3.44772 21 3 20.5523 3 20V7C3 6.44772 3.44772 6 4 6H10ZM21 3V11H19L18.9999 6.413L11.2071 14.2071L9.79289 12.7929L17.5849 5H13V3H21Z"></path></svg></a>
       <span class="ac-dw"><button type="button" class="{{hd.meCls}}" aria-expanded="{{hd.meEx}}" onClick="{{hd.me}}"><span class="kc-user"><b>demo_user</b><small>德迅科技 · 主账号</small></span><span class="kc-av" aria-hidden="true">德</span></button>
         <sc-if value="{{hd.meOn}}" hint-placeholder-val="{{false}}"><div class="ac-pop" role="dialog" aria-label="账户" style="width:300px">
-          <div class="ac-uh"><span class="kc-av">德</span><div><b>demo_user</b><span class="kc-tag info">主账号</span><small>账号 ID 100014655316 · 德迅科技</small></div></div><div class="cnav-me"><a href="BillOverview.dc.html"><i class="kc-ic i-doc"></i><b>费用中心</b><small>订单 · 付款 · 发票</small></a><a href="OrgInfo.dc.html"><i class="kc-ic i-users"></i><b>企业中心</b><small>认证 · 成员 · 权限</small></a><a href="SupTickets.dc.html"><i class="kc-ic i-help"></i><b>支持中心</b><small>工单 · 消息 · 文档</small></a></div>
-          <ul class="ac-rows">
-            <li><a href="OrgInfo.dc.html">企业信息与认证<em><span class="kc-tag ok">已认证</span></em></a></li>
-            <li><a href="OrgSecurity.dc.html">安全设置<em>账号安全分 81</em><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i></a></li>
-            <li><a href="OrgMembers.dc.html">成员管理<em>5 人</em><i><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i></a></li>
-            <li><a href="BillOverview.dc.html">费用与发票<i style="margin-left:auto"><svg class="rx" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></i></a></li>
-          </ul>
+          <div class="ac-uh"><span class="kc-av">德</span><div><b>demo_user</b><span class="kc-tag info">主账号</span><small>账号 ID 100014655316 · 德迅科技</small></div></div><div class="cnav-me"><a href="BillOverview.dc.html" target="_blank" rel="noopener"><i class="kc-ic i-doc"></i><b>费用中心</b><small>余额 · 订单 · 发票</small></a><a href="OrgSecurity.dc.html" target="_blank" rel="noopener"><i class="kc-ic i-lock"></i><b>账号与安全</b><small>密码 · 登录保护</small></a><a href="SupTickets.dc.html" target="_blank" rel="noopener"><i class="kc-ic i-help"></i><b>帮助支持</b><small>工单 · 文档</small></a></div>
           <ul class="ac-rows" style="border-bottom:0">
             <li><a href="#">切换账号</a></li>
             <li><a href="#">退出登录</a></li>
@@ -976,7 +1002,7 @@
       <sc-for list="{{nav}}" as="g" hint-placeholder-count="2">
         <div class="kc-gl"><svg class="rx" width="8" height="8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"></path></svg>{{g.label}}</div>
         <sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
-          <a class="{{it.cls}}" href="{{it.href}}" onClick="{{it.tog}}" aria-expanded="{{it.ex}}"><i class="{{it.ic}}"></i><span>{{it.t}}</span><em>{{it.ext}}</em><b class="{{it.chev}}"></b></a>
+          <a class="{{it.cls}}" href="{{it.href}}" target="{{it.tg}}" onClick="{{it.tog}}" aria-expanded="{{it.ex}}"><i class="{{it.ic}}"></i><span>{{it.t}}</span><em>{{it.ext}}</em><b class="{{it.chev}}"></b></a>
           <sc-if value="{{it.open}}" hint-placeholder-val="{{true}}">
             <div class="kc-sub2"><sc-for list="{{it.kids}}" as="k" hint-placeholder-count="3"><a class="{{k.cls}}" href="{{k.href}}">{{k.t}}<em>{{k.ext}}</em></a></sc-for></div>
           </sc-if>
@@ -985,33 +1011,31 @@
       </nav>
     <div class="kc-foldbar"><label for="kcf-SecOrg" class="kc-fold" title="收起菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label></div></aside><label for="kcf-SecOrg" class="kc-unfold" title="展开菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label>
     <main data-pg="SecOrg" class="kc-main sh sl fx">
-      <div class="kc-hd"><div class="kc-hdl"><div><h1 class="kc-h1">{{fx.h1}}</h1></div></div><div class="kc-btns"><sc-for list="{{fx.btns}}" as="b" hint-placeholder-count="1"><button type="button" class="{{b.c}}" onClick="{{b.go}}">{{b.n}}</button></sc-for></div></div>
-      <sc-if value="{{fx.hasCap}}" hint-placeholder-val="{{true}}"><div class="fx-cap"><i class="fx-capbg" aria-hidden="true"></i><sc-if value="{{fx.noAb}}" hint-placeholder-val="{{false}}"><b>{{fx.capN}}</b><button type="button" class="{{fx.mSw}}" role="switch" aria-checked="{{fx.mA}}" aria-label="{{fx.capN}}总开关" onClick="{{fx.mT}}"></button><i class="{{fx.mC}}">{{fx.mS}}</i></sc-if><span>生效范围 <a href="#" class="fx-scl" onClick="{{fx.goScope}}" title="去防护范围按主机设置"><em>{{fx.mR}}</em> 台</a></span><sc-if value="{{fx.hasAb}}" hint-placeholder-val="{{false}}"><span class="fx-ab">{{fx.abN}}<button type="button" class="{{fx.abSw}}" role="switch" aria-checked="{{fx.abA}}" aria-label="{{fx.abN}}" onClick="{{fx.abT}}"></button></span></sc-if><sc-if value="{{fx.hasPlug}}" hint-placeholder-val="{{false}}"><span>{{fx.plugN}}</span></sc-if><sc-if value="{{fx.hasAdj}}" hint-placeholder-val="{{true}}"><span>{{fx.adjN}} 台使用其他策略</span></sc-if><a href="#" class="fx-its" onClick="{{fx.itGo}}">细项设置<sc-if value="{{fx.itN}}" hint-placeholder-val="{{false}}"><b>已调整 {{fx.itN}} 项</b></sc-if></a><span class="fx-pl"><i>防护模式</i><span class="{{fx.pm.wc}}"><button type="button" class="fx-plb" aria-haspopup="dialog" aria-expanded="{{fx.pm.ex}}" onClick="{{fx.pm.tg}}"><svg class="fx-pls" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="url(#fxg1)"></path><path d="M12 2v20c4.6-1.6 8-6 8-11V5l-8-3Z" fill="#fff" opacity=".35"></path><defs><linearGradient id="fxg1" x1="4" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#7b61ff"></stop><stop offset="1" stop-color="#3c7bff"></stop></linearGradient></defs></svg><b>{{fx.pm.lbl}}</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"></path></svg><svg class="fx-plc" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 13.17l4.95-4.95 1.41 1.41L12 16 5.64 9.64l1.41-1.41z"></path></svg></button><sc-if value="{{fx.pm.on}}" hint-placeholder-val="{{false}}"><span class="dd-m" onClick="{{fx.pm.tg}}"></span><div class="fx-pmp" role="dialog" aria-label="切换防护模式"><h4>防护模式</h4><sc-if value="{{fx.pm.tmp}}" hint-placeholder-val="{{false}}"><p class="fx-pmt">{{fx.pm.tmpT}}</p></sc-if><div class="fx-pmrs"><span>当前设置</span><sc-for list="{{fx.pm.rs}}" as="r" hint-placeholder-count="2"><div><b>{{r.sc}}</b><span class="{{r.mc}}">{{r.m}}</span><sc-if value="{{r.canRm}}" hint-placeholder-val="{{false}}"><a href="#" class="sl-op" onClick="{{r.rm}}">移除</a></sc-if></div></sc-for></div><div class="fx-pmr"><span>切换到：</span><div class="{{fx.pm.sgc}}" role="radiogroup" aria-label="切换防护模式"><sc-for list="{{fx.pm.ms}}" as="m" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{m.a}}" class="{{m.c}}" onClick="{{m.go}}">{{m.n}}</button></sc-for></div></div><div class="hpk"><div class="hpk-r"><span>选择主机：</span><button type="button" class="hpk-o" onClick="{{fx.pm.tr.allGo}}"><i class="{{fx.pm.tr.allC}}"></i>全部主机</button><button type="button" class="hpk-o" onClick="{{fx.pm.tr.cusGo}}"><i class="{{fx.pm.tr.cusC}}"></i>自选主机 <b>已选择 {{fx.pm.tr.n}} 台</b></button></div><sc-if value="{{fx.pm.tr.cus}}" hint-placeholder-val="{{false}}"><div class="hpk-t"><div class="hpk-p"><div class="hpk-h"><span>选择主机</span><a href="#" onClick="{{fx.pm.tr.lReset}}">重置</a></div><div class="hpk-b"><label class="hpk-q"><input type="search" aria-label="搜索名称/IP" placeholder="搜索名称/IP" value="{{fx.pm.tr.lq}}" onChange="{{fx.pm.tr.lOnQ}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.031 16.617l4.283 4.282-1.415 1.415-4.282-4.283A8.96 8.96 0 0 1 11 20c-4.968 0-9-4.032-9-9s4.032-9 9-9 9 4.032 9 9a8.96 8.96 0 0 1-1.969 5.617zm-2.006-.742A6.977 6.977 0 0 0 18 11c0-3.868-3.133-7-7-7-3.868 0-7 3.132-7 7 0 3.867 3.132 7 7 7a6.977 6.977 0 0 0 4.875-1.975l.15-.15z"></path></svg></label><div class="hpk-c">可选择终端 {{fx.pm.tr.lN}} 台</div><div class="hpk-l"><div class="hpk-row a"><button type="button" class="{{fx.pm.tr.lAllC}}" role="checkbox" aria-label="全选" onClick="{{fx.pm.tr.lAll}}"></button><b>全选</b></div><sc-for list="{{fx.pm.tr.lt}}" as="g" hint-placeholder-count="2"><div class="hpk-row g"><button type="button" class="{{g.ar}}" aria-label="展开" onClick="{{g.tg}}"></button><button type="button" class="{{g.ck}}" role="checkbox" aria-label="{{g.n}}" onClick="{{g.go}}"></button><span>{{g.n}}</span><em>{{g.c}}</em></div><sc-if value="{{g.open}}" hint-placeholder-val="{{true}}"><sc-for list="{{g.hs}}" as="h" hint-placeholder-count="3"><div class="{{h.rc}}"><button type="button" class="{{h.ck}}" role="checkbox" aria-label="{{h.n}}" onClick="{{h.go}}"></button><span>{{h.n}}</span><em>{{h.ip}}</em></div></sc-for></sc-if></sc-for><sc-if value="{{fx.pm.tr.lEmpty}}" hint-placeholder-val="{{false}}"><p class="hpk-e">暂无主机</p></sc-if></div></div></div><div class="hpk-m"><button type="button" class="{{fx.pm.tr.toR}}" aria-label="加入已选" onClick="{{fx.pm.tr.add}}">›</button><button type="button" class="{{fx.pm.tr.toL}}" aria-label="移出已选" onClick="{{fx.pm.tr.rm}}">‹</button></div><div class="hpk-p"><div class="hpk-h"><span>已选择主机</span><a href="#" onClick="{{fx.pm.tr.rAllSel}}">选择全部</a></div><div class="hpk-b"><label class="hpk-q"><input type="search" aria-label="搜索" placeholder="搜索" value="{{fx.pm.tr.rq}}" onChange="{{fx.pm.tr.rOnQ}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.031 16.617l4.283 4.282-1.415 1.415-4.282-4.283A8.96 8.96 0 0 1 11 20c-4.968 0-9-4.032-9-9s4.032-9 9-9 9 4.032 9 9a8.96 8.96 0 0 1-1.969 5.617zm-2.006-.742A6.977 6.977 0 0 0 18 11c0-3.868-3.133-7-7-7-3.868 0-7 3.132-7 7 0 3.867 3.132 7 7 7a6.977 6.977 0 0 0 4.875-1.975l.15-.15z"></path></svg></label><div class="hpk-c">已选择终端 {{fx.pm.tr.rN}} 台</div><div class="hpk-l"><div class="hpk-row a"><button type="button" class="{{fx.pm.tr.rAllC}}" role="checkbox" aria-label="全选" onClick="{{fx.pm.tr.rAll}}"></button><b>全选</b></div><sc-for list="{{fx.pm.tr.rt}}" as="g" hint-placeholder-count="2"><div class="hpk-row g"><button type="button" class="{{g.ar}}" aria-label="展开" onClick="{{g.tg}}"></button><button type="button" class="{{g.ck}}" role="checkbox" aria-label="{{g.n}}" onClick="{{g.go}}"></button><span>{{g.n}}</span><em>{{g.c}}</em></div><sc-if value="{{g.open}}" hint-placeholder-val="{{true}}"><sc-for list="{{g.hs}}" as="h" hint-placeholder-count="3"><div class="{{h.rc}}"><button type="button" class="{{h.ck}}" role="checkbox" aria-label="{{h.n}}" onClick="{{h.go}}"></button><span>{{h.n}}</span><em>{{h.ip}}</em></div></sc-for></sc-if></sc-for><sc-if value="{{fx.pm.tr.rEmpty}}" hint-placeholder-val="{{false}}"><p class="hpk-e">暂无主机</p></sc-if></div></div></div></div></sc-if></div><p class="{{fx.pm.scC}}">{{fx.pm.scH}}</p><p class="fx-pmd">{{fx.pm.d}}</p><dl class="fx-pmk"><dt>开启</dt><dd>{{fx.pm.onL}}</dd><dt>关闭</dt><dd>{{fx.pm.offL}}</dd><dt>命中后</dt><dd>{{fx.pm.act}}</dd><dt>单独调整</dt><dd>{{fx.pm.hn}}</dd></dl><p class="fx-pmn">{{fx.pm.note}}</p><div class="fx-pmf"><a class="sl-op" href="SecPolicy.dc.html">查看全部能力的模式</a><span class="fx-pmb"><button type="button" class="kc-btn" onClick="{{fx.pm.tg}}">取消</button><button type="button" class="{{fx.pm.okC}}" onClick="{{fx.pm.ok}}">确定</button></span></div></div></sc-if></span></span></div></sc-if>
-      <sc-if value="{{fx.isVs}}" hint-placeholder-val="{{false}}"><div class="{{fx.vs.c}}"><div class="vs-orb" aria-hidden="true"><i class="vs-r1"></i><i class="vs-r2"></i><i class="vs-sw"></i><i class="vs-ok"></i><svg class="vs-sh" width="64" height="72" viewBox="0 0 64 72"><defs><linearGradient id="vsg1" x1="8" y1="4" x2="56" y2="68" gradientUnits="userSpaceOnUse"><stop stop-color="#9ec2ff"></stop><stop offset=".55" stop-color="#3c7bff"></stop><stop offset="1" stop-color="#1d4fd8"></stop></linearGradient></defs><path d="M32 4 8 13v18c0 16 10.2 30.4 24 36 13.8-5.6 24-20 24-36V13L32 4Z" fill="url(#vsg1)"></path><path d="M32 4v63c13.8-5.6 24-20 24-36V13L32 4Z" fill="#fff" opacity=".22"></path><path class="vs-ck" d="m22 36 7 7 14-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="vs-m"><h2>{{fx.vs.t}}</h2><p class="vs-p">{{fx.vs.p}}</p><sc-if value="{{fx.vs.bar}}" hint-placeholder-val="{{false}}"><div class="vs-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{fx.vs.pc}}" aria-label="扫描进度"><i style="width:{{fx.vs.pw}}"></i></div><div class="vs-pn"><span>{{fx.vs.pt}}</span><span>{{fx.vs.pcT}}</span></div></sc-if></div><div class="vs-a"><sc-if value="{{fx.vs.run}}" hint-placeholder-val="{{false}}"><a class="sl-op" href="#" onClick="{{fx.vs.stop}}">停止</a><button type="button" class="kc-btn pri" onClick="{{fx.vs.pause}}">{{fx.vs.pauseN}}</button></sc-if><sc-if value="{{fx.vs.idle}}" hint-placeholder-val="{{true}}"><div class="kc-sg" role="radiogroup" aria-label="扫描方式"><sc-for list="{{fx.vs.md}}" as="m" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{m.a}}" class="{{m.c}}" onClick="{{m.go}}">{{m.n}}</button></sc-for></div><button type="button" class="kc-btn pri" onClick="{{fx.vs.go}}">立即扫描</button></sc-if></div><ul class="vs-st"><sc-for list="{{fx.vs.st}}" as="x" hint-placeholder-count="3"><li><span>{{x.k}}</span><b class="{{x.c}}">{{x.v}}</b><em>{{x.u}}</em></li></sc-for></ul></div></sc-if>
-      <sc-if value="{{fx.hasAl}}" hint-placeholder-val="{{true}}"><div class="ac-al i fx-al"><i>!</i><span>{{fx.al}}<sc-for list="{{fx.alL}}" as="l" hint-placeholder-count="2"><a href="{{l.h}}">{{l.n}}</a></sc-for></span></div></sc-if>
-      <section class="kc-card fx-c"><div class="kc-tabs" role="tablist"><sc-for list="{{fx.tabs}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.n}} <span class="kc-cnt">{{t.c}}</span></button></sc-for></div>
-        <sc-if value="{{fx.isCap}}" hint-placeholder-val="{{true}}"><div class="sl-bar tb"><button type="button" class="{{fx.bC}}" onClick="{{fx.bOn}}">批量开启</button><button type="button" class="{{fx.bC}}" onClick="{{fx.bOff}}">批量关闭</button><button type="button" class="{{fx.bC}}" onClick="{{fx.bRs}}">恢复为策略设置</button><sc-if value="{{fx.selOn}}" hint-placeholder-val="{{false}}"><span class="fx-seln">已选 {{fx.selN}} 台 · <a href="#" onClick="{{fx.bX}}">取消选择</a></span></sc-if><label class="sl-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.031 16.617l4.283 4.282-1.415 1.415-4.282-4.283A8.96 8.96 0 0 1 11 20c-4.968 0-9-4.032-9-9s4.032-9 9-9 9 4.032 9 9a8.96 8.96 0 0 1-1.969 5.617zm-2.006-.742A6.977 6.977 0 0 0 18 11c0-3.868-3.133-7-7-7-3.868 0-7 3.132-7 7 0 3.867 3.132 7 7 7a6.977 6.977 0 0 0 4.875-1.975l.15-.15z"></path></svg><input type="search" aria-label="搜索主机名或 IP" placeholder="搜索主机名或 IP" value="{{fx.q}}" onChange="{{fx.onQ}}"></label></div>
-          <div class="kc-tw"><table class="kc-t op-fix fx-ht"><thead><tr><th class="fx-ck"><button type="button" class="{{fx.allCk}}" role="checkbox" aria-checked="{{fx.allA}}" aria-label="全选" onClick="{{fx.allT}}"></button></th><th>主机</th><th>系统</th><th>模式</th><sc-for list="{{fx.subs}}" as="x" hint-placeholder-count="3"><th>{{x.n}}</th></sc-for><th>操作</th></tr></thead><tbody>
-            <sc-for list="{{fx.hrows}}" as="h" hint-placeholder-count="8"><tr><td class="fx-ck"><button type="button" class="{{h.ck}}" role="checkbox" aria-checked="{{h.cka}}" aria-label="{{h.n}}" onClick="{{h.ckT}}"></button></td><td><a class="sl-op" href="SecHostDetail.dc.html">{{h.n}}</a><div class="sl-sub"><i class="{{h.onC}}"></i>{{h.ip}} · {{h.on}}</div></td><td>{{h.os}}</td><td>{{h.md}}<sc-if value="{{h.adj}}" hint-placeholder-val="{{false}}"> <span class="kc-tag warn">已调整</span></sc-if><sc-if value="{{h.noP}}" hint-placeholder-val="{{false}}"> <span class="kc-tag mut">未装插件</span></sc-if></td>
-              <sc-if value="{{h.sOn}}" hint-placeholder-val="{{true}}"><sc-for list="{{h.sw}}" as="w" hint-placeholder-count="3"><td><sc-if value="{{w.na}}" hint-placeholder-val="{{false}}"><span class="fx-na" title="仅 Windows 主机支持">—</span></sc-if><sc-if value="{{w.sw}}" hint-placeholder-val="{{true}}"><button type="button" class="{{w.c}}" role="switch" aria-checked="{{w.a}}" aria-label="{{w.l}}" onClick="{{w.t}}"></button></sc-if></td></sc-for></sc-if><sc-if value="{{h.sOff}}" hint-placeholder-val="{{false}}"><td colspan="{{h.sSpan}}" class="fx-why">{{h.why}}<a class="sl-op" href="SecAgent.dc.html">去安装</a></td></sc-if><td class="fx-ops"><sc-if value="{{h.canSet}}" hint-placeholder-val="{{true}}"><a class="sl-op" href="#" onClick="{{h.setT}}">单独设置</a></sc-if><sc-if value="{{h.rs}}" hint-placeholder-val="{{false}}"><a class="sl-op" href="#" onClick="{{h.rsT}}">恢复为策略设置</a></sc-if><a class="sl-op" href="SecHostDetail.dc.html">主机详情</a></td></tr></sc-for></tbody></table></div><p class="fx-more fx-hf">{{fx.hFoot}}</p></sc-if>
-        <sc-if value="{{fx.notCap}}" hint-placeholder-val="{{false}}">
-        <div class="sl-bar tb"><sc-if value="{{fx.hasAdd}}" hint-placeholder-val="{{true}}"><button type="button" class="kc-btn pri" onClick="{{fx.addGo}}">{{fx.addN}}</button></sc-if><label class="sl-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.031 16.617l4.283 4.282-1.415 1.415-4.282-4.283A8.96 8.96 0 0 1 11 20c-4.968 0-9-4.032-9-9s4.032-9 9-9 9 4.032 9 9a8.96 8.96 0 0 1-1.969 5.617zm-2.006-.742A6.977 6.977 0 0 0 18 11c0-3.868-3.133-7-7-7-3.868 0-7 3.132-7 7 0 3.867 3.132 7 7 7a6.977 6.977 0 0 0 4.875-1.975l.15-.15z"></path></svg><input type="search" aria-label="{{fx.qPh}}" placeholder="{{fx.qPh}}" value="{{fx.q}}" onChange="{{fx.onQ}}"></label></div>
-        <sc-if value="{{fx.has}}" hint-placeholder-val="{{true}}"><div class="kc-tw"><table class="kc-t"><thead><tr><sc-for list="{{fx.cols}}" as="h" hint-placeholder-count="5"><th>{{h.n}}</th></sc-for></tr></thead><tbody>
-          <sc-for list="{{fx.rows}}" as="r" hint-placeholder-count="5"><sc-if value="{{r.ned}}" hint-placeholder-val="{{true}}"><tr><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="4"><td><span class="{{c.c}}" title="{{c.tt}}">{{c.t}}</span><sc-if value="{{c.hasS}}" hint-placeholder-val="{{false}}"><div class="sl-sub">{{c.s}}</div></sc-if></td></sc-for><td class="fx-ops"><sc-for list="{{r.ops}}" as="p" hint-placeholder-count="2"><a class="{{p.c}}" href="#" onClick="{{p.go}}">{{p.n}}</a></sc-for></td></tr></sc-if><sc-if value="{{r.ed}}" hint-placeholder-val="{{false}}"><tr class="fx-inr"><sc-for list="{{r.ic}}" as="c" hint-placeholder-count="3"><td><sc-if value="{{c.isT}}" hint-placeholder-val="{{true}}"><input class="{{c.ic}}" type="text" value="{{c.v}}" placeholder="{{c.ph}}" aria-label="{{c.ph}}" onChange="{{c.on}}"></sc-if><sc-if value="{{c.isD}}" hint-placeholder-val="{{false}}"><span class="{{c.wc}}"><button type="button" class="kc-dd" aria-haspopup="listbox" aria-expanded="{{c.ex}}" onClick="{{c.tg}}"><b>{{c.v}}</b><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 13.17l4.95-4.95 1.41 1.41L12 16 5.64 9.64l1.41-1.41z"></path></svg></button><sc-if value="{{c.op}}" hint-placeholder-val="{{false}}"><span class="dd-m" onClick="{{c.tg}}"></span><span class="dd-p" role="listbox"><sc-for list="{{c.o}}" as="o" hint-placeholder-count="4"><button type="button" role="option" class="{{o.c}}" onClick="{{o.go}}">{{o.n}}</button></sc-for></span></sc-if></span></sc-if><sc-if value="{{c.isX}}" hint-placeholder-val="{{false}}"><span class="fx-mut">{{c.v}}</span></sc-if></td></sc-for><td class="fx-ops"><a class="sl-op" href="#" onClick="{{r.sv}}">保存</a><a class="sl-op" href="#" onClick="{{r.cc}}">取消</a></td></tr></sc-if></sc-for></tbody></table></div></sc-if>
-        <sc-if value="{{fx.empty}}" hint-placeholder-val="{{false}}"><div class="sl-empty">没有匹配的内容</div></sc-if>
-        </sc-if>
-      </section>
-      <sc-if value="{{fx.dw.on}}" hint-placeholder-val="{{false}}"><div class="sh-mask sh-fx" onClick="{{fx.dw.x}}"></div><aside class="sh-dw sh-fx" role="dialog" aria-modal="true" aria-label="{{fx.dw.t}}"><header><h3>{{fx.dw.t}}</h3><button type="button" class="sh-x" aria-label="关闭" onClick="{{fx.dw.x}}">×</button></header>
-        <div class="sh-dwb">
-          <sc-if value="{{fx.dw.hasHosts}}" hint-placeholder-val="{{false}}"><div class="kc-tw"><table class="kc-t"><thead><tr><th>主机</th><th>IP</th></tr></thead><tbody><sc-for list="{{fx.dw.hosts}}" as="h" hint-placeholder-count="6"><tr><td><a class="sl-op" href="{{h.href}}">{{h.n}}</a></td><td>{{h.ip}}</td></tr></sc-for></tbody></table></div><p class="fx-more">{{fx.dw.more}}</p></sc-if>
-          <sc-if value="{{fx.dw.hasSw}}" hint-placeholder-val="{{false}}"><p class="fx-note">{{fx.dw.note}}</p><sc-for list="{{fx.dw.sw}}" as="w" hint-placeholder-count="3"><div class="kc-sw-row fx-swr"><div>{{w.n}}<div class="kc-sub">{{w.d}}</div></div><button type="button" class="{{w.c}}" role="switch" aria-checked="{{w.a}}" aria-label="{{w.n}}" onClick="{{w.t}}"></button></div></sc-for><sc-if value="{{fx.dw.rsOn}}" hint-placeholder-val="{{false}}"><a class="sl-op fx-rs" href="#" onClick="{{fx.dw.rs}}">{{fx.dw.rsN}}</a></sc-if></sc-if>
-          <sc-if value="{{fx.dw.hasKv}}" hint-placeholder-val="{{false}}"><dl class="fx-kv"><sc-for list="{{fx.dw.kv}}" as="k" hint-placeholder-count="5"><dt>{{k.k}}</dt><dd>{{k.v}}</dd></sc-for></dl></sc-if>
-          <sc-if value="{{fx.dw.hasForm}}" hint-placeholder-val="{{false}}"><div class="fx-form"><sc-for list="{{fx.dw.form}}" as="f" hint-placeholder-count="4"><div class="{{f.c}}"><div class="fx-fl"><span>{{f.k}}</span><sc-if value="{{f.req}}" hint-placeholder-val="{{false}}"><em>*</em></sc-if><sc-if value="{{f.opt}}" hint-placeholder-val="{{false}}"><i>选填</i></sc-if></div><sc-if value="{{f.isT}}" hint-placeholder-val="{{true}}"><input class="{{f.ic}}" type="text" value="{{f.v}}" placeholder="{{f.ph}}" aria-label="{{f.k}}" onChange="{{f.on}}"></sc-if><sc-if value="{{f.isA}}" hint-placeholder-val="{{false}}"><textarea class="{{f.ac}}" aria-label="{{f.k}}" placeholder="{{f.ph}}" value="{{f.v}}" onChange="{{f.on}}"></textarea></sc-if><sc-if value="{{f.isSg}}" hint-placeholder-val="{{false}}"><div class="{{f.sgc}}" role="radiogroup" aria-label="{{f.k}}"><sc-for list="{{f.o}}" as="o" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{o.a}}" class="{{o.c}}" onClick="{{o.go}}">{{o.n}}</button></sc-for></div></sc-if><sc-if value="{{f.isCk}}" hint-placeholder-val="{{false}}"><div class="kc-ckg fx-ckg" role="radiogroup" aria-label="{{f.k}}"><sc-for list="{{f.o}}" as="o" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{o.a}}" class="{{o.c}}" onClick="{{o.go}}"><i></i><div><b>{{o.n}}</b><span>{{o.d}}</span></div></button></sc-for></div></sc-if><sc-if value="{{f.isCh}}" hint-placeholder-val="{{false}}"><div class="fx-chs" aria-label="{{f.k}}"><sc-for list="{{f.ch}}" as="o" hint-placeholder-count="4"><button type="button" aria-pressed="{{o.a}}" class="{{o.c}}" onClick="{{o.go}}">{{o.n}}</button></sc-for></div></sc-if><sc-if value="{{f.isRl}}" hint-placeholder-val="{{false}}"><div class="fx-rl"><table><thead><tr><th style="width:132px">协议</th><th style="width:96px">端口</th><th>来源</th><th style="width:104px">策略</th><th style="width:36px"></th></tr></thead><tbody><sc-for list="{{f.rl}}" as="x" hint-placeholder-count="2"><tr><td><div class="kc-sg kc-rdd"><sc-for list="{{x.pr}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.c}}" onClick="{{o.go}}">{{o.n}}</button></sc-for></div></td><td><input class="kc-in fx-mono" type="text" value="{{x.port}}" placeholder="80,443" aria-label="端口" onChange="{{x.onP}}"></td><td><input class="kc-in fx-mono" type="text" value="{{x.src}}" placeholder="0.0.0.0/0" aria-label="来源" onChange="{{x.onS}}"></td><td><div class="kc-sg"><sc-for list="{{x.ac}}" as="o" hint-placeholder-count="2"><button type="button" class="{{o.c}}" onClick="{{o.go}}">{{o.n}}</button></sc-for></div></td><td><a class="sl-op fx-d" href="#" aria-label="删除这条规则" onClick="{{x.rm}}">删除</a></td></tr></sc-for></tbody></table><div class="fx-rla"><a class="sl-op" href="#" onClick="{{f.addR}}">+ 添加一条规则</a><span>按从上到下的顺序匹配，共 {{f.rlN}}</span></div></div></sc-if><sc-if value="{{f.hasH}}" hint-placeholder-val="{{false}}"><p class="{{f.hc}}">{{f.h}}</p></sc-if><sc-if value="{{f.err}}" hint-placeholder-val="{{false}}"><p class="fx-err">{{f.em}}</p></sc-if></div></sc-for></div></sc-if>
+<!-- uc1 -->
+      <div class="kc-hd"><div class="kc-hdl"><div><h1 class="kc-h1">{{uc.h1}}<span class="uc-n">{{uc.n}}</span></h1></div></div></div>
+      <section class="kc-card uc-org">
+        <aside class="uc-tree"><div class="uc-tbar"><div class="uc-lh"><b>部门</b><a class="sl-op" href="#" onClick="{{uc.addRoot}}">新建部门</a></div><label class="sl-q uc-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.031 16.617l4.283 4.282-1.415 1.415-4.282-4.283A8.96 8.96 0 0 1 11 20c-4.968 0-9-4.032-9-9s4.032-9 9-9 9 4.032 9 9a8.96 8.96 0 0 1-1.969 5.617zm-2.006-.742A6.977 6.977 0 0 0 18 11c0-3.868-3.133-7-7-7-3.868 0-7 3.132-7 7 0 3.867 3.132 7 7 7a6.977 6.977 0 0 0 4.875-1.975l.15-.15z"></path></svg><input type="search" aria-label="搜索部门" placeholder="搜索部门" value="{{uc.tq}}" onChange="{{uc.onTq}}"></label></div>
+          <nav class="uc-tl" aria-label="部门"><sc-for list="{{uc.tree}}" as="t" hint-placeholder-count="4"><a class="{{t.c}}" href="#" onClick="{{t.go}}"><span>{{t.n}}</span><em>{{t.cnt}}</em></a></sc-for></nav></aside>
+        <div class="uc-det">
+          <div class="uc-dh"><div><h2>{{uc.dn}}</h2><sc-if value="{{uc.hasPath}}" hint-placeholder-val="{{false}}"><p>{{uc.path}}</p></sc-if></div><sc-if value="{{uc.canEd}}" hint-placeholder-val="{{true}}"><div class="uc-db"><button type="button" class="kc-btn" onClick="{{uc.edD}}">编辑</button><button type="button" class="kc-btn uc-del" onClick="{{uc.delD}}">删除</button></div></sc-if></div>
+          <div class="kc-tabs" role="tablist"><sc-for list="{{uc.tabs}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.n}} <span class="kc-cnt">{{t.c}}</span></button></sc-for></div>
+          <sc-if value="{{uc.tSub}}" hint-placeholder-val="{{true}}"><div class="uc-bar"><button type="button" class="kc-btn pri" onClick="{{uc.addSub}}">新建子部门</button></div>
+            <sc-if value="{{uc.subHas}}" hint-placeholder-val="{{true}}"><div class="kc-tw"><table class="kc-t op-fix"><thead><tr><th>部门</th><th>成员</th><th>主机</th><th>操作</th></tr></thead><tbody><sc-for list="{{uc.subs}}" as="d" hint-placeholder-count="2"><tr><td><a class="sl-op" href="#" onClick="{{d.go}}">{{d.n}}</a></td><td>{{d.mN}}</td><td>{{d.hN}}</td><td class="fx-ops"><sc-for list="{{d.ops}}" as="x" hint-placeholder-count="1"><a class="{{x.c}}" href="#" onClick="{{x.go}}">{{x.n}}</a></sc-for></td></tr></sc-for></tbody></table></div></sc-if>
+            <sc-if value="{{uc.subEmpty}}" hint-placeholder-val="{{false}}"><div class="uc-empty">还没有子部门</div></sc-if></sc-if>
+          <sc-if value="{{uc.tMem}}" hint-placeholder-val="{{false}}"><sc-if value="{{uc.canEd}}" hint-placeholder-val="{{true}}"><div class="uc-bar"><button type="button" class="kc-btn pri" onClick="{{uc.addMem}}">添加成员</button></div></sc-if>
+            <sc-if value="{{uc.memHas}}" hint-placeholder-val="{{true}}"><div class="kc-tw"><table class="kc-t op-fix"><thead><tr><th>成员</th><th>卫士角色</th><th>操作</th></tr></thead><tbody><sc-for list="{{uc.mems}}" as="m" hint-placeholder-count="3"><tr><td><div class="uc-nm">{{m.nm}}</div><div class="uc-sub">{{m.ac}}</div></td><td>{{m.gr}}</td><td class="fx-ops"><sc-for list="{{m.ops}}" as="x" hint-placeholder-count="1"><a class="{{x.c}}" href="#" onClick="{{x.go}}">{{x.n}}</a></sc-for></td></tr></sc-for></tbody></table></div></sc-if>
+            <sc-if value="{{uc.memEmpty}}" hint-placeholder-val="{{false}}"><div class="uc-empty">这个部门还没有成员</div></sc-if></sc-if>
+          <sc-if value="{{uc.tHost}}" hint-placeholder-val="{{false}}"><div class="uc-bar"><sc-if value="{{uc.canEd}}" hint-placeholder-val="{{true}}"><button type="button" class="kc-btn pri" onClick="{{uc.addHost}}">分配主机</button></sc-if><label class="sl-q uc-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.031 16.617l4.283 4.282-1.415 1.415-4.282-4.283A8.96 8.96 0 0 1 11 20c-4.968 0-9-4.032-9-9s4.032-9 9-9 9 4.032 9 9a8.96 8.96 0 0 1-1.969 5.617zm-2.006-.742A6.977 6.977 0 0 0 18 11c0-3.868-3.133-7-7-7-3.868 0-7 3.132-7 7 0 3.867 3.132 7 7 7a6.977 6.977 0 0 0 4.875-1.975l.15-.15z"></path></svg><input type="search" aria-label="搜索主机名或 IP" placeholder="搜索主机名或 IP" value="{{uc.hq}}" onChange="{{uc.onHq}}"></label></div>
+            <sc-if value="{{uc.hHas}}" hint-placeholder-val="{{true}}"><div class="kc-tw"><table class="kc-t op-fix"><thead><tr><th>主机</th><th>IP</th><th>操作</th></tr></thead><tbody><sc-for list="{{uc.hrows}}" as="h" hint-placeholder-count="5"><tr><td><a class="sl-op" href="{{h.href}}">{{h.n}}</a></td><td class="fx-mono">{{h.ip}}</td><td class="fx-ops"><sc-for list="{{h.ops}}" as="x" hint-placeholder-count="1"><a class="{{x.c}}" href="#" onClick="{{x.go}}">{{x.n}}</a></sc-for></td></tr></sc-for></tbody></table></div><p class="uc-ft">{{uc.hFoot}}</p></sc-if>
+            <sc-if value="{{uc.hEmpty}}" hint-placeholder-val="{{false}}"><div class="uc-empty">没有主机</div></sc-if></sc-if>
         </div>
-        <footer><button type="button" class="kc-btn" onClick="{{fx.dw.x}}">取消</button><sc-if value="{{fx.dw.hasActs}}" hint-placeholder-val="{{false}}"><sc-for list="{{fx.dw.acts}}" as="a" hint-placeholder-count="2"><button type="button" class="{{a.c}}" onClick="{{a.go}}">{{a.n}}</button></sc-for></sc-if><sc-if value="{{fx.dw.hasForm}}" hint-placeholder-val="{{false}}"><button type="button" class="kc-btn pri" onClick="{{fx.dw.ok}}">{{fx.dw.okN}}</button></sc-if></footer></aside></sc-if>
-      <sc-if value="{{fx.cf.on}}" hint-placeholder-val="{{false}}"><div class="sh-mask sh-fx sh-mc"><div class="sh-md" role="dialog" aria-modal="true" aria-label="{{fx.cf.t}}"><h3>{{fx.cf.t}}</h3><sc-if value="{{fx.cf.hasP}}" hint-placeholder-val="{{true}}"><p>{{fx.cf.p}}</p></sc-if>
-        <div class="sh-mf"><button type="button" class="kc-btn" onClick="{{fx.cf.x}}">取消</button><button type="button" class="{{fx.cf.okC}}" onClick="{{fx.cf.ok}}">{{fx.cf.okN}}</button></div></div></div></sc-if>
-      <sc-if value="{{fx.tsOn}}" hint-placeholder-val="{{false}}"><div class="sh-toast sh-fx" role="status"><i class="{{fx.toast.c}}"></i>{{fx.toast.t}}</div></sc-if>
+      </section>
+      <sc-if value="{{uc.dw.on}}" hint-placeholder-val="{{false}}"><div class="sh-mask sh-fx" onClick="{{uc.dw.x}}"></div><aside class="sh-dw sh-fx" role="dialog" aria-modal="true" aria-label="{{uc.dw.t}}"><header><h3>{{uc.dw.t}}</h3><button type="button" class="sh-x" aria-label="关闭" onClick="{{uc.dw.x}}">×</button></header>
+        <div class="sh-dwb"><div class="fx-form"><sc-for list="{{uc.dw.f}}" as="f" hint-placeholder-count="4"><div class="{{f.c}}"><div class="fx-fl"><span>{{f.k}}</span><sc-if value="{{f.req}}" hint-placeholder-val="{{false}}"><em>*</em></sc-if></div><sc-if value="{{f.isT}}" hint-placeholder-val="{{true}}"><input class="kc-in" type="text" value="{{f.v}}" placeholder="{{f.ph}}" aria-label="{{f.k}}" onChange="{{f.on}}"></sc-if><sc-if value="{{f.isRo}}" hint-placeholder-val="{{false}}"><div class="uc-ro">{{f.v}}</div></sc-if><sc-if value="{{f.isCh}}" hint-placeholder-val="{{false}}"><div class="{{f.chc}}" aria-label="{{f.k}}"><sc-for list="{{f.ch}}" as="o" hint-placeholder-count="4"><button type="button" aria-pressed="{{o.a}}" class="{{o.c}}" onClick="{{o.go}}">{{o.n}}</button></sc-for></div></sc-if><sc-if value="{{f.hasH}}" hint-placeholder-val="{{false}}"><p class="fx-h">{{f.h}}</p></sc-if><sc-if value="{{f.err}}" hint-placeholder-val="{{false}}"><p class="fx-err">{{f.em}}</p></sc-if></div></sc-for></div></div>
+        <footer><button type="button" class="kc-btn" onClick="{{uc.dw.x}}">取消</button><button type="button" class="kc-btn pri" onClick="{{uc.dw.ok}}">{{uc.dw.okN}}</button></footer></aside></sc-if>
+      <sc-if value="{{uc.cf.on}}" hint-placeholder-val="{{false}}"><div class="sh-mask sh-fx sh-mc"><div class="sh-md" role="dialog" aria-modal="true" aria-label="{{uc.cf.t}}"><h3>{{uc.cf.t}}</h3><sc-if value="{{uc.cf.hasP}}" hint-placeholder-val="{{true}}"><p>{{uc.cf.p}}</p></sc-if>
+        <div class="sh-mf"><sc-if value="{{uc.cf.hasX}}" hint-placeholder-val="{{true}}"><button type="button" class="kc-btn" onClick="{{uc.cf.x}}">取消</button></sc-if><sc-if value="{{uc.cf.isLk}}" hint-placeholder-val="{{false}}"><a class="kc-btn pri" href="{{uc.cf.href}}">{{uc.cf.okN}}</a></sc-if><sc-if value="{{uc.cf.isBt}}" hint-placeholder-val="{{true}}"><button type="button" class="{{uc.cf.okC}}" onClick="{{uc.cf.ok}}">{{uc.cf.okN}}</button></sc-if></div></div></div></sc-if>
+      <sc-if value="{{uc.tsOn}}" hint-placeholder-val="{{false}}"><div class="sh-toast sh-fx" role="status"><i class="sh-ti ok"></i>{{uc.toast}}</div></sc-if>
     </main>
   </div>
 </div>
@@ -1670,7 +1694,7 @@ class Component extends DCLogic {
     if (el.tagName === 'A' && el.getAttribute('href') && el.getAttribute('href') !== '#') return;
     e.preventDefault(); act(el, e);
   }, false);
-})(); const o = this._rv(); o.hd = Object.assign(this._hdr(), this._top()); Object.assign(o, this._sl()); Object.assign(o, this._fx()); if (o.fx) { o.fx.noAb = !o.fx.hasAb; o.fx.goScope = (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ fxTab: '防护范围', fxDw: null, fxCf: null }); }; } return o; }
+})(); const o = this._rv(); o.hd = Object.assign(this._hdr(), this._top()); Object.assign(o, this._sl()); Object.assign(o, this._fx()); Object.assign(o, this._uc()); if (o.fx) { o.fx.noAb = !o.fx.hasAb; o.fx.goScope = (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ fxTab: '防护范围', fxDw: null, fxCf: null }); }; } return o; }
   _shx(sx) {
     const st = this.state || {}; const S = (o) => this.setState(o);
     const ev = (f) => (e) => { if (e && e.preventDefault) e.preventDefault(); if (e && e.stopPropagation) e.stopPropagation(); f(); };
@@ -1889,9 +1913,188 @@ class Component extends DCLogic {
     return this.__sd;
   }
 
+  /* uc1-start */
+  _uc() {
+    const PG = 'SecOrg';
+    const st = this.state || {}; const S = (o) => this.setState(o);
+    const ev = (f) => (e) => { if (e && e.preventDefault) e.preventDefault(); if (e && e.stopPropagation) e.stopPropagation(); f(e); };
+    const val = (e) => (e && e.target ? e.target.value : '');
+    const toast = (t) => { S({ ucT: t }); clearTimeout(this.__ucTo); this.__ucTo = setTimeout(() => this.setState({ ucT: '' }), 2400); };
+    const PM = ['处置告警和风险', '检测规则', '主机运维', '防护策略', '授权和主机绑定', '通知设置'];
+    const ER = ['管理员', '财务管理员', '运维工程师', '普通成员'];
+    const R0 = [{ n: '卫士管理', b: 1, pm: PM.slice() }, { n: '安全运营', b: 1, pm: PM.slice(0, 3) }, { n: '只读', b: 1, pm: [] }, { n: '值班查看', b: 0, pm: PM.slice(0, 1) }];
+    const U0 = [['demo_user', '陈明', '主账号', '卫士管理', '技术部', '11-10 08:40', 1], ['lisi', '李四', '运维工程师', '安全运营', '运维组', '11-09 17:22', 1],
+      ['zhaoliu', '赵六', '财务管理员', '只读', '财务部', '11-01 09:15', 1], ['zhouba', '周八', '普通成员', '值班查看', '运维组', '12-27 22:10', 1],
+      ['chenqi', '陈七', '普通成员', '未分配', '—', '12-20 14:02', 1], ['test01', '测试账号', '普通成员', '只读', '技术部', '09-12 10:00', 0]]
+      .map(([ac, nm, er, gr, dp, lg, on]) => ({ ac, nm, er, gr, dp, lg, on }));
+    const D0 = [{ n: '技术部', p: '' }, { n: '运维组', p: '技术部' }, { n: '财务部', p: '' }];
+    const mk = (pre, n, a) => Array.from({ length: n }, (_, i) => ({ n: pre + String(i + 1).padStart(2, '0'), ip: '10.0.' + a + '.' + (11 + i) }));
+    const H0 = mk('web-prod-', 8, 1).concat(mk('app-', 8, 2)).map((h) => Object.assign(h, { d: '技术部' }))
+      .concat(mk('ops-node-', 40, 3).map((h) => Object.assign(h, { d: '运维组' })), mk('fin-', 6, 4).map((h) => Object.assign(h, { d: '财务部' })), mk('new-', 6, 5).map((h) => Object.assign(h, { d: '' })));
+    const users = st.ucU || U0; const roles = st.ucR || R0; const depts = st.ucD || D0; const hosts = st.ucH || H0;
+    const UN = '未分配';
+    const o = { toast: st.ucT || '', tsOn: !!st.ucT, dw: { on: false, f: [] }, cf: { on: false } };
+    // 抽屉表单：dw = { k, i, V, err }
+    const dw = st.ucDw; const setV = (id, v) => S({ ucDw: Object.assign({}, (this.state || {}).ucDw, { V: Object.assign({}, ((this.state || {}).ucDw || {}).V, { [id]: v }) }) });
+    const field = (f, V, err) => { const v = V[f.id]; const bad = err && f.req && (Array.isArray(v) ? !v.length : !String(v == null ? '' : v).trim());
+      const x = { k: f.k, req: !!f.req, c: 'fx-f' + (bad ? ' bad' : ''), isT: f.t === 'text', isRo: f.t === 'ro', isCh: f.t === 'one' || f.t === 'many', chc: 'fx-chs' + (f.box ? ' uc-box' : ''), v: v == null ? '' : v, ph: f.ph || '', hasH: !!f.h, h: f.h || '', err: bad, em: f.t === 'text' ? '请填写' + f.k : '请至少选择一项', on: (e) => setV(f.id, val(e)), ch: [] };
+      if (x.isCh) x.ch = f.o.map((n) => { const on = f.t === 'many' ? (v || []).indexOf(n) >= 0 : v === n; return { n, a: on ? 'true' : 'false', c: 'fx-chip' + (on ? ' on' : ''), go: ev(() => setV(f.id, f.t === 'many' ? (on ? (v || []).filter((y) => y !== n) : (v || []).concat([n])) : n)) }; });
+      return x; };
+    const openDw = (k, i, V) => S({ ucDw: { k, i, V, err: 0 }, ucCf: null });
+    const closeDw = ev(() => S({ ucDw: null }));
+    const cf = st.ucCf; const closeCf = ev(() => S({ ucCf: null }));
+    const ask = (c) => S({ ucCf: c, ucDw: null });
+    const sub = (n) => depts.filter((d) => d.p === n);
+    const desc = (n) => sub(n).reduce((a, d) => a.concat([d.n], desc(d.n)), []);
+    const usersOf = (n) => users.filter((u) => (n === UN ? u.dp === '—' : u.dp === n));
+    const hostsOf = (n) => hosts.filter((h) => (n === UN ? !h.d : h.d === n));
+    let forms = {}; let done = {};
+
+    if (PG === 'SecUsers') {
+      let urlR = ''; try { urlR = new URLSearchParams(location.search).get('role') || ''; } catch (e) { urlR = ''; }
+      const fs = st.ucFs || '全部'; const fr = st.ucFr != null ? st.ucFr : urlR || '全部'; const fd = st.ucFd || '全部'; const q = (st.ucQ || '').trim().toLowerCase();
+      const GR = roles.map((r) => r.n).concat([UN]); const DP = depts.map((d) => d.n);
+      const opt = (n, v, list, key) => { const op = st.ucDd === key; return { n, v, open: op, ex: op ? 'true' : 'false', tog: ev(() => S({ ucDd: op ? '' : key })), x: ev(() => S({ ucDd: '' })),
+        opts: ['全部'].concat(list).map((x) => ({ x, c: x === v ? 'on' : '', pick: ev(() => S({ [key]: x, ucSel: [], ucDd: '' })) })) }; };
+      o.flt = [opt('状态', fs, ['启用', '停用'], 'ucFs'), opt('卫士角色', fr, GR, 'ucFr'), opt('部门', fd, DP.concat(['不分部门']), 'ucFd')];
+      o.q = st.ucQ || ''; o.onQ = (e) => S({ ucQ: val(e) });
+      const vis = users.filter((u) => (fs === '全部' || (fs === '启用') === !!u.on) && (fr === '全部' || u.gr === fr) && (fd === '全部' || u.dp === (fd === '不分部门' ? '—' : fd)) && (!q || (u.nm + ' ' + u.ac).toLowerCase().indexOf(q) >= 0));
+      const sel = (st.ucSel || []).filter((a) => vis.some((u) => u.ac === a));
+      const can = vis.filter((u) => u.er !== '主账号');
+      const setU = (nu) => S({ ucU: nu });
+      o.h1 = '用户账号'; o.n = '';
+      const onN = users.filter((u) => u.on).length; const asN = users.filter((u) => u.gr !== UN).length; const gmN = users.filter((u) => u.gr === '卫士管理').length;
+      o.stats = [{ k: '账号', v: String(users.length), u: '', bar: false, w: '', s: onN + ' 个启用，' + (users.length - onN) + ' 个停用' },
+        { k: '已分配卫士角色', v: String(asN), u: '/ ' + users.length, bar: true, w: 'width:' + Math.round((asN / (users.length || 1)) * 100) + '%', s: '' },
+        { k: '卫士管理', v: String(gmN), u: '', bar: false, w: '', s: '能改防护策略和授权' }];
+      const bOp = st.ucDd === 'bulkR';
+      o.bR = { open: bOp, ex: bOp ? 'true' : 'false', tog: ev(() => S({ ucDd: bOp ? '' : 'bulkR' })), x: ev(() => S({ ucDd: '' })),
+        opts: GR.map((x) => ({ x, c: '', pick: ev(() => { setU(users.map((u) => (sel.indexOf(u.ac) >= 0 ? Object.assign({}, u, { gr: x }) : u))); S({ ucSel: [], ucDd: '' }); toast(sel.length + ' 个账号改成「' + x + '」'); }) })) };
+      o.add = ev(() => openDw('user', -1, { ac: '', nm: '', er: '普通成员', gr: '只读', dp: '不分部门' }));
+      o.rows = vis.map((u) => { const i = users.indexOf(u); const main = u.er === '主账号'; const on = sel.indexOf(u.ac) >= 0;
+        const ops = [{ n: '编辑', c: 'sl-op', go: ev(() => openDw('user', i, { ac: u.ac, nm: u.nm, er: u.er, gr: u.gr, dp: u.dp === '—' ? '不分部门' : u.dp })) }];
+        if (!main) ops.push({ n: u.on ? '停用' : '启用', c: 'sl-op', go: ev(() => { setU(users.map((x, j) => (j === i ? Object.assign({}, x, { on: x.on ? 0 : 1 }) : x))); toast((u.on ? '已停用' : '已启用') + '「' + u.nm + '」'); }) },
+          { n: '删除', c: 'sl-op fx-d', go: ev(() => ask({ k: 'delU', a: [u.ac], t: '删除账号「' + u.nm + '」？', p: '账号会同时从企业中心「成员管理」删除，不能恢复。', okN: '删除', d: 1 })) });
+        return { av: u.nm.slice(0, 1), ac: u.ac, nm: u.nm, er: u.er, gr: u.gr, dp: u.dp, lg: u.lg, stT: u.on ? '启用' : '停用', stC: u.on ? 'uc-st on' : 'uc-st', canCk: !main, ck: on ? 'hs-cb on' : 'hs-cb', cka: on ? 'true' : 'false',
+          ckT: ev(() => S({ ucSel: on ? sel.filter((a) => a !== u.ac) : sel.concat([u.ac]) })), ops }; });
+      const all = can.length && can.every((u) => sel.indexOf(u.ac) >= 0);
+      o.allCk = all ? 'hs-cb on' : sel.length ? 'hs-cb mid' : 'hs-cb'; o.allA = all ? 'true' : sel.length ? 'mixed' : 'false';
+      o.allT = ev(() => S({ ucSel: all ? [] : can.map((u) => u.ac) }));
+      o.selOn = sel.length > 0; o.selN = String(sel.length);
+      o.bOff = ev(() => { setU(users.map((x) => (sel.indexOf(x.ac) >= 0 ? Object.assign({}, x, { on: 0 }) : x))); S({ ucSel: [] }); toast('已停用 ' + sel.length + ' 个账号'); });
+      o.bDel = ev(() => ask({ k: 'delU', a: sel, t: '删除选中的 ' + sel.length + ' 个账号？', p: '账号会同时从企业中心「成员管理」删除，不能恢复。', okN: '删除', d: 1 }));
+      o.bClr = ev(() => S({ ucSel: [] }));
+      o.has = vis.length > 0; o.empty = !vis.length;
+      o.foot = vis.length === users.length ? '共 ' + users.length + ' 个账号' : '筛选出 ' + vis.length + ' 个，共 ' + users.length + ' 个账号';
+      o.clr = ev(() => S({ ucFs: '全部', ucFr: '全部', ucFd: '全部', ucQ: '' }));
+      forms.user = (V, i) => { const u = i >= 0 ? users[i] : null; const main = u && u.er === '主账号';
+        return { t: u ? '编辑账号：' + u.nm : '新增账号', okN: u ? '保存' : '添加', f: [u ? { id: 'ac', k: '账号', t: 'ro' } : { id: 'ac', k: '账号', t: 'text', req: 1, ph: '字母、数字或下划线' },
+          { id: 'nm', k: '姓名', t: 'text', req: 1, ph: '例如 张三' }, main ? { id: 'er', k: '企业角色', t: 'ro' } : { id: 'er', k: '企业角色', t: 'one', o: ER, h: '管钱和管人的权限，和企业中心是同一个。' },
+          { id: 'gr', k: '卫士角色', t: 'one', o: GR, h: '各角色的权限见「角色权限」，未分配的账号进不了卫士。' }, { id: 'dp', k: '部门', t: 'one', o: DP.concat(['不分部门']), h: '只能看到所在部门的主机。' }] }; };
+      done.user = (V, i) => { const nu = { ac: String(V.ac).trim(), nm: String(V.nm).trim(), er: V.er, gr: V.gr, dp: V.dp === '不分部门' ? '—' : V.dp };
+        setU(i >= 0 ? users.map((x, j) => (j === i ? Object.assign({}, x, nu) : x)) : [Object.assign(nu, { lg: '—', on: 1 })].concat(users));
+        toast(i >= 0 ? '已保存，企业中心成员管理同步更新' : '已添加，企业中心成员管理里也能看到'); };
+    }
+
+    if (PG === 'SecRoles') {
+      const G = [['处置', ['处置告警和风险', '主机运维']], ['配置', ['检测规则', '通知设置']], ['需谨慎', ['防护策略', '授权和主机绑定']]];
+      const cnt = (n) => (st.ucRc && st.ucRc[n] != null ? st.ucRc[n] : U0.filter((u) => u.gr === n).length);
+      const setR = (nr, extra) => S(Object.assign({ ucR: nr }, extra || {}));
+      const uniqN = (n) => { let x = n; for (let k = 2; roles.some((y) => y.n === x); k++) x = n + ' ' + k; return x; };
+      o.h1 = '角色权限'; o.n = '';
+      o.add = ev(() => openDw('role', -1, Object.assign({ nm: '' }, pmV([]))));
+      o.rN = String(roles.length);
+      const un = cnt(UN); o.unOn = un > 0; o.unT = un + ' 个账号还没分配角色，进不了卫士。';
+      const copyR = (r) => { const n = uniqN(r.n + ' 副本'); setR(roles.concat([{ n, b: 0, pm: r.pm.slice() }]), { ucRc: Object.assign({}, st.ucRc, { [n]: 0 }) }); toast('已复制为「' + n + '」，可以改权限了'); };
+      const pmV = (pm) => { const V = {}; G.forEach(([gn, ps], k) => { V['g' + k] = ps.filter((p) => pm.indexOf(p) >= 0); }); return V; };
+      const vPm = (V) => PM.filter((p) => G.some(([gn, ps], k) => (V['g' + k] || []).indexOf(p) >= 0));
+      const rvV = (pm) => { const V = {}; G.forEach(([gn, ps], k) => { const h = ps.filter((p) => pm.indexOf(p) >= 0); V['g' + k] = h.length ? h.join('、') : '没有'; }); return V; };
+      const gH = { '需谨慎': '会改动主机防护和授权，只给信得过的人。' };
+      o.rows = roles.map((r, i) => { const c = cnt(r.n);
+        const del = () => ask(c ? { k: 'lk', t: '「' + r.n + '」还有 ' + c + ' 个账号在用', p: '先把这些账号换成别的角色，再删除这个角色。', okN: '去用户账号', href: 'SecUsers.dc.html?role=' + r.n }
+          : { k: 'delR', i, t: '删除角色「' + r.n + '」？', p: '删除后不能恢复。', okN: '删除', d: 1 });
+        const pmT = r.pm.length === PM.length ? '全部 ' + PM.length + ' 项' : r.pm.length ? r.pm.join('、') : '只能查看';
+        return { n: r.n, tag: r.b ? '内置' : '自定义', tc: r.b ? 'uc-tag' : 'uc-tag cu', pmN: r.pm.length + '/' + PM.length, pmT, used: String(c), href: 'SecUsers.dc.html?role=' + r.n,
+          ops: r.b ? [{ n: '查看', c: 'sl-op', go: ev(() => openDw('rv', i, Object.assign({ nm: r.n }, rvV(r.pm)))) }, { n: '复制', c: 'sl-op', go: ev(() => copyR(r)) }]
+            : [{ n: '编辑', c: 'sl-op', go: ev(() => openDw('role', i, Object.assign({ nm: r.n }, pmV(r.pm)))) }, { n: '复制', c: 'sl-op', go: ev(() => copyR(r)) }, { n: '删除', c: 'sl-op fx-d', go: ev(del) }] }; });
+      const gF = (ro) => G.map(([gn, ps], k) => ro ? { id: 'g' + k, k: gn, t: 'ro' } : { id: 'g' + k, k: gn, t: 'many', box: 1, o: ps, h: gH[gn] });
+      forms.role = (V, i) => ({ t: i >= 0 ? '编辑角色：' + roles[i].n : '新建角色', okN: i >= 0 ? '保存' : '新建', f: [{ id: 'nm', k: '角色名称', t: 'text', req: 1, ph: '例如 值班查看' }].concat(gF(false)) });
+      done.role = (V, i) => { const n = String(V.nm).trim(); const pm = vPm(V);
+        if (i >= 0) { const old = roles[i].n; setR(roles.map((y, j) => (j === i ? Object.assign({}, y, { n, pm }) : y)), { ucU: users.map((u) => (u.gr === old ? Object.assign({}, u, { gr: n }) : u)) }); toast('已保存，这个角色的账号下次操作起生效'); }
+        else { setR(roles.concat([{ n, b: 0, pm }]), { ucRc: Object.assign({}, st.ucRc, { [n]: 0 }) }); toast('已新建「' + n + '」'); } };
+      forms.rv = (V, i) => ({ t: '查看角色：' + roles[i].n, okN: '复制为新角色', f: [{ id: 'nm', k: '角色名称', t: 'ro', h: '内置角色不能修改，复制后可以改。' }].concat(gF(true)) });
+      done.rv = (V, i) => copyR(roles[i]);
+    }
+
+    if (PG === 'SecOrg') {
+      const cur = st.ucSd && (st.ucSd === UN || depts.some((d) => d.n === st.ucSd)) ? st.ucSd : depts[0] ? depts[0].n : UN;
+      const tq = (st.ucTq || '').trim(); const isUn = cur === UN;
+      o.h1 = '组织架构'; o.n = '';
+      const setD = (nd) => S({ ucD: nd });
+      const walk = (p, lv) => sub(p).reduce((a, d) => a.concat([{ d, lv }], walk(d.n, lv + 1)), []);
+      const allN = (n) => [n].concat(desc(n));
+      const tree = walk('', 0).filter(({ d }) => !tq || allN(d.n).some((x) => x.indexOf(tq) >= 0));
+      o.tree = tree.map(({ d, lv }) => ({ n: d.n, c: 'uc-ti l' + Math.min(lv, 3) + (d.n === cur ? ' on' : ''), cnt: String(hosts.filter((h) => allN(d.n).indexOf(h.d) >= 0).length), go: ev(() => S({ ucSd: d.n, ucTab: '', ucHq: '' })) }))
+        .concat([{ n: UN, c: 'uc-ti un' + (isUn ? ' on' : ''), cnt: String(hostsOf(UN).length), go: ev(() => S({ ucSd: UN, ucTab: '主机', ucHq: '' })) }]);
+      o.tq = st.ucTq || ''; o.onTq = (e) => S({ ucTq: val(e) });
+      o.addRoot = ev(() => openDw('dept', -1, { nm: '', pa: '（无）' }));
+      const di = depts.findIndex((d) => d.n === cur); const dd = depts[di];
+      const chain = []; let p = dd ? dd.p : ''; while (p) { chain.unshift(p); const x = depts.find((d) => d.n === p); p = x ? x.p : ''; }
+      o.dn = cur; o.hasPath = chain.length > 0; o.path = '上级：' + chain.join(' / ');
+      o.canEd = !isUn;
+      o.addSub = ev(() => openDw('dept', -1, { nm: '', pa: cur }));
+      o.edD = ev(() => openDw('dept', di, { nm: cur, pa: dd && dd.p ? dd.p : '（无）' }));
+      o.delD = ev(() => { const k = sub(cur); if (k.length) { ask({ k: 'ok', t: '「' + cur + '」下还有子部门', p: '先删除或移走子部门「' + k.map((x) => x.n).join('、') + '」，再删除这个部门。', okN: '知道了', noX: 1 }); return; }
+        ask({ k: 'delD', n: cur, t: '删除部门「' + cur + '」？', p: '部门里的 ' + usersOf(cur).length + ' 个成员和 ' + hostsOf(cur).length + ' 台主机会移到「未分配」。', okN: '删除', d: 1 }); });
+      const TB = isUn ? ['成员', '主机'] : ['子部门', '成员', '主机']; const tab = TB.indexOf(st.ucTab) >= 0 ? st.ucTab : TB[0];
+      const cN = { '子部门': sub(cur).length, '成员': usersOf(cur).length, '主机': hostsOf(cur).length };
+      o.tabs = TB.map((n) => ({ n, c: String(cN[n]), on: n === tab ? 'true' : 'false', cls: n === tab ? 'kc-tab on' : 'kc-tab', pick: ev(() => S({ ucTab: n })) }));
+      o.tSub = tab === '子部门'; o.tMem = tab === '成员'; o.tHost = tab === '主机';
+      o.subs = sub(cur).map((d) => { const i = depts.indexOf(d); return { n: d.n, go: ev(() => S({ ucSd: d.n, ucTab: '' })), mN: usersOf(d.n).length + ' 人', hN: hostsOf(d.n).length + ' 台',
+        ops: [{ n: '编辑', c: 'sl-op', go: ev(() => openDw('dept', i, { nm: d.n, pa: d.p || '（无）' })) }] }; });
+      o.subHas = o.subs.length > 0; o.subEmpty = !o.subs.length;
+      o.mems = usersOf(cur).map((u) => { const i = users.indexOf(u); return { nm: u.nm, ac: u.ac, gr: u.gr, ops: [{ n: '调整部门', c: 'sl-op', go: ev(() => openDw('mv', i, { dp: u.dp === '—' ? '不分部门' : u.dp })) }] }; });
+      o.memHas = o.mems.length > 0; o.memEmpty = !o.mems.length;
+      o.addMem = ev(() => openDw('addm', -1, { us: [] }));
+      const hq = (st.ucHq || '').trim(); const hl = hostsOf(cur).filter((h) => !hq || (h.n + ' ' + h.ip).indexOf(hq) >= 0);
+      o.hq = st.ucHq || ''; o.onHq = (e) => S({ ucHq: val(e) });
+      o.hrows = hl.slice(0, 10).map((h) => ({ n: h.n, ip: h.ip, href: 'SecHostDetail.dc.html?h=' + h.n,
+        ops: isUn ? [{ n: '分配到部门', c: 'sl-op', go: ev(() => openDw('hmv', hosts.indexOf(h), { dp: depts[0] ? depts[0].n : '' })) }]
+          : [{ n: '移出部门', c: 'sl-op', go: ev(() => { S({ ucH: hosts.map((x) => (x === h ? Object.assign({}, x, { d: '' }) : x)) }); toast(h.n + ' 已移到「未分配」'); }) }] }));
+      o.hHas = hl.length > 0; o.hEmpty = !hl.length; o.hFoot = hl.length > 10 ? '共 ' + hl.length + ' 台，显示前 10 台' : '共 ' + hl.length + ' 台';
+      o.addHost = ev(() => openDw('addh', -1, { hs: [] }));
+      const DN = depts.map((d) => d.n);
+      forms.dept = (V, i) => { const self = i >= 0 ? depts[i].n : ''; const bad = self ? allN(self) : [];
+        return { t: i >= 0 ? '编辑部门：' + self : '新建部门', okN: i >= 0 ? '保存' : '新建', f: [{ id: 'nm', k: '部门名称', t: 'text', req: 1, ph: '例如 运维组' },
+          { id: 'pa', k: '上级部门', t: 'one', o: ['（无）'].concat(DN.filter((n) => bad.indexOf(n) < 0)) }] }; };
+      done.dept = (V, i) => { const nm = String(V.nm).trim(); const pa = V.pa === '（无）' ? '' : V.pa;
+        if (i >= 0) { const old = depts[i].n; S({ ucD: depts.map((d, j) => (j === i ? { n: nm, p: pa } : d.p === old ? Object.assign({}, d, { p: nm }) : d)), ucU: users.map((u) => (u.dp === old ? Object.assign({}, u, { dp: nm }) : u)), ucH: hosts.map((h) => (h.d === old ? Object.assign({}, h, { d: nm }) : h)), ucSd: nm }); toast('已保存'); }
+        else { S({ ucD: depts.concat([{ n: nm, p: pa }]), ucSd: nm, ucTab: '' }); toast('已新建部门「' + nm + '」'); } };
+      forms.mv = (V, i) => ({ t: '调整部门：' + users[i].nm, okN: '保存', f: [{ id: 'dp', k: '部门', t: 'one', o: DN.concat(['不分部门']), h: '调整后，这个成员只能看到新部门的主机。' }] });
+      done.mv = (V, i) => { S({ ucU: users.map((u, j) => (j === i ? Object.assign({}, u, { dp: V.dp === '不分部门' ? '—' : V.dp }) : u)) }); toast('已调整部门'); };
+      forms.addm = () => ({ t: '添加成员到「' + cur + '」', okN: '添加', f: [{ id: 'us', k: '成员', t: 'many', req: 1, box: 1, o: users.filter((u) => u.dp !== cur).map((u) => u.nm), h: '一个成员只属于一个部门，添加后会从原来的部门移出。' }] });
+      done.addm = (V) => { S({ ucU: users.map((u) => ((V.us || []).indexOf(u.nm) >= 0 ? Object.assign({}, u, { dp: cur }) : u)) }); toast('已添加 ' + (V.us || []).length + ' 个成员'); };
+      forms.addh = () => { const fr = hosts.filter((h) => h.d !== cur); const free = fr.filter((h) => !h.d);
+        return { t: '分配主机到「' + cur + '」', okN: '分配', f: [{ id: 'hs', k: '主机', t: 'many', req: 1, box: 1, o: free.concat(fr.filter((h) => h.d)).map((h) => h.n), h: '前 ' + free.length + ' 台是未分配的主机。一台主机只属于一个部门，分配后会从原来的部门移出。' }] }; };
+      done.addh = (V) => { S({ ucH: hosts.map((h) => ((V.hs || []).indexOf(h.n) >= 0 ? Object.assign({}, h, { d: cur }) : h)) }); toast('已分配 ' + (V.hs || []).length + ' 台主机'); };
+      forms.hmv = (V, i) => ({ t: '分配到部门：' + hosts[i].n, okN: '保存', f: [{ id: 'dp', k: '部门', t: 'one', req: 1, o: DN }] });
+      done.hmv = (V, i) => { S({ ucH: hosts.map((h, j) => (j === i ? Object.assign({}, h, { d: V.dp }) : h)) }); toast(hosts[i].n + ' 已分配到「' + V.dp + '」'); };
+    }
+
+    if (dw && forms[dw.k]) { const F = forms[dw.k](dw.V || {}, dw.i); const V = dw.V || {};
+      o.dw = { on: true, t: F.t, okN: F.okN, x: closeDw, f: F.f.map((f) => field(f, V, dw.err)),
+        ok: ev(() => { const bad = F.f.some((f) => f.req && (Array.isArray(V[f.id]) ? !V[f.id].length : !String(V[f.id] == null ? '' : V[f.id]).trim())); if (bad) { S({ ucDw: Object.assign({}, dw, { err: 1 }) }); return; } S({ ucDw: null }); done[dw.k](V, dw.i); }) }; }
+    if (cf) o.cf = { on: true, t: cf.t, p: cf.p || '', hasP: !!cf.p, okN: cf.okN, okC: cf.d ? 'kc-btn fx-danger' : 'kc-btn pri', hasX: !cf.noX, isLk: !!cf.href, href: cf.href || '', isBt: !cf.href, x: closeCf,
+      ok: ev(() => { S({ ucCf: null });
+        if (cf.k === 'delU') { S({ ucU: users.filter((u) => cf.a.indexOf(u.ac) < 0), ucSel: [] }); toast(cf.a.length > 1 ? '已删除 ' + cf.a.length + ' 个账号' : '已删除'); }
+        if (cf.k === 'delR') { S({ ucR: roles.filter((r, j) => j !== cf.i), ucRs: 0 }); toast('已删除'); }
+        if (cf.k === 'delD') { S({ ucD: depts.filter((d) => d.n !== cf.n), ucU: users.map((u) => (u.dp === cf.n ? Object.assign({}, u, { dp: '—' }) : u)), ucH: hosts.map((h) => (h.d === cf.n ? Object.assign({}, h, { d: '' }) : h)), ucSd: '' }); toast('已删除，成员和主机移到「未分配」'); } }) };
+    return { uc: o };
+  }
+  /* uc1-end */
   _fx() {
     const PG = 'SecOrg';
-    const FXC = {"SecOrg": {"nav": "组织架构", "h1": "组织架构", "desc": "", "btns": [], "al": "按部门分配主机：部门成员只能看到和处理本部门的主机，管理员能看到全部。登录账号的新增、停用在用户中心「成员管理」。", "alL": [["成员管理", "OrgMembers.dc.html"]], "tabs": [["部门", {"q": "搜索部门", "add": "新建部门", "edT": "编辑部门", "cols": ["部门", "上级部门", "主机数", "成员数", "更新时间"], "ops": ["分配主机", "编辑", "删除"], "rows": [["技术部", "—", "56 台", "8 人", "11-02 10:20"], ["运维组", "技术部", "40 台", "3 人", "11-02 10:20"], ["财务部", "—", "6 台", "2 人", "10-28 16:05"], ["未分配", "—", "6 台", "—", "—"]]}], ["成员", {"q": "搜索账号或姓名", "add": "", "fk": "调整部门", "edT": "调整部门", "cols": ["账号", "姓名", "部门", "角色", "最近登录", "状态"], "ops": ["调整部门"], "rows": [[{"t": "demo_user", "mono": 1}, "陈明", "技术部", "管理员", "11-10 08:40", {"t": "正常", "tag": "ok"}], [{"t": "lisi", "mono": 1}, "李四", "运维组", "安全运营", "11-09 17:22", {"t": "正常", "tag": "ok"}], [{"t": "zhaoliu", "mono": 1}, "赵六", "财务部", "只读", "11-01 09:15", {"t": "正常", "tag": "ok"}], [{"t": "test01", "mono": 1}, "测试账号", "技术部", "只读", "09-12 10:00", {"t": "已停用", "tag": "mut"}]]}], ["主机", {"q": "搜索主机名或 IP", "add": "", "fk": "调整主机部门", "edT": "调整部门", "cols": ["主机", "部门", "更新时间"], "ops": ["调整部门"], "rows": [[{"t": "web-prod-01", "s": "203.0.113.12"}, "运维组", "11-02 10:20"], [{"t": "db-01", "s": "203.0.113.13"}, "运维组", "11-02 10:20"], [{"t": "fin-win-01", "s": "10.0.6.21"}, "财务部", "10-28 16:05"], [{"t": "test-07", "s": "10.0.9.17"}, "未分配", "—"]]}]]}};
+    const FXC = {"SecOrg": {"nav": "组织架构", "h1": "组织架构", "desc": "", "btns": [], "al": "按部门分配主机：部门成员只能看到和处理本部门的主机，管理员能看到全部。成员和卫士角色在「用户账号」。", "alL": [["用户账号", "SecUsers.dc.html"]], "tabs": [["部门", {"q": "搜索部门", "add": "新建部门", "edT": "编辑部门", "cols": ["部门", "上级部门", "主机数", "成员数", "更新时间"], "ops": ["分配主机", "编辑", "删除"], "rows": [["技术部", "—", "56 台", "8 人", "11-02 10:20"], ["运维组", "技术部", "40 台", "3 人", "11-02 10:20"], ["财务部", "—", "6 台", "2 人", "10-28 16:05"], ["未分配", "—", "6 台", "—", "—"]]}], ["主机", {"q": "搜索主机名或 IP", "add": "", "fk": "调整主机部门", "edT": "调整部门", "cols": ["主机", "部门", "更新时间"], "ops": ["调整部门"], "rows": [[{"t": "web-prod-01", "s": "203.0.113.12"}, "运维组", "11-02 10:20"], [{"t": "db-01", "s": "203.0.113.13"}, "运维组", "11-02 10:20"], [{"t": "fin-win-01", "s": "10.0.6.21"}, "财务部", "10-28 16:05"], [{"t": "test-07", "s": "10.0.9.17"}, "未分配", "—"]]}]]}};
     const C0 = FXC[PG]; const st = this.state || {}; const S = (o) => this.setState(o);
     const ev = (f) => (e) => { if (e && e.preventDefault) e.preventDefault(); if (e && e.stopPropagation) e.stopPropagation(); f(); };
     const toast = (t, k) => { S({ fxT: { t, c: 'sh-ti ' + (k || 'ok') } }); clearTimeout(this.__fxTo); this.__fxTo = setTimeout(() => this.setState({ fxT: null }), 2400); };
@@ -2730,17 +2933,19 @@ class Component extends DCLogic {
   /* /hdr62 */
   _rv() {
     const cur = '组织架构';
-    const pages = { '威胁调查': 'SecHunt.dc.html', '登录安全防护': 'SecLoginAuth.dc.html', '病毒与威胁防护': 'SecVirus.dc.html', '软件与进程管控': 'SecRunApp.dc.html', '登录认证安全': 'SecLoginAuth.dc.html', '客户端接入': 'SecAgent.dc.html', '主机运维': 'SecOps.dc.html', '防护策略': 'SecPolicy.dc.html', '网络防火墙': 'SecNetGuard.dc.html', '资产指纹': 'SecFinger.dc.html', '检测规则': 'SecRunCmd.dc.html', '异常登录': 'SecLoginAuth.dc.html', '反弹 Shell': 'SecRunShell.dc.html', '本地提权': 'SecRunPriv.dc.html', '高危命令': 'SecRunCmd.dc.html', '应用运行防护': 'SecRunShell.dc.html', '病毒查杀': 'SecVirus.dc.html', '防勒索与备份': 'SecRansom.dc.html', '网页防篡改': 'SecTamper.dc.html', '登录防护': 'SecLoginAuth.dc.html', '在线用户': 'SecLoginAuth.dc.html?tab=on', '网络访问防护': 'SecNetGuard.dc.html', '外联管控': 'SecNetGuard.dc.html?tab=out', '安全组': 'SecNetGuard.dc.html?tab=sg', '安全总览': 'SecHome.dc.html', '服务器': 'IdcServers.dc.html', '告警中心': 'SecEvents.dc.html', '资产列表': 'SecHosts.dc.html', '威胁狩猎': 'SecHunt.dc.html', '漏洞管理': 'SecVuln.dc.html', '基线检查': 'SecBaseline.dc.html', '主机加固': 'SecHarden.dc.html', '组织架构': 'SecOrg.dc.html', '策略与模板': 'SecPolicy.dc.html', '生效资产': 'SecPolicy.dc.html?tab=host', '全局黑白名单': 'SecPolicy.dc.html?tab=list', '批量任务': 'SecOps.dc.html', '任务记录': 'SecOps.dc.html?tab=log', '授权管理': 'SecLicense.dc.html', '客户端管理': 'SecAgent.dc.html', '通知设置': 'SecNotify.dc.html', '拦截日志': 'SecLogSearch.dc.html', '操作审计': 'SecAudit.dc.html', '日志检索': 'SecLogSearch.dc.html', '登录日志': 'SecLogSearch.dc.html?tab=login', '安全报告': 'SecReport.dc.html' };
+    const pages = { '威胁调查': 'SecHunt.dc.html', '登录安全防护': 'SecLoginAuth.dc.html', '病毒与威胁防护': 'SecVirus.dc.html', '软件与进程管控': 'SecRunApp.dc.html', '登录认证安全': 'SecLoginAuth.dc.html', '客户端接入': 'SecAgent.dc.html', '主机运维': 'SecOps.dc.html', '防护策略': 'SecPolicy.dc.html', '网络防火墙': 'SecNetGuard.dc.html', '资产指纹': 'SecFinger.dc.html', '检测规则': 'SecRunCmd.dc.html', '异常登录': 'SecLoginAuth.dc.html', '反弹 Shell': 'SecRunShell.dc.html', '本地提权': 'SecRunPriv.dc.html', '高危命令': 'SecRunCmd.dc.html', '应用运行防护': 'SecRunShell.dc.html', '病毒查杀': 'SecVirus.dc.html', '防勒索与备份': 'SecRansom.dc.html', '网页防篡改': 'SecTamper.dc.html', '登录防护': 'SecLoginAuth.dc.html', '在线用户': 'SecLoginAuth.dc.html?tab=on', '网络访问防护': 'SecNetGuard.dc.html', '外联管控': 'SecNetGuard.dc.html?tab=out', '安全组': 'SecNetGuard.dc.html?tab=sg', '安全总览': 'SecHome.dc.html', '服务器': 'IdcServers.dc.html', '告警中心': 'SecEvents.dc.html', '资产列表': 'SecHosts.dc.html', '威胁狩猎': 'SecHunt.dc.html', '漏洞管理': 'SecVuln.dc.html', '基线检查': 'SecBaseline.dc.html', '主机加固': 'SecHarden.dc.html', '组织架构': 'SecOrg.dc.html', '用户账号': 'SecUsers.dc.html', '角色权限': 'SecRoles.dc.html', '财务中心': 'BillOverview.dc.html', '帮助支持': 'SupTickets.dc.html', '策略与模板': 'SecPolicy.dc.html', '生效资产': 'SecPolicy.dc.html?tab=host', '全局黑白名单': 'SecPolicy.dc.html?tab=list', '批量任务': 'SecOps.dc.html', '任务记录': 'SecOps.dc.html?tab=log', '授权管理': 'SecLicense.dc.html', '客户端管理': 'SecAgent.dc.html', '通知设置': 'SecNotify.dc.html', '拦截日志': 'SecLogSearch.dc.html', '操作审计': 'SecAudit.dc.html', '日志检索': 'SecLogSearch.dc.html', '登录日志': 'SecLogSearch.dc.html?tab=login', '安全报告': 'SecReport.dc.html' };
     const st = this.state || {};
     const noop = () => {};
-    const L = (t, ic, ext) => ({ t, ic: 'kc-ic i-' + ic, ext: ext || '', href: pages[t] || '#', cls: t === cur ? 'kc-it on' : 'kc-it', chev: '', open: false, ex: '', kids: [], tog: noop });
+    const GDX = { '财务中心': 1, '帮助支持': 1 };
+    const L = (t, ic, ext) => ({ t, ic: 'kc-ic i-' + ic, ext: ext || '', href: pages[t] || '#', tg: GDX[t] ? '_blank' : '', cls: t === cur ? 'kc-it on' : (GDX[t] ? 'kc-it gd-x' : 'kc-it'), chev: '', open: false, ex: '', kids: [], tog: noop });
     const K = (k) => { const t = Array.isArray(k) ? k[0] : k; return { t, ext: Array.isArray(k) ? k[1] : '', href: pages[t] || '#', cls: t === cur ? 'kc-ki on' : 'kc-ki' }; };
     const P = (t, ic, ks) => { const kids = ks.map(K); const has = kids.some((k) => k.t === cur); const key = 'nv_' + t; const open = st[key] === undefined ? has : st[key];
       return { t, ic: 'kc-ic i-' + ic, ext: '', href: '#', cls: has ? 'kc-it cur' : 'kc-it', chev: open ? 'kc-chev up' : 'kc-chev', open, ex: open ? 'true' : 'false', kids, tog: () => this.setState({ [key]: !open }) }; };
     const nav = [
       { label: '工作区', items: [L("安全总览", 'grid'), L("告警中心", 'bell', '7'), L("威胁调查", 'hunt'), L("主机运维", 'robot'), L("防护策略", 'policy')] },
       { label: '功能区', items: [P("资产管理", 'layers', ['资产列表', '资产指纹', '客户端接入']), P("风险治理", 'pulse', ['漏洞管理', '基线检查', '主机加固']), P("应用运行防护", 'box', [['高危命令', '敬请期待'], '反弹 Shell', '本地提权', '软件与进程管控']), L("病毒与威胁防护", 'shield'), P("文件安全防护", 'doc', ['网页防篡改', '防勒索与备份']), L("登录安全防护", 'lock'), L("网络访问防护", 'link'), P("日志与报表", 'chart', ['日志检索', '安全报告', '操作审计'])] },
-      { label: '设置', items: [L("组织架构", 'users'), L("授权管理", 'doc'), L("通知设置", 'gear')] }
+      { label: '用户中心', items: [L("用户账号", 'users'), L("组织架构", 'layers'), L("角色权限", 'lock')] },
+      { label: '设置', items: [L("授权管理", 'doc'), L("通知设置", 'gear'), L("财务中心", 'doc'), L("帮助支持", 'help')] }
     ];
     const ev = (e) => { if (e && e.preventDefault) e.preventDefault(); };
     const C = (x) => { if (x === null || x === undefined) x = ''; if (typeof x !== 'object') x = { t: String(x) };

@@ -74,6 +74,7 @@ class Component extends DCLogic {
   renderVals() { if (typeof window !== 'undefined' && !window.__dx88) (function () {
   if (window.__dx88) return; window.__dx88 = 1;
   var D = document;
+  /* gd98 */ D.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.tp-pp a[href], .tp-sp a[href]'); if (!a) return; var h = a.getAttribute('href') || ''; if (!/(^|\/)Sec[A-Z]\w*\.dc\.html|LE5cNnQWZjPMjXvXCC4MG7/.test(h)) return; e.preventDefault(); e.stopPropagation(); window.open(a.href, '_blank', 'noopener'); }, true); 
   // ni1204：数字输入框（kc-ni）的交互：− / + 按住连发，↑↓ 一步、PgUp / PgDn 十步、Home / End 到上下限，失焦时夹到上下限并按千分位显示；到上下限的按钮变灰；数值变化时从变化方向滚入
   (function () { if (window.__ni1204) return; window.__ni1204 = 1; var D = document;
     var num = function (i, k, d) { var v = parseFloat(i.closest('.kc-ni').getAttribute('data-' + k)); return isNaN(v) ? d : v; };

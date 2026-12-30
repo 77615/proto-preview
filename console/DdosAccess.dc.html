@@ -189,6 +189,29 @@
 .kc-top .tp-pp{top:100%!important}
 .kc-top .tp-dim{top:50px!important}
 /* la1224-ui */ .kc .kc-tw{overflow-y:hidden}
+/* da1229 */
+.da-ops{display:inline-flex;gap:12px;white-space:nowrap}
+.kc .kc-main .da-ops > a{margin:0!important}
+.da-stop{opacity:.6}
+.lp-drw.da-dw{width:680px!important}
+.lp-drw .da-src{width:100%;border-collapse:collapse;font-size:12px}
+.lp-drw .da-src th{padding:8px;font-weight:500;text-align:left;background:var(--bg-3,#f2f4f8);white-space:nowrap}
+.lp-drw .da-src td{padding:8px 8px 0 0}
+.lp-drw .da-src td:last-child{padding-right:0;white-space:nowrap}
+.lp-drw .da-src .kc-in{width:100%;height:32px;box-sizing:border-box}
+.lp-drw .da-ck{display:flex;flex-wrap:wrap;gap:8px 20px}
+.lp-drw textarea.kc-in.da-tx{height:240px!important;padding:8px 12px!important;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:18px}
+.lp-drw .da-tx.s{height:112px!important}
+.lp-menu .da-hr{height:1px;margin:4px 0;background:var(--border-1,#e6e9ef)}
+.da-sws{display:flex;flex-wrap:wrap;gap:8px 32px;margin-bottom:16px}
+.da-sws > span{display:inline-flex;align-items:center;gap:8px;font-size:12px}
+.da-cert{display:grid;grid-template-columns:72px minmax(0,560px);gap:16px 12px;align-items:start;font-size:12px}
+.da-cert > span{line-height:32px;color:var(--kc-text-2,rgba(0,0,0,.7))}
+.da-cert textarea.kc-in{height:112px;padding:8px 12px;resize:vertical;line-height:18px}
+html body .kc .kc-main .kc-card[data-da]{padding-bottom:20px!important}
+.kc .kc-main .kc-card[data-da] > .kc-bar{padding-left:20px!important;padding-right:20px!important}
+.kc .kc-main .kc-card[data-da] > .kc-tabs + .kc-tw{margin-top:16px!important}
+/* /da1229 */
 </style>
 </helmet>
 <div class="kc">
@@ -196,7 +219,7 @@
     <span class="tp-dw"><button class="{{hd.prodCls}}" type="button" aria-expanded="{{hd.prodEx}}" onClick="{{hd.prod}}" aria-label="产品与服务" title="产品与服务"><span class="tp-hb" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <sc-if value="{{hd.prodOn}}" hint-placeholder-val="{{false}}"><div class="tp-dim" onClick="{{hd.close}}"></div><div class="tp-pp" role="dialog" aria-label="产品与服务">
       <div class="tp-l">
-        <ul class="tp-fix" aria-label="常用入口"><li><a href="ConsoleHome.dc.html"><span class="tp-n"><i class="kc-ic i-grid"></i><b>控制台总览</b></span></a></li><li><a href="AcctProducts.dc.html"><span class="tp-n"><i class="kc-ic i-box"></i><b>我的产品</b></span></a></li><li><a href="SecHome.dc.html"><span class="tp-n"><i class="kc-ic i-shield"></i><b>安全中心</b></span><small class="r">18 条待处理</small></a></li><li><a href="BillOverview.dc.html"><span class="tp-n"><i class="kc-ic i-doc"></i><b>费用中心</b></span></a></li><li><a href="OrgInfo.dc.html"><span class="tp-n"><i class="kc-ic i-users"></i><b>企业中心</b></span></a></li><li><a href="SupTickets.dc.html"><span class="tp-n"><i class="kc-ic i-help"></i><b>支持中心</b></span></a></li></ul>
+        <ul class="tp-fix" aria-label="常用入口"><li><a href="ConsoleHome.dc.html"><span class="tp-n"><i class="kc-ic i-grid"></i><b>控制台总览</b></span></a></li><li><a href="AcctProducts.dc.html"><span class="tp-n"><i class="kc-ic i-box"></i><b>我的产品</b></span></a></li><li><a href="SecHome.dc.html" target="_blank" rel="noopener"><span class="tp-n"><i class="kc-ic i-shield"></i><b>安全中心</b></span><small class="r">18 条待处理</small></a></li><li><a href="BillOverview.dc.html"><span class="tp-n"><i class="kc-ic i-doc"></i><b>费用中心</b></span></a></li><li><a href="OrgInfo.dc.html"><span class="tp-n"><i class="kc-ic i-users"></i><b>企业中心</b></span></a></li><li><a href="SupTickets.dc.html"><span class="tp-n"><i class="kc-ic i-help"></i><b>支持中心</b></span></a></li></ul>
         <h4>最近访问</h4><ul><sc-for list="{{hd.recent}}" as="r" hint-placeholder-count="3"><li><a href="{{r.href}}"><span class="tp-n"><i class="{{r.di}}"></i>{{r.n}}</span><small>{{r.s}}</small></a></li></sc-for></ul>
         <h4>我的收藏</h4><ul><sc-for list="{{hd.favList}}" as="r" hint-placeholder-count="2"><li><a href="{{r.href}}"><span class="tp-n"><i class="{{r.di}}"></i>{{r.n}}</span><small>{{r.cat}}</small></a></li></sc-for></ul>
         <sc-if value="{{hd.noFav}}" hint-placeholder-val="{{false}}"><p>点产品右侧的星标收藏</p></sc-if>
@@ -281,17 +304,17 @@
     <div class="kc-foldbar"><label for="kcf-DdosAccess" class="kc-fold" title="收起菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label></div></aside><label for="kcf-DdosAccess" class="kc-unfold" title="展开菜单"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect><path d="M9.5 4.5v15"></path></svg></label>
     <main data-pg="DdosAccess" class="kc-main">
       <div class="kc-hd">
-        <div class="kc-hdl"><span class="kc-ico" aria-hidden="true"><svg class="rx" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.3638 15.5355L16.9496 14.1213L18.3638 12.7071C20.3164 10.7545 20.3164 7.58866 18.3638 5.63604C16.4112 3.68341 13.2453 3.68341 11.2927 5.63604L9.87849 7.05025L8.46428 5.63604L9.87849 4.22182C12.6122 1.48815 17.0443 1.48815 19.778 4.22182C22.5117 6.95549 22.5117 11.3876 19.778 14.1213L18.3638 15.5355ZM15.5353 18.364L14.1211 19.7782C11.3875 22.5118 6.95531 22.5118 4.22164 19.7782C1.48797 17.0445 1.48797 12.6123 4.22164 9.87868L5.63585 8.46446L7.05007 9.87868L5.63585 11.2929C3.68323 13.2455 3.68323 16.4113 5.63585 18.364C7.58847 20.3166 10.7543 20.3166 12.7069 18.364L14.1211 16.9497L15.5353 18.364ZM14.8282 7.75736L16.2425 9.17157L9.17139 16.2426L7.75717 14.8284L14.8282 7.75736Z"></path></svg></span><div>
+        <div class="kc-hdl"><sc-if value="{{bkOn}}" hint-placeholder-val="{{false}}"><a class="kc-back" href="#" title="{{bkT}}" aria-label="{{bkT}}" onClick="{{bkGo}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a></sc-if><span class="kc-ico" aria-hidden="true"><svg class="rx" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.3638 15.5355L16.9496 14.1213L18.3638 12.7071C20.3164 10.7545 20.3164 7.58866 18.3638 5.63604C16.4112 3.68341 13.2453 3.68341 11.2927 5.63604L9.87849 7.05025L8.46428 5.63604L9.87849 4.22182C12.6122 1.48815 17.0443 1.48815 19.778 4.22182C22.5117 6.95549 22.5117 11.3876 19.778 14.1213L18.3638 15.5355ZM15.5353 18.364L14.1211 19.7782C11.3875 22.5118 6.95531 22.5118 4.22164 19.7782C1.48797 17.0445 1.48797 12.6123 4.22164 9.87868L5.63585 8.46446L7.05007 9.87868L5.63585 11.2929C3.68323 13.2455 3.68323 16.4113 5.63585 18.364C7.58847 20.3166 10.7543 20.3166 12.7069 18.364L14.1211 16.9497L15.5353 18.364ZM14.8282 7.75736L16.2425 9.17157L9.17139 16.2426L7.75717 14.8284L14.8282 7.75736Z"></path></svg></span><div>
           <div class="kc-eb">接入管理</div>
           <h1 class="kc-h1">{{title}}</h1>
           <p class="kc-desc">{{desc}}</p></div>
         </div>
         <div class="kc-btns">
-<!-- la1224-acc2 --><sc-if value="{{cpOn}}" hint-placeholder-val="{{false}}"><button class="kc-btn pri" type="button">添加域名</button></sc-if>
+<!-- la1224-acc2 --><sc-if value="{{cpOn}}" hint-placeholder-val="{{false}}"><button class="kc-btn" type="button">证书夹</button></sc-if>
         </div>
       </div>
       <sc-if value="{{listOn}}" hint-placeholder-val="{{true}}"><section class="kc-card">
-        <div class="kc-bar"><input class="kc-in" style="width: 240px;" type="search" aria-label="搜索" placeholder="请输入实例 / 站点名"><button class="kc-btn" type="button">搜索</button></div>
+        <div class="kc-bar lf-bar lf-c"><div class="lf-tok" tabindex="0" role="combobox" aria-expanded="false" aria-label="添加筛选条件"><svg class="rx lf-qi" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z"></path></svg><span class="lf-ph">添加筛选条件</span><div class="lf-pop" role="listbox"><div class="lf-pt">选择资源属性进行过滤，或直接输入关键字</div><button type="button">实例名</button><button type="button">备注</button><div class="lf-kb"><kbd>↑</kbd><kbd>↓</kbd>切换<kbd>Enter</kbd>选择<kbd>Esc</kbd>关闭</div></div></div><div class="lf-r"><button class="lf-ib" type="button" aria-label="刷新" title="刷新"><svg class="rx" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.46257 4.43262C7.21556 2.91688 9.5007 2 12 2C17.5228 2 22 6.47715 22 12C22 14.1361 21.3302 16.1158 20.1892 17.7406L17 12H20C20 7.58172 16.4183 4 12 4C9.84982 4 7.89777 4.84827 6.46023 6.22842L5.46257 4.43262ZM18.5374 19.5674C16.7844 21.0831 14.4993 22 12 22C6.47715 22 2 17.5228 2 12C2 9.86386 2.66979 7.88416 3.8108 6.25944L7 12H4C4 16.4183 7.58172 20 12 20C14.1502 20 16.1022 19.1517 17.5398 17.7716L18.5374 19.5674Z"></path></svg></button><button class="lf-ib" type="button" aria-label="列设置" title="列设置"><svg class="rx" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 5H5V19H11V5ZM13 5V19H19V5H13ZM4 3H20C20.5523 3 21 3.44772 21 4V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V4C3 3.44772 3.44772 3 4 3Z"></path></svg></button><button class="lf-ib" type="button" aria-label="导出" title="导出"><svg class="rx" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 10H18L12 16L6 10H11V3H13V10ZM4 19H20V12H22V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V12H4V19Z"></path></svg></button></div></div>
         <div class="kc-tw"><table class="kc-t op-fix">
           <thead><tr><th>实例名</th><th>今日威胁</th><th>备注</th><th>操作</th></tr></thead>
           <tbody><sc-for list="{{insts}}" as="r" hint-placeholder-count="5"><tr>
@@ -299,40 +322,37 @@
             <td><a href="#" onClick="{{r.cp}}">控制面板</a><a href="#" style="margin-left: 12px;" onClick="{{r.sr}}">安全规则</a></td>
           </tr></sc-for></tbody>
         </table></div>
-        <div class="kc-foot lf-foot"><span class="lf-note">共 5 条</span></div>
+        <div class="kc-foot lf-foot"><div class="lf-pgr"><span>共 5 条</span></div></div>
       </section></sc-if>
-      <sc-if value="{{cpOn}}" hint-placeholder-val="{{false}}"><div style="margin: 0 0 12px; font-size: 13px;"><a href="#" onClick="{{toList}}">‹ 返回{{cur}}</a><span class="kc-sub" style="margin-left: 8px;">{{cpN}}</span></div><div class="kc-grid2">
+      <sc-if value="{{cpOn}}" hint-placeholder-val="{{false}}"><div class="kc-grid2">
         <section class="kc-card" style="flex: 999 1 640px; min-width: 0;">
-                    <div class="kc-bar">
-            <input class="kc-in" style="width: 240px;" type="search" aria-label="搜索" placeholder="{{ph}}">
-            <button class="kc-btn" type="button">搜索</button>
-            <span style="display:flex;gap:8px;margin-left:8px;flex-wrap:wrap"><button class="kc-btn sm" type="button">证书夹</button><button class="kc-btn sm" type="button">批量清除缓存</button><button class="kc-btn sm" type="button">批量源地址更换</button></span>
-          </div>
+                    <div class="kc-bar lf-bar lf-c"><button class="kc-btn pri" type="button">添加域名</button><div class="lf-tok" tabindex="0" role="combobox" aria-expanded="false" aria-label="添加筛选条件"><svg class="rx lf-qi" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z"></path></svg><span class="lf-ph">添加筛选条件</span><div class="lf-pop" role="listbox"><div class="lf-pt">选择资源属性进行过滤，或直接输入关键字</div><button type="button">域名</button><button type="button">CNAME</button><button type="button">源 IP</button><button type="button">备案状态</button><button type="button">解析状态</button><div class="lf-kb"><kbd>↑</kbd><kbd>↓</kbd>切换<kbd>Enter</kbd>选择<kbd>Esc</kbd>关闭</div></div></div><div class="lf-r"><button class="lf-ib" type="button" aria-label="刷新" title="刷新"><svg class="rx" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.46257 4.43262C7.21556 2.91688 9.5007 2 12 2C17.5228 2 22 6.47715 22 12C22 14.1361 21.3302 16.1158 20.1892 17.7406L17 12H20C20 7.58172 16.4183 4 12 4C9.84982 4 7.89777 4.84827 6.46023 6.22842L5.46257 4.43262ZM18.5374 19.5674C16.7844 21.0831 14.4993 22 12 22C6.47715 22 2 17.5228 2 12C2 9.86386 2.66979 7.88416 3.8108 6.25944L7 12H4C4 16.4183 7.58172 20 12 20C14.1502 20 16.1022 19.1517 17.5398 17.7716L18.5374 19.5674Z"></path></svg></button><button class="lf-ib" type="button" aria-label="列设置" title="列设置"><svg class="rx" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 5H5V19H11V5ZM13 5V19H19V5H13ZM4 3H20C20.5523 3 21 3.44772 21 4V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V4C3 3.44772 3.44772 3 4 3Z"></path></svg></button><button class="lf-ib" type="button" aria-label="导出" title="导出"><svg class="rx" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 10H18L12 16L6 10H11V3H13V10ZM4 19H20V12H22V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V12H4V19Z"></path></svg></button></div></div>
           
             <div class="kc-tw">
-              <table class="kc-t lf-st5 op-fix">
-                <thead><tr><th>域名</th><th>CNAME</th><th>监听 → 源 IP:端口</th><th>备案状态</th><th>解析状态</th><th>操作</th></tr></thead>
+              <table class="kc-t lf-st6 op-fix">
+                <thead><tr><th class="lf-ck"><span class="ac-cbx" role="checkbox" tabindex="0" aria-checked="false" aria-label="全选"></span></th><th>域名</th><th>CNAME</th><th>监听 → 源 IP:端口</th><th>备案状态</th><th>解析状态</th><th>操作</th></tr></thead>
                 <tbody>
                   <sc-for list="{{doms}}" as="r" hint-placeholder-count="6">
                     <tr>
-                      <td>{{r.d}}</td><td><span class="kc-code">{{r.cn}}</span></td><td>{{r.lis}}</td><td>{{r.ba}}</td><td><span class="{{r.sc}}">{{r.st}}</span></td>
-                      <td><a href="#">编辑</a><a href="#" style="margin-left: 12px;">删除</a></td>
+                      <td class="lf-ck"><span class="ac-cbx" role="checkbox" tabindex="0" aria-checked="false" aria-label="选择这一行"></span></td><td>{{r.d}}</td><td><span class="kc-code">{{r.cn}}</span></td><td>{{r.lis}}</td><td>{{r.ba}}</td><td><span class="{{r.sc}}">{{r.st}}</span></td>
+                      <td><span class="da-ops"><a href="#" onClick="{{r.cfg}}">域名配置</a><a href="#">日志推送</a><a href="#" aria-haspopup="menu">更多</a></span></td>
                     </tr>
                   </sc-for>
                 </tbody>
               </table>
             </div>
           
-                    <div class="kc-foot lf-foot"><span class="lf-note">共 6 条</span><div class="lf-pgr"><span></span><div class="kc-pg"><button type="button" aria-label="上一页"><svg class="rx" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z"></path></svg></button><button class="on" type="button" aria-current="page">1</button><button type="button" aria-label="下一页"><svg class="rx" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></button></div><span class="{{ddC1}}"><button data-dd="1" class="kc-dd lf-sz" type="button" aria-haspopup="listbox" onClick="{{ddT1}}"><b>{{ddV1}}</b><svg class="rx" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"></path></svg></button><sc-if value="{{ddO1}}" hint-placeholder-val="{{false}}"><span class="dd-m" onClick="{{ddX}}"></span><span class="dd-p up" role="listbox"><sc-for list="{{ddL1}}" as="o" hint-placeholder-count="4"><button type="button" role="option" class="{{o.cls}}" onClick="{{o.go}}">{{o.t}}</button></sc-for></span></sc-if></span><label class="lf-jp">跳至<input class="kc-in" aria-label="跳至页码" value="1">页</label></div></div>
+                    <div class="kc-foot lf-foot"><div class="lf-batch" data-u="个"><span class="ac-cbx" role="checkbox" tabindex="0" aria-checked="false" aria-label="全选"></span><span class="lf-sel">已选 <b>0</b> 个</span><button class="kc-btn sm" type="button" disabled="">清除缓存</button><button class="kc-btn sm" type="button" disabled="">更换源站</button><button class="lf-clr" type="button">取消选择</button></div><div class="lf-pgr"><span>共 6 条</span><div class="kc-pg"><button type="button" aria-label="上一页"><svg class="rx" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z"></path></svg></button><button class="on" type="button" aria-current="page">1</button><button type="button" aria-label="下一页"><svg class="rx" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path></svg></button></div><span class="{{ddC1}}"><button data-dd="1" class="kc-dd lf-sz" type="button" aria-haspopup="listbox" onClick="{{ddT1}}"><b>{{ddV1}}</b><svg class="rx" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.9999 13.1714L16.9497 8.22168L18.3639 9.63589L11.9999 15.9999L5.63599 9.63589L7.0502 8.22168L11.9999 13.1714Z"></path></svg></button><sc-if value="{{ddO1}}" hint-placeholder-val="{{false}}"><span class="dd-m" onClick="{{ddX}}"></span><span class="dd-p up" role="listbox"><sc-for list="{{ddL1}}" as="o" hint-placeholder-count="4"><button type="button" role="option" class="{{o.cls}}" onClick="{{o.go}}">{{o.t}}</button></sc-for></span></sc-if></span><label class="lf-jp">跳至<input class="kc-in" aria-label="跳至页码" value="1">页</label></div></div>
         </section>
       </div></sc-if>
-      <sc-if value="{{srOn}}" hint-placeholder-val="{{false}}"><div style="margin: 0 0 12px; font-size: 13px;"><a href="#" onClick="{{toList}}">‹ 返回{{cur}}</a><span class="kc-sub" style="margin-left: 8px;">{{cpN}}</span></div><section class="kc-card">
-        <div class="kc-bar"><input class="kc-in" style="width: 240px;" type="search" aria-label="搜索" placeholder="请输入规则编号 / 说明"><button class="kc-btn" type="button">搜索</button></div>
+      <sc-if value="{{dcOn}}" hint-placeholder-val="{{false}}"><section class="kc-card" data-da="cfg"><div class="kc-tabs" role="tablist"><sc-for list="{{dcTabs}}" as="t" hint-placeholder-count="6"><button class="{{t.cls}}" type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.n}}</button></sc-for></div><sc-if value="{{dt0}}" hint-placeholder-val="{{false}}"><div class="kc-bar"><button class="kc-btn pri" type="button">新增</button><button class="kc-btn" type="button">批量新增</button><span class="kc-sub">不支持端口 21、22、23、25、53、68、135、139、445、5678、9527；源站请放行回源 IP 段</span></div><div class="kc-tw"><table class="kc-t"><thead><tr><th>协议类型</th><th>监听端口</th><th>负载均衡</th><th>并发超限</th><th>回源地址</th><th>操作</th></tr></thead><tbody><sc-for list="{{dcRows}}" as="r" hint-placeholder-count="2"><tr><td>{{r.p}}</td><td>{{r.l}}</td><td>{{r.b}}</td><td>{{r.o}}</td><td>{{r.s}}</td><td><span class="da-ops"><a href="#">修改</a><a href="#">删除</a></span></td></tr></sc-for></tbody></table></div></sc-if><sc-if value="{{dt1}}" hint-placeholder-val="{{false}}"><div class="kc-bar"><button class="kc-btn pri" type="button">新增 URL</button><span style="display:inline-flex;align-items:center;gap:8px;font-size:12px">开启预热<button class="{{swOn}}" type="button" role="switch" aria-label="开启预热"></button></span></div><div class="kc-tw"><table class="kc-t"><thead><tr><th>URL</th><th>操作</th></tr></thead><tbody><sc-for list="{{pre}}" as="r" hint-placeholder-count="2"><tr><td>{{r.u}}</td><td><span class="da-ops"><a href="#">删除</a></span></td></tr></sc-for></tbody></table></div></sc-if><sc-if value="{{dt2}}" hint-placeholder-val="{{false}}"><div class="kc-bar"><button class="kc-btn pri" type="button">新增缓存</button></div><div class="kc-tw"><table class="kc-t"><thead><tr><th>URL 匹配模式</th><th>匹配模式</th><th>匹配内容</th><th>过期时间（分）</th><th>权重</th><th>创建时间</th><th>更新时间</th><th>开启</th><th>操作</th></tr></thead><tbody><sc-for list="{{cache}}" as="r" hint-placeholder-count="3"><tr><td>{{r.u}}</td><td>{{r.m}}</td><td>{{r.c}}</td><td>{{r.x}}</td><td>{{r.w}}</td><td>{{r.a}}</td><td>{{r.e}}</td><td><button class="{{r.sw}}" type="button" role="switch" aria-label="开启缓存"></button></td><td><span class="da-ops"><a href="#">修改</a><a href="#">删除</a></span></td></tr></sc-for></tbody></table></div></sc-if><sc-if value="{{dt3}}" hint-placeholder-val="{{false}}"><div class="kc-cb"><div class="da-sws"><span>状态<button class="{{crOn}}" type="button" role="switch" aria-label="状态"></button></span><span>强制 SSL<button class="{{swOff}}" type="button" role="switch" aria-label="强制 SSL"></button></span><span>HSTS<button class="{{swOff}}" type="button" role="switch" aria-label="HSTS"></button></span></div><div class="da-cert"><span>证书名称</span><input class="kc-in" aria-label="证书名称" value="{{dcN}}" readonly><span>数字证书</span><textarea class="kc-in" aria-label="数字证书" placeholder="请输入数字证书"></textarea><span>加密密钥</span><textarea class="kc-in" aria-label="加密密钥" placeholder="请输入加密密钥"></textarea><span></span><div style="display:flex;gap:8px"><button class="kc-btn pri" type="button">保存证书</button><button class="kc-btn" type="button">导入证书</button></div></div></div></sc-if><sc-if value="{{dt45}}" hint-placeholder-val="{{false}}"><div class="kc-tw"><table class="kc-t lf-st2"><thead><tr><th>页面</th><th>当前内容</th><th>出现时机</th><th>操作</th></tr></thead><tbody><sc-for list="{{pgRows}}" as="r" hint-placeholder-count="3"><tr><td>{{r.n}}</td><td><span class="{{r.tc}}">{{r.s}}</span></td><td>{{r.d}}</td><td><span class="da-ops"><a href="#">编辑页面</a><a href="#">恢复默认</a></span></td></tr></sc-for></tbody></table></div></sc-if></section></sc-if>
+      <sc-if value="{{srOn}}" hint-placeholder-val="{{false}}"><section class="kc-card">
+        <div class="kc-bar"><span class="{{srC}}"><button class="kc-dd" type="button" aria-haspopup="listbox" onClick="{{srT}}"><b>{{srV}}</b><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{srO}}" hint-placeholder-val="{{false}}"><span class="dd-m" onClick="{{srX}}"></span><span class="dd-p" role="listbox" aria-label="规则分类"><sc-for list="{{srL}}" as="o" hint-placeholder-count="4"><button type="button" role="option" class="{{o.cls}}" onClick="{{o.go}}">{{o.t}}</button></sc-for></span></sc-if></span><input class="kc-in" style="width: 240px;" type="search" aria-label="搜索" placeholder="请输入规则说明关键字"><button class="kc-btn" type="button">搜索</button></div>
         <div class="kc-tw"><table class="kc-t lf-st5">
           <thead><tr><th>规则编号</th><th>规则说明</th><th>规则类型</th><th>等级</th><th>状态</th></tr></thead>
           <tbody><sc-for list="{{srRows}}" as="r" hint-placeholder-count="6"><tr><td>{{r.id}}</td><td>{{r.d}}</td><td>{{r.t}}</td><td>{{r.lv}}</td><td><span class="kc-tag ok">已启用</span></td></tr></sc-for></tbody>
         </table></div>
-        <div class="kc-foot lf-foot"><span class="lf-note">共 3558 条</span></div>
+        <div class="kc-foot lf-foot"><div class="lf-pgr"><span>{{srN}}</span></div></div>
       </section></sc-if>
     </main>
   </div>
@@ -402,6 +422,7 @@ class Component extends DCLogic {
   renderVals() { /* kcis1208 */ if (typeof window !== 'undefined' && !window.__kcis) { window.__kcis = 1; (function (D) { var close = function (k) { [].forEach.call(D.querySelectorAll('.kc-is.on'), function (w) { if (w === k) return; w.classList.remove('on'); var b = w.querySelector('.kc-dd'); if (b) b.setAttribute('aria-expanded', 'false'); }); }; D.addEventListener('click', function (e) { var w = e.target.closest && e.target.closest('.kc-is[data-rt]'); close(w); if (!w) return; e.preventDefault(); e.stopPropagation(); var b = w.querySelector('.kc-dd'), o = e.target.closest('.kc-is-p button'); if (o) { [].forEach.call(w.querySelectorAll('.kc-is-p button'), function (x) { var on = x === o; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); }); b.querySelector('b').textContent = o.textContent; w.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); b.focus(); return; } if (e.target.closest('.kc-dd')) { var on = w.classList.toggle('on'); b.setAttribute('aria-expanded', on ? 'true' : 'false'); } }, true); D.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(null); }); })(document); } if (typeof window !== 'undefined' && !window.__dx88) (function () {
   if (window.__dx88) return; window.__dx88 = 1;
   var D = document;
+  /* gd98 */ D.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.tp-pp a[href], .tp-sp a[href]'); if (!a) return; var h = a.getAttribute('href') || ''; if (!/(^|\/)Sec[A-Z]\w*\.dc\.html|LE5cNnQWZjPMjXvXCC4MG7/.test(h)) return; e.preventDefault(); e.stopPropagation(); window.open(a.href, '_blank', 'noopener'); }, true); 
   // ni1204：数字输入框（kc-ni）的交互：− / + 按住连发，↑↓ 一步、PgUp / PgDn 十步、Home / End 到上下限，失焦时夹到上下限并按千分位显示；到上下限的按钮变灰；数值变化时从变化方向滚入
   (function () { if (window.__ni1204) return; window.__ni1204 = 1; var D = document;
     var num = function (i, k, d) { var v = parseFloat(i.closest('.kc-ni').getAttribute('data-' + k)); return isNaN(v) ? d : v; };
@@ -707,7 +728,79 @@ class Component extends DCLogic {
     '用户中心': 'ConsoleHome.dc.html', '费用': 'BillOverview.dc.html', '游戏盾': 'GameAccess.dc.html', '德迅云眼': 'EyeRisk.dc.html', '服务器租用': 'IdcServers.dc.html', '查看全部产品与价格': 'AcctPurchase.dc.html',
     '监控报表': 'IdcServerDetail.dc.html', '查看拦截记录': 'ScdnBlocks.dc.html', '操作记录': 'IdcServerDetail.dc.html'
   };
+  /* bat1229 */ // 表格批量操作条：勾选、全选、计数、置灰、更多、取消选择、每个动作的反馈（CON-23）
+  var BATC = function (el) { return el.closest('.kc-card') || el.closest('main') || D; };
+  var batSync = function (card) {
+    var bar = card.querySelector('.lf-batch:not([data-st])'); if (!bar) return 0;
+    var rows = [].slice.call(card.querySelectorAll('tbody .lf-ck .ac-cbx')), n = 0;
+    rows.forEach(function (x) { var on = x.classList.contains('on'); if (on) n++; x.setAttribute('aria-checked', on ? 'true' : 'false'); var r = x.closest('tr'); if (r) r.classList.toggle('sel', on); });
+    [].slice.call(card.querySelectorAll('thead .lf-ck .ac-cbx, .lf-batch > .ac-cbx')).forEach(function (h) { var a = n && n === rows.length; h.classList.toggle('on', !!a); h.classList.toggle('half', n > 0 && !a); h.setAttribute('aria-checked', a ? 'true' : n ? 'mixed' : 'false'); });
+    bar.classList.toggle('on', n > 0); bar.querySelector('.lf-sel b').textContent = n;
+    [].slice.call(bar.querySelectorAll('.kc-btn')).forEach(function (b) { b.disabled = !n; });
+    return n;
+  };
+  var batPick = function (c) {
+    var card = BATC(c); if (!card.querySelector('.lf-batch:not([data-st])')) return false;
+    if (c.closest('tbody')) c.classList.toggle('on');
+    else { var rs = [].slice.call(card.querySelectorAll('tbody .lf-ck .ac-cbx')); var on = rs.some(function (x) { return !x.classList.contains('on'); }); rs.forEach(function (x) { x.classList.toggle('on', on); }); }
+    batSync(card); return true;
+  };
+  var batClear = function (bar) {
+    if (bar.hasAttribute('data-st')) { var c = bar.querySelector('.lf-clr'); if (c) c.click(); return; }
+    var card = BATC(bar); [].slice.call(card.querySelectorAll('tbody .lf-ck .ac-cbx.on')).forEach(function (x) { x.classList.remove('on'); }); batSync(card);
+  };
+  D.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    [].slice.call(D.querySelectorAll('.lf-more.on')).forEach(function (m) { if (!m.contains(e.target) || e.target.closest('.lf-mp')) { m.classList.remove('on'); m.firstElementChild.setAttribute('aria-expanded', 'false'); } });
+    var c = e.target.closest('.lf-ck .ac-cbx, .lf-batch > .ac-cbx'); if (c && !c.closest('.lp-layer,.lp-drw')) batPick(c);
+    if (e.target.closest('.kc-tab')) { var m1 = e.target.closest('main'); setTimeout(function () { if (m1) [].slice.call(m1.querySelectorAll('.lf-batch:not([data-st])')).forEach(function (b) { batClear(b); }); }, 60); }
+  });
+  D.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { [].slice.call(D.querySelectorAll('.lf-more.on')).forEach(function (m) { m.classList.remove('on'); m.firstElementChild.setAttribute('aria-expanded', 'false'); m.firstElementChild.focus(); }); return; }
+    var c = (e.key === ' ' || e.key === 'Enter') && e.target.closest && e.target.closest('span.ac-cbx[role="checkbox"]'); if (!c) return; e.preventDefault(); c.click();
+  });
+  var bat = function (el, t) {
+    if (t === '清空' && el.closest('.kc-bar') && el.closest('.kc-card')) { confirmBox(el, '清空列表？', '列表里的记录会全部移除，无法恢复。', '清空', true, function () { toast(el, '已清空'); }); return true; }
+    var bar = el.closest('.lf-batch'); if (!bar) return false;
+    if (el.classList.contains('lf-clr')) { if (!bar.hasAttribute('data-st')) batClear(bar); return true; }
+    if (el.parentElement.classList.contains('lf-more')) { var w = el.parentElement, on = w.classList.toggle('on'); el.setAttribute('aria-expanded', on ? 'true' : 'false'); return true; }
+    var n = +bar.querySelector('.lf-sel b').textContent || 0, u = n + ' ' + bar.getAttribute('data-u');
+    if (!n) return true;
+    var ok = function (msg, keep) { return function () { toast(el, msg); if (!keep) batClear(bar); }; };
+    var ask = function (title, desc, b, red, msg) { confirmBox(el, title, desc, b, red, ok(msg)); return true; };
+    var inp = function (k, ph) { return '<label class="lp-f"><span>' + k + '</span><input class="kc-in" type="text" placeholder="' + ph + '"></label>'; };
+    var pick = function (k, xs) { return '<div class="lp-f"><span>' + k + '</span><div class="kc-sg kc-rdo" role="radiogroup">' + xs.map(function (x, i) { return '<button type="button" role="radio" aria-checked="' + (i ? 'false' : 'true') + '" class="' + (i ? '' : 'on') + '">' + x + '</button>'; }).join('') + '</div></div>'; };
+    var gp = { '加入黑名单': 1, '加入白名单': 1 };
+    if (BATX[t]) { BATX[t](el, n, u, ok); return true; }
+    if (t === '续费') { go(el, 'BillConfirm.dc.html'); return true; }
+    if (t === '升级规格') { drawer(el, '升级规格 · ' + u, pick('保底带宽', ['80 Gbps', '100 Gbps', '200 Gbps']) + '<p class="lp-hint">只能往上升，低于现有规格的实例保持不变。</p>', '去确认订单', function () { go(el, 'BillConfirm.dc.html'); }); return true; }
+    if (t === '修改线路') { drawer(el, '修改线路 · ' + u, pick('线路', ['BGP 多线', '电信 + 联通', '电信']) + '<p class="lp-hint">切换线路会更换高防 IP，业务会短暂中断。</p>', '修改', ok('已提交，约 5 分钟切换完成')); return true; }
+    if (t === '修改标签' || t === '修改分组') { drawer(el, t + ' · ' + u, inp(t.slice(2), '例如 电商业务'), '保存', ok('已修改 ' + u)); return true; }
+    if (t === '导出所选') { ok('已创建导出任务，生成后在「消息」里下载')(); return true; }
+    if (t === '下载') { ok('已开始下载 ' + u)(); return true; }
+    if (t === '重新封装') return ask('重新封装 ' + u + '？', '封装期间可以继续下载旧版本。', '重新封装', false, '已提交 ' + u + '，完成后通知你');
+    if (t === '立即监测') { ok('已下发 ' + u + '，约 5 分钟出结果')(); return true; }
+    if (t === '暂停监测') return ask('暂停监测 ' + u + '？', '暂停期间不再发现新风险，已有风险保留。', '暂停', false, '已暂停 ' + u);
+    if (t === '移入回收站') return ask('把 ' + u + '移入回收站？', '移入后不能下载，可在回收站恢复。', '移入回收站', true, '已移入回收站');
+    if (t === '踢下线') return ask('踢下线 ' + u + '？', '设备会立即断开，可重新连接。', '踢下线', true, '已踢下线 ' + u);
+    if (t === '停用') return ask('停用 ' + u + '？', '停用后不再加速和防护，解析需要改回源站。', '停用', true, '已停用 ' + u);
+    if (t === '删除') return ask('删除 ' + u + '？', '删除后无法恢复。', '删除', true, '已删除 ' + u);
+    if (gp[t]) return ask(t + '：' + u, t === '加入黑名单' ? '之后来自这些来源的请求都会被拦截。' : '之后来自这些来源的请求不再检查。', '加入', t === '加入黑名单', '已' + t);
+    if (t === '放行') { ok('已放行 ' + u)(); return true; }
+    if (t === '释放') return ask('释放 ' + u + '？', '释放后这些 IP 可以重新访问。', '释放', false, '已释放 ' + u);
+    if (t === '加白') return ask('加白 ' + u + '？', '这些 IP 会从封禁中释放，并加入白名单。', '加白', false, '已加白 ' + u);
+    if (t === '解绑') return ask('解绑 ' + u + '证书？', '解绑后这些域名改用默认证书，HTTPS 访问可能报错。', '解绑', true, '已解绑');
+    if (t === '绑定') { drawer(el, '绑定域名 · ' + u + '证书', '<p class="lp-hint">选择要绑定的域名</p>' + ['shop.example.com', 'pay.example.com', 'www.example.com', 'm.example.com', 'api.example.com'].map(function (d) { return '<label class="lp-ck"><input type="checkbox"> ' + d + '</label>'; }).join(''), '绑定', ok('已绑定，约 30 秒生效')); return true; }
+    if (/^(确认|忽略|标记已修复)$/.test(t)) { ok('已' + (t === '标记已修复' ? '标记 ' + u + '为已修复' : t + ' ' + u))(); return true; }
+    return false;
+  };
+  var BATX = {
+    '清除缓存': function (el, n, u, ok) { confirmBox(el, '清除 ' + n + ' 个域名的缓存？', '清除后首批请求会回源，源站压力会短暂上升。', '清除缓存', false, ok('已提交，约 5 分钟全网生效')); },
+    '更换源站': function (el, n, u, ok) { drawer(el, '更换源站 · ' + n + ' 个域名', '<label class="lp-f"><span>原源地址</span><input class="kc-in" type="text" placeholder="例如 192.0.2.10"></label><label class="lp-f"><span>新源地址</span><input class="kc-in" type="text" placeholder="例如 192.0.2.20"></label>', '更换', ok('已更换，约 1 分钟生效')); }
+  };
+  /* /bat1229 */
   var ix = function (el, t) {
+    if (bat(el, t)) return true;
     var key = t.split(' ')[0];
     if (/\b(rw-add|sp-add|sp-del|dn-add|lf-ib|lu-cp)\b/.test(el.className)) return false;
     // 行首名字：等同这一行的「编辑」
@@ -758,12 +851,61 @@ class Component extends DCLogic {
     if (/^[＋+]?\s*(添加|新建)/.test(t) && !el.closest('.lp-layer')) { var tb4 = tableOf(el); if (tb4) { tableForm(el, tb4, null, addTitle(t)); return true; } }
     return false;
   };
+  /* da1229 */
+  // 高防域名：行操作、添加 / 修改表单、域名配置里的新增（现网字段，#95）
+  var da = function (el, t) {
+    var dcN = el.closest('[data-da]') ? txt((el.closest('.kc-main') || D).querySelector('.kc-h1')) : '', nm = dcN || rowName(el), tr = el.closest('tr');
+    var wide = function () { var ds = root(el).querySelectorAll('.lp-drw'); var d = ds[ds.length - 1]; if (d) d.classList.add('da-dw'); return d; };
+    var f = function (lb, v, ph) { return '<label class="lp-f"><span>' + lb + '</span><input class="kc-in" value="' + esc(v || '') + '" placeholder="' + (ph || '') + '"></label>'; };
+    var rd = function (lb, xs, on) { return '<div class="lp-f"><span>' + lb + '</span><span class="kc-rdo" role="radiogroup" aria-label="' + lb + '">' + xs.map(function (x, i) { var y = i === (on || 0); return '<button type="button" role="radio" class="' + (y ? 'on' : '') + '" aria-checked="' + y + '">' + x + '</button>'; }).join('') + '</span></div>'; };
+    var line = function (ip, p) { return '<tr><td><input class="kc-in" aria-label="地址" placeholder="IP 或域名" value="' + esc(ip || '') + '"></td><td><input class="kc-in" aria-label="端口" value="' + (p || '80') + '"></td><td><input class="kc-in" aria-label="权重" value="100"></td><td><input class="kc-in" aria-label="并发" placeholder="不限制"></td><td><input class="kc-in" aria-label="SNI" placeholder="默认"></td><td><a href="#" data-dl>删除</a></td></tr>'; };
+    var form = function (o) { return (o.add ? f('域名', '', '例如 www.example.com，不带 http(s)://') : '') + rd('协议类型', ['HTTP', 'HTTPS'], o.s ? 1 : 0) +
+      f(o.many ? '监听端口（多个用英文逗号分开，回源端口和监听端口一致）' : '监听端口', o.many ? '80,443' : o.s ? '443' : '80') + rd('负载均衡', ['轮询', '权重', 'IP 哈希', 'URL 哈希']) + rd('并发超限处置', ['400 阻断', '301 跳转', '自定义阻断状态码']) +
+      '<div class="lp-f"><span>TLS 版本</span><div class="da-ck">' + ['1.0', '1.1', '1.2', '1.3'].map(function (x, i) { return '<label class="lp-ck"><input type="checkbox"' + (i < 3 ? ' checked' : '') + '>TLS ' + x + '</label>'; }).join('') + '</div></div>' +
+      f('服务器响应头', '', '默认') + rd('取源协议', ['HTTP', 'HTTPS', '301 重定向'], o.s ? 1 : 0) +
+      '<div class="lp-f"><span>源地址</span><table class="da-src"><thead><tr><th>地址</th><th style="width:72px">端口</th><th style="width:72px">权重</th><th style="width:88px">并发</th><th style="width:88px">SNI</th><th style="width:40px">操作</th></tr></thead><tbody>' + (o.ips || ['']).map(function (ip) { return line(ip, o.s ? '443' : '80'); }).join('') + '</tbody></table><p class="lp-hint" style="margin:0"><a href="#" data-ad>添加源地址</a></p></div>'; };
+    var open = function (title, o, ok, msg) { drawer(el, title, form(o), ok, function () { toast(el, msg); }); var d = wide(); if (!d) return; d.addEventListener('click', function (e) {
+      var a = e.target.closest('a'); if (!a) return; e.preventDefault(); var b = d.querySelector('.da-src tbody');
+      if (a.hasAttribute('data-ad')) b.insertAdjacentHTML('beforeend', line('')); if (a.hasAttribute('data-dl') && b.children.length > 1) a.closest('tr').remove(); }); };
+    var page1 = function (n) { drawer(el, '编辑「' + n + '」', '<label class="lp-f"><span>页面内容（HTML）</span><textarea class="kc-in da-tx" placeholder="留空则使用默认页面"></textarea></label><p class="lp-hint" style="margin:0"><a href="#" data-tp>使用范本</a></p>', '保存', function () { if (tr) { var g = tr.querySelector('.kc-tag'); if (g) { g.className = 'kc-tag info'; g.textContent = '已自定义'; } } toast(el, '已保存，约 30 秒生效'); });
+      var d = wide(); if (d) d.addEventListener('click', function (e) { if (!e.target.hasAttribute('data-tp')) return; e.preventDefault(); d.querySelector('textarea').value = '<!DOCTYPE html>\n<html>\n<head><meta charset="utf-8"><title>' + n + '</title></head>\n<body>\n  <h1>' + n + '</h1>\n</body>\n</html>'; }); };
+    if (!dcN) {
+      if (t === '添加域名') { open('添加域名', { add: 1 }, '添加', '已添加，把域名的 CNAME 指向列表里的地址后生效'); return true; }
+      if (t === '日志推送') { go(el, 'DdosLogPush.dc.html'); return true; }
+      if (t === '更多' && tr) {
+        var stop = tr.classList.contains('da-stop');
+        menu(el, [['清除缓存', function () { confirmBox(el, '清除 ' + nm + ' 的缓存？', '清除后首批请求会回源，源站压力会短暂上升。', '清除缓存', false, function () { toast(el, '已提交，约 5 分钟全网生效'); }); }],
+          ['清除特定缓存', function () { drawer(el, '清除特定缓存 · ' + nm, '<div class="lp-f"><span>按缓存配置</span><label class="lp-ck"><input type="checkbox">扩展名匹配 · js、css、png、jpg</label><label class="lp-ck"><input type="checkbox">路径匹配 · /static/</label></div><label class="lp-f"><span>或手动输入路径</span><textarea class="kc-in da-tx s" placeholder="请输入路径，每行一条"></textarea></label>', '清除', function () { toast(el, '已提交，约 5 分钟全网生效'); }); }],
+          ['黑白名单导出', function () { drawer(el, '黑白名单导出 · ' + nm, rd('名单类型', ['黑名单', '白名单', '全部'], 2), '导出', function () { toast(el, '导出任务已创建，生成后在「消息」里下载'); }); }],
+          [stop ? '开启加速' : '关闭加速', function () { confirmBox(el, (stop ? '开启 ' : '关闭 ') + nm + ' 的加速？', stop ? '' : '关闭后这个域名不再由高防节点转发，配置会保留。', stop ? '开启' : '关闭', !stop, function () { tr.classList.toggle('da-stop', !stop); toast(el, stop ? '已开启' : '已关闭'); }); }],
+          ['删除', function () { confirmBox(el, '删除 ' + nm + '？', '删除前请先把 DNS 解析改回源站，否则网站会无法访问。', '删除', true, function () { tr.remove(); toast(el, '已删除'); }); }, 1]]);
+        var ms = root(el).querySelectorAll('.lp-menu'), m = ms[ms.length - 1]; if (m) [4, 2].forEach(function (i) { var h = D.createElement('i'); h.className = 'da-hr'; m.insertBefore(h, m.children[i]); });
+        return true; }
+      return false;
+    }
+    if (t === '新增') { open('新增域名配置', { }, '新增', '已新增，约 30 秒生效'); return true; }
+    if (t === '批量新增') { open('批量新增域名配置', { many: 1 }, '新增', '已新增，约 30 秒生效'); return true; }
+    if (t === '新增 URL') { drawer(el, '新增预热 URL', f('URL', '', 'https://' + nm + '/'), '新增', function () { toast(el, '已新增，稍后开始预热'); }); return true; }
+    if (t === '编辑页面') { page1(rowName(el)); return true; }
+    if (t === '恢复默认') { confirmBox(el, '「' + rowName(el) + '」恢复默认？', '自定义的页面内容会清空。', '恢复默认', false, function () { var g = tr.querySelector('.kc-tag'); if (g) { g.className = 'kc-tag mut'; g.textContent = '默认'; } toast(el, '已恢复默认'); }); return true; }
+    if (t === '导入证书') { drawer(el, '导入证书', rd('从证书夹选择', ['*.example.com · 2027-03-01 到期', 'shop.example.com · 2026-12-31 到期']), '导入', function () { toast(el, '已导入，约 30 秒生效'); }); return true; }
+    if (t === '保存证书') { toast(el, '已保存，约 30 秒生效'); return true; }
+    if (t === '新增缓存' || t === '修改' && tr) {
+      var c = tr ? [].slice.call(tr.children).map(txt) : [];
+      if (c.length === 6) { open('修改域名配置', { s: c[0] === 'HTTPS', ips: c[4].split('，').map(function (x) { return x.split(':')[0]; }) }, '保存', '已保存，约 30 秒生效'); return true; }
+      drawer(el, tr ? '修改缓存' : '新增缓存', rd('URL 匹配模式', ['全 URL 匹配', '仅路径匹配'], c[0] === '仅路径匹配' ? 1 : 0) + rd('匹配模式', ['路径匹配', '扩展名匹配', '正则匹配'], Math.max(0, ['路径匹配', '扩展名匹配', '正则匹配'].indexOf(c[1]))) + f('匹配内容', c[2]) + f('过期时间（分）', c[3]) + f('权重', c[4]) + sw([['开启缓存映射', '', false], ['立即开启', '', true]]) + '<label class="lp-ck"><input type="checkbox">同时保存为模板</label>', tr ? '保存' : '新增', function () { toast(el, '已保存，约 30 秒生效'); });
+      return true; }
+    if (t === '删除' && tr) { confirmBox(el, '删除「' + rowName(el) + '」？', '删除后无法恢复。', '删除', true, function () { tr.remove(); toast(el, '已删除'); }); return true; }
+    return false;
+  };
+  /* /da1229 */
   var act = function (el, e) {
     if (el.classList.contains('lu-cp')) { try { var cp = navigator.clipboard.writeText(el.getAttribute('data-v')); if (cp && cp.catch) cp.catch(function () {}); } catch (x) {} el.classList.add('ok'); setTimeout(function () { el.classList.remove('ok'); }, 1600); toast(el, '已复制成员登录地址'); return; }
     var t = txt(el); var pg = el.closest('[data-pg]'); P = pg ? pg.getAttribute('data-pg') : page(); var NAV = nav();
     if (el.getAttribute('aria-current') === 'page' || el.classList.contains('on') && el.closest('.kc-pg')) return;
     // 切换账号：同一登录身份下的企业 / 角色列表，选中即切换（77，2026-10-28）
     if (t === '切换账号') { acctSwitch(el); return; }
+    if (P === 'DdosAccess' && da(el, t)) return;
     if (ix(el, t)) return;
     // seg109：分段按钮、静态页签（非 React）= 组内切换选中，不弹抽屉
     var grp = el.closest('.pg-seg,.dn-seg,.kc-sg,.st-tabs,[role=group]');
@@ -1044,16 +1186,36 @@ class Component extends DCLogic {
     const XI = [['Dx_7f3c9a21b04e', '商务型', '1286', '官网主站', '203.0.113.20'], ['Dx_2b8e61d0c5a7', '基础型', '0', '测试', '198.51.100.8'], ['Dx_c41f07e9a3d2', '专业型', '0', '', '203.0.113.50'], ['Dx_9e05b3a8f16c', '企业型', '0', '游戏登录服', '203.0.113.40'], ['Dx_5a7d2c4e9b80', '旗舰型-01', '37', 'API', '203.0.113.10']];
     const insts = XI.map(([xn, pk, thr, note, ip], i) => ({ xn, pk, thr, note: note || '—', ip, cn: xn.slice(3, 13).toLowerCase() + '.dxgf.cn',
       cp: (e) => { __ev(e); this.setState({ v: 'cp', ci: i }); }, sr: (e) => { __ev(e); this.setState({ v: 'sr', ci: i }); }, ipw: (e) => { __ev(e); this.setState({ v: 'ip', ci: i }); } }));
-    const srRows = [['100001', 'union select 注入', 'SQL 注入', '高危'], ['100214', '<script> 标签注入', 'XSS', '高危'], ['100360', '../ 目录穿越', '路径遍历', '中危'], ['100512', 'eval / system 函数调用', '命令注入', '高危'], ['100688', '常见扫描器 UA', '恶意扫描', '低危'], ['100903', '.git / .env 敏感文件访问', '信息泄露', '中危']].map(([id, d, t, lv]) => ({ id, d, t, lv }));
+    const srRows = [['100001', 'union select 注入', 'SQL 注入', '高危'], ['100214', '<script> 标签注入', 'XSS 攻击', '高危'], ['100360', '../ 目录穿越', '目录遍历攻击', '中危'], ['100512', 'eval / system 函数调用', '系统命令注入', '高危'], ['100688', '常见扫描器 UA', '网站扫描', '低危'], ['100903', '.git / .env 敏感文件访问', '信息泄漏攻击', '中危']].map(([id, d, t, lv]) => ({ id, d, t, lv }));
     const ipRows = [['198.51.100.23', '黑名单', '永久封禁', '—'], ['203.0.113.77', '黑名单', '临时封禁', '2026-12-24 18:00'], ['192.0.2.88', '白名单', '—', '—'], ['198.51.100.0/24', '黑名单', '永久封禁', '—']].map(([ip, t, b, u]) => ({ ip, t, b, u }));
     doms.forEach((d) => { const p = d.p.indexOf('HTTP /') >= 0 ? '80 / 443' : d.p.indexOf('HTTPS') >= 0 ? '443' : '80'; d.lis = p + ' → ' + d.src.split(',')[0]; d.ba = '已备案'; const ns = d.st === 'CNAME 未生效'; d.st = ns ? '未解析' : '已解析'; d.sc = ns ? err : ok; });
+    /* da1229 */
+    const __d = doms.find((d) => d.d === st.dc) || doms[0], __dt = st.dt || 0;
+    doms.forEach((d) => { d.cfg = (e) => { __ev(e); this.setState({ v: 'dc', dc: d.d, dt: 0 }); }; });
+    const __hs = __d.lis.indexOf('443') >= 0, __lb = '轮询';
+    const PG = __dt === 4 ? [['CC 防护延时页面', '默认', '触发 CC 防护、等待放行时'], ['图片验证码页面', '默认', '要求输入图片验证码时'], ['JS 验证页面', '默认', '校验浏览器时']]
+      : [['403', '已自定义', '请求被拦截或无权访问'], ['404', '默认', '页面不存在'], ['429', '默认', '请求过于频繁'], ['500', '默认', '源站内部错误'], ['502', '已自定义', '源站无响应'], ['503', '默认', '源站暂时不可用'], ['599', '默认', '回源连接超时']];
+    const DA = { dcOn: __v === 'dc', dcN: __d.d, toCp: (e) => { __ev(e); this.setState({ v: 'cp' }); },
+      dcTabs: ['域名配置', '缓存预热', '缓存配置', '证书管理', '定制页面', '错误页面'].map((n, i) => ({ n, cls: i === __dt ? 'kc-tab on' : 'kc-tab', on: i === __dt ? 'true' : 'false', pick: () => this.setState({ dt: i }) })),
+      dt0: __dt === 0, dt1: __dt === 1, dt2: __dt === 2, dt3: __dt === 3, dt45: __dt > 3,
+      dcRows: [['HTTP', '80'], ['HTTPS', '443']].filter((x) => __d.lis.split(' → ')[0].split(' / ').indexOf(x[1]) >= 0).map(([p, l]) => ({ p, l, b: __lb, o: '400 阻断', s: __d.src.split(', ').map((s) => s + ':' + l).join('，') })),
+      swOn: 'kc-sw on', swOff: 'kc-sw', crOn: __hs ? 'kc-sw on' : 'kc-sw',
+      pre: ['/', '/static/app.js'].map((u) => ({ u: (__hs ? 'https://' : 'http://') + __d.d + u })),
+      cache: [['仅路径匹配', '扩展名匹配', 'js、css、png、jpg', '1440', '100', '2026-11-02 10:20', '2026-12-18 09:36', 1], ['仅路径匹配', '路径匹配', '/static/', '720', '90', '2026-11-02 10:24', '2026-11-02 10:24', 1], ['全 URL 匹配', '正则匹配', '^/news/\\d+$', '10', '50', '2026-12-01 16:05', '2026-12-01 16:05', 0]].map(([u, m, c, x, w, a, e, o]) => ({ u, m, c, x, w, a, e, sw: o ? 'kc-sw on' : 'kc-sw' })),
+      pgRows: PG.map(([n, s, d]) => ({ n, s, d, tc: s === '默认' ? 'kc-tag mut' : 'kc-tag info' })) };
+    /* /da1229 */
+    const SRC = ['全部分类', 'SQL 注入', 'WEBSHELL', 'WEB 整站系统漏洞', 'XSS 攻击', '信息泄漏攻击', '文件包含攻击', '目录遍历攻击', '系统命令注入', '网站扫描'];
+    const __sv = st.srv || '全部分类', srShow = srRows.filter((r) => __sv === '全部分类' || r.t === __sv);
+    Object.assign(DA, { srV: __sv, srO: !!st.sro, srC: st.sro ? 'dd-w on' : 'dd-w', srT: () => this.setState({ sro: !st.sro }), srX: () => this.setState({ sro: false }), srL: SRC.map((t) => ({ t, cls: t === __sv ? 'on' : '', go: () => this.setState({ srv: t, sro: false }) })),
+      srRows: srShow, srN: '共 ' + (__sv === '全部分类' ? 3558 : srShow.length) + ' 条' });
     const ACC2 = { listOn: !__v, cpOn: __v === 'cp', srOn: __v === 'sr', ipOn: __v === 'ip', insts, srRows, ipRows, cpN: XI[__ci][0], cur, toList: (e) => { __ev(e); this.setState({ v: '' }); } };
     const __R = {
       isD, isP, nav, doms, ports,
       tabD: isD ? 'kc-tab on' : 'kc-tab', tabP: isP ? 'kc-tab on' : 'kc-tab',
       showD: () => { this.setState({ tab: 'd' }); try { if (/\.dc\.html$/.test(location.pathname)) { const u = new URL(location.href); u.searchParams.delete('tab'); history.replaceState(null, '', u); } } catch (x) {} }, showP: () => { this.setState({ tab: 'p' }); try { if (/\.dc\.html$/.test(location.pathname)) { const u = new URL(location.href); u.searchParams.set('tab', 'p'); history.replaceState(null, '', u); } } catch (x) {} },
-      title: !__v ? cur : ({ cp: isD ? '控制面板' : '端口配置', sr: '安全规则', ip: 'IP 黑白名单' })[__v],
-      desc: isD ? '网站类业务按域名接入，支持 HTTP / HTTPS，可在这里上传证书。' : '游戏、App、TCP / UDP 业务按端口转发，高防 IP 与源站端口一一对应。',
+      title: !__v ? cur : ({ dc: __d.d, cp: isD ? '控制面板' : '端口配置', sr: '安全规则', ip: 'IP 黑白名单' })[__v],
+      bkOn: !!__v, bkT: __v === 'dc' ? '返回控制面板' : '返回' + cur, bkGo: (e) => { __ev(e); this.setState({ v: __v === 'dc' ? 'cp' : '' }); },
+      desc: __v ? '实例 ' + XI[__ci][0] : isD ? '网站类业务按域名接入，支持 HTTP / HTTPS，可在这里上传证书。' : '游戏、App、TCP / UDP 业务按端口转发，高防 IP 与源站端口一一对应。',
       addLabel: isD ? '添加域名' : '添加转发规则',
       ph: isD ? '搜索域名或源站 IP' : '搜索端口或源站 IP',
       quota: isD ? '6 / 20' : '4 / 50',
@@ -1065,7 +1227,7 @@ class Component extends DCLogic {
     const __s = this.state || {}; const __o = __s.ddo === undefined ? -1 : __s.ddo; const DDX = { ddX: () => this.setState({ ddo: -1 }) };
     [["全部", ["全部", "待处理", "处理中", "已处理", "已忽略"]], ["10 条/页", ["10 条/页", "20 条/页", "50 条/页", "100 条/页"]]].forEach(([v0, opts], i) => { const v = __s['ddv' + i] || (v0[0] === '@' ? __R[v0.slice(1)] : v0); const on = __o === i; DDX['ddV' + i] = v; DDX['ddO' + i] = on; DDX['ddC' + i] = on ? 'dd-w on' : 'dd-w';
       DDX['ddT' + i] = () => this.setState({ ddo: on ? -1 : i }); DDX['ddL' + i] = opts.map((t) => ({ t, cls: t === v ? 'on' : '', go: () => this.setState({ ['ddv' + i]: t, ddo: -1 }) })); });
-    return Object.assign(__R, DDX, ACC2);
+    return Object.assign(__R, DDX, ACC2, DA);
   }
 }
 </script>

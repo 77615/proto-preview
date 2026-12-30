@@ -174,6 +174,28 @@
 .kc-top .tp-pp{top:100%!important}
 .kc-top .tp-dim{top:50px!important}
 /* la1224-ui */ .kc .kc-tw{overflow-y:hidden}
+/* pt1229 */
+.lp-drw.pt-dw{width:680px!important}
+.pt-dw h4{margin:4px 0 0;font-size:14px;font-weight:600;color:var(--text-1,rgba(0,0,0,.9))}
+.pt-tb{width:100%;border-collapse:collapse;font-size:12px}
+.pt-tb th{padding:8px;font-weight:500;text-align:left;background:var(--bg-3,#f2f4f8);white-space:nowrap}
+.pt-tb td{padding:8px 8px 0 0}
+.pt-tb td:last-child{padding-right:0;width:40px;white-space:nowrap}
+.pt-tb .kc-in{width:100%;height:32px;box-sizing:border-box}
+.lp-drw.pt-dw .pt-tb a,.lp-drw.pt-dw .pt-add{text-decoration:none!important}
+.pt-add{align-self:flex-start;font-size:12px}
+.pt-sw{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--text-1,rgba(0,0,0,.9))}
+.pt-sub{display:flex;flex-direction:column;gap:16px;padding:0 0 0 12px;border-left:2px solid var(--border-1,#e6e9ef)}
+.pt-sub[hidden]{display:none}
+.pt-ck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}
+.pt-ck.w{display:flex;flex-wrap:wrap}
+.pt-err{margin:0;font-size:12px;color:#cb2634}
+.pt-ops{display:inline-flex;gap:12px;white-space:nowrap}
+.kc .kc-main .pt-ops > a{margin:0!important}
+.lp-drw .pt-dw-n{color:var(--text-4,rgba(0,0,0,.5))}
+.lp-drw .kc-rdo.pt-w{display:flex!important;flex-wrap:wrap;gap:8px 20px;height:auto!important}
+.lp-drw textarea.kc-in.pt-tx{height:80px!important;padding:8px 12px!important;resize:vertical;line-height:18px}
+/* /pt1229 */
 </style>
 </helmet>
 <div class="kc">
@@ -181,7 +203,7 @@
     <span class="tp-dw"><button class="{{hd.prodCls}}" type="button" aria-expanded="{{hd.prodEx}}" onClick="{{hd.prod}}" aria-label="产品与服务" title="产品与服务"><span class="tp-hb" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <sc-if value="{{hd.prodOn}}" hint-placeholder-val="{{false}}"><div class="tp-dim" onClick="{{hd.close}}"></div><div class="tp-pp" role="dialog" aria-label="产品与服务">
       <div class="tp-l">
-        <ul class="tp-fix" aria-label="常用入口"><li><a href="ConsoleHome.dc.html"><span class="tp-n"><i class="kc-ic i-grid"></i><b>控制台总览</b></span></a></li><li><a href="AcctProducts.dc.html"><span class="tp-n"><i class="kc-ic i-box"></i><b>我的产品</b></span></a></li><li><a href="SecHome.dc.html"><span class="tp-n"><i class="kc-ic i-shield"></i><b>安全中心</b></span><small class="r">18 条待处理</small></a></li><li><a href="BillOverview.dc.html"><span class="tp-n"><i class="kc-ic i-doc"></i><b>费用中心</b></span></a></li><li><a href="OrgInfo.dc.html"><span class="tp-n"><i class="kc-ic i-users"></i><b>企业中心</b></span></a></li><li><a href="SupTickets.dc.html"><span class="tp-n"><i class="kc-ic i-help"></i><b>支持中心</b></span></a></li></ul>
+        <ul class="tp-fix" aria-label="常用入口"><li><a href="ConsoleHome.dc.html"><span class="tp-n"><i class="kc-ic i-grid"></i><b>控制台总览</b></span></a></li><li><a href="AcctProducts.dc.html"><span class="tp-n"><i class="kc-ic i-box"></i><b>我的产品</b></span></a></li><li><a href="SecHome.dc.html" target="_blank" rel="noopener"><span class="tp-n"><i class="kc-ic i-shield"></i><b>安全中心</b></span><small class="r">18 条待处理</small></a></li><li><a href="BillOverview.dc.html"><span class="tp-n"><i class="kc-ic i-doc"></i><b>费用中心</b></span></a></li><li><a href="OrgInfo.dc.html"><span class="tp-n"><i class="kc-ic i-users"></i><b>企业中心</b></span></a></li><li><a href="SupTickets.dc.html"><span class="tp-n"><i class="kc-ic i-help"></i><b>支持中心</b></span></a></li></ul>
         <h4>最近访问</h4><ul><sc-for list="{{hd.recent}}" as="r" hint-placeholder-count="3"><li><a href="{{r.href}}"><span class="tp-n"><i class="{{r.di}}"></i>{{r.n}}</span><small>{{r.s}}</small></a></li></sc-for></ul>
         <h4>我的收藏</h4><ul><sc-for list="{{hd.favList}}" as="r" hint-placeholder-count="2"><li><a href="{{r.href}}"><span class="tp-n"><i class="{{r.di}}"></i>{{r.n}}</span><small>{{r.cat}}</small></a></li></sc-for></ul>
         <sc-if value="{{hd.noFav}}" hint-placeholder-val="{{false}}"><p>点产品右侧的星标收藏</p></sc-if>
@@ -268,18 +290,18 @@
       <div class="kc-hd">
         <div class="kc-hdl"><span class="kc-ico" aria-hidden="true"><svg class="rx" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 11.5C4.51472 11.5 2.5 9.48528 2.5 7C2.5 4.51472 4.51472 2.5 7 2.5C9.48528 2.5 11.5 4.51472 11.5 7C11.5 9.48528 9.48528 11.5 7 11.5ZM7 21.5C4.51472 21.5 2.5 19.4853 2.5 17C2.5 14.5147 4.51472 12.5 7 12.5C9.48528 12.5 11.5 14.5147 11.5 17C11.5 19.4853 9.48528 21.5 7 21.5ZM17 11.5C14.5147 11.5 12.5 9.48528 12.5 7C12.5 4.51472 14.5147 2.5 17 2.5C19.4853 2.5 21.5 4.51472 21.5 7C21.5 9.48528 19.4853 11.5 17 11.5ZM17 21.5C14.5147 21.5 12.5 19.4853 12.5 17C12.5 14.5147 14.5147 12.5 17 12.5C19.4853 12.5 21.5 14.5147 21.5 17C21.5 19.4853 19.4853 21.5 17 21.5ZM7 9.5C8.38071 9.5 9.5 8.38071 9.5 7C9.5 5.61929 8.38071 4.5 7 4.5C5.61929 4.5 4.5 5.61929 4.5 7C4.5 8.38071 5.61929 9.5 7 9.5ZM7 19.5C8.38071 19.5 9.5 18.3807 9.5 17C9.5 15.6193 8.38071 14.5 7 14.5C5.61929 14.5 4.5 15.6193 4.5 17C4.5 18.3807 5.61929 19.5 7 19.5ZM17 9.5C18.3807 9.5 19.5 8.38071 19.5 7C19.5 5.61929 18.3807 4.5 17 4.5C15.6193 4.5 14.5 5.61929 14.5 7C14.5 8.38071 15.6193 9.5 17 9.5ZM17 19.5C18.3807 19.5 19.5 18.3807 19.5 17C19.5 15.6193 18.3807 14.5 17 14.5C15.6193 14.5 14.5 15.6193 14.5 17C14.5 18.3807 15.6193 19.5 17 19.5Z"></path></svg></span><div>
           <h1 class="kc-h1">防护配置</h1>
-          <p class="kc-desc">把常用的防护设置存成模板，一次应用到多个域名或端口。</p></div>
+          <p class="kc-desc">一个模板对应一种防护，可以同时用在多个域名上。</p></div>
         </div>
         
       </div>
       <!-- la1224-tpl2 --><section class="kc-card">
         <div class="kc-tabs" role="tablist"><sc-for list="{{tTabs}}" as="t" hint-placeholder-count="2"><button class="{{t.cls}}" type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.n}}</button></sc-for></div>
-        <div class="kc-bar"><input class="kc-in" style="width: 220px;" type="search" aria-label="关键字" placeholder="请输入关键字"><button class="kc-btn" type="button">搜索</button><span style="margin-left: auto;"><a class="kc-btn pri" href="#">新增模板</a></span></div>
-        <div class="kc-tw"><table class="kc-t lf-st3 op-fix">
-          <thead><tr><th>模板名称</th><th>防护对象</th><th>模板状态</th><th>操作</th></tr></thead>
-          <tbody><sc-for list="{{tRows}}" as="r" hint-placeholder-count="2"><tr>
-            <td>{{r.n}}<div class="kc-sub">{{r.d}}</div></td><td>{{r.o}}<div class="kc-sub">{{r.os}}</div></td><td><span class="{{r.sc}}">{{r.st}}</span></td>
-            <td><a href="#">编辑</a><a href="#" style="margin-left: 12px; color: #cb2634;">删除</a></td>
+        <div class="kc-bar"><button class="kc-btn pri" type="button">新增模板</button><span class="{{pkC}}"><button class="kc-dd" type="button" aria-haspopup="listbox" onClick="{{pkT}}"><b>{{pkV}}</b><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{pkO}}" hint-placeholder-val="{{false}}"><span class="dd-m" onClick="{{pkX}}"></span><span class="dd-p" role="listbox" aria-label="防护类型"><sc-for list="{{pkL}}" as="o" hint-placeholder-count="4"><button type="button" role="option" class="{{o.cls}}" onClick="{{o.go}}">{{o.t}}</button></sc-for></span></sc-if></span><input class="kc-in" style="width: 220px;" type="search" aria-label="搜索模板名称" placeholder="搜索模板名称" value="{{ptQ}}" onChange="{{ptS}}"></div>
+        <div class="kc-tw"><table class="kc-t lf-st4 op-fix">
+          <thead><tr><th>模板名称</th><th>防护类型</th><th>防护对象</th><th>模板状态</th><th>操作</th></tr></thead>
+          <tbody><sc-for list="{{tRows}}" as="r" hint-placeholder-count="2"><tr data-i="{{r.id}}">
+            <td>{{r.n}}</td><td>{{r.k}}</td><td><a href="#" data-ob="1">{{r.os}}</a><div class="kc-sub">{{r.od}}</div></td><td><button class="{{r.sw}}" type="button" role="switch" aria-checked="{{r.on}}" aria-label="启用模板" onClick="{{r.tog}}"></button></td>
+            <td><span class="pt-ops"><a href="#">编辑</a><a href="#" style="color: #cb2634;">删除</a></span></td>
           </tr></sc-for></tbody>
         </table></div>
         <div class="kc-foot lf-foot"><span class="lf-note">共 {{tCnt}} 条</span></div>
@@ -352,6 +374,7 @@ class Component extends DCLogic {
   renderVals() { /* kcis1208 */ if (typeof window !== 'undefined' && !window.__kcis) { window.__kcis = 1; (function (D) { var close = function (k) { [].forEach.call(D.querySelectorAll('.kc-is.on'), function (w) { if (w === k) return; w.classList.remove('on'); var b = w.querySelector('.kc-dd'); if (b) b.setAttribute('aria-expanded', 'false'); }); }; D.addEventListener('click', function (e) { var w = e.target.closest && e.target.closest('.kc-is[data-rt]'); close(w); if (!w) return; e.preventDefault(); e.stopPropagation(); var b = w.querySelector('.kc-dd'), o = e.target.closest('.kc-is-p button'); if (o) { [].forEach.call(w.querySelectorAll('.kc-is-p button'), function (x) { var on = x === o; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); }); b.querySelector('b').textContent = o.textContent; w.classList.remove('on'); b.setAttribute('aria-expanded', 'false'); b.focus(); return; } if (e.target.closest('.kc-dd')) { var on = w.classList.toggle('on'); b.setAttribute('aria-expanded', on ? 'true' : 'false'); } }, true); D.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(null); }); })(document); } if (typeof window !== 'undefined' && !window.__dx88) (function () {
   if (window.__dx88) return; window.__dx88 = 1;
   var D = document;
+  /* gd98 */ D.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.tp-pp a[href], .tp-sp a[href]'); if (!a) return; var h = a.getAttribute('href') || ''; if (!/(^|\/)Sec[A-Z]\w*\.dc\.html|LE5cNnQWZjPMjXvXCC4MG7/.test(h)) return; e.preventDefault(); e.stopPropagation(); window.open(a.href, '_blank', 'noopener'); }, true); 
   // ni1204：数字输入框（kc-ni）的交互：− / + 按住连发，↑↓ 一步、PgUp / PgDn 十步、Home / End 到上下限，失焦时夹到上下限并按千分位显示；到上下限的按钮变灰；数值变化时从变化方向滚入
   (function () { if (window.__ni1204) return; window.__ni1204 = 1; var D = document;
     var num = function (i, k, d) { var v = parseFloat(i.closest('.kc-ni').getAttribute('data-' + k)); return isNaN(v) ? d : v; };
@@ -708,12 +731,73 @@ class Component extends DCLogic {
     if (/^[＋+]?\s*(添加|新建)/.test(t) && !el.closest('.lp-layer')) { var tb4 = tableOf(el); if (tb4) { tableForm(el, tb4, null, addTitle(t)); return true; } }
     return false;
   };
+  /* pt1229 */
+  // 高防端口 / 防护模板的表单（现网字段，#97）
+  var ptF = function (lb, v, ph, un) { return '<label class="lp-f"><span>' + lb + (un ? '（' + un + '）' : '') + '</span><input class="kc-in" data-k="' + esc(lb) + '" value="' + esc(v === undefined ? '' : v) + '" placeholder="' + esc(ph || '') + '"></label>'; };
+  var ptR = function (lb, xs, on, w) { return '<div class="lp-f"><span>' + lb + '</span><span class="kc-rdo' + (w ? ' pt-w' : '') + '" role="radiogroup" data-k="' + lb + '" aria-label="' + lb + '">' + xs.map(function (x) { var y = x === (on || xs[0]); return '<button type="button" role="radio" class="' + (y ? 'on' : '') + '" aria-checked="' + y + '">' + x + '</button>'; }).join('') + '</span></div>'; };
+  var ptS = function (lb, on, sub) { return '<div class="pt-sw"><button type="button" class="kc-sw' + (on ? ' on' : '') + '" role="switch" data-sw="' + lb + '" aria-label="' + lb + '"></button>' + lb + '</div>' + (sub ? '<div class="pt-sub"' + (on ? '' : ' hidden') + '>' + sub + '</div>' : ''); };
+  var ptT = function (lb, cols, rows, add) { var ln = function (r) { return '<tr>' + cols.map(function (c, i) { return '<td><input class="kc-in" aria-label="' + c[0] + '" placeholder="' + esc(c[1] || '') + '" value="' + esc(r[i] || '') + '"></td>'; }).join('') + '<td><a href="#" data-dl>删除</a></td></tr>'; };
+    return '<div class="lp-f" data-t="' + lb + '" data-ln="' + esc(ln([])) + '"><span>' + lb + '</span><table class="pt-tb"><thead><tr>' + cols.map(function (c) { return '<th' + (c[2] ? ' style="width:' + c[2] + 'px"' : '') + '>' + c[0] + '</th>'; }).join('') + '<th>操作</th></tr></thead><tbody>' + rows.map(ln).join('') + '</tbody></table><a href="#" class="pt-add" data-ad>' + (add || '新增一条') + '</a></div>'; };
+  var ptX = function (lb, ph) { return '<label class="lp-f"><span>' + lb + '</span><textarea class="kc-in pt-tx" placeholder="' + ph + '"></textarea></label>'; };
+  var ptC = function (lb, xs, on, w) { return '<div class="lp-f"><span>' + lb + '</span><div class="pt-ck' + (w ? ' w' : '') + '" data-c="' + lb + '">' + xs.map(function (x) { return '<label class="lp-ck"><input type="checkbox" value="' + x + '"' + (on.indexOf(x) >= 0 ? ' checked' : '') + '>' + x + '</label>'; }).join('') + '</div></div>'; };
+  var ptOpen = function (el, title, body, ok, check, done) {
+    var got; drawer(el, title, body + '<p class="pt-err" role="alert" hidden></p>', ok, function () { done(got); });
+    var ds = root(el).querySelectorAll('.lp-drw'), d = ds[ds.length - 1]; d.classList.add('pt-dw');
+    d.addEventListener('click', function (e) {
+      var t = e.target, a = t.closest('a');
+      if (t.hasAttribute('data-ok')) { got = check(d); if (typeof got === 'string') { e.stopPropagation(); var p = d.querySelector('.pt-err'); p.textContent = got; p.hidden = false; p.scrollIntoView({ block: 'nearest' }); } return; }
+      if (a) { e.preventDefault(); var bx = a.closest('[data-t]'); if (!bx) return; var tb = bx.querySelector('tbody'); if (a.hasAttribute('data-ad')) tb.insertAdjacentHTML('beforeend', bx.getAttribute('data-ln')); else if (tb.children.length > 1) a.closest('tr').remove(); return; }
+      if (t.hasAttribute('data-sw')) { var s = t.parentElement.nextElementSibling; if (s && s.classList.contains('pt-sub')) s.hidden = t.classList.contains('on'); }
+    });
+    d.addEventListener('input', function () { d.querySelector('.pt-err').hidden = true; });
+    return d;
+  };
+  var ptV = function (d, k) { var i = d.querySelector('input[data-k="' + k + '"]'); if (i) return i.value.trim(); var r = d.querySelector('[role=radiogroup][data-k="' + k + '"] .on'); return r ? txt(r) : ''; };
+  var PTO = ['www.example.com', 'm.example.com', 'pay.example.com', 'api.example.com', 'img.example.com', 'bbs.example.com'];
+  var PTU = [['URL', '例如 /api/']];
+  var PTK = {
+    '区域封禁': function () { return '<p class="lp-hint">对所选实例下的全部域名生效，一个实例只有一个区域封禁模板。</p>' + ptC('封禁地区', '国外 香港 澳门 台湾 北京 天津 上海 重庆 河北 山西 内蒙古 辽宁 吉林 黑龙江 江苏 浙江 安徽 福建 江西 山东 河南 湖北 湖南 广东 广西 海南 四川 贵州 云南 西藏 陕西 甘肃 青海 宁夏 新疆'.split(' '), ['国外'], 1); },
+    'IP 黑白名单': function () { return ptT('URL 名单', [['URL', '例如 /login'], ['名单', '黑名单或白名单', 120], ['匹配方法', '包含、末尾或正则', 120]], [[]]) + ptX('WAF 黑名单', '一行一个 IP，只跳过或拦截 WAF 检查') + ptX('WAF 白名单', '一行一个 IP') + ptX('IP 黑名单', '一行一个 IP 或 IP 段，例如 198.51.100.0/24') + ptX('IP 白名单', '一行一个 IP 或 IP 段') + '<p class="lp-hint">加白后不受其他防护影响，加黑后无法访问。</p>'; },
+    'CC 防火墙': function () { return ptR('配置', ['默认', '自定义'], '自定义') + ptS('频率限制', true, ptF('网站并发', '1000', '', '次 / 60 秒') + ptR('响应条件', ['等待', '重定向', '封禁']) + ptF('等待时长', '0', '', '秒') + ptF('执行时长', '0', '', '分') + ptR('防护模式', ['整站', '仅对指定 URL 生效'])) + ptS('验证防御', false) + ptS('底层拦截', true, ptF('封禁时间', '10000', '', '秒') + ptF('质询次数', '3', '', '次')) + ptT('URL 白名单', PTU, [[]]); },
+    'Web 应用防火墙': function () { return ptR('规则组类型', ['默认', '自定义']) + ptR('WAF 模式', ['拦截模式', '观察者模式']) + ptC('请求类型限制', ['GET', 'POST', 'PUT', 'DELETE'], ['GET', 'POST'], 1); },
+    '网站防盗链': function () { return ptR('允许空 Referer', ['是', '否']) + ptR('类型', ['白名单', '黑名单']) + ptF('请求频率', '', '不限制', '次 / 秒') + ptT('域名 URL', [['URL', '例如 *.example.com']], [[]]) + '<p class="lp-hint">*.example.com 不包括 example.com 本身，需要时另加一条；最多 30 条。</p>'; },
+    '网站防篡改': function () { return ptS('篡改防护', true, ptF('页面差异度', '30', '', '%') + ptR('处理方式', ['观察模式', '拦截模式'])) + ptS('永久在线', false, ptF('不可用状态码范围', '500-504', '例如 200,300,400-500')) + ptS('锁定主页', false) + ptS('不良信息推送', false); },
+    '动态防护': function () { return '<p class="lp-hint">会改写页面返回内容，可能和原有业务不兼容，请先测试。</p>' + ptS('表单防护', true) + ptS('XHR 防护', false) + ptS('跨 IP 检测', false) + ptF('大小限制', '2', '', 'MB') + ptF('请求时间范围', '60', '', '秒'); },
+    '管理后台加密': function () { return ptT('需要二次认证的页面', [['URL', '例如 /admin'], ['访问密码', '', 100], ['认证手机号', '', 110], ['认证区域', '不限', 88], ['认证 IP', '不限', 110]], [[]]); },
+    '非法内容风控': function () { return ptS('图片识别', false) + ptS('关键字识别', true, ptT('关键字', [['关键字', '']], [[]])) + ptS('回源解压 gzip', false) + ptS('敏感信息检测', false, ptT('检测正则', [['正则', '']], [[]]) + ptT('敏感词', [['敏感词', '']], [[]])); },
+    'HTTP 流': function () { return '<p class="lp-hint">适合 AI 对话这类边生成边返回的接口；开启后部分拦截功能不生效。</p>' + ptT('生效 URL', PTU, [[]]); },
+    '德迅蜜罐': function () { return ptX('虚拟后台管理页面', '一行一个路径，例如 /manage') + ptX('虚拟敏感文件', '一行一个路径，例如 /backup.zip'); },
+    '自定义请求头': function () { return ptT('请求头', [['方式', '新增、追加或删除', 130], ['名称', ''], ['值', '']], [[]]) + ptT('响应头', [['方式', '新增、追加或删除', 130], ['名称', ''], ['值', '']], [[]]) + ptT('按路径设置', [['规则路径', '例如 /api/'], ['路径正则', '']], [[]]); },
+    'API 防护': function () { return ptT('API 地址', [['API 地址', '例如 /api/v1/']], [[]]); },
+    '精准访问规则': function () { return ptT('规则', [['名称', ''], ['匹配条件', '例如 URL 包含 /login'], ['处理方式', '拦截、放行或观察', 140]], [[]]); },
+    '恶意爬虫拦截': function () { return ptC('允许的爬虫', ['百度', '谷歌', '必应', '搜狗', '360 搜索', '头条'], ['百度', '必应'], 1) + '<p class="lp-hint">没勾选的机器人和自动化脚本都按恶意爬虫拦截。</p>'; },
+    'HTTP 防护': function () { return ptX('允许的请求类型', '例如 GET, POST') + ptX('禁止的文件后缀', '例如 .bak, .sql') + ptR('HTTP 包格式限制', ['否', '是']) + ptF('请求参数数量限制', '', '不限制') + ptF('请求参数名总长度限制', '', '不限制') + ptF('请求参数值总长度限制', '', '不限制') + ptF('Cookie 长度限制', '', '不限制') + ptF('请求头长度限制', '', '不限制') + ptF('URL 长度限制', '', '不限制') + ptF('上传文件大小限制', '', '不限制', '字节'); }
+  };
+  var pt = function (el, t) {
+    var api = window.__dxTpl; if (!api || !el.closest('.kc-card')) return false; var tr = el.closest('tr'), id = tr ? +tr.getAttribute('data-i') : -1, r = tr ? api.get(id) : null;
+    if (t === '删除' && r) { confirmBox(el, '删除模板「' + r.n + '」？', r.o.length || r.k === '区域封禁' ? '关联的防护对象会立即失去这项防护。' : '删除后无法恢复。', '删除', true, function () { api.set(function (l) { return l.filter(function (x) { return x.id !== id; }); }); toast(el, '已删除'); }); return true; }
+    if (t !== '新增模板' && !(t === '编辑' && r) && !(r && el.hasAttribute('data-ob'))) return false;
+    var ks = api.kinds(), k = r ? r.k : api.kind(), one = function (x) { return x === '区域封禁'; };
+    var obj = function (x) { return one(x) ? ptR('防护对象', api.insts, r ? r.is : '') : ptC('防护对象', PTO, r ? r.o : []); };
+    var body = function (x) { return PTK[x]() + obj(x); };
+    var d = ptOpen(el, r ? '编辑模板 · ' + r.k : '新增模板', ptS('启用模板', r ? r.on : true) + ptF('模板名称', r ? r.n : '', '例如 网站默认') + (r ? '' : ptR('防护类型', ks, k, 1)) + '<div data-bd style="display:contents">' + body(k) + '</div>', r ? '保存' : '新增', function (d) {
+      var n = ptV(d, '模板名称'), kk = r ? r.k : ptV(d, '防护类型'); if (!n) return '请输入模板名称';
+      var is = one(kk) ? ptV(d, '防护对象') : '', bk = api.all().filter(function (x) { return one(kk) && x.k === kk && x.is === is && x.id !== id; })[0]; if (bk) return is + ' 已有区域封禁模板「' + bk.n + '」，请直接编辑它';
+      if (one(kk) && !d.querySelector('[data-c="封禁地区"] input:checked')) return '至少选一个封禁地区';
+      return { n: n, k: kk, on: d.querySelector('[data-sw="启用模板"]').classList.contains('on') ? 1 : 0, is: is, o: [].slice.call(d.querySelectorAll('[data-c="防护对象"] input:checked')).map(function (x) { return x.value; }) };
+    }, function (v) { api.set(function (l) { return r ? l.map(function (x) { return x.id === id ? Object.assign({}, x, v) : x; }) : [Object.assign({ id: Date.now() }, v)].concat(l); }); toast(el, r ? '已保存，约 30 秒生效' : '已新增模板'); });
+    d.addEventListener('click', function (e) { var b = e.target.closest('[data-k="防护类型"] button'); if (b) d.querySelector('[data-bd]').innerHTML = body(txt(b)); });
+    if (r && el.hasAttribute('data-ob')) { var ob = d.querySelector('[data-c="防护对象"],[data-k="防护对象"]'); if (ob) ob.scrollIntoView({ block: 'center' }); }
+    return true;
+  };
+  /* /pt1229 */
   var act = function (el, e) {
     if (el.classList.contains('lu-cp')) { try { var cp = navigator.clipboard.writeText(el.getAttribute('data-v')); if (cp && cp.catch) cp.catch(function () {}); } catch (x) {} el.classList.add('ok'); setTimeout(function () { el.classList.remove('ok'); }, 1600); toast(el, '已复制成员登录地址'); return; }
     var t = txt(el); var pg = el.closest('[data-pg]'); P = pg ? pg.getAttribute('data-pg') : page(); var NAV = nav();
     if (el.getAttribute('aria-current') === 'page' || el.classList.contains('on') && el.closest('.kc-pg')) return;
     // 切换账号：同一登录身份下的企业 / 角色列表，选中即切换（77，2026-10-28）
     if (t === '切换账号') { acctSwitch(el); return; }
+    if (P === 'DdosTemplates' && pt(el, t)) return;
     if (ix(el, t)) return;
     // seg109：分段按钮、静态页签（非 React）= 组内切换选中，不弹抽屉
     var grp = el.closest('.pg-seg,.dn-seg,.kc-sg,.st-tabs,[role=group]');
@@ -969,10 +1053,17 @@ class Component extends DCLogic {
       { label: '能力区', items: [P("接入管理", 'link', ["域名接入", "端口接入"]), P("防护策略", 'shield', ["DDoS 防护", "CC 防护", "访问控制", "防护配置"]), P("日志与报表", 'chart', ["防护日志", "流量监控", "全量日志服务", "日志推送"])] }
     ];
     /* la1224-tpl2 */ const __tt = (this.state || {}).tt || 'b';
-    const TR = { b: [['海外封禁', '区域封禁：中国大陆以外', 'Dx_9e05b3a8f16c', '3 个端口', 1], ['运维白名单', 'IP 黑白名单：白名单 3 条', 'Dx_5a7d2c4e9b80', '2 个端口', 1]],
-      w: [['网站默认', 'CC 防火墙、Web 应用防火墙、防盗链、恶意爬虫拦截', 'Dx_7f3c9a21b04e', '4 个域名', 1], ['大促临时', 'CC 防火墙（严格）、动态防护、API 防护', '—', '未关联', 0]] };
-    const TPL2 = { tTabs: [['基础设施防护', 'b'], ['网站业务防护', 'w']].map(([n, k]) => ({ n, on: k === __tt, cls: k === __tt ? 'kc-tab on' : 'kc-tab', pick: () => this.setState({ tt: k }) })),
-      tRows: TR[__tt].map(([n, d, o, os, on]) => ({ n, d, o, os, st: on ? '启用' : '停用', sc: on ? 'kc-tag ok' : 'kc-tag' })), tCnt: TR[__tt].length };
+    /* pt1229 */ const KB = ['区域封禁', 'IP 黑白名单'], KW = ['CC 防火墙', 'Web 应用防火墙', '网站防盗链', '网站防篡改', '动态防护', '管理后台加密', '非法内容风控', 'HTTP 流', '德迅蜜罐', '自定义请求头', 'API 防护', '精准访问规则', '恶意爬虫拦截', 'HTTP 防护'];
+    const ps = this.state || {}, tl = ps.ptL || [{ id: 1, n: '海外封禁', k: '区域封禁', on: 1, is: 'Dx_9e05b3a8f16c', o: [] }, { id: 2, n: '运维白名单', k: 'IP 黑白名单', on: 1, is: '', o: ['api.example.com', 'pay.example.com'] },
+      { id: 3, n: '网站 CC 默认', k: 'CC 防火墙', on: 1, is: '', o: ['www.example.com', 'm.example.com', 'pay.example.com', 'bbs.example.com'] }, { id: 4, n: 'WAF 拦截', k: 'Web 应用防火墙', on: 1, is: '', o: ['www.example.com', 'm.example.com', 'pay.example.com'] }, { id: 5, n: '图片防盗链', k: '网站防盗链', on: 1, is: '', o: ['img.example.com'] }, { id: 6, n: '大促动态防护', k: '动态防护', on: 0, is: '', o: [] }];
+    const __ks = __tt === 'b' ? KB : KW, __pk = ps.pk && __ks.indexOf(ps.pk) >= 0 ? ps.pk : '全部类型', __pq = (ps.ptq || '').trim();
+    const __set = (f) => this.setState({ ptL: f(tl) });
+    if (typeof window !== 'undefined') window.__dxTpl = { set: __set, all: () => tl, get: (id) => tl.filter((x) => x.id === id)[0], kinds: () => __ks, kind: () => (__pk === '全部类型' ? __ks[0] : __pk), insts: ['Dx_7f3c9a21b04e', 'Dx_2b8e61d0c5a7', 'Dx_c41f07e9a3d2', 'Dx_9e05b3a8f16c', 'Dx_5a7d2c4e9b80'] };
+    const __tb = tl.filter((x) => __ks.indexOf(x.k) >= 0 && (__pk === '全部类型' || x.k === __pk) && x.n.indexOf(__pq) >= 0);
+    const TPL2 = { tTabs: [['基础设施防护', 'b'], ['网站业务防护', 'w']].map(([n, k]) => ({ n, on: k === __tt, cls: k === __tt ? 'kc-tab on' : 'kc-tab', pick: () => this.setState({ tt: k, pk: '', pko: false }) })),
+      pkV: __pk, pkO: !!ps.pko, pkC: ps.pko ? 'dd-w on' : 'dd-w', pkT: () => this.setState({ pko: !ps.pko }), pkX: () => this.setState({ pko: false }), pkL: ['全部类型'].concat(__ks).map((t) => ({ t, cls: t === __pk ? 'on' : '', go: () => this.setState({ pk: t, pko: false }) })),
+      ptQ: ps.ptq || '', ptS: (e) => this.setState({ ptq: e.target.value }),
+      tRows: __tb.map((x) => ({ id: x.id, n: x.n, k: x.k, os: x.k === '区域封禁' ? '整个实例' : x.o.length ? x.o.length + ' 个域名' : '未关联', od: x.k === '区域封禁' ? x.is : x.o.slice(0, 2).join('、') + (x.o.length > 2 ? ' 等' : ''), on: x.on ? 'true' : 'false', sw: x.on ? 'kc-sw on' : 'kc-sw', tog: () => __set((l) => l.map((y) => y.id === x.id ? Object.assign({}, y, { on: x.on ? 0 : 1 }) : y)) })), tCnt: __tb.length };
     const __R = { nav };
     const __s = this.state || {}; const __o = __s.ddo === undefined ? -1 : __s.ddo; const DDX = { ddX: () => this.setState({ ddo: -1 }) };
     [["全部", ["全部", "域名", "端口"]], ["10 条/页", ["10 条/页", "20 条/页", "50 条/页", "100 条/页"]]].forEach(([v0, opts], i) => { const v = __s['ddv' + i] || (v0[0] === '@' ? __R[v0.slice(1)] : v0); const on = __o === i; DDX['ddV' + i] = v; DDX['ddO' + i] = on; DDX['ddC' + i] = on ? 'dd-w on' : 'dd-w';

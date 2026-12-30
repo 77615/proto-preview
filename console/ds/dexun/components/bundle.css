@@ -2455,3 +2455,31 @@ html body .kc .kc-main.kc-main > .ac-al + .ac-al{margin-top:8px!important}
 html body .kc .kc-desc{margin:0!important}
 .kc .kc-top .kc-logo{width:174px!important}
 /* /spc1225 */
+
+/* bat1229 表格批量操作条：放表格左下角、分页左边（CON-23） */
+.kc .lf-batch{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:28px;padding-left:13px}
+.kc .lf-batch > :is(.ac-cbx,.hs-cb){flex:0 0 16px;width:16px!important;height:16px!important;margin:0!important;box-sizing:border-box}
+.kc .lf-batch .lf-sel{margin-right:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kc .lf-batch .lf-sel b{font-weight:500;color:var(--kc-text-1,rgba(0,0,0,.9))}
+.kc .lf-batch .lf-sum{margin-left:8px}
+.kc .lf-batch .kc-btn{margin:0!important}
+.kc .lf-batch .lf-clr{display:none;height:28px;padding:0 8px;border:0;background:none;color:var(--kc-primary,#1664ff);font:inherit;font-size:12px;cursor:pointer}
+.kc .lf-batch.on .lf-clr,.kc .lf-batch[data-st] .lf-clr{display:inline-block}
+.kc .lf-batch .lf-clr:hover{text-decoration:underline}
+.kc .lf-more{position:relative;display:inline-flex}
+.kc .lf-more.on .lf-mp{display:flex;flex-direction:column;position:absolute;left:0;bottom:calc(100% + 4px);z-index:20;min-width:120px;padding:4px;box-sizing:border-box;background:#fff;border:1px solid var(--kc-border-3,#e9ecf1)}
+.kc .lf-mp button{height:32px;padding:0 12px;border:0;background:none;color:var(--kc-text-1,rgba(0,0,0,.9));font:inherit;font-size:12px;text-align:left;white-space:nowrap;cursor:pointer}
+.kc .lf-mp button:hover,.kc .lf-mp button:focus-visible{background:var(--kc-fill-2,#f2f4f8)}
+.kc .lf-mp button:is(.r,.tb-dg){color:var(--kc-danger-text,#cb2634)}
+.kc .lf-mp button.r:not(:first-child){position:relative;margin-top:9px}
+.kc .lf-mp button.r:not(:first-child)::before{content:"";position:absolute;left:0;right:0;top:-5px;height:1px;background:var(--kc-border-3,#e9ecf1)}
+.kc .kc-t th.lf-ck,.kc .kc-t td.lf-ck{width:40px}
+.kc .kc-card > .lf-note{padding:12px 20px 0;line-height:20px}
+.kc .kc-foot.lf-foot > .lf-pgr{margin-left:auto}
+.kc :is(.pl-pn,.bl-card) > .kc-foot.lf-foot{padding-left:0!important;padding-right:0!important}
+.kc :is(.ac-cbx,.hs-cb):focus-visible,.kc .lf-batch .lf-clr:focus-visible{outline:2px solid var(--primary-3,#94bfff);outline-offset:2px}
+/* 勾选框的三种状态和选中行底色，全站一个样 */
+.kc .kc-t .lf-ck .ac-cbx:is(.on,.half),.kc .lf-batch > :is(.ac-cbx,.hs-cb):is(.on,.half,.mid),.kc .kc-t .ac-cbx:is(.on,.half){background:var(--kc-primary,#1664ff)!important;border-color:var(--kc-primary,#1664ff)!important}
+.kc .kc-main :is(.kc-t,.lf-batch) .ac-cbx.half::after{left:3px;right:3px;top:6px;width:auto;height:2px;background:#fff}
+.kc .kc-t tbody tr:has(> .hs-ck > .hs-cb.on) > td,.kc .kc-t tbody tr.sel > td{background:var(--kc-primary-bg,#e8f1ff)!important}
+/* /bat1229 */
