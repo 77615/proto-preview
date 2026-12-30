@@ -376,6 +376,100 @@ class Component extends DCLogic {
   var D = document;
   /* gd98 */ D.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.tp-pp a[href], .tp-sp a[href]'); if (!a) return; var h = a.getAttribute('href') || ''; if (!/(^|\/)Sec[A-Z]\w*\.dc\.html|LE5cNnQWZjPMjXvXCC4MG7/.test(h)) return; e.preventDefault(); e.stopPropagation(); window.open(a.href, '_blank', 'noopener'); }, true); 
   // ni1204：数字输入框（kc-ni）的交互：− / + 按住连发，↑↓ 一步、PgUp / PgDn 十步、Home / End 到上下限，失焦时夹到上下限并按千分位显示；到上下限的按钮变灰；数值变化时从变化方向滚入
+  /* rgn1230 */ // 地区级联多选 <kc-region>：框里直接搜索（汉字、拼音、首字母），下拉按 大区 › 省份 分列（CON-24）
+  // 属性：value 已选（、分隔，整组选中写组名）；out 境外的叫法；world 境外细分到国家；mini 表格里的单行样式
+  (function () {
+    if (typeof customElements === 'undefined' || customElements.get('kc-region')) return;
+    var CN = '华北:北京 天津 河北 山西 内蒙古|东北:辽宁 吉林 黑龙江|华东:上海 江苏 浙江 安徽 福建 江西 山东|华中:河南 湖北 湖南|华南:广东 广西 海南|西南:重庆 四川 贵州 云南 西藏|西北:陕西 甘肃 青海 宁夏 新疆';
+    var WD = '美国 加拿大 巴西 英国 法国 德国 荷兰 俄罗斯 日本 韩国 新加坡 马来西亚 泰国 越南 印度尼西亚 菲律宾 印度 阿联酋 澳大利亚';
+    var PY = {}; ('北京 bei jing,天津 tian jin,河北 he bei,山西 shan xi,内蒙古 nei meng gu,辽宁 liao ning,吉林 ji lin,黑龙江 hei long jiang,上海 shang hai,江苏 jiang su,浙江 zhe jiang,安徽 an hui,福建 fu jian,江西 jiang xi,山东 shan dong,河南 he nan,湖北 hu bei,湖南 hu nan,广东 guang dong,广西 guang xi,海南 hai nan,重庆 chong qing,四川 si chuan,贵州 gui zhou,云南 yun nan,西藏 xi zang,陕西 shan xi,甘肃 gan su,青海 qing hai,宁夏 ning xia,新疆 xin jiang,香港 xiang gang,澳门 ao men,台湾 tai wan,' +
+      '华北 hua bei,东北 dong bei,华东 hua dong,华中 hua zhong,华南 hua nan,西南 xi nan,西北 xi bei,中国大陆 zhong guo da lu,港澳台 gang ao tai,国外 guo wai,海外 hai wai,境外 jing wai,美国 mei guo,加拿大 jia na da,巴西 ba xi,英国 ying guo,法国 fa guo,德国 de guo,荷兰 he lan,俄罗斯 e luo si,日本 ri ben,韩国 han guo,新加坡 xin jia po,马来西亚 ma lai xi ya,泰国 tai guo,越南 yue nan,印度尼西亚 yin du ni xi ya,菲律宾 fei lv bin,印度 yin du,阿联酋 a lian qiu,澳大利亚 ao da li ya').split(',').forEach(function (x) { var p = x.split(' '); PY[p[0]] = [p.slice(1).join(''), p.slice(1).map(function (y) { return y[0]; }).join('')]; });
+    var X = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 10.59l4.95-4.95 1.41 1.41L13.41 12l4.95 4.95-1.41 1.41L12 13.41l-4.95 4.95-1.41-1.41L10.59 12 5.64 7.05l1.41-1.41z"></path></svg>';
+    var A = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.17 12L8.22 7.05l1.42-1.41L16 12l-6.36 6.36-1.42-1.41z"></path></svg>';
+    var node = function (n, kids) { return { n: n, c: kids || null }; }, ws = function (s) { return s.split(' ').map(function (x) { return node(x); }); };
+    var leaves = function (x) { return x.c ? [].concat.apply([], x.c.map(leaves)) : [x.n]; };
+    class KcRegion extends HTMLElement {
+      static get observedAttributes() { return ['value']; }
+      connectedCallback() {
+        if (!this._t) {
+          var out = this.getAttribute('out') || '海外';
+          this._t = [node('中国大陆', CN.split('|').map(function (g) { var p = g.split(':'); return node(p[0], ws(p[1])); })), node('港澳台', ws('香港 澳门 台湾')), node(out, this.hasAttribute('world') ? ws(WD) : null)];
+          this._all = []; var me = this, walk = function (x, up) { x.up = up; me._all.push(x); (x.c || []).forEach(function (y) { walk(y, up.concat(x.n)); }); }; this._t.forEach(function (x) { walk(x, []); });
+          this._s = {}; this._p = ['中国大陆', '华北']; this._q = '';
+          this.parse(this.getAttribute('value') || '');
+          this._off = function (e) { if (e.composedPath().indexOf(me) < 0) me.close(); };
+          this.addEventListener('click', this.click); this.addEventListener('keydown', this.key);
+          this.addEventListener('input', function (e) { if (e.target === me) return; e.stopPropagation(); me._q = e.target.value; me.show(); me.panel(); });
+          this.addEventListener('change', function (e) { if (e.target !== me) e.stopPropagation(); });
+        }
+        this.field();
+      }
+      disconnectedCallback() { document.removeEventListener('pointerdown', this._off, true); this._o = 0; }
+      attributeChangedCallback(k, a, b) { if (this._t && (b || '') !== this.value) { this.parse(b || ''); this.field(); if (this._o) this.panel(); } }
+      get value() { return this.picked().join('、'); }
+      set value(v) { this.parse(v || ''); this.field(); }
+      get(n) { return this._all.filter(function (x) { return x.n === n; })[0]; }
+      parse(v) { var s = this._s = {}, me = this; v.replace(/（[^）]*）/g, '').split(/[、,，\s]+/).forEach(function (n) { var x = me.get(n); if (x) leaves(x).forEach(function (y) { s[y] = 1; }); }); }
+      st(x) { var s = this._s, l = leaves(x), k = l.filter(function (y) { return s[y]; }).length; return k === 0 ? 'false' : k === l.length ? 'true' : 'mixed'; }
+      picked() { var me = this, r = [], w = function (x) { var t = me.st(x); if (t === 'true') r.push(x.n); else if (t === 'mixed') x.c.forEach(w); }; if (this._t) this._t.forEach(w); return r; }
+      set(n, on) { var s = this._s; leaves(this.get(n)).forEach(function (y) { if (on) s[y] = 1; else delete s[y]; }); this.done(); }
+      done() { this.field(); if (this._o) this.panel(); this.dispatchEvent(new Event('input', { bubbles: true })); }
+      field() {
+        var p = this.picked(), mini = this.hasAttribute('mini'), lb = this.getAttribute('label') || '地区', f = this.querySelector('.rg-f');
+        if (!f) { this.innerHTML = '<div class="rg-f"><span class="rg-ts"></span><input type="text" role="combobox" aria-haspopup="dialog" aria-expanded="false" autocomplete="off" aria-label="' + lb + '"><button type="button" class="rg-x" data-clr aria-label="清空' + lb + '">' + X + '</button></div>'; f = this.querySelector('.rg-f'); }
+        f.querySelector('.rg-ts').innerHTML = mini ? '' : p.map(function (n) { return '<span class="rg-t">' + n + '<button type="button" data-rm="' + n + '" aria-label="移除' + n + '">' + X + '</button></span>'; }).join('');
+        var i = f.querySelector('input'); i.placeholder = mini && p.length ? p[0] + (p.length > 1 ? ' 等 ' + p.length + ' 个' : '') : p.length ? '' : this.getAttribute('placeholder') || '搜索或选择地区'; if (i.value !== this._q) i.value = this._q;
+        this.classList.toggle('has', p.length > 0);
+      }
+      row(x, path) {
+        var t = this.st(x), box = '<i class="rg-b" aria-hidden="true"></i>', k = leaves(x).length;
+        if (path !== undefined || !x.c) return '<button type="button" class="rg-r" role="checkbox" aria-checked="' + t + '" data-k="' + x.n + '">' + box + '<span>' + x.n + '</span>' + (path ? '<small>' + path + '</small>' : '') + '</button>';
+        var on = this._p.indexOf(x.n) >= 0;
+        return '<div class="rg-r' + (on ? ' on' : '') + '"><button type="button" class="rg-c" role="checkbox" aria-checked="' + t + '" data-k="' + x.n + '" aria-label="全选' + x.n + '，' + k + ' 个">' + box + '</button><button type="button" class="rg-n" aria-expanded="' + on + '" data-go="' + x.n + '"><span>' + x.n + '</span>' + A + '</button></div>';
+      }
+      panel() {
+        var p = this.querySelector('.rg-p'), me = this, q = this._q.trim().toLowerCase(), h; if (!p) return;
+        var a = this.getRootNode().activeElement, fk = a && p.contains(a) ? (a.hasAttribute('data-k') ? '[data-k="' + a.getAttribute('data-k') + '"]' : '[data-go="' + a.getAttribute('data-go') + '"]') : '', tops = [].map.call(p.querySelectorAll('.rg-l'), function (l) { return l.scrollTop; });
+        if (q) { var hit = this._all.filter(function (x) { var y = PY[x.n] || ['', '']; return x.n.indexOf(q) >= 0 || y[0].indexOf(q) === 0 || y[1].indexOf(q) === 0; });
+          h = '<div class="rg-l rg-h">' + (hit.map(function (x) { return me.row(x, x.up.join(' / ')); }).join('') || '<p>没有找到「' + q.replace(/[<>&]/g, '') + '」</p>') + '</div>';
+        } else { h = ''; var c = this._t; while (c) { h += '<div class="rg-l">' + c.map(function (x) { return me.row(x); }).join('') + '</div>'; var n = c.filter(function (x) { return x.c && me._p.indexOf(x.n) >= 0; })[0]; c = n && n.c; } }
+        p.innerHTML = h; [].forEach.call(p.querySelectorAll('.rg-l'), function (l, i) { l.scrollTop = q ? 0 : tops[i] || 0; }); if (fk) { var g = p.querySelector(fk); if (g) g.focus(); }
+      }
+      show() {
+        if (this._o) return; this._o = 1; var sl = this._s, f1 = this._all.filter(function (x) { return !x.c && x.up.length && sl[x.n]; })[0]; this._p = f1 ? f1.up.slice() : ['中国大陆', '华北']; var p = document.createElement('div'); p.className = 'rg-p'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', '选择' + (this.getAttribute('label') || '地区')); this.appendChild(p); this.classList.add('on'); this.querySelector('input').setAttribute('aria-expanded', 'true'); this.panel();
+        document.addEventListener('pointerdown', this._off, true);
+        var b = this.closest('.lp-bd,.cp-dwb,.sh-dwb'), r = b ? b.getBoundingClientRect() : { top: 0, bottom: window.innerHeight }, m = this.getBoundingClientRect(), k = p.getBoundingClientRect().height + 8;
+        if (m.bottom + k > r.bottom && m.top - k > r.top) p.classList.add('up'); else p.scrollIntoView({ block: 'nearest' });
+      }
+      close() { if (!this._o) return; this._o = 0; var p = this.querySelector('.rg-p'); if (p) p.remove(); this.classList.remove('on'); this._q = ''; document.removeEventListener('pointerdown', this._off, true); this.querySelector('input').setAttribute('aria-expanded', 'false'); this.field(); }
+      click(e) {
+        e.stopPropagation(); e.preventDefault(); var t = e.target.closest('button'), i = this.querySelector('input');
+        if (!t) { if (e.target.closest('.rg-f')) { i.focus(); this.show(); } return; }
+        if (t.hasAttribute('data-clr')) { this._s = {}; this._q = ''; this.done(); i.focus(); return; }
+        if (t.hasAttribute('data-rm')) { this.set(t.getAttribute('data-rm'), false); i.focus(); return; }
+        if (t.hasAttribute('data-go')) { var x = this.get(t.getAttribute('data-go')); this._p = x.up.concat(x.n); if (x.c[0].c) this._p.push(x.c[0].n); this.panel(); return; }
+        if (t.hasAttribute('data-k')) { var n = t.getAttribute('data-k'); this.set(n, this.st(this.get(n)) !== 'true'); }
+      }
+      key(e) {
+        var i = this.querySelector('input'), p = this.querySelector('.rg-p'), t = e.target, k = e.key;
+        if (k === 'Escape' && this._o) { e.stopPropagation(); e.preventDefault(); this.close(); i.focus(); return; }
+        if (k === 'Tab' && this._o) { var me = this; setTimeout(function () { if (!me.contains(me.getRootNode().activeElement)) me.close(); }, 0); return; }
+        if (t === i) {
+          if (k === 'Backspace' && !i.value) { var l = this.picked(); if (l.length) this.set(l[l.length - 1], false); }
+          else if (k === 'ArrowDown') { e.preventDefault(); this.show(); this.querySelector('.rg-p button').focus(); }
+          else if (k === 'Enter') { e.preventDefault(); if (!this._o) this.show(); else if (this._q.trim()) { var f = this.querySelector('.rg-p [data-k]'); if (f) { f.click(); this._q = ''; i.value = ''; this.panel(); } } }
+          return;
+        }
+        if (!p || !p.contains(t) || !/^Arrow/.test(k)) return; e.preventDefault();
+        var col = t.closest('.rg-l'), rs = [].slice.call(col.children), r = t.closest('.rg-r'), at = rs.indexOf(r), go = function (x) { var b = x && (x.matches('button') ? x : x.querySelector('.rg-n')); if (b) b.focus(); };
+        if (k === 'ArrowDown') go(rs[at + 1]); else if (k === 'ArrowUp') { if (at) go(rs[at - 1]); else i.focus(); }
+        else if (k === 'ArrowLeft') { var pv = col.previousElementSibling; if (pv) go(pv.querySelector('.rg-r.on')); }
+        else { var g = r.querySelector('[data-go]'); if (g) { var ix = [].indexOf.call(p.children, col); g.click(); go(p.children[ix + 1] && p.children[ix + 1].children[0]); } }
+      }
+    }
+    customElements.define('kc-region', KcRegion);
+  })();
+  /* /rgn1230 */
   (function () { if (window.__ni1204) return; window.__ni1204 = 1; var D = document;
     var num = function (i, k, d) { var v = parseFloat(i.closest('.kc-ni').getAttribute('data-' + k)); return isNaN(v) ? d : v; };
     var lim = function (i) { return { lo: num(i, 'min', -Infinity), hi: num(i, 'max', Infinity), st: num(i, 'step', 1) }; };
@@ -736,10 +830,11 @@ class Component extends DCLogic {
   var ptF = function (lb, v, ph, un) { return '<label class="lp-f"><span>' + lb + (un ? '（' + un + '）' : '') + '</span><input class="kc-in" data-k="' + esc(lb) + '" value="' + esc(v === undefined ? '' : v) + '" placeholder="' + esc(ph || '') + '"></label>'; };
   var ptR = function (lb, xs, on, w) { return '<div class="lp-f"><span>' + lb + '</span><span class="kc-rdo' + (w ? ' pt-w' : '') + '" role="radiogroup" data-k="' + lb + '" aria-label="' + lb + '">' + xs.map(function (x) { var y = x === (on || xs[0]); return '<button type="button" role="radio" class="' + (y ? 'on' : '') + '" aria-checked="' + y + '">' + x + '</button>'; }).join('') + '</span></div>'; };
   var ptS = function (lb, on, sub) { return '<div class="pt-sw"><button type="button" class="kc-sw' + (on ? ' on' : '') + '" role="switch" data-sw="' + lb + '" aria-label="' + lb + '"></button>' + lb + '</div>' + (sub ? '<div class="pt-sub"' + (on ? '' : ' hidden') + '>' + sub + '</div>' : ''); };
-  var ptT = function (lb, cols, rows, add) { var ln = function (r) { return '<tr>' + cols.map(function (c, i) { return '<td><input class="kc-in" aria-label="' + c[0] + '" placeholder="' + esc(c[1] || '') + '" value="' + esc(r[i] || '') + '"></td>'; }).join('') + '<td><a href="#" data-dl>删除</a></td></tr>'; };
+  var ptT = function (lb, cols, rows, add) { var ln = function (r) { return '<tr>' + cols.map(function (c, i) { return c[3] ? '<td><kc-region mini out="国外" label="' + c[0] + '" placeholder="' + esc(c[1]) + '"></kc-region></td>' : '<td><input class="kc-in" aria-label="' + c[0] + '" placeholder="' + esc(c[1] || '') + '" value="' + esc(r[i] || '') + '"></td>'; }).join('') + '<td><a href="#" data-dl>删除</a></td></tr>'; };
     return '<div class="lp-f" data-t="' + lb + '" data-ln="' + esc(ln([])) + '"><span>' + lb + '</span><table class="pt-tb"><thead><tr>' + cols.map(function (c) { return '<th' + (c[2] ? ' style="width:' + c[2] + 'px"' : '') + '>' + c[0] + '</th>'; }).join('') + '<th>操作</th></tr></thead><tbody>' + rows.map(ln).join('') + '</tbody></table><a href="#" class="pt-add" data-ad>' + (add || '新增一条') + '</a></div>'; };
   var ptX = function (lb, ph) { return '<label class="lp-f"><span>' + lb + '</span><textarea class="kc-in pt-tx" placeholder="' + ph + '"></textarea></label>'; };
   var ptC = function (lb, xs, on, w) { return '<div class="lp-f"><span>' + lb + '</span><div class="pt-ck' + (w ? ' w' : '') + '" data-c="' + lb + '">' + xs.map(function (x) { return '<label class="lp-ck"><input type="checkbox" value="' + x + '"' + (on.indexOf(x) >= 0 ? ' checked' : '') + '>' + x + '</label>'; }).join('') + '</div></div>'; };
+  var ptG = function (lb, v, at) { return '<div class="lp-f"><span>' + lb + '</span><kc-region label="' + lb + '" value="' + esc(v || '') + '" ' + (at || '') + '></kc-region></div>'; };
   var ptOpen = function (el, title, body, ok, check, done) {
     var got; drawer(el, title, body + '<p class="pt-err" role="alert" hidden></p>', ok, function () { done(got); });
     var ds = root(el).querySelectorAll('.lp-drw'), d = ds[ds.length - 1]; d.classList.add('pt-dw');
@@ -756,14 +851,14 @@ class Component extends DCLogic {
   var PTO = ['www.example.com', 'm.example.com', 'pay.example.com', 'api.example.com', 'img.example.com', 'bbs.example.com'];
   var PTU = [['URL', '例如 /api/']];
   var PTK = {
-    '区域封禁': function () { return '<p class="lp-hint">对所选实例下的全部域名生效，一个实例只有一个区域封禁模板。</p>' + ptC('封禁地区', '国外 香港 澳门 台湾 北京 天津 上海 重庆 河北 山西 内蒙古 辽宁 吉林 黑龙江 江苏 浙江 安徽 福建 江西 山东 河南 湖北 湖南 广东 广西 海南 四川 贵州 云南 西藏 陕西 甘肃 青海 宁夏 新疆'.split(' '), ['国外'], 1); },
+    '区域封禁': function (rg) { return '<p class="lp-hint">对所选实例下的全部域名生效，一个实例只有一个区域封禁模板。</p>' + ptG('封禁地区', rg, 'out="国外"'); },
     'IP 黑白名单': function () { return ptT('URL 名单', [['URL', '例如 /login'], ['名单', '黑名单或白名单', 120], ['匹配方法', '包含、末尾或正则', 120]], [[]]) + ptX('WAF 黑名单', '一行一个 IP，只跳过或拦截 WAF 检查') + ptX('WAF 白名单', '一行一个 IP') + ptX('IP 黑名单', '一行一个 IP 或 IP 段，例如 198.51.100.0/24') + ptX('IP 白名单', '一行一个 IP 或 IP 段') + '<p class="lp-hint">加白后不受其他防护影响，加黑后无法访问。</p>'; },
     'CC 防火墙': function () { return ptR('配置', ['默认', '自定义'], '自定义') + ptS('频率限制', true, ptF('网站并发', '1000', '', '次 / 60 秒') + ptR('响应条件', ['等待', '重定向', '封禁']) + ptF('等待时长', '0', '', '秒') + ptF('执行时长', '0', '', '分') + ptR('防护模式', ['整站', '仅对指定 URL 生效'])) + ptS('验证防御', false) + ptS('底层拦截', true, ptF('封禁时间', '10000', '', '秒') + ptF('质询次数', '3', '', '次')) + ptT('URL 白名单', PTU, [[]]); },
     'Web 应用防火墙': function () { return ptR('规则组类型', ['默认', '自定义']) + ptR('WAF 模式', ['拦截模式', '观察者模式']) + ptC('请求类型限制', ['GET', 'POST', 'PUT', 'DELETE'], ['GET', 'POST'], 1); },
     '网站防盗链': function () { return ptR('允许空 Referer', ['是', '否']) + ptR('类型', ['白名单', '黑名单']) + ptF('请求频率', '', '不限制', '次 / 秒') + ptT('域名 URL', [['URL', '例如 *.example.com']], [[]]) + '<p class="lp-hint">*.example.com 不包括 example.com 本身，需要时另加一条；最多 30 条。</p>'; },
     '网站防篡改': function () { return ptS('篡改防护', true, ptF('页面差异度', '30', '', '%') + ptR('处理方式', ['观察模式', '拦截模式'])) + ptS('永久在线', false, ptF('不可用状态码范围', '500-504', '例如 200,300,400-500')) + ptS('锁定主页', false) + ptS('不良信息推送', false); },
     '动态防护': function () { return '<p class="lp-hint">会改写页面返回内容，可能和原有业务不兼容，请先测试。</p>' + ptS('表单防护', true) + ptS('XHR 防护', false) + ptS('跨 IP 检测', false) + ptF('大小限制', '2', '', 'MB') + ptF('请求时间范围', '60', '', '秒'); },
-    '管理后台加密': function () { return ptT('需要二次认证的页面', [['URL', '例如 /admin'], ['访问密码', '', 100], ['认证手机号', '', 110], ['认证区域', '不限', 88], ['认证 IP', '不限', 110]], [[]]); },
+    '管理后台加密': function () { return ptT('需要二次认证的页面', [['URL', '例如 /admin'], ['访问密码', '', 100], ['认证手机号', '', 110], ['认证区域', '不限', 132, 1], ['认证 IP', '不限', 110]], [[]]); },
     '非法内容风控': function () { return ptS('图片识别', false) + ptS('关键字识别', true, ptT('关键字', [['关键字', '']], [[]])) + ptS('回源解压 gzip', false) + ptS('敏感信息检测', false, ptT('检测正则', [['正则', '']], [[]]) + ptT('敏感词', [['敏感词', '']], [[]])); },
     'HTTP 流': function () { return '<p class="lp-hint">适合 AI 对话这类边生成边返回的接口；开启后部分拦截功能不生效。</p>' + ptT('生效 URL', PTU, [[]]); },
     '德迅蜜罐': function () { return ptX('虚拟后台管理页面', '一行一个路径，例如 /manage') + ptX('虚拟敏感文件', '一行一个路径，例如 /backup.zip'); },
@@ -779,12 +874,12 @@ class Component extends DCLogic {
     if (t !== '新增模板' && !(t === '编辑' && r) && !(r && el.hasAttribute('data-ob'))) return false;
     var ks = api.kinds(), k = r ? r.k : api.kind(), one = function (x) { return x === '区域封禁'; };
     var obj = function (x) { return one(x) ? ptR('防护对象', api.insts, r ? r.is : '') : ptC('防护对象', PTO, r ? r.o : []); };
-    var body = function (x) { return PTK[x]() + obj(x); };
+    var body = function (x) { return PTK[x](r ? r.rg : '') + obj(x); };
     var d = ptOpen(el, r ? '编辑模板 · ' + r.k : '新增模板', ptS('启用模板', r ? r.on : true) + ptF('模板名称', r ? r.n : '', '例如 网站默认') + (r ? '' : ptR('防护类型', ks, k, 1)) + '<div data-bd style="display:contents">' + body(k) + '</div>', r ? '保存' : '新增', function (d) {
       var n = ptV(d, '模板名称'), kk = r ? r.k : ptV(d, '防护类型'); if (!n) return '请输入模板名称';
       var is = one(kk) ? ptV(d, '防护对象') : '', bk = api.all().filter(function (x) { return one(kk) && x.k === kk && x.is === is && x.id !== id; })[0]; if (bk) return is + ' 已有区域封禁模板「' + bk.n + '」，请直接编辑它';
-      if (one(kk) && !d.querySelector('[data-c="封禁地区"] input:checked')) return '至少选一个封禁地区';
-      return { n: n, k: kk, on: d.querySelector('[data-sw="启用模板"]').classList.contains('on') ? 1 : 0, is: is, o: [].slice.call(d.querySelectorAll('[data-c="防护对象"] input:checked')).map(function (x) { return x.value; }) };
+      if (one(kk) && !d.querySelector('kc-region[label="封禁地区"]').value) return '至少选一个封禁地区';
+      return { n: n, k: kk, on: d.querySelector('[data-sw="启用模板"]').classList.contains('on') ? 1 : 0, is: is, rg: one(kk) ? d.querySelector('kc-region[label="封禁地区"]').value : '', o: [].slice.call(d.querySelectorAll('[data-c="防护对象"] input:checked')).map(function (x) { return x.value; }) };
     }, function (v) { api.set(function (l) { return r ? l.map(function (x) { return x.id === id ? Object.assign({}, x, v) : x; }) : [Object.assign({ id: Date.now() }, v)].concat(l); }); toast(el, r ? '已保存，约 30 秒生效' : '已新增模板'); });
     d.addEventListener('click', function (e) { var b = e.target.closest('[data-k="防护类型"] button'); if (b) d.querySelector('[data-bd]').innerHTML = body(txt(b)); });
     if (r && el.hasAttribute('data-ob')) { var ob = d.querySelector('[data-c="防护对象"],[data-k="防护对象"]'); if (ob) ob.scrollIntoView({ block: 'center' }); }
@@ -1054,7 +1149,7 @@ class Component extends DCLogic {
     ];
     /* la1224-tpl2 */ const __tt = (this.state || {}).tt || 'b';
     /* pt1229 */ const KB = ['区域封禁', 'IP 黑白名单'], KW = ['CC 防火墙', 'Web 应用防火墙', '网站防盗链', '网站防篡改', '动态防护', '管理后台加密', '非法内容风控', 'HTTP 流', '德迅蜜罐', '自定义请求头', 'API 防护', '精准访问规则', '恶意爬虫拦截', 'HTTP 防护'];
-    const ps = this.state || {}, tl = ps.ptL || [{ id: 1, n: '海外封禁', k: '区域封禁', on: 1, is: 'Dx_9e05b3a8f16c', o: [] }, { id: 2, n: '运维白名单', k: 'IP 黑白名单', on: 1, is: '', o: ['api.example.com', 'pay.example.com'] },
+    const ps = this.state || {}, tl = ps.ptL || [{ id: 1, n: '海外封禁', k: '区域封禁', on: 1, is: 'Dx_9e05b3a8f16c', rg: '国外', o: [] }, { id: 2, n: '运维白名单', k: 'IP 黑白名单', on: 1, is: '', o: ['api.example.com', 'pay.example.com'] },
       { id: 3, n: '网站 CC 默认', k: 'CC 防火墙', on: 1, is: '', o: ['www.example.com', 'm.example.com', 'pay.example.com', 'bbs.example.com'] }, { id: 4, n: 'WAF 拦截', k: 'Web 应用防火墙', on: 1, is: '', o: ['www.example.com', 'm.example.com', 'pay.example.com'] }, { id: 5, n: '图片防盗链', k: '网站防盗链', on: 1, is: '', o: ['img.example.com'] }, { id: 6, n: '大促动态防护', k: '动态防护', on: 0, is: '', o: [] }];
     const __ks = __tt === 'b' ? KB : KW, __pk = ps.pk && __ks.indexOf(ps.pk) >= 0 ? ps.pk : '全部类型', __pq = (ps.ptq || '').trim();
     const __set = (f) => this.setState({ ptL: f(tl) });

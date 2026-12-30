@@ -2483,3 +2483,47 @@ html body .kc .kc-desc{margin:0!important}
 .kc .kc-main :is(.kc-t,.lf-batch) .ac-cbx.half::after{left:3px;right:3px;top:6px;width:auto;height:2px;background:#fff}
 .kc .kc-t tbody tr:has(> .hs-ck > .hs-cb.on) > td,.kc .kc-t tbody tr.sel > td{background:var(--kc-primary-bg,#e8f1ff)!important}
 /* /bat1229 */
+
+/* rgn1230 地区级联多选 kc-region（CON-24） */
+kc-region{display:block;position:relative;width:100%;font-size:12px;color:var(--kc-text-1,rgba(0,0,0,.9))}
+kc-region .rg-f{display:flex;align-items:center;flex-wrap:wrap;gap:4px;min-height:32px;padding:3px 28px 3px 4px;box-sizing:border-box;border:1px solid var(--kc-border-2,#e6e9ef);background:#fff;cursor:text}
+.lp-drw kc-region .rg-f{border-color:transparent;background:var(--bg-3,#f2f4f8)}
+kc-region .rg-f:hover{border-color:#bcc4d0}
+kc-region.on .rg-f,kc-region .rg-f:focus-within{border-color:var(--kc-primary,#1664ff);background:#fff}
+kc-region .rg-ts{display:contents}
+kc-region .rg-t{display:inline-flex;align-items:center;height:24px;padding-left:8px;background:var(--kc-fill-2,#f2f4f8);white-space:nowrap}
+.lp-drw kc-region:not(.on) .rg-f:not(:focus-within) .rg-t{background:#fff}
+kc-region button{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+kc-region :is(.rg-t button,.rg-x){display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;color:var(--kc-text-3,rgba(0,0,0,.56))}
+kc-region :is(.rg-t button,.rg-x):hover{color:var(--kc-text-1,rgba(0,0,0,.9))}
+kc-region .rg-x{position:absolute;right:3px;top:4px}
+kc-region:not(.has) .rg-x{display:none}
+html body kc-region .rg-f input{flex:1 1 96px;min-width:96px;width:auto!important;height:24px!important;padding:0 4px 0 8px!important;border:0!important;outline:0!important;box-shadow:none!important;background:none!important;font:inherit;color:inherit}
+kc-region .rg-p{position:absolute;left:0;top:calc(100% + 4px);z-index:60;display:flex;width:max-content;max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--kc-border-3,#e9ecf1);box-shadow:0 6px 16px rgba(29,33,41,.12)}
+kc-region .rg-p.up{top:auto;bottom:calc(100% + 4px)}
+kc-region .rg-l{width:148px;height:264px;padding:4px 0;box-sizing:border-box;overflow-y:auto}
+kc-region .rg-l + .rg-l{border-left:1px solid var(--kc-border-3,#e9ecf1)}
+kc-region .rg-l.rg-h{width:360px;height:auto;min-height:72px;max-height:264px}
+kc-region .rg-l p{margin:0;padding:22px 12px;text-align:center;color:var(--kc-text-3,rgba(0,0,0,.56))}
+kc-region .rg-r{display:flex;align-items:center;width:100%;height:32px;text-align:left}
+kc-region button.rg-r{gap:8px;padding:0 12px}
+kc-region .rg-r:hover,kc-region .rg-r.on{background:var(--kc-fill-2,#f2f4f8)}
+kc-region .rg-r.on span{font-weight:500}
+kc-region .rg-c{flex:none;display:flex;align-items:center;height:32px;padding:0 0 0 12px}
+kc-region .rg-n{flex:1;display:flex;align-items:center;justify-content:space-between;height:32px;padding:0 8px;min-width:0}
+kc-region .rg-n svg{color:var(--kc-text-3,rgba(0,0,0,.56))}
+kc-region .rg-r small{margin-left:auto;font-size:12px;color:var(--kc-text-3,rgba(0,0,0,.56))}
+kc-region .rg-b{position:relative;flex:none;width:16px;height:16px;box-sizing:border-box;border:1px solid #bcc4d0;background:#fff}
+kc-region [aria-checked=true] .rg-b,kc-region [aria-checked=mixed] .rg-b{background:var(--kc-primary,#1664ff);border-color:var(--kc-primary,#1664ff)}
+kc-region [aria-checked=true] .rg-b::after{content:"";position:absolute;left:4.5px;top:1.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+kc-region [aria-checked=mixed] .rg-b::after{content:"";position:absolute;left:3px;right:3px;top:6px;height:2px;background:#fff}
+kc-region button:focus-visible{outline:2px solid var(--primary-3,#94bfff);outline-offset:-2px}
+kc-region[mini] .rg-f{flex-wrap:nowrap}
+kc-region[mini] .rg-p{left:auto;right:0}
+html body kc-region[mini] .rg-f input{min-width:0;width:100%!important}
+kc-region[mini].has input::placeholder{color:var(--kc-text-1,rgba(0,0,0,.9))}
+/* /rgn1230 */
+
+/* ovl1230 浮层是 .kc-main 的直接子元素，不能吃到 spc1225 的内容外边距；新增的浮层类名加进这里（ui-check 的 overlay 会查） */
+html body .kc .kc-main.kc-main.kc-main.kc-main.kc-main > :is(.kc-dmask,.sh-mask,.vf-mask,.dt-mask,.ac-mask,.ig7-mask,.s1-mask,.ce-mask,.ux-mask,.lg-dw-m,.tp-dim,.kc-dw,.sh-dw,.ac-drw,.lg-dw,.pq-md,.s1-md,.sh-toast,.cp-cfm,.b30-ak,.sv30-ak,.x30-ak){margin:0!important}
+/* /ovl1230 */

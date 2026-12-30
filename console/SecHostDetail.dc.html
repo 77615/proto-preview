@@ -663,37 +663,6 @@
 .sl .hd-tr{display:flex;align-items:center;gap:8px}
 .sl .hd-tr .kc-in{width:96px}
 .sl .hd-tr span{font-size:12px;color:rgba(0,0,0,.56)}
-.sl .hd-rg{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.sl .hd-chip{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 8px 0 8px;background:#fff;border:1px solid #e6e9ef;border-radius:0;font-size:12px;color:rgba(0,0,0,.9)}
-.sl .hd-chip button{display:flex;align-items:center;justify-content:center;width:18px;height:18px;border:0;border-radius:0;background:none;color:rgba(0,0,0,.56);cursor:pointer;padding:0}
-.sl .hd-chip button:hover{background:#f2f4f8;color:rgba(0,0,0,.9)}
-.sl .hd-dw{position:relative;display:inline-flex}
-.sl .hd-dw .kc-dd{height:28px;background:#fff;border:1px solid #d6dbe3}
-.sl .hd-dw .kc-dd:hover{border-color:#1664ff;background:#fff}
-.sl .hd-dm{position:fixed;inset:0;z-index:39}
-.sl .hd-cas{position:absolute;top:calc(100% + 4px);left:0;z-index:40;width:420px;background:#fff;border:1px solid #e6e9ef;border-radius:0;box-shadow:0 6px 16px rgba(29,33,41,.12);overflow:hidden}
-.sl .hd-cs{padding:8px 8px 8px}
-.sl .hd-cs .kc-in{width:100%;height:32px;box-sizing:border-box}
-.sl .hd-cc{display:flex;height:248px;border-top:1px solid #f2f4f8}
-.sl .hd-cl{flex:none;width:120px;padding:4px;border-right:1px solid #f2f4f8;overflow:auto}
-.sl .hd-cl button{display:flex;align-items:center;justify-content:space-between;width:100%;height:32px;padding:0 8px;border:0;border-radius:0;background:none;font:inherit;font-size:12px;color:rgba(0,0,0,.9);cursor:pointer}
-.sl .hd-cl button:hover{background:#f2f4f8}
-.sl .hd-cl button.on{background:#f2f7ff;color:#1664ff;font-weight:500}
-.sl .hd-cl em{font-style:normal;font-size:12px;color:#1664ff}
-.sl .hd-ci{flex:1;padding:4px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:0 4px}
-.sl .hd-co{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px;border:0;border-radius:0;background:none;font:inherit;font-size:12px;color:rgba(0,0,0,.9);text-align:left;cursor:pointer;min-width:0}
-.sl .hd-co:hover{background:#f2f4f8}
-.sl .hd-co.wh{grid-column:1/-1;border-bottom:1px solid #f2f4f8;border-radius:0;margin-bottom:2px}
-.sl .hd-co i{flex:none;display:flex;align-items:center;justify-content:center;width:14px;height:14px;border:1px solid #c9cdd4;border-radius:0;background:#fff;color:transparent}
-.sl .hd-co.on i{background:#1664ff;border-color:#1664ff;color:#fff}
-.sl .hd-co.dis{color:rgba(0,0,0,.56);cursor:default}
-.sl .hd-co.dis i{background:#94bfff;border-color:#94bfff}
-.sl .hd-co span{white-space:nowrap}
-.sl .hd-co small{font-size:12px;color:rgba(0,0,0,.56);margin-left:auto;white-space:nowrap}
-.sl .hd-cn{grid-column:1/-1;margin:24px 0;text-align:center;font-size:12px;color:rgba(0,0,0,.56)}
-.sl .hd-cf{display:flex;align-items:center;gap:12px;padding:8px 8px;border-top:1px solid #f2f4f8;font-size:12px;color:rgba(0,0,0,.56)}
-.sl .hd-cf span{flex:1}
-.sl .hd-cf .kc-btn{height:28px;padding:0 16px;font-size:12px}
 .sl .hd-mb{overflow:visible}
 .sl .hd-pills{display:flex;flex-wrap:wrap;gap:8px}
 .sl .hd-pills button{height:28px;min-width:36px;padding:0 8px;border:1px solid #e6e9ef;border-radius:0;background:#fff;font:inherit;font-size:12px;color:rgba(0,0,0,.7);cursor:pointer}
@@ -1167,15 +1136,7 @@ button.tw-s.on{background:#f0f5ff;box-shadow:inset 0 -2px 0 #1664ff}
               <sc-if value="{{m.isTime}}" hint-placeholder-val="{{false}}"><p class="hd-mx">只允许在下面的时间段内登录，其他时间即使密码正确也会被拒绝</p><div class="hd-fm"><label>允许的日期</label><div class="hd-pills"><sc-for list="{{ls.days}}" as="d" hint-placeholder-count="7"><button type="button" class="{{d.c}}" aria-pressed="{{d.a}}" onClick="{{d.t}}">{{d.n}}</button></sc-for></div><label>允许的时间</label><div class="hd-tr"><input class="kc-in" type="text" value="09:00" aria-label="开始时间"><span>至</span><input class="kc-in" type="text" value="21:00" aria-label="结束时间"></div></div></sc-if>
               <sc-if value="{{m.isIp}}" hint-placeholder-val="{{false}}"><p class="hd-mx">只允许下面的来源 IP 登录，每行一个，支持网段（如 10.0.0.0/24）</p><div class="hd-fm"><label>允许的 IP</label><div><textarea class="kc-in hd-ta" aria-label="允许的 IP">10.0.0.0/24
 203.0.113.8</textarea><a href="#" class="sl-op hd-me" onClick="{{ls.ipMe}}">加入我当前的 IP 198.19.**.36</a></div></div></sc-if>
-              <sc-if value="{{m.isGeo}}" hint-placeholder-val="{{false}}"><p class="hd-mx">只允许来自下面地区的 IP 登录，没选的地区一律拒绝。可以选整个中国大陆，也可以只选某几个省份或国家</p><div class="hd-fm"><label>允许的地区</label><div class="hd-rg">
-                <sc-for list="{{ls.geoSel}}" as="g" hint-placeholder-count="2"><span class="hd-chip">{{g.n}}<button type="button" aria-label="移除{{g.n}}" onClick="{{g.x}}"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 10.59l4.95-4.95 1.41 1.41L13.41 12l4.95 4.95-1.41 1.41L12 13.41l-4.95 4.95-1.41-1.41L10.59 12 5.64 7.05l1.41-1.41z"></path></svg></button></span></sc-for>
-                <span class="hd-dw"><button type="button" class="kc-dd" aria-haspopup="listbox" aria-expanded="{{ls.geoE}}" onClick="{{ls.geoT}}"><b>添加地区</b><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 13.17l4.95-4.95 1.41 1.41L12 16 5.64 9.64l1.41-1.41z"></path></svg></button>
-                <sc-if value="{{ls.geoOn}}" hint-placeholder-val="{{false}}"><span class="hd-dm" onClick="{{ls.geoX}}"></span><div class="hd-cas" role="dialog" aria-label="选择地区">
-                  <div class="hd-cs"><input class="kc-in" type="search" placeholder="搜索省份、国家或地区" aria-label="搜索地区" value="{{ls.geoQ}}" onChange="{{ls.geoOnQ}}"></div>
-                  <div class="hd-cc"><sc-if value="{{ls.geoNoQ}}" hint-placeholder-val="{{true}}"><div class="hd-cl"><sc-for list="{{ls.geoCats}}" as="c" hint-placeholder-count="3"><button type="button" class="{{c.c}}" onClick="{{c.t}}"><span>{{c.n}}</span><em>{{c.k}}</em></button></sc-for></div></sc-if>
-                    <div class="hd-ci" role="listbox" aria-multiselectable="true"><sc-for list="{{ls.geoItems}}" as="g" hint-placeholder-count="8"><button type="button" role="option" aria-selected="{{g.a}}" aria-disabled="{{g.dis}}" class="{{g.c}}" onClick="{{g.t}}"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 15.17l9.19-9.19 1.42 1.42L10 18 3.64 11.64l1.42-1.42z"></path></svg></i><span>{{g.n}}</span><small>{{g.sub}}</small></button></sc-for><sc-if value="{{ls.geoNone}}" hint-placeholder-val="{{false}}"><p class="hd-cn">没有找到「{{ls.geoQ}}」</p></sc-if></div></div>
-                  <div class="hd-cf"><span>已选 {{ls.geoN}} 个</span><a href="#" class="sl-op" onClick="{{ls.geoClr}}">清空</a><button type="button" class="kc-btn pri" onClick="{{ls.geoX}}">完成</button></div>
-                </div></sc-if></span></div></div></sc-if>
+              <sc-if value="{{m.isGeo}}" hint-placeholder-val="{{false}}"><p class="hd-mx">只允许来自下面地区的 IP 登录，没选的地区一律拒绝。可以选整个中国大陆，也可以只选某几个省份或国家</p><div class="hd-fm"><label>允许的地区</label><div><kc-region label="允许的地区" out="海外" world="1" value="{{ls.geoV}}" onInput="{{ls.geoIn}}"></kc-region></div></div></sc-if>
               <div class="hd-ma"><button type="button" class="kc-btn pri" onClick="{{m.save}}">{{m.sv}}</button><button type="button" class="kc-btn" onClick="{{m.oT}}">取消</button></div>
             </div></sc-if></div></sc-for></div></sc-if></div></sc-if>
         <sc-if value="{{ls.tMon}}" hint-placeholder-val="{{false}}"><div class="hd-pn"><div class="hd-seg"><sc-for list="{{ls.rng}}" as="t" hint-placeholder-count="4"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.n}}</button></sc-for></div>
@@ -1288,6 +1249,100 @@ class Component extends DCLogic {
   if (window.__dx88) return; window.__dx88 = 1;
   var D = document;
   // ni1204：数字输入框（kc-ni）的交互：− / + 按住连发，↑↓ 一步、PgUp / PgDn 十步、Home / End 到上下限，失焦时夹到上下限并按千分位显示；到上下限的按钮变灰；数值变化时从变化方向滚入
+  /* rgn1230 */ // 地区级联多选 <kc-region>：框里直接搜索（汉字、拼音、首字母），下拉按 大区 › 省份 分列（CON-24）
+  // 属性：value 已选（、分隔，整组选中写组名）；out 境外的叫法；world 境外细分到国家；mini 表格里的单行样式
+  (function () {
+    if (typeof customElements === 'undefined' || customElements.get('kc-region')) return;
+    var CN = '华北:北京 天津 河北 山西 内蒙古|东北:辽宁 吉林 黑龙江|华东:上海 江苏 浙江 安徽 福建 江西 山东|华中:河南 湖北 湖南|华南:广东 广西 海南|西南:重庆 四川 贵州 云南 西藏|西北:陕西 甘肃 青海 宁夏 新疆';
+    var WD = '美国 加拿大 巴西 英国 法国 德国 荷兰 俄罗斯 日本 韩国 新加坡 马来西亚 泰国 越南 印度尼西亚 菲律宾 印度 阿联酋 澳大利亚';
+    var PY = {}; ('北京 bei jing,天津 tian jin,河北 he bei,山西 shan xi,内蒙古 nei meng gu,辽宁 liao ning,吉林 ji lin,黑龙江 hei long jiang,上海 shang hai,江苏 jiang su,浙江 zhe jiang,安徽 an hui,福建 fu jian,江西 jiang xi,山东 shan dong,河南 he nan,湖北 hu bei,湖南 hu nan,广东 guang dong,广西 guang xi,海南 hai nan,重庆 chong qing,四川 si chuan,贵州 gui zhou,云南 yun nan,西藏 xi zang,陕西 shan xi,甘肃 gan su,青海 qing hai,宁夏 ning xia,新疆 xin jiang,香港 xiang gang,澳门 ao men,台湾 tai wan,' +
+      '华北 hua bei,东北 dong bei,华东 hua dong,华中 hua zhong,华南 hua nan,西南 xi nan,西北 xi bei,中国大陆 zhong guo da lu,港澳台 gang ao tai,国外 guo wai,海外 hai wai,境外 jing wai,美国 mei guo,加拿大 jia na da,巴西 ba xi,英国 ying guo,法国 fa guo,德国 de guo,荷兰 he lan,俄罗斯 e luo si,日本 ri ben,韩国 han guo,新加坡 xin jia po,马来西亚 ma lai xi ya,泰国 tai guo,越南 yue nan,印度尼西亚 yin du ni xi ya,菲律宾 fei lv bin,印度 yin du,阿联酋 a lian qiu,澳大利亚 ao da li ya').split(',').forEach(function (x) { var p = x.split(' '); PY[p[0]] = [p.slice(1).join(''), p.slice(1).map(function (y) { return y[0]; }).join('')]; });
+    var X = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 10.59l4.95-4.95 1.41 1.41L13.41 12l4.95 4.95-1.41 1.41L12 13.41l-4.95 4.95-1.41-1.41L10.59 12 5.64 7.05l1.41-1.41z"></path></svg>';
+    var A = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.17 12L8.22 7.05l1.42-1.41L16 12l-6.36 6.36-1.42-1.41z"></path></svg>';
+    var node = function (n, kids) { return { n: n, c: kids || null }; }, ws = function (s) { return s.split(' ').map(function (x) { return node(x); }); };
+    var leaves = function (x) { return x.c ? [].concat.apply([], x.c.map(leaves)) : [x.n]; };
+    class KcRegion extends HTMLElement {
+      static get observedAttributes() { return ['value']; }
+      connectedCallback() {
+        if (!this._t) {
+          var out = this.getAttribute('out') || '海外';
+          this._t = [node('中国大陆', CN.split('|').map(function (g) { var p = g.split(':'); return node(p[0], ws(p[1])); })), node('港澳台', ws('香港 澳门 台湾')), node(out, this.hasAttribute('world') ? ws(WD) : null)];
+          this._all = []; var me = this, walk = function (x, up) { x.up = up; me._all.push(x); (x.c || []).forEach(function (y) { walk(y, up.concat(x.n)); }); }; this._t.forEach(function (x) { walk(x, []); });
+          this._s = {}; this._p = ['中国大陆', '华北']; this._q = '';
+          this.parse(this.getAttribute('value') || '');
+          this._off = function (e) { if (e.composedPath().indexOf(me) < 0) me.close(); };
+          this.addEventListener('click', this.click); this.addEventListener('keydown', this.key);
+          this.addEventListener('input', function (e) { if (e.target === me) return; e.stopPropagation(); me._q = e.target.value; me.show(); me.panel(); });
+          this.addEventListener('change', function (e) { if (e.target !== me) e.stopPropagation(); });
+        }
+        this.field();
+      }
+      disconnectedCallback() { document.removeEventListener('pointerdown', this._off, true); this._o = 0; }
+      attributeChangedCallback(k, a, b) { if (this._t && (b || '') !== this.value) { this.parse(b || ''); this.field(); if (this._o) this.panel(); } }
+      get value() { return this.picked().join('、'); }
+      set value(v) { this.parse(v || ''); this.field(); }
+      get(n) { return this._all.filter(function (x) { return x.n === n; })[0]; }
+      parse(v) { var s = this._s = {}, me = this; v.replace(/（[^）]*）/g, '').split(/[、,，\s]+/).forEach(function (n) { var x = me.get(n); if (x) leaves(x).forEach(function (y) { s[y] = 1; }); }); }
+      st(x) { var s = this._s, l = leaves(x), k = l.filter(function (y) { return s[y]; }).length; return k === 0 ? 'false' : k === l.length ? 'true' : 'mixed'; }
+      picked() { var me = this, r = [], w = function (x) { var t = me.st(x); if (t === 'true') r.push(x.n); else if (t === 'mixed') x.c.forEach(w); }; if (this._t) this._t.forEach(w); return r; }
+      set(n, on) { var s = this._s; leaves(this.get(n)).forEach(function (y) { if (on) s[y] = 1; else delete s[y]; }); this.done(); }
+      done() { this.field(); if (this._o) this.panel(); this.dispatchEvent(new Event('input', { bubbles: true })); }
+      field() {
+        var p = this.picked(), mini = this.hasAttribute('mini'), lb = this.getAttribute('label') || '地区', f = this.querySelector('.rg-f');
+        if (!f) { this.innerHTML = '<div class="rg-f"><span class="rg-ts"></span><input type="text" role="combobox" aria-haspopup="dialog" aria-expanded="false" autocomplete="off" aria-label="' + lb + '"><button type="button" class="rg-x" data-clr aria-label="清空' + lb + '">' + X + '</button></div>'; f = this.querySelector('.rg-f'); }
+        f.querySelector('.rg-ts').innerHTML = mini ? '' : p.map(function (n) { return '<span class="rg-t">' + n + '<button type="button" data-rm="' + n + '" aria-label="移除' + n + '">' + X + '</button></span>'; }).join('');
+        var i = f.querySelector('input'); i.placeholder = mini && p.length ? p[0] + (p.length > 1 ? ' 等 ' + p.length + ' 个' : '') : p.length ? '' : this.getAttribute('placeholder') || '搜索或选择地区'; if (i.value !== this._q) i.value = this._q;
+        this.classList.toggle('has', p.length > 0);
+      }
+      row(x, path) {
+        var t = this.st(x), box = '<i class="rg-b" aria-hidden="true"></i>', k = leaves(x).length;
+        if (path !== undefined || !x.c) return '<button type="button" class="rg-r" role="checkbox" aria-checked="' + t + '" data-k="' + x.n + '">' + box + '<span>' + x.n + '</span>' + (path ? '<small>' + path + '</small>' : '') + '</button>';
+        var on = this._p.indexOf(x.n) >= 0;
+        return '<div class="rg-r' + (on ? ' on' : '') + '"><button type="button" class="rg-c" role="checkbox" aria-checked="' + t + '" data-k="' + x.n + '" aria-label="全选' + x.n + '，' + k + ' 个">' + box + '</button><button type="button" class="rg-n" aria-expanded="' + on + '" data-go="' + x.n + '"><span>' + x.n + '</span>' + A + '</button></div>';
+      }
+      panel() {
+        var p = this.querySelector('.rg-p'), me = this, q = this._q.trim().toLowerCase(), h; if (!p) return;
+        var a = this.getRootNode().activeElement, fk = a && p.contains(a) ? (a.hasAttribute('data-k') ? '[data-k="' + a.getAttribute('data-k') + '"]' : '[data-go="' + a.getAttribute('data-go') + '"]') : '', tops = [].map.call(p.querySelectorAll('.rg-l'), function (l) { return l.scrollTop; });
+        if (q) { var hit = this._all.filter(function (x) { var y = PY[x.n] || ['', '']; return x.n.indexOf(q) >= 0 || y[0].indexOf(q) === 0 || y[1].indexOf(q) === 0; });
+          h = '<div class="rg-l rg-h">' + (hit.map(function (x) { return me.row(x, x.up.join(' / ')); }).join('') || '<p>没有找到「' + q.replace(/[<>&]/g, '') + '」</p>') + '</div>';
+        } else { h = ''; var c = this._t; while (c) { h += '<div class="rg-l">' + c.map(function (x) { return me.row(x); }).join('') + '</div>'; var n = c.filter(function (x) { return x.c && me._p.indexOf(x.n) >= 0; })[0]; c = n && n.c; } }
+        p.innerHTML = h; [].forEach.call(p.querySelectorAll('.rg-l'), function (l, i) { l.scrollTop = q ? 0 : tops[i] || 0; }); if (fk) { var g = p.querySelector(fk); if (g) g.focus(); }
+      }
+      show() {
+        if (this._o) return; this._o = 1; var sl = this._s, f1 = this._all.filter(function (x) { return !x.c && x.up.length && sl[x.n]; })[0]; this._p = f1 ? f1.up.slice() : ['中国大陆', '华北']; var p = document.createElement('div'); p.className = 'rg-p'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', '选择' + (this.getAttribute('label') || '地区')); this.appendChild(p); this.classList.add('on'); this.querySelector('input').setAttribute('aria-expanded', 'true'); this.panel();
+        document.addEventListener('pointerdown', this._off, true);
+        var b = this.closest('.lp-bd,.cp-dwb,.sh-dwb'), r = b ? b.getBoundingClientRect() : { top: 0, bottom: window.innerHeight }, m = this.getBoundingClientRect(), k = p.getBoundingClientRect().height + 8;
+        if (m.bottom + k > r.bottom && m.top - k > r.top) p.classList.add('up'); else p.scrollIntoView({ block: 'nearest' });
+      }
+      close() { if (!this._o) return; this._o = 0; var p = this.querySelector('.rg-p'); if (p) p.remove(); this.classList.remove('on'); this._q = ''; document.removeEventListener('pointerdown', this._off, true); this.querySelector('input').setAttribute('aria-expanded', 'false'); this.field(); }
+      click(e) {
+        e.stopPropagation(); e.preventDefault(); var t = e.target.closest('button'), i = this.querySelector('input');
+        if (!t) { if (e.target.closest('.rg-f')) { i.focus(); this.show(); } return; }
+        if (t.hasAttribute('data-clr')) { this._s = {}; this._q = ''; this.done(); i.focus(); return; }
+        if (t.hasAttribute('data-rm')) { this.set(t.getAttribute('data-rm'), false); i.focus(); return; }
+        if (t.hasAttribute('data-go')) { var x = this.get(t.getAttribute('data-go')); this._p = x.up.concat(x.n); if (x.c[0].c) this._p.push(x.c[0].n); this.panel(); return; }
+        if (t.hasAttribute('data-k')) { var n = t.getAttribute('data-k'); this.set(n, this.st(this.get(n)) !== 'true'); }
+      }
+      key(e) {
+        var i = this.querySelector('input'), p = this.querySelector('.rg-p'), t = e.target, k = e.key;
+        if (k === 'Escape' && this._o) { e.stopPropagation(); e.preventDefault(); this.close(); i.focus(); return; }
+        if (k === 'Tab' && this._o) { var me = this; setTimeout(function () { if (!me.contains(me.getRootNode().activeElement)) me.close(); }, 0); return; }
+        if (t === i) {
+          if (k === 'Backspace' && !i.value) { var l = this.picked(); if (l.length) this.set(l[l.length - 1], false); }
+          else if (k === 'ArrowDown') { e.preventDefault(); this.show(); this.querySelector('.rg-p button').focus(); }
+          else if (k === 'Enter') { e.preventDefault(); if (!this._o) this.show(); else if (this._q.trim()) { var f = this.querySelector('.rg-p [data-k]'); if (f) { f.click(); this._q = ''; i.value = ''; this.panel(); } } }
+          return;
+        }
+        if (!p || !p.contains(t) || !/^Arrow/.test(k)) return; e.preventDefault();
+        var col = t.closest('.rg-l'), rs = [].slice.call(col.children), r = t.closest('.rg-r'), at = rs.indexOf(r), go = function (x) { var b = x && (x.matches('button') ? x : x.querySelector('.rg-n')); if (b) b.focus(); };
+        if (k === 'ArrowDown') go(rs[at + 1]); else if (k === 'ArrowUp') { if (at) go(rs[at - 1]); else i.focus(); }
+        else if (k === 'ArrowLeft') { var pv = col.previousElementSibling; if (pv) go(pv.querySelector('.rg-r.on')); }
+        else { var g = r.querySelector('[data-go]'); if (g) { var ix = [].indexOf.call(p.children, col); g.click(); go(p.children[ix + 1] && p.children[ix + 1].children[0]); } }
+      }
+    }
+    customElements.define('kc-region', KcRegion);
+  })();
+  /* /rgn1230 */
   (function () { if (window.__ni1204) return; window.__ni1204 = 1; var D = document;
     var num = function (i, k, d) { var v = parseFloat(i.closest('.kc-ni').getAttribute('data-' + k)); return isNaN(v) ? d : v; };
     var lim = function (i) { return { lo: num(i, 'min', -Infinity), hi: num(i, 'max', Infinity), st: num(i, 'step', 1) }; };
@@ -2212,10 +2267,7 @@ class Component extends DCLogic {
       const wxL = st.hdWx || (MF0.indexOf('wx') >= 0 ? [['张*', '运维 · 11-01 绑定']] : []);
       const smL = st.hdSm || (MF0.indexOf('sms') >= 0 ? [['138****1024', '王*（运维负责人）']] : []);
       const days = st.hdDy || [1, 1, 1, 1, 1, 0, 0];
-      const GEO = { '中国大陆': ['北京', '天津', '河北', '山西', '内蒙古', '辽宁', '吉林', '黑龙江', '上海', '江苏', '浙江', '安徽', '福建', '江西', '山东', '河南', '湖北', '湖南', '广东', '广西', '海南', '重庆', '四川', '贵州', '云南', '西藏', '陕西', '甘肃', '青海', '宁夏', '新疆'],
-        '港澳台': ['香港', '澳门', '台湾'], '海外': ['美国', '日本', '韩国', '新加坡', '马来西亚', '泰国', '越南', '印度尼西亚', '菲律宾', '印度', '阿联酋', '德国', '英国', '法国', '荷兰', '俄罗斯', '澳大利亚', '加拿大', '巴西'] };
       const geo = st.hdGe || { '浙江': 1, '上海': 1 };
-      const CAT = {}; Object.keys(GEO).forEach((c) => GEO[c].forEach((n) => { CAT[n] = c; }));
       const SUM = { pwd: cf.pwd ? '已设置 · 11-02 更新' : '登录后再输入一次单独设置的密码',
         wx: wxL.length ? '已绑定 ' + wxL.length + ' 个微信' : '用绑定的微信扫码确认登录',
         sms: smL.length ? '已添加 ' + smL.length + ' 个手机号' : '向绑定手机发送 6 位验证码',
@@ -2238,23 +2290,8 @@ class Component extends DCLogic {
       ls.smL = smL.map(([n, d], i) => ({ n, d, x: ev(() => { const l = smL.filter((_, j) => j !== i); S({ hdSm: l, hdMc: Object.assign({}, cf, { sms: l.length ? 1 : 0 }) }); toast('已删除 ' + n); }) }));
       ls.smAdd = ev(() => { S({ hdSm: smL.concat([['139****5821', '刚刚添加']]) }); toast('已发送验证短信，确认后添加'); });
       ls.days = ['一', '二', '三', '四', '五', '六', '日'].map((n, i) => ({ n, c: days[i] ? 'on' : '', a: days[i] ? 'true' : 'false', t: ev(() => S({ hdDy: days.map((v, j) => (j === i ? 1 - v : v)) })) }));
-      const gOn = !!st.hdGo; const gq = (st.hdGq || '').trim(); const gc = st.hdGc || '中国大陆'; const all = !!geo['中国大陆'];
-      const setG = (o) => S({ hdGe: o });
-      ls.geoSel = Object.keys(geo).filter((k) => geo[k]).map((n) => ({ n: n === '中国大陆' ? '中国大陆（全部省份）' : n, x: ev(() => setG(Object.assign({}, geo, { [n]: 0 }))) }));
-      ls.geoOn = gOn; ls.geoE = gOn ? 'true' : 'false'; ls.geoQ = st.hdGq || ''; ls.geoNoQ = !gq;
-      ls.geoT = ev(() => S({ hdGo: !gOn, hdGq: '' })); ls.geoX = ev(() => S({ hdGo: false, hdGq: '' }));
-      ls.geoOnQ = (e) => S({ hdGq: e && e.target ? e.target.value : '' });
-      ls.geoCats = Object.keys(GEO).map((c) => { const k = c === '中国大陆' && all ? GEO[c].length : GEO[c].filter((n) => geo[n]).length; return { n: c, k: k ? k : '', c: c === gc ? 'on' : '', t: ev(() => S({ hdGc: c })) }; });
-      const tog = (n) => ev(() => setG(Object.assign({}, geo, { [n]: geo[n] ? 0 : 1 })));
-      let items;
-      if (gq) items = Object.keys(CAT).filter((n) => n.indexOf(gq) >= 0).map((n) => ({ n, sub: CAT[n] }));
-      else items = (gc === '中国大陆' ? [{ n: '中国大陆', sub: '全部 31 个省份', whole: 1 }] : []).concat(GEO[gc].map((n) => ({ n, sub: '' })));
-      ls.geoItems = items.map((g) => { const inAll = !g.whole && CAT[g.n] === '中国大陆' && all; const on = !!geo[g.n] || inAll;
-        return { n: g.n, sub: g.sub, a: on ? 'true' : 'false', dis: inAll ? 'true' : 'false', c: 'hd-co' + (on ? ' on' : '') + (inAll ? ' dis' : '') + (g.whole ? ' wh' : ''),
-          t: inAll ? ev(() => toast('已选择整个中国大陆，包含这个省份', 'info')) : g.whole && !geo['中国大陆'] ? ev(() => { const o = Object.assign({}, geo, { '中国大陆': 1 }); GEO['中国大陆'].forEach((n) => { o[n] = 0; }); setG(o); }) : tog(g.n) }; });
-      ls.geoNone = !!gq && !items.length;
-      ls.geoN = Object.keys(geo).filter((k) => geo[k]).length;
-      ls.geoClr = ev(() => setG({}));
+      ls.geoV = Object.keys(geo).filter((k) => geo[k]).join('、');
+      ls.geoIn = (e) => { const o = {}; String(e.target.value || '').split('、').filter(Boolean).forEach((n) => { o[n] = 1; }); S({ hdGe: o }); };
       ls.ipMe = ev(() => toast('已加入 198.19.**.36', 'info'));
       // ---- 进程调查 (proc152) ----
       const nf = this.__nf || {};
