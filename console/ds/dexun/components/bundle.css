@@ -2455,6 +2455,11 @@ html body .kc .kc-main.kc-main > .ac-al + .ac-al{margin-top:8px!important}
 html body .kc .kc-desc{margin:0!important}
 .kc .kc-top .kc-logo{width:174px!important}
 /* /spc1225 */
+/* tw1228 表格贴卡片边 */
+.kc .kc-card > .kc-tw:last-child{margin-bottom:0!important}
+.kc .kc-main .kc-card:has(> .kc-tw:last-child){padding-bottom:20px!important}
+.kc .kc-main .kc-card:has(> .kc-tw:first-child){padding-top:20px!important}
+/* /tw1228 */
 
 /* bat1229 表格批量操作条：放表格左下角、分页左边（CON-23） */
 .kc .lf-batch{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:28px;padding-left:13px}
